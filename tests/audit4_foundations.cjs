@@ -790,6 +790,16 @@ assert.equal(vstHistory.rpo, 7.847);
 assert.equal(vstHistory.ap, 1.503);
 assert.equal(usd(vstHistory.ocf - vstHistory.capex), vstHistory.fcf);
 assert.equal(engine.getHistoricalSnapshot(vstEntity, "2026Q3", true).dataType, "Unavailable");
+for (const [id, filingDate, visibleAtSeptemberClose] of [
+  ["ORCL", "2026-09-11", true], ["META", "2026-10-22", false],
+  ["CRWV", "2026-11-12", false], ["MSFT", "2026-10-28", false],
+  ["GOOGL", "2026-10-29", false], ["AMZN", "2026-10-30", false]
+]) {
+  const entity = entities.find(row => row.id === id);
+  const historical = engine.getHistoricalSnapshot(entity, "2026Q3");
+  assert.equal(historical.disclosedDate, filingDate, id);
+  assert.equal(engine.getHistoricalSnapshot(entity, "2026Q3", true).sourceQuarter === "2026Q3", visibleAtSeptemberClose, id);
+}
 const vstEvents = vstEntity.audit4SubsequentEvents;
 assert.equal(usd(vstEvents.preferredRedemption + vstEvents.cashAcquisitionConsideration + vstEvents.assumedDebtRepaid), 4.9);
 assert.equal(usd(vstEvents.debtAssumed - vstEvents.assumedDebtRepaid), 0);

@@ -445,7 +445,7 @@
     "confidence": "A",
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
-    "disclosedDate": "2026-10-28",
+    "disclosedDate": "2026-10-29",
     "financials": {
       "2024Q4": {
         "fiscalPeriod": "Q4 2024",
@@ -585,7 +585,7 @@
         "interestExp": 0.967,
         "undrawnCredit": 10,
         "dataType": "Actual",
-        "disclosedDate": "2026-10-28",
+        "disclosedDate": "2026-10-29",
         "fiscalPeriod": "2026Q3",
         "calendarPeriod": "2026Q3",
         "periodStart": "2026-07-01",
@@ -673,7 +673,7 @@
     "confidence": "A",
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
-    "disclosedDate": "2026-10-29",
+    "disclosedDate": "2026-10-30",
     "financials": {
       "2024Q4": {
         "fiscalPeriod": "Q4 2024",
@@ -792,7 +792,7 @@
         "reportedCashInterestPaidSourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
         "undrawnCredit": 20,
         "dataType": "Actual",
-        "disclosedDate": "2026-10-29",
+        "disclosedDate": "2026-10-30",
         "fiscalPeriod": "2026Q3",
         "calendarPeriod": "2026Q3",
         "periodStart": "2026-07-01",
@@ -853,7 +853,7 @@
     "confidence": "A",
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
-    "disclosedDate": "2026-09-10",
+    "disclosedDate": "2026-09-11",
     "financials": {
       "2024Q4": {
         "fiscalPeriod": "Q2 FY25",
@@ -976,7 +976,7 @@
         "interestExpSourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
         "undrawnCredit": null,
         "dataType": "Actual",
-        "disclosedDate": "2026-09-10",
+        "disclosedDate": "2026-09-11",
         "fiscalPeriod": "FY27 Q1",
         "calendarPeriod": "2026Q3",
         "periodStart": "2026-06-01",
@@ -1037,7 +1037,7 @@
     "confidence": "A",
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
-    "disclosedDate": "2026-10-21",
+    "disclosedDate": "2026-10-22",
     "financials": {
       "2024Q4": {
         "fiscalPeriod": "Q4 2024",
@@ -1150,7 +1150,7 @@
         "interestExpSourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
         "undrawnCredit": null,
         "dataType": "Actual",
-        "disclosedDate": "2026-10-21",
+        "disclosedDate": "2026-10-22",
         "offBalanceGuarantees": 41.493,
         "offBalanceGuaranteesBasis": "Maximum residual guarantees across unconsolidated data center ventures",
         "offBalanceGuaranteesSourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
@@ -1481,7 +1481,7 @@
     "confidence": "A",
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
-    "disclosedDate": "2026-11-10",
+    "disclosedDate": "2026-11-12",
     "financials": {
       "2026Q3": {
         "revenue": 3.66,
@@ -1520,7 +1520,7 @@
         "undrawnCreditSourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
         "undrawnCreditBasis": "Cash drawable under the corporate revolver after funded borrowings and letters of credit; excludes DDTLs",
         "dataType": "Actual",
-        "disclosedDate": "2026-11-10",
+        "disclosedDate": "2026-11-12",
         "shortTermDebt": 10.572,
         "shortTermDebtSourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
         "longTermDebt": 36.301,
