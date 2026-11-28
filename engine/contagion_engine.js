@@ -64,7 +64,7 @@
 
   function quarterStatus(q) {
     if (q === QUARTER_PARTIAL) return "PARTIAL";
-    return QUARTERS_FORECAST.includes(q) ? "FORECAST" : "HISTORICAL";
+    return parseQuarterNumber(q) > parseQuarterNumber(QUARTER_PARTIAL) ? "FORECAST" : "HISTORICAL";
   }
 
   function qIndex(q) {
@@ -187,6 +187,13 @@
    * P0-3: Strict Basel-style EAD / LGD / Expected Loss calculator.
    * Explicitly distinguishes amountDrawn === 0 (never substitutes totalCommitment!) vs amountDrawn === null.
    */
+  function reportedPrincipalAt(tx, quarter) {
+    if (tx.principalOutstanding != null && compareQuarter(quarter, tx.principalAsOfQuarter) >= 0)
+      return tx.principalOutstanding;
+    return tx.priorPrincipalObservations?.find(observation =>
+      compareQuarter(quarter, observation.quarter) >= 0)?.principal ?? null;
+  }
+
   function computeTransactionEAD(tx, quarter, options = {}) {
     const defaultLgd = options.lgd ?? 0.45;
     const defaultPd = options.pd ?? 0.05;
@@ -229,8 +236,17 @@
       let undrawnCommitment = 0;
       let undrawnEAD = 0;
       let eadBasis = "";
+      let principalKnown = tx.amountDrawn != null;
 
-      if (tx.amountDrawn === 0) {
+      if (tx.principalOutstanding != null) {
+        const reportedPrincipal = reportedPrincipalAt(tx, quarter);
+        principalKnown = reportedPrincipal !== null;
+        fundedEAD = nonnegative(reportedPrincipal);
+        undrawnCommitment = compareQuarter(quarter, tx.principalAsOfQuarter) >= 0
+          ? tx.remainingCommitment ?? null : null;
+        undrawnEAD = nonnegative(undrawnCommitment) * ccf;
+        eadBasis = principalKnown ? "Reported principal; availability may be unknown" : "Principal unavailable as of quarter";
+      } else if (tx.amountDrawn === 0) {
         // Strict P0-3: amountDrawn === 0 MUST NEVER substitute totalCommitment into fundedEAD
         fundedEAD = 0;
         undrawnCommitment = Number(Math.max(0, commit).toFixed(4));
@@ -250,13 +266,27 @@
         eadBasis = "Unverified Drawn (amountDrawn=null, Conservative CCF)";
       }
 
+      if (tx.drawEligibilityRequired && undrawnCommitment !== 0) {
+        undrawnCommitment = null;
+        undrawnEAD = 0;
+        eadBasis = "Funded principal; eligible undrawn amount unavailable";
+      }
+      if ((tx.endQ && compareQuarter(quarter, tx.endQ) >= 0) ||
+          (tx.commitmentTerminationDate && quarterEndDate(quarter) > tx.commitmentTerminationDate)) {
+        undrawnCommitment = 0;
+        undrawnEAD = 0;
+        eadBasis += "; commitment expired";
+      }
+
       const totalEAD = Number((fundedEAD + undrawnEAD).toFixed(4));
       const creditLossAtDefault = Number((totalEAD * txLgd).toFixed(4));
       const expectedLoss = Number((totalEAD * txPd * txLgd).toFixed(4));
       return {
         txId: tx.id, quarter, isActive: true,
         fundedEAD, undrawnCommitment, ccf, undrawnEAD, guaranteeEAD: 0,
-        totalEAD, lgd: txLgd, pd: txPd, expectedLoss, creditLossAtDefault, eadBasis
+        totalEAD, lgd: txLgd, pd: txPd, expectedLoss, creditLossAtDefault, eadBasis,
+        exposureCoverage: !principalKnown ? "PrincipalUnavailable" :
+          undrawnCommitment == null ? "FundedOnly" : "FundedAndUndrawn"
       };
     }
 
@@ -273,6 +303,11 @@
    * Strictly enforces (period <= target) AND (if pointInTimeBacktest: disclosedDate <= quarterEndDate(q))
    * on BOTH exact match and fallback, sorting chronologically rather than by JSON key insertion order.
    */
+  function isRevolvingFacility(tx) {
+    return DEBT_TX_TYPES.includes(tx.type) &&
+      (tx.facilityKind != null ? tx.facilityKind === "Revolver" : /\bRCF\b/i.test(tx.collateral ?? ""));
+  }
+
   function getHistoricalSnapshot(entity, q, pointInTimeBacktest = false) {
     const targetNum = parseQuarterNumber(q);
     const qEnd = quarterEndDate(q);
@@ -347,10 +382,24 @@
       const facilityCommitment = spvDebtTxs.length > 0
         ? Number(spvDebtTxs.reduce((s, t) => s + Number(t.totalCommitment || 0), 0).toFixed(3))
         : Number(sFin.facilityCommitment ?? sFin.debt ?? 0);
-      const fundedDebt = spvDebtTxs.length > 0
-        ? Number(spvDebtTxs.reduce((s, t) => s + Math.max(0, Number(t.amountDrawn ?? 0) - Number(t.amountRepaid ?? 0)), 0).toFixed(3))
+      const principalByFacility = spvDebtTxs.map(tx => tx.principalOutstanding != null
+        ? reportedPrincipalAt(tx, quarter)
+        : Math.max(0, Number(tx.amountDrawn ?? 0) - Number(tx.amountRepaid ?? 0)));
+      const fundedDebt = principalByFacility.includes(null) ? null : principalByFacility.length
+        ? Number(principalByFacility.reduce((sum, principal) => sum + principal, 0).toFixed(3))
         : Number(sFin.fundedDebt ?? sFin.debt ?? 0);
-      const undrawnCommitment = Number(Math.max(0, facilityCommitment - fundedDebt).toFixed(3));
+      const undrawnByFacility = spvDebtTxs.map((tx, index) => {
+        if (tx.commitmentTerminationDate && quarterEndDate(quarter) > tx.commitmentTerminationDate) return 0;
+        if (tx.principalOutstanding != null && compareQuarter(quarter, tx.principalAsOfQuarter) < 0) return null;
+        if (tx.remainingCommitment != null && !isRevolvingFacility(tx)) return nonnegative(tx.remainingCommitment);
+        if (tx.totalCommitment == null || tx.amountDrawn == null) return null;
+        const used = isRevolvingFacility(tx)
+          ? principalByFacility[index] + nonnegative(tx.lettersOfCredit) + nonnegative(tx.commercialPaperBackstop) : tx.amountDrawn;
+        return Math.max(0, tx.totalCommitment - used);
+      });
+      const undrawnCommitment = undrawnByFacility.includes(null) ? null : undrawnByFacility.length
+        ? Number(undrawnByFacility.reduce((sum, remaining) => sum + remaining, 0).toFixed(3))
+        : sFin.undrawnCommitment ?? null;
       const isConsolidated = Boolean(spv.consolidatedInParent || spv.isConsolidatedSubsidiary);
       const parentConsolidatedDebt = pFin.debt !== undefined && pFin.debt !== null ? Number(pFin.debt) : null;
       const parentRecourseDebt = pFin.recourseDebt !== undefined && pFin.recourseDebt !== null ? Number(pFin.recourseDebt) : null;
@@ -360,9 +409,9 @@
       // Consolidated SPV debt is ALREADY inside parentConsolidatedDebt -> elimination = fundedDebt
       // Unconsolidated SPV debt is off-parent balance sheet -> elimination = 0
       const consolidationElimination = isConsolidated ? fundedDebt : 0;
-      const netSystemWideDebt = parentConsolidatedDebt !== null
-        ? Number((parentConsolidatedDebt + fundedDebt - consolidationElimination).toFixed(3))
-        : fundedDebt;
+      const netSystemWideDebt = isConsolidated && parentConsolidatedDebt !== null ? parentConsolidatedDebt
+        : fundedDebt === null ? null
+        : parentConsolidatedDebt !== null ? Number((parentConsolidatedDebt + fundedDebt).toFixed(3)) : fundedDebt;
 
       rows.push({
         parentId,
@@ -372,6 +421,11 @@
         parentConsolidatedDebt,
         parentRecourseDebt,
         parentNonRecourseDebt,
+        parentConsolidatedPrincipal: pFin.borrowingPrincipal ?? null,
+        parentRecoursePrincipal: pFin.recoursePrincipal ?? null,
+        parentNonRecoursePrincipal: pFin.nonRecoursePrincipal ?? null,
+        netSystemWidePrincipal: isConsolidated ? pFin.borrowingPrincipal ?? null
+          : pFin.borrowingPrincipal == null || fundedDebt == null ? null : money(pFin.borrowingPrincipal + fundedDebt),
         spvFacilityCommitment: facilityCommitment,
         spvFundedDebt: fundedDebt,
         spvUndrawnCommitment: undrawnCommitment,
@@ -486,14 +540,17 @@
     const debt = Math.max(0, st.debt ?? 0);
     const fcf = st.fcf !== null && st.fcf !== undefined ? st.fcf : -((p.capex || 0) * 0.4);
     const rev = Math.max(0.05, st.revenue !== null && st.revenue !== undefined ? st.revenue : 0.5);
-    const gm = Math.max(0.1, p.grossMargin ?? 0.5);
-    const refi = Math.max(0.1, (p.refiSuccess ?? 0.85) * ((ocean?.refiSuccessRate ?? 85) / 100));
+    const gm = Math.max(0.1, (st.auditedFixedCashObligations != null ? st.grossMargin : null) ?? p.grossMargin ?? 0.5);
+    const refi = st.auditedRefinancingFactor ?? Math.max(0.1,
+      (p.refiSuccess ?? 0.85) * ((ocean?.refiSuccessRate ?? 85) / 100));
     const avail = (ocean?.fundingAvailability ?? 100) / 100;
 
     const levScore = Math.min(30, (debt / liq) * 3.8);
     const burnScore = Math.min(25, (fcf < 0 ? Math.abs(fcf) / liq : 0) * 26);
-    const refiScore = Math.min(25, Math.max(0, ((1 - refi) * 30) + ((p.newDebt || 0) / liq) * 10 * (1.2 - avail * 0.5)));
-    const fixedOblig = (st.interestExp || (debt * (p.interestRate || 0.06) / 4)) + (p.debtRepay || 0) + (p.computePay || 0);
+    const debtNeed = st.auditedRefinancingPrincipalDue ?? (p.newDebt || 0);
+    const refiScore = Math.min(25, Math.max(0, ((1 - refi) * 30) + (debtNeed / liq) * 10 * (1.2 - avail * 0.5)));
+    const fixedOblig = st.auditedFixedCashObligations ??
+      ((st.interestExp || (debt * (p.interestRate || 0.06) / 4)) + (p.debtRepay || 0) + (p.computePay || 0));
     const covScore = Math.min(20, (fixedOblig / Math.max(0.15, rev * gm)) * 8);
 
     let marketStress = 0;
@@ -517,9 +574,15 @@
     else if (st.distressLevel === 2) distressBoost = 18;
     else if (st.distressLevel === 1) distressBoost = 8;
 
-    const score = Math.round(Math.min(100, Math.max(4, levScore + burnScore + refiScore + covScore + marketStress + distressBoost)));
+    const minimumCash = st.minCash ?? 0;
+    const bufferStress = st.auditedFixedCashObligations != null && !st.distressLevel && minimumCash > 0
+      ? 8 * Math.max(0, Math.min(1, 2 - cash / minimumCash)) : 0;
+    const score = Math.round(Math.min(100, Math.max(4,
+      levScore + burnScore + refiScore + covScore + marketStress + distressBoost + bufferStress)));
     const drivers = [];
     if (levScore >= 14) drivers.push("High Leverage");
+    if (bufferStress > 0 || (st.auditedFixedCashObligations != null && st.distressLevel === 1 && cash < minimumCash))
+      drivers.push("Low Operating Cash Buffer");
     if (burnScore >= 10) drivers.push("Cash Burn / CapEx");
     if (refiScore >= 10) drivers.push("Refinancing Dependency");
     if (covScore >= 10) drivers.push("Fixed Obligation Load");
@@ -569,6 +632,368 @@
     return metrics;
   }
 
+  // Scenario amounts are in USD billions. No missing historical amount is imputed.
+  const FINANCING_SOURCES = ["equity", "debt", "strategic", "prepayment", "assetBacked", "other"];
+  const nonnegative = value => Number.isFinite(value) ? Math.max(0, value) : 0;
+  const money = value => Number(value.toFixed(4));
+
+  function financingForecast(config, year) {
+    const elapsed = year - (config.startYear ?? 2027);
+    if (elapsed < 0 || (config.mode !== "manual" && elapsed >= (config.horizon ?? 6))) {
+      return { amounts: {}, status: "Outside Horizon" };
+    }
+    if (config.mode === "manual") return { amounts: config.annual?.[year] ?? {}, status: "Assumption" };
+    const curve = config.curve ?? "linear";
+    if (curve === "historical") {
+      const entries = Object.entries(config.history ?? {}).filter(([y, record]) =>
+        Number(y) < (config.startYear ?? 2027) && record?.dataType === "Actual" && record.fullYear === true)
+        .sort(([a], [b]) => Number(a) - Number(b));
+      const amounts = {};
+      const historyBySource = {};
+      for (const source of FINANCING_SOURCES) {
+        const records = entries.filter(([, record]) =>
+          Number.isFinite(record.amounts?.[source]) && record.amounts[source] >= 0);
+        if (records.length < 2) continue;
+        const [latestYear, latest] = records.at(-1);
+        let start = records.length - 1;
+        while (start > 0 && Number(records[start][0]) === Number(records[start - 1][0]) + 1 &&
+          records[start - 1][1].amounts[source] > 0) start--;
+        const run = records.slice(start);
+        if (run.length < 2) continue;
+        const [firstYear, first] = run[0];
+        const growthFactor = (latest.amounts[source] / first.amounts[source]) ** (1 / (latestYear - firstYear));
+        const forecast = latest.amounts[source] * growthFactor ** (year - latestYear);
+        if (!Number.isFinite(forecast)) continue;
+        amounts[source] = forecast;
+        historyBySource[source] = {
+          years: run.map(([recordYear]) => recordYear),
+          amounts: run.map(([, record]) => record.amounts[source])
+        };
+      }
+      const missingHistorySources = FINANCING_SOURCES.filter(source => !historyBySource[source]);
+      return { amounts, historyBySource, missingHistorySources,
+        status: missingHistorySources.length === FINANCING_SOURCES.length ? "Insufficient Historical Data" : "Assumption" };
+    }
+    const amounts = {};
+    for (const source of FINANCING_SOURCES) {
+      const floor = Math.max(-1, config.minimumGrowth ?? 0);
+      const initial = config.initialGrowth ?? 0;
+      const decline = nonnegative(config.annualDecline ?? 0.2);
+      let amount = nonnegative(config.base?.[source]);
+      for (let offset = 0; offset <= elapsed; offset++) {
+        let growth = initial - decline * offset;
+        if (curve === "exponential") growth = floor + (initial - floor) * Math.exp(-decline * offset);
+        if (curve === "logistic") {
+          const midpoint = Math.max(1, (config.horizon ?? 6) / 2);
+          growth = floor + (initial - floor) * (1 + Math.exp(-decline * midpoint)) /
+            (1 + Math.exp(decline * (offset - midpoint)));
+        }
+        amount *= 1 + Math.max(floor, growth);
+      }
+      amounts[source] = amount;
+    }
+    return { amounts, status: "Assumption" };
+  }
+
+  function scenarioFunding(config, quarter, remaining, availability, debtFactor) {
+    const forecast = financingForecast(config, Number(quarter.slice(0, 4)));
+    const quarterIndex = Number(quarter.slice(-1)) - 1;
+    const weights = config.quarterWeights ?? [1, 1, 1, 1];
+    const totalWeight = weights.reduce((sum, value) => sum + nonnegative(value), 0);
+    const share = totalWeight > 0 ? nonnegative(weights[quarterIndex]) / totalWeight : 0;
+    const companyAvailability = Math.min(1, nonnegative(config.availability ?? 1));
+    const amounts = Object.fromEntries(FINANCING_SOURCES.map(source => [
+      source, nonnegative(forecast.amounts[source]) * share * availability * companyAvailability *
+        (["debt", "assetBacked"].includes(source) ? debtFactor : 1)
+    ]));
+    const requested = Object.values(amounts).reduce((sum, value) => sum + value, 0);
+    const budget = Math.min(requested, remaining, nonnegative(config.quarterlyLimit));
+    return { ...forecast, amounts: allocateFunding(amounts, budget) };
+  }
+
+  function allocateFunding(amounts, budget) {
+    const total = Object.values(amounts).reduce((sum, value) => sum + value, 0);
+    const units = Math.floor(Math.min(total, nonnegative(budget)) * 10000 + 1e-8);
+    const entries = Object.entries(amounts).map(([source, value]) => {
+      const share = total > 0 ? units * value / total : 0;
+      const whole = Math.floor(share);
+      return { source, whole, fraction: share - whole };
+    });
+    let remaining = units - entries.reduce((sum, entry) => sum + entry.whole, 0);
+    entries.sort((a, b) => b.fraction - a.fraction);
+    for (const entry of entries) {
+      if (remaining > 0 && entry.fraction > 0) {
+        entry.whole++;
+        remaining--;
+      }
+    }
+    return Object.fromEntries(entries.map(({ source, whole }) => [source, whole / 10000]));
+  }
+
+  function hasGpuUnitBasis(cohort) {
+    return Number.isSafeInteger(cohort.quantity) && cohort.quantity > 0 &&
+      Number.isFinite(cohort.unitCostUsd) && cohort.unitCostUsd >= 0;
+  }
+
+  function gpuCohortCost(cohort) {
+    return hasGpuUnitBasis(cohort) ? cohort.quantity * cohort.unitCostUsd / 1e9 : nonnegative(cohort.cost);
+  }
+
+  function gpuPerformanceUnits(cohort) {
+    return Number.isFinite(cohort.performanceUnitsPerGpu) && cohort.performanceUnitsPerGpu > 0
+      ? cohort.performanceUnitsPerGpu : 1;
+  }
+
+  function fleetRefresh(cohorts, quarter, config) {
+    let replacementCapex = 0;
+    let disposalProceeds = 0;
+    let disposedCost = 0;
+    let disposedBookValue = 0;
+    const next = [];
+    for (const cohort of cohorts) {
+      const age = parseQuarterNumber(quarter) - parseQuarterNumber(cohort.acquired);
+      const counted = hasGpuUnitBasis(cohort);
+      const cost = gpuCohortCost(cohort);
+      const physicallyRetired = config.physicalLife != null && age >= 4 * config.physicalLife;
+      const eligible = !cohort.lowTier && age >= 4 * (config.economicLife ?? 5);
+      const share = physicallyRetired ? 1 : eligible ? Math.min(1, nonnegative(config.replacementRatio ?? 0.25)) : 0;
+      const residual = physicallyRetired ? config.physicalResidualValue ?? 0 : config.residualValue;
+      const retainedShare = physicallyRetired ? 0 : Math.min(1, nonnegative(config.repurposeShare));
+      const replacedUnits = counted ? Math.floor(cohort.quantity * share) : null;
+      const repurposedUnits = counted ? Math.floor(replacedUnits * retainedShare) : null;
+      const replaced = counted ? replacedUnits * cohort.unitCostUsd / 1e9 : cost * share;
+      const repurposed = counted ? repurposedUnits * cohort.unitCostUsd / 1e9 : replaced * retainedShare;
+      const disposed = replaced - repurposed;
+      const priceFactor = Math.max(0, 1 - (config.priceDecline ?? 0));
+      const newUnitCost = counted ? nonnegative(config.replacementUnitCostUsd ?? cohort.unitCostUsd * priceFactor) : null;
+      const sameGeneration = config.replacementGeneration != null && config.replacementGeneration === cohort.generation;
+      const performanceRatio = !sameGeneration && Number.isFinite(config.replacementPerformanceRatio)
+        ? Math.max(0.1, config.replacementPerformanceRatio) : 1;
+      const newUnits = counted ? Math.ceil(replacedUnits / performanceRatio) : null;
+      const newCost = cohort.lowTier ? 0 : counted ? newUnits * newUnitCost / 1e9 : replaced * priceFactor;
+      replacementCapex += newCost;
+      disposedCost += disposed;
+      if (config.accountingLife > 0) {
+        disposedBookValue += disposed * (1 - Math.min(1, Math.max(0, age) / (4 * config.accountingLife)));
+      }
+      disposalProceeds += disposed * Math.min(1, nonnegative(residual));
+      if (counted) {
+        if (cohort.quantity > replacedUnits) next.push({
+          ...cohort, quantity: cohort.quantity - replacedUnits, cost: cost - replaced
+        });
+        if (repurposedUnits > 0) next.push({ ...cohort, quantity: repurposedUnits, cost: repurposed, lowTier: true });
+        if (!cohort.lowTier && replacedUnits > 0) next.push({
+          acquired: quarter, cost: newCost, quantity: newUnits, unitCostUsd: newUnitCost,
+          generation: config.replacementGeneration ?? cohort.generation,
+          ...(performanceRatio !== 1 || cohort.performanceUnitsPerGpu != null
+            ? { performanceUnitsPerGpu: gpuPerformanceUnits(cohort) * performanceRatio } : {})
+        });
+      } else {
+        if (cost > replaced) next.push({ ...cohort, cost: cost - replaced });
+        if (repurposed > 0) next.push({ ...cohort, cost: repurposed, lowTier: true });
+        if (newCost > 0) next.push({ acquired: quarter, cost: newCost });
+      }
+    }
+    return {
+      cohorts: next,
+      replacementCapex: money(replacementCapex),
+      disposalProceeds: money(disposalProceeds),
+      grossCostDisposed: money(disposedCost),
+      netBookValueDisposed: disposedCost > 0 && !(config.accountingLife > 0) ? null : money(disposedBookValue),
+      disposalGainLoss: disposedCost > 0 && !(config.accountingLife > 0) ? null : money(disposalProceeds - disposedBookValue)
+    };
+  }
+
+  const ORACLE_LEASE_SCENARIO = [2027, 2028, 2029].map(year => ({
+    startQuarter: year + "Q1", termQuarters: 68, commitment: 96
+  }));
+  const SB_ENERGY_SCENARIO = Array.from({ length: 9 }, (_, index) => {
+    const quarter = (2028 + Math.floor(index / 4)) + "Q" + (index % 4 + 1);
+    return { readyQuarter: quarter, leaseStartQuarter: quarter, termQuarters: 80, cap: 105 / 9 };
+  });
+
+  function incrementalLeaseSchedule(tranches, quarter, delay = 0) {
+    let payment = 0;
+    let uncommencedCommitment = 0;
+    let commencedRemainingPayments = 0;
+    let financeInterest = 0;
+    let financePrincipal = 0;
+    let financeDepreciation = 0;
+    let classifiedFinanceLiability = 0;
+    let openingFinanceLiability = 0;
+    let newlyRecognizedFinanceLiability = 0;
+    let unclassifiedPayment = 0;
+    for (const tranche of tranches) {
+      const age = parseQuarterNumber(quarter) - parseQuarterNumber(tranche.startQuarter) - Math.max(0, Math.trunc(delay));
+      const term = Math.trunc(nonnegative(tranche.termQuarters));
+      if (!term || parseQuarterNumber(tranche.startQuarter) < 0) continue;
+      const installment = tranche.quarterlyPayment == null ? nonnegative(tranche.commitment) / term : nonnegative(tranche.quarterlyPayment);
+      if (age < 0) uncommencedCommitment += installment * term;
+      if (age >= 0 && age < term) {
+        payment += installment;
+        const remainingAfter = term - age - 1;
+        commencedRemainingPayments += installment * remainingAfter;
+        const rate = tranche.annualDiscountRate;
+        if (tranche.type === "finance" && Number.isFinite(rate) && rate >= 0) {
+          const effectiveRate = (1 + rate) ** 0.25 - 1;
+          const pv = periods => effectiveRate > 1e-10
+            ? installment * -Math.expm1(-periods * Math.log1p(effectiveRate)) / effectiveRate
+            : installment * periods;
+          const prePaymentLiability = pv(remainingAfter + 1);
+          if (age === 0) newlyRecognizedFinanceLiability += prePaymentLiability;
+          else openingFinanceLiability += prePaymentLiability;
+          const interest = prePaymentLiability * effectiveRate;
+          financeInterest += interest;
+          financePrincipal += installment - interest;
+          financeDepreciation += pv(term) / term;
+          classifiedFinanceLiability += pv(remainingAfter);
+        } else if (tranche.type !== "operating") {
+          unclassifiedPayment += installment;
+        }
+      }
+    }
+    const postedPayment = money(payment);
+    const postedPrincipal = money(financePrincipal);
+    const postedOpening = money(openingFinanceLiability);
+    const postedNewLiability = money(newlyRecognizedFinanceLiability);
+    const postedClosing = money(classifiedFinanceLiability);
+    const financeLiabilityBridge = {
+      opening: postedOpening, newlyRecognized: postedNewLiability, principalPaid: postedPrincipal,
+      rounding: money(postedClosing - postedOpening - postedNewLiability + postedPrincipal), closing: postedClosing
+    };
+    return { payment: postedPayment, ocfCashPayment: money(postedPayment - postedPrincipal),
+      financePrincipal: postedPrincipal, financeInterest: money(financeInterest),
+      financeDepreciation: money(financeDepreciation), classifiedFinanceLiability: postedClosing, financeLiabilityBridge,
+      unclassifiedPayment: money(unclassifiedPayment), uncommencedCommitment: money(uncommencedCommitment),
+      commencedRemainingPayments: money(commencedRemainingPayments), dataType: "Assumption" };
+  }
+
+  function financeLeaseQuarter(filing, quarter, previousBalance) {
+    if (!filing?.financeLeasePaymentBuckets) return null;
+    const elapsed = parseQuarterNumber(quarter);
+    const bucket = filing.financeLeasePaymentBuckets.find(entry => {
+      const start = parseQuarterNumber(entry.startQuarter);
+      return elapsed >= start && elapsed < start + entry.quarters;
+    });
+    const opening = previousBalance ?? filing.financeLeaseLiability;
+    if (!bucket) return { opening, ending: opening, payment: null, principal: null, interest: null,
+      dataType: "Unavailable beyond disclosed dated buckets" };
+    const interest = money(opening * ((1 + filing.financeLeaseDiscountRate) ** 0.25 - 1));
+    const units = Math.round(bucket.payment * 10000);
+    const position = elapsed - parseQuarterNumber(bucket.startQuarter);
+    const installment = (Math.floor(units / bucket.quarters) + Number(position < units % bucket.quarters)) / 10000;
+    const payment = money(Math.min(installment, opening + interest));
+    const principal = money(payment - interest);
+    return { opening, ending: money(opening - principal), payment, principal, interest,
+      dataType: "Assumption: equal quarterly installments within the disclosed fiscal-year bucket" };
+  }
+
+  function oracleCommencedFinanceLeaseQuarter(filing, quarter) {
+    const payments = filing?.commencedLeaseMaturities?.financePayments;
+    if (!payments || !Number.isFinite(filing.financeLeaseRateProxy)) return null;
+    const paymentMonths = payments.slice(0, -1).flatMap((bucket, index) =>
+      Array(index === 0 ? 9 : 12).fill(bucket / (index === 0 ? 9 : 12)));
+    const start = 1 + (parseQuarterNumber(quarter) - parseQuarterNumber(QUARTER_PARTIAL)) * 3;
+    const monthlyRate = (1 + filing.financeLeaseRateProxy) ** (1 / 12) - 1;
+    let balance = filing.financeLeaseLiability;
+    let opening = balance;
+    let interest = 0;
+    let payment = 0;
+    for (let month = 0; month < Math.min(start + 3, paymentMonths.length); month++) {
+      if (month === start) opening = balance;
+      const monthInterest = balance * monthlyRate;
+      const monthPayment = Math.min(paymentMonths[month], balance + monthInterest);
+      if (month >= start) {
+        interest += monthInterest;
+        payment += monthPayment;
+      }
+      balance = balance + monthInterest - monthPayment;
+    }
+    if (start >= paymentMonths.length) return { opening: money(balance), ending: money(balance),
+      payment: null, principal: null, interest: null, dataType: "Unavailable beyond disclosed dated buckets" };
+    return { opening: money(opening), ending: money(balance), payment: money(payment), principal: money(payment - interest),
+      interest: money(interest), historicalInterestEmbedded: true,
+      dataType: "Assumption: equal monthly payments with the prior fiscal-year rate proxy" };
+  }
+
+  function phasedGuarantee(projects, quarter, maximum, called = 0) {
+    const previouslyCalled = typeof called === "number" ? null : called;
+    const rows = projects.map((project, index) => {
+      const ready = parseQuarterNumber(project.readyQuarter);
+      const starts = parseQuarterNumber(project.leaseStartQuarter);
+      const activation = ready < 0 || starts < 0 ? -1 : Math.max(ready, starts);
+      const age = parseQuarterNumber(quarter) - activation;
+      const cap = nonnegative(project.cap);
+      const term = nonnegative(project.termQuarters);
+      const release = [
+        ["Scheduled termination", project.terminationQuarter],
+        ["Qualifying credit rating", project.qualifyingCreditRatingQuarter],
+        ["Qualifying replacement support", project.qualifyingReplacementQuarter]
+      ].filter(([, releaseQuarter]) => releaseQuarter && parseQuarterNumber(releaseQuarter) >= 0)
+        .sort((left, right) => compareQuarter(left[1], right[1]))[0];
+      const terminated = release != null && compareQuarter(quarter, release[1]) >= 0;
+      const contingent = !terminated && (activation < 0 || age < 0);
+      const active = !terminated && activation >= 0 && age >= 0 && age < term;
+      const scheduledEnd = release ? parseQuarterNumber(release[1]) : Infinity;
+      const lastPaymentQuarter = Math.min(parseQuarterNumber(quarter), activation + term - 1, scheduledEnd - 1);
+      const rentPaid = activation < 0 || lastPaymentQuarter < activation ? 0 : project.paymentsByQuarter
+        ? Object.entries(project.paymentsByQuarter).reduce((sum, [q, amount]) => {
+          const paidIn = parseQuarterNumber(q);
+          return paidIn >= activation && paidIn <= lastPaymentQuarter ? sum + nonnegative(amount) : sum;
+        }, 0)
+        : cap * (lastPaymentQuarter - activation) / term;
+      return {
+        projectIndex: index, phase: active ? "Active" : contingent ? "Contingent" : "Expired",
+        scenarioCap: cap, readyQuarter: project.readyQuarter ?? null, leaseStartQuarter: project.leaseStartQuarter ?? null,
+        terminationQuarter: project.terminationQuarter ?? null,
+        scenarioReleaseQuarter: release?.[1] ?? null, releaseReason: terminated ? release[0] : null,
+        effectiveExposure: active ? Math.max(0, cap - rentPaid) : 0,
+        contingentExposure: contingent ? cap : 0, rentPaid: money(rentPaid),
+        ...(Number.isFinite(project.replacementLeaseOrSaleProceeds)
+          ? { replacementLeaseOrSaleProceeds: money(nonnegative(project.replacementLeaseOrSaleProceeds)) } : {}),
+        calledGuarantee: previouslyCalled?.[index] ?? 0, calledThisQuarter: 0
+      };
+    });
+    const active = rows.reduce((sum, row) => sum + row.effectiveExposure, 0);
+    const effective = Math.min(maximum, active);
+    const exposure = allocateFunding(Object.fromEntries(rows.map(row => [row.projectIndex, row.effectiveExposure])), effective);
+    const contingentByProject = Object.fromEntries(rows.map(row => [row.projectIndex, row.contingentExposure]));
+    const contingentTotal = Math.min(Math.max(0, maximum - effective),
+      Object.values(contingentByProject).reduce((sum, value) => sum + value, 0));
+    const contingent = allocateFunding(contingentByProject, contingentTotal);
+    for (const row of rows) {
+      row.effectiveExposure = exposure[row.projectIndex];
+      row.contingentExposure = contingent[row.projectIndex];
+      row.remainingGuaranteeLiability = money(Math.max(0, row.effectiveExposure - row.calledGuarantee));
+    }
+    const totalCalled = previouslyCalled ? rows.reduce((sum, row) => sum + row.calledGuarantee, 0) : called;
+    if (previouslyCalled) {
+      const remainingByProject = Object.fromEntries(rows.map(row => [row.projectIndex, row.remainingGuaranteeLiability]));
+      const remainingBudget = Math.min(Math.max(0, maximum - totalCalled),
+        Object.values(remainingByProject).reduce((sum, value) => sum + value, 0));
+      const allocation = allocateFunding(remainingByProject, remainingBudget);
+      for (const row of rows) row.remainingGuaranteeLiability = allocation[row.projectIndex];
+    }
+    const remaining = previouslyCalled ? rows.reduce((sum, row) => sum + row.remainingGuaranteeLiability, 0) : Math.max(0, effective - called);
+    return { disclosedMaximum: maximum, effectiveExposure: money(effective),
+      contingentExposure: money(Object.values(contingent).reduce((sum, value) => sum + value, 0)),
+      calledGuarantee: money(totalCalled), remainingGuaranteeLiability: money(remaining), projects: rows,
+      dataType: "Assumption" };
+  }
+
+  function auditCashFlowObservation(bridge) {
+    if (bridge?.quarter !== "2026Q3") return null;
+    const { direct, nineMonths, sixMonths, quarter } = bridge;
+    const ocf = direct?.ocf ?? money(nineMonths.ocf - sixMonths.ocf);
+    const capex = direct?.capex ?? money(nineMonths.capex - sixMonths.capex);
+    return {
+      quarter, ocf, capex, grossCashFcf: money(ocf - capex),
+      propertySaleAndIncentiveProceeds: direct?.propertySaleAndIncentiveProceeds ?? null,
+      capitalizedSoftware: direct?.capitalizedSoftware ?? null,
+      basis: direct ? "Reported quarter" : "Nine months less first six months"
+    };
+  }
+
   function runSimulation(entities, transactions, options = {}) {
     const ocean = Object.assign({
       fundingAvailability: 100,
@@ -579,6 +1004,44 @@
     }, options.ocean || {});
 
     const overrides = options.overrides || {};
+    const financingRemaining = {};
+    const equityOwnershipRetention = {};
+    const fleets = {};
+    const scenarioSummary = {};
+    const facilityBalances = {};
+    const sbEnergyCalls = {};
+    const sbEnergySettlementQueue = new Map();
+    const sbEnergySettlementLag = Math.max(0, Math.trunc(nonnegative(options.sbEnergySettlementLagQuarters)));
+    let deferredRevenue = [];
+    const useAudit4Contracts = options.audit4Contracts === true;
+    if (useAudit4Contracts) {
+      const disclosedFacilities = entities.flatMap(entity => entity.audit4Facilities ?? []);
+      const supersededFacilities = new Set(disclosedFacilities.flatMap(facility => facility.supersedesFacilityIds ?? []));
+      transactions = transactions.filter(tx => !supersededFacilities.has(tx.id));
+      transactions = [...transactions, ...disclosedFacilities.filter(facility => !transactions.some(tx => tx.id === facility.id))];
+    }
+    transactions = transactions.map(tx => {
+      const extension = options.facilityExtensions?.[tx.id];
+      const canExtend = isRevolvingFacility(tx) || (useAudit4Contracts || options.audit4DebtLedger === true) &&
+        DEBT_TX_TYPES.includes(tx.type) && !tx.drawTenorQuarters;
+      return canExtend && /^\d{4}Q[1-4]$/.test(extension ?? "") &&
+        /^\d{4}Q[1-4]$/.test(tx.endQ ?? "") && compareQuarter(extension, tx.endQ) > 0
+        ? { ...tx, originalMaturityQuarter: tx.endQ, endQ: extension } : tx;
+    });
+    const reportedAnthropic = useAudit4Contracts && entities.find(e => e.id === "ANTHROPIC")?.audit4Observations;
+    if (reportedAnthropic) {
+      transactions = transactions.map(tx => {
+        if (!reportedAnthropic.noteExposureIds.includes(tx.id)) return tx;
+        const aggregate = tx.id === reportedAnthropic.noteExposureIds[0];
+        return {
+          ...tx, principalOutstanding: aggregate ? reportedAnthropic.principalAtQ3 : 0,
+          principalAsOfQuarter: "2026Q3", remainingCommitment: null, amountDrawn: null, amountRepaid: null,
+          endQ: aggregate ? "" : tx.endQ, nonCashConversionByQuarter: aggregate ? reportedAnthropic.nonCashConversionByQuarter : {},
+          exposureBasis: aggregate ? "Aggregate AWS note principal; maturity allocation unavailable" : "Superseded by aggregate AWS note principal"
+        };
+      });
+    }
+    const trackTermDebt = options.audit4DebtLedger ?? useAudit4Contracts;
     const forcedDefaults = new Set(options.forcedDefaults || []);
     const defaultHaircut = options.defaultHaircut ?? 0.75;
     const crisisCapExCut = options.crisisCapExCut ?? 0.40;
@@ -610,7 +1073,20 @@
     const ocfCalibById = {};
     const hasCoreFinancials = {};
     entities.forEach(e => {
-      const q3 = e.financials && e.financials["2026Q3"];
+      const fiscal = useAudit4Contracts ? e.audit4FiscalCashFlow : null;
+      const historicalQ3 = e.financials?.["2026Q3"];
+      const legacyCalibration = useAudit4Contracts ? null : e.legacyForecastOpening;
+      const originalQ3 = useAudit4Contracts && e.audit4ForecastOpeningUnavailable
+        ? null
+        : legacyCalibration ? { ...historicalQ3, ...legacyCalibration } : historicalQ3;
+      const existingQ3 = fiscal?.calendarBucket === "2026Q3" && (originalQ3 || e.audit4Liquidity)
+        ? { ...originalQ3, cash: e.audit4Liquidity?.cashAndEquivalents ?? originalQ3?.cash, revenue: fiscal.revenue, ocf: money(fiscal.ocf - (fiscal.financingComponentPrepayments ?? 0)) }
+        : originalQ3;
+      const bridge = useAudit4Contracts ? e.audit4CashFlowBridge : null;
+      const quarterlyCash = auditCashFlowObservation(bridge);
+      const q3 = existingQ3 && quarterlyCash
+        ? { ...existingQ3, ocf: quarterlyCash.ocf, ...e.audit4ForecastCalibration }
+        : existingQ3;
       const p = e.defaults || {};
       const hasCashAndRev = Boolean(q3 && q3.cash !== null && q3.cash !== undefined && q3.revenue !== null && q3.revenue !== undefined);
       hasCoreFinancials[e.id] = hasCashAndRev;
@@ -658,15 +1134,128 @@
     });
 
     // 2. Forward Simulation
+    let lastYear = Math.trunc(options.forecastThrough ?? 2028);
+    if (options.includeFirstGpuRefresh) {
+      for (const override of Object.values(options.overrides ?? {})) {
+        const refresh = override.gpuRefresh;
+        if (!refresh) continue;
+        const acquired = (refresh.cohorts ?? []).filter(cohort => gpuCohortCost(cohort) > 0).map(cohort => cohort.acquired);
+        const purchases = Object.entries(refresh.gpuPurchasesByQuarter ?? {})
+          .filter(([, purchase]) => (typeof purchase === "object" && purchase != null
+            ? gpuCohortCost(purchase) : nonnegative(purchase)) > 0).map(([quarter]) => quarter);
+        for (const quarter of [...acquired, ...purchases]) {
+          const start = parseQuarterNumber(quarter);
+          if (start >= 0) lastYear = Math.max(lastYear, Math.floor((start + Math.ceil(4 * Math.min(refresh.economicLife ?? 5, refresh.physicalLife ?? Infinity))) / 4));
+        }
+      }
+    }
+    lastYear = Math.max(2028, Math.min(2040, lastYear));
     const forwardQs = [QUARTER_PARTIAL, ...QUARTERS_FORECAST];
+    for (let year = 2029; year <= lastYear; year++) {
+      for (let quarter = 1; quarter <= 4; quarter++) forwardQs.push(`${year}Q${quarter}`);
+    }
     let prevStates = timeline["2026Q3"].entities;
 
     forwardQs.forEach((q, stepIdx) => {
-      const status = quarterStatus(q);
+      const status = q === QUARTER_PARTIAL ? "PARTIAL" : "FORECAST";
       const visibleTxs = getVisibleTransactions(transactions, q);
       const activeTxs = visibleTxs.filter(tx => isTransactionActive(tx, q));
       const states = {};
       let oceanUsedThisQ = 0;
+      const financingLedger = {};
+      const refinancingOriginations = [];
+      const guaranteeLedger = {};
+      const contagionLog = [];
+      if (useAudit4Contracts) {
+        const tx = transactions.find(item => item.id === "TX11");
+        if (tx && getTransactionLifecycle(tx, q).isVisible) {
+          guaranteeLedger[tx.id] = phasedGuarantee(options.sbEnergyProjects ??
+            overrides[tx.payer]?.sbEnergyProjects ?? SB_ENERGY_SCENARIO, q,
+            tx.totalCommitment, sbEnergyCalls);
+        }
+      }
+      const revolving = transactions.filter(tx => isRevolvingFacility(tx));
+      const facilityByBorrower = {};
+      const instruments = trackTermDebt ? transactions.filter(tx => DEBT_TX_TYPES.includes(tx.type)) : revolving;
+      for (const tx of instruments) {
+        const isRevolver = revolving.includes(tx);
+        const lender = useAudit4Contracts && tx.lenderAllocationVerified === false ? null : tx.payer;
+        const knowsPrincipal = tx.amountDrawn != null || (tx.principalOutstanding != null &&
+          compareQuarter(q, tx.principalAsOfQuarter) >= 0);
+        if (!isRevolver && !knowsPrincipal) {
+          if (isTransactionActive(tx, q)) financingLedger[tx.id] = {
+            txId: tx.id, borrower: tx.receiver, lender, instrumentType: tx.type,
+            beginningOutstanding: null, newDrawdown: 0, principalRepayment: 0,
+            endingOutstanding: null, cumulativeDrawdown: null, remainingCommitment: null,
+            undrawnCommitment: null, accruedInterest: null, defaultExposure: null,
+            dataType: "Unavailable"
+          };
+          continue;
+        }
+        const active = isTransactionActive(tx, q);
+        if (!active && !facilityBalances[tx.id] && !tx.exposureBasis) continue;
+        const previous = facilityBalances[tx.id];
+        const observed = computeTransactionEAD(tx, q, options);
+        const beginning = previous?.endingOutstanding ?? observed.fundedEAD;
+        const nonCashConversion = money(Math.min(beginning, nonnegative(tx.nonCashConversionByQuarter?.[q])));
+        const cumulativeDrawdown = previous ? previous.cumulativeDrawdown : tx.amountDrawn ?? null;
+        const remainingCommitment = cumulativeDrawdown === null ? tx.remainingCommitment ?? null
+          : money(Math.max(0, nonnegative(tx.totalCommitment) - cumulativeDrawdown));
+        const borrowerDefaultBlocksDraw = tx.drawEligibilityRequired === true &&
+          (prevStates[tx.receiver]?.distressLevel === 3 || scenarioSummary[tx.receiver]?.defaultQuarter != null);
+        const beforeMaturity = !tx.endQ || compareQuarter(q, tx.endQ) < 0;
+        const canDraw = active && beforeMaturity &&
+          !previous?.defaulted && !borrowerDefaultBlocksDraw &&
+          (!tx.commitmentTerminationDate || quarterEndDate(q) <= tx.commitmentTerminationDate);
+        const row = {
+          txId: tx.id, borrower: tx.receiver, lender, instrumentType: tx.type, isRevolver,
+          beginningOutstanding: beginning, dataType: "Forecast", exposureBasis: tx.exposureBasis ?? observed.eadBasis,
+          newDrawdown: 0, principalRepayment: 0, nonCashConversion, endingOutstanding: money(beginning - nonCashConversion),
+          remainingCommitment, cumulativeDrawdown, lettersOfCredit: tx.lettersOfCredit ?? null,
+          canDraw,
+          undrawnCommitment: canDraw
+            ? isRevolver ? money(Math.max(0, nonnegative(tx.totalCommitment) - beginning - nonnegative(tx.lettersOfCredit) - nonnegative(tx.commercialPaperBackstop))) : remainingCommitment
+            : 0,
+          defaultExposure: previous?.defaultExposure ?? 0,
+          defaulted: previous?.defaulted ?? false,
+          accruedInterest: 0
+        };
+        if (tx.commercialPaperBackstop != null) row.commercialPaperBackstop = tx.commercialPaperBackstop;
+        if (tx.issuer) row.issuer = tx.issuer;
+        if (tx.maturityDate) row.maturityDate = tx.maturityDate;
+        if (tx.principalSchedule) row.principalSchedule = { ...tx.principalSchedule };
+        if (tx.principalRepaymentRequiresSchedule) row.principalRepaymentRequiresSchedule = true;
+        if (tx.lettersOfCreditDataType) row.lettersOfCreditDataType = tx.lettersOfCreditDataType;
+        if (tx.originalMaturityQuarter) {
+          row.originalMaturityQuarter = tx.originalMaturityQuarter;
+          row.maturityQuarter = tx.endQ;
+          row.maturityExtensionDataType = "Assumption";
+        }
+        if (tx.drawTenorQuarters) {
+          row.drawTenorQuarters = tx.drawTenorQuarters;
+          row.drawEligibilityRequired = tx.drawEligibilityRequired === true;
+          row.borrowerDefaultBlocksDraw = borrowerDefaultBlocksDraw;
+          row.trancheBalances = (previous?.trancheBalances ?? []).map(tranche => ({ ...tranche }));
+        }
+        financingLedger[tx.id] = row;
+        (facilityByBorrower[tx.receiver] ??= []).push(row);
+      }
+
+      function drawFacilities(borrower, requested) {
+        const rows = facilityByBorrower[borrower]?.filter(row => row.isRevolver);
+        if (!rows?.length) return money(requested);
+        const available = Object.fromEntries(rows.map(row => [row.txId, row.undrawnCommitment]));
+        const allocation = allocateFunding(available, requested);
+        for (const row of rows) {
+          const draw = allocation[row.txId];
+          row.newDrawdown = money(row.newDrawdown + draw);
+          row.endingOutstanding = money(row.endingOutstanding + draw);
+          if (row.cumulativeDrawdown !== null) row.cumulativeDrawdown = money(row.cumulativeDrawdown + draw);
+          if (row.remainingCommitment !== null) row.remainingCommitment = money(Math.max(0, row.remainingCommitment - draw));
+          row.undrawnCommitment = money(row.undrawnCommitment - draw);
+        }
+        return money(Object.values(allocation).reduce((sum, draw) => sum + draw, 0));
+      }
 
       // Decay prior growth penalties & secondary spreads by 50% each quarter
       Object.keys(nextQGrowthPenalty).forEach(id => {
@@ -680,7 +1269,8 @@
 
       // Step 2A: Standalone Quarterly Cash Flow Projection
       entities.forEach(e => {
-        const prev = prevStates[e.id] || {};
+        const prev = useAudit4Contracts && e.audit4ForecastOpeningUnavailable && q === QUARTER_PARTIAL
+          ? {} : (prevStates[e.id] || {});
         if (e.isOcean) {
           states[e.id] = {
             quarter: q, revenue: null, cash: ocean.maxCapacity, debt: 0, ocf: null, capex: 0, fcf: null,
@@ -721,22 +1311,81 @@
         }
 
         const p = Object.assign({}, e.defaults || {}, ov || {});
-        const begCash = prev.cash !== null && prev.cash !== undefined ? prev.cash : (ov && ov.cash !== undefined ? Number(ov.cash) : (p.minCash ? p.minCash * 2 : 1.0));
-        const begDebt = prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0);
-        const prevRev = prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6));
-        const undrawn = prev.undrawnCredit !== null && prev.undrawnCredit !== undefined ? prev.undrawnCredit : 0.0;
+        const disclosedOpening = e.id === "ANTHROPIC" && q === QUARTER_PARTIAL ? reportedAnthropic : null;
+        const liquidityOpening = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4Liquidity : null;
+        const eligibleInvestments = liquidityOpening ? Math.max(0,
+          liquidityOpening.currentInvestments - liquidityOpening.knownRestrictedWithinCurrentInvestments) : 0;
+        const investmentSale = money(eligibleInvestments * Math.min(1, nonnegative(ov?.openingInvestmentSaleFraction)));
+        const legacyOpening = !useAudit4Contracts && q === QUARTER_PARTIAL ? e.legacyForecastOpening : null;
+        const begCash = legacyOpening?.cash ?? (liquidityOpening ? liquidityOpening.cashAndEquivalents : disclosedOpening ? disclosedOpening.cashAtQ3 : prev.cash !== null && prev.cash !== undefined ? prev.cash : (ov && ov.cash !== undefined ? Number(ov.cash) : (p.minCash ? p.minCash * 2 : 1.0)));
+        const fiscalOpening = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4FiscalCashFlow : null;
+        const verifiedOpeningPrincipal = useAudit4Contracts && q === QUARTER_PARTIAL &&
+          e.audit4BalanceSheetEvidence?.asOf === "2026-09-30" ? e.audit4BalanceSheetEvidence.borrowingsPrincipal : null;
+        const begDebt = legacyOpening?.debt ?? verifiedOpeningPrincipal ?? (fiscalOpening ? money(fiscalOpening.borrowingsPrincipal ?? (fiscalOpening.currentBorrowings + fiscalOpening.nonCurrentBorrowings))
+          : disclosedOpening ? disclosedOpening.principalAtQ3 : prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0));
+        const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
+        const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
+        const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0));
+        const facilities = facilityByBorrower[e.id];
+        const revolvers = facilities?.filter(row => row.isRevolver);
+        const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
+        let undrawn = hasNamedFacility
+          ? money((revolvers ?? []).reduce((sum, row) => sum + row.undrawnCommitment, 0))
+          : legacyOpening?.undrawnCredit ?? prev.undrawnCredit ?? 0;
+        const loanPrincipal = tx => financingLedger[tx.id]?.beginningOutstanding ?? computeTransactionEAD(tx, q, options).fundedEAD;
 
         // Floating-rate debt share + Ocean base rate + L4 secondary spread wiring (strictly on ACTIVE debt txs!)
         const myDebtTxs = activeTxs.filter(tx => tx.receiver === e.id && DEBT_TX_TYPES.includes(tx.type));
-        const floatingPrincipal = myDebtTxs.filter(tx => tx.isFloatingRate).reduce((s, tx) => s + computeTransactionEAD(tx, q, options).fundedEAD, 0);
-        const totalTxPrincipal = myDebtTxs.reduce((s, tx) => s + computeTransactionEAD(tx, q, options).fundedEAD, 0);
+        const floatingShare = tx => {
+          const tranches = useAudit4Contracts ? tx.reportedRateTranches : null;
+          if (tranches && tranches.date <= quarterEndDate(q)) {
+            const floating = nonnegative(tranches.floatingPrincipalRounded);
+            const fixed = nonnegative(tranches.fixedPrincipalRounded);
+            if (floating + fixed > 0) return floating / (floating + fixed);
+          }
+          return tx.isFloatingRate ? 1 : 0;
+        };
+        const floatingPrincipal = myDebtTxs.reduce((sum, tx) => sum + loanPrincipal(tx) * floatingShare(tx), 0);
+        const totalTxPrincipal = myDebtTxs.reduce((s, tx) => s + loanPrincipal(tx), 0);
         const floatShare = totalTxPrincipal > 0 ? Math.min(1, floatingPrincipal / totalTxPrincipal) : 0.35;
 
         const baseFixedRate = p.interestRate ?? 0.06;
         const oceanBaseRate = (ocean.interestRate ?? 7.5) / 100;
-        const tightening = ((ocean.creditTighteningBps ?? 0) + (secondarySpreadBpsById[e.id] || 0)) / 10000;
-        const effectiveRate = (1 - floatShare) * baseFixedRate + floatShare * Math.max(0.01, oceanBaseRate + tightening);
-        const interestPaid = Number(((begDebt * effectiveRate) / 4).toFixed(4));
+        const companySpreadBps = Math.min(2500, nonnegative(ov?.companyCreditSpreadBps));
+        const tightening = ((ocean.creditTighteningBps ?? 0) + (secondarySpreadBpsById[e.id] || 0) + companySpreadBps) / 10000;
+        const blendedRate = share => (1 - share) * baseFixedRate + share * Math.max(0.01, oceanBaseRate + tightening);
+        const effectiveRate = blendedRate(floatShare);
+        const disclosedCoupon = tx => useAudit4Contracts && Number.isFinite(tx?.reportedCashCoupon)
+          ? tx.reportedCashCoupon : null;
+        const couponBasis = (tx, principal) => principal / (tx?.couponPrincipalRatio ?? 1);
+        const modeledInstallments = new Map();
+        for (const tx of myDebtTxs) {
+          const monthsAtOpening = tx.amortizationRemainingMonthsAtOpening;
+          const coupon = disclosedCoupon(tx);
+          const row = financingLedger[tx.id];
+          if (!useAudit4Contracts || !monthsAtOpening || coupon == null || !row || row.defaulted) continue;
+          const remainingMonths = monthsAtOpening - 3 * (parseQuarterNumber(q) - parseQuarterNumber(QUARTER_PARTIAL));
+          if (remainingMonths <= 0) continue;
+          const monthlyRate = coupon / 12;
+          const opening = row.beginningOutstanding;
+          const payment = monthlyRate > 0 ? opening * monthlyRate / (1 - (1 + monthlyRate) ** -remainingMonths)
+            : opening / remainingMonths;
+          let balance = opening;
+          let interest = 0;
+          for (let month = 0; month < Math.min(3, remainingMonths); month++) {
+            const monthlyInterest = balance * monthlyRate;
+            interest += monthlyInterest;
+            balance = Math.max(0, balance + monthlyInterest - payment);
+          }
+          modeledInstallments.set(tx.id, { remainingMonths, principal: money(opening - balance), interest });
+        }
+        const disclosedCouponAdjustment = myDebtTxs.reduce((sum, tx) => {
+          const coupon = disclosedCoupon(tx);
+          if (coupon === null) return sum;
+          const interest = modeledInstallments.get(tx.id)?.interest ?? couponBasis(tx, loanPrincipal(tx)) * coupon / 4;
+          return sum + interest - loanPrincipal(tx) * blendedRate(floatingShare(tx)) / 4;
+        }, 0);
+        const interestPaid = money(begDebt * effectiveRate / 4 + disclosedCouponAdjustment);
         const secondaryIntAdd = secondarySpreadBpsById[e.id]
           ? Number(((begDebt * floatShare * (secondarySpreadBpsById[e.id] / 10000)) / 4).toFixed(4))
           : 0;
@@ -744,36 +1393,390 @@
         // Case H: GPU Collateral Haircut & LTV Trigger
         const gpuDebtTxs = myDebtTxs.filter(tx => tx.type === "GPU-backed Financing" || tx.type === "Equipment Financing");
         let gpuMarginCall = 0;
+        const gpuMarginByFacility = {};
         let gpuRefiPenalty = 1.0;
-        if (gpuCollateralHaircut > 0 && gpuDebtTxs.length > 0) {
-          const baseLtv = 0.65;
-          const stressedLtv = baseLtv / Math.max(0.2, 1 - gpuCollateralHaircut);
-          if (stressedLtv > 0.85) {
-            const gpuDrawn = gpuDebtTxs.reduce((s, tx) => s + computeTransactionEAD(tx, q, options).fundedEAD, 0);
-            gpuMarginCall = Number((gpuDrawn * 0.12 * gpuCollateralHaircut).toFixed(4));
-            gpuRefiPenalty = Math.max(0.2, 1 - gpuCollateralHaircut * 1.2);
+        const openingFleet = fleets[e.id] ?? ov?.gpuRefresh?.cohorts ?? [];
+        const gpuUtilization = Math.min(1, nonnegative(ov?.gpuRefresh?.utilizationRate ?? 1));
+        const valueGpuCohort = cohort => {
+          const age = Math.max(0, parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired));
+          const life = Math.max(1, 4 * (ov?.gpuRefresh?.economicLife ?? 5));
+          const physicalLife = ov?.gpuRefresh?.physicalLife;
+          const residual = Math.min(1, nonnegative(ov?.gpuRefresh?.residualValue));
+          const valuation = physicalLife != null && age >= physicalLife * 4
+            ? Math.min(1, nonnegative(ov.gpuRefresh.physicalResidualValue))
+            : (1 - (1 - residual) * Math.min(1, age / life)) * gpuUtilization *
+              Math.min(1, nonnegative(cohort.marketValueFactor ?? 1));
+          return gpuCohortCost(cohort) * valuation;
+        };
+        const fleetCollateral = openingFleet.reduce((sum, cohort) => sum + valueGpuCohort(cohort), 0);
+        const fleetOriginalCost = openingFleet.reduce((sum, cohort) => sum + gpuCohortCost(cohort), 0);
+        const gpuUsageMaintenanceCash = money(fleetOriginalCost * gpuUtilization *
+          nonnegative(ov?.gpuRefresh?.annualUsageMaintenanceRate) / 4);
+        const attributedPledges = new Set((ov?.gpuRefresh?.cohorts ?? []).map(cohort => cohort.pledgedTo));
+        const hasAttributedPledge = gpuDebtTxs.some(tx => attributedPledges.has(tx.id));
+        for (const tx of gpuDebtTxs) {
+          const principal = loanPrincipal(tx);
+          if (principal <= 0) continue;
+          let effectiveHaircut = gpuCollateralHaircut;
+          let basis = "MarketScenario";
+          if (attributedPledges.has(tx.id)) {
+            basis = "AttributedPledge";
+            const pledged = openingFleet.filter(cohort => cohort.pledgedTo === tx.id);
+            const pledgedCost = pledged.reduce((sum, cohort) => sum + gpuCohortCost(cohort), 0);
+            const pledgedValue = pledged.reduce((sum, cohort) => sum + valueGpuCohort(cohort), 0);
+            effectiveHaircut = pledgedCost > 0
+              ? 1 - (1 - gpuCollateralHaircut) * pledgedValue / pledgedCost : 1;
+          } else if (!hasAttributedPledge && fleetOriginalCost > 0) {
+            basis = "FleetProxy";
+            effectiveHaircut = 1 - (1 - gpuCollateralHaircut) * fleetCollateral / fleetOriginalCost;
           }
+          const stressedLtv = 0.65 / Math.max(0.2, 1 - effectiveHaircut);
+          const triggered = effectiveHaircut > 0 && stressedLtv > 0.85;
+          const marginCall = triggered ? money(principal * 0.12 * effectiveHaircut) : 0;
+          const refinancingFactor = triggered ? Math.max(0.2, 1 - effectiveHaircut * 1.2) : 1;
+          gpuMarginCall += marginCall;
+          gpuRefiPenalty = Math.min(gpuRefiPenalty, refinancingFactor);
+          gpuMarginByFacility[tx.id] = {
+            basis, principal, effectiveHaircut: money(effectiveHaircut),
+            stressedLtv: money(stressedLtv), marginCall,
+            refinancingFactor: money(refinancingFactor)
+          };
         }
+        gpuMarginCall = money(gpuMarginCall);
 
         const availFactor = Math.max(0, Math.min(1, ocean.fundingAvailability / 100));
-        const secRefiPenalty = secondarySpreadBpsById[e.id] ? Math.max(0.70, 1 - (secondarySpreadBpsById[e.id] / 1000)) : 1.0;
+        const secRefiPenalty = Math.max(0.70, 1 - ((secondarySpreadBpsById[e.id] ?? 0) + companySpreadBps) / 1000);
         const refiFactor = Math.max(0, Math.min(1, (p.refiSuccess ?? 0.85) * (ocean.refiSuccessRate / 100) * gpuRefiPenalty * secRefiPenalty));
 
         // 100% Maturity Wall with Refinancing Rollover (strictly on fundedEAD of maturing ACTIVE debt)
-        const maturingPrincipal = myDebtTxs
-          .filter(tx => tx.endQ === q)
-          .reduce((s, tx) => s + computeTransactionEAD(tx, q, options).fundedEAD, 0);
+        const maturityByFacility = Object.fromEntries(myDebtTxs.map(tx => {
+          const row = financingLedger[tx.id];
+          const due = row?.defaulted ? 0 : tx.endQ === q ? loanPrincipal(tx) :
+            (row?.trancheBalances ?? []).filter(tranche => tranche.maturityQuarter === q)
+              .reduce((sum, tranche) => sum + tranche.principal, 0);
+          return [tx.id, money(due)];
+        }));
+        const maturingPrincipal = money(Object.values(maturityByFacility).reduce((sum, due) => sum + due, 0));
         const refiRollover = Number((maturingPrincipal * availFactor * refiFactor).toFixed(4));
-        const principalRepay = Number(((p.debtRepay ?? 0) + maturingPrincipal).toFixed(4));
+        const scheduledFacilityRepayments = Object.fromEntries((facilities ?? []).map(row => {
+          const tx = transactions.find(item => item.id === row.txId);
+          const equalPrincipalMonths = tx.principalSchedule?.equalPrincipalMonthsAtOpening ?? 0;
+          const remainingMonths = equalPrincipalMonths - 3 * (parseQuarterNumber(q) - parseQuarterNumber(QUARTER_PARTIAL));
+          const equalPrincipalPayment = remainingMonths > 0
+            ? money((row.beginningOutstanding - row.nonCashConversion) * Math.min(3, remainingMonths) / remainingMonths) : 0;
+          const manualRepayment = options.facilityRepayments?.[tx.id]?.[q];
+          const scheduledRepayment = manualRepayment == null
+            ? modeledInstallments.get(tx.id)?.principal ?? equalPrincipalPayment : nonnegative(manualRepayment);
+          const afterScheduled = Math.max(0, row.beginningOutstanding - row.nonCashConversion - scheduledRepayment);
+          const event = ov?.facilitySweepEvents?.[tx.id]?.[q];
+          const ratioTarget = tx.eventSweepRatioTarget;
+          let eventSweep = 0;
+          if (ratioTarget > 0 && event?.triggered === true && Number.isFinite(event.projectedContractValue) &&
+              event.projectedContractValue >= 0 && Number.isFinite(event.collateralCash) &&
+              compareQuarter(q, tx.endQ) < 0 && !row.defaulted && afterScheduled > 0) {
+            const thresholdPrincipal = event.projectedContractValue / ratioTarget;
+            const required = afterScheduled < thresholdPrincipal ? 0
+              : Math.min(afterScheduled, (Math.floor((afterScheduled - thresholdPrincipal) * 1e4 + 1e-8) + 1) / 1e4);
+            eventSweep = money(Math.min(required, Math.floor(nonnegative(event.collateralCash) * 1e4 + 1e-8) / 1e4));
+            row.assumedEventSweep = { projectedContractValue: event.projectedContractValue, ratioTarget,
+              requiredPrincipalRepayment: money(required), requested: eventSweep };
+          }
+          const availableForSweep = ov?.facilitySweepCash?.[tx.id]?.[q];
+          const sweep = Number.isFinite(availableForSweep) && tx.cashSweepFloor != null &&
+            quarterEndDate(q) > tx.commitmentTerminationDate && compareQuarter(q, tx.endQ) < 0 && !row.defaulted
+            ? money(Math.min(nonnegative(availableForSweep),
+              Math.max(0, afterScheduled - eventSweep - tx.cashSweepFloor))) : 0;
+          if (sweep > 0) row.assumedCashSweepRequested = sweep;
+          const requested = tx.endQ === q ? row.beginningOutstanding :
+            (maturityByFacility[tx.id] ?? 0) + scheduledRepayment + eventSweep + sweep;
+          return [row.txId, row.defaulted ? 0 : Math.min(row.beginningOutstanding - row.nonCashConversion, requested)];
+        }));
+        const explicitRepayments = (facilities ?? []).reduce((sum, row) => {
+          const tx = transactions.find(item => item.id === row.txId);
+          return sum + Math.max(0, scheduledFacilityRepayments[row.txId] - (maturityByFacility[tx.id] ?? 0));
+        }, 0);
+        const nonCashDebtConversion = money((facilities ?? []).reduce((sum, row) => sum + row.nonCashConversion, 0));
+        const namedOpening = (facilities ?? []).reduce((sum, row) => sum + row.beginningOutstanding, 0);
+        const unidentifiedOpening = Math.max(0, begDebt - namedOpening);
+        const performingPrincipal = (facilities ?? []).reduce((sum, row) => row.defaulted ? sum :
+          sum + (row.trancheBalances || row.principalRepaymentRequiresSchedule || modeledInstallments.has(row.txId) ? 0 : Math.max(0, row.beginningOutstanding - row.nonCashConversion - scheduledFacilityRepayments[row.txId])), 0);
+        const genericRepayment = useAudit4Contracts && facilities?.length
+          ? Math.min(p.debtRepay ?? 0, unidentifiedOpening + performingPrincipal) : p.debtRepay ?? 0;
+        const principalRepay = money(Math.min(Math.max(0, begDebt - nonCashDebtConversion),
+          genericRepayment + maturingPrincipal + explicitRepayments));
+        let repaymentRoom = principalRepay;
+        for (const row of facilities ?? []) {
+          const tx = myDebtTxs.find(item => item.id === row.txId);
+          const instrumentShare = useAudit4Contracts && tx ? floatingShare(tx) : floatShare;
+          row.modeledFloatingPrincipal = money(row.beginningOutstanding * instrumentShare);
+          const coupon = disclosedCoupon(tx);
+          const installment = modeledInstallments.get(row.txId);
+          row.accruedInterest = money(installment?.interest ?? (coupon == null ? row.beginningOutstanding * blendedRate(instrumentShare)
+            : couponBasis(tx, row.beginningOutstanding) * coupon) / 4);
+          if (installment) row.amortization = { basis: "Modeled equal monthly payments",
+            openingRemainingMonths: installment.remainingMonths, quarterlyScheduledPrincipal: installment.principal };
+          if (coupon !== null) row.reportedCashCoupon = coupon;
+          row.principalRepayment = money(Math.min(scheduledFacilityRepayments[row.txId], repaymentRoom));
+          if (row.assumedCashSweepRequested != null) {
+            const otherPrincipal = scheduledFacilityRepayments[row.txId] - row.assumedCashSweepRequested;
+            row.assumedCashSweepPaid = money(Math.max(0, row.principalRepayment - otherPrincipal));
+          }
+          repaymentRoom = money(repaymentRoom - row.principalRepayment);
+          row.endingOutstanding = money(row.beginningOutstanding - row.nonCashConversion - row.principalRepayment);
+          if (row.assumedEventSweep) {
+            const event = row.assumedEventSweep;
+            const otherPrincipal = scheduledFacilityRepayments[row.txId] - event.requested -
+              (row.assumedCashSweepRequested ?? 0);
+            event.paid = money(Math.min(event.requested, Math.max(0, row.principalRepayment - otherPrincipal)));
+            const afterEvent = money(row.endingOutstanding + (row.assumedCashSweepPaid ?? 0));
+            event.ratioAfter = afterEvent > 0 ? money(event.projectedContractValue / afterEvent) : null;
+            event.targetMet = afterEvent === 0 || event.projectedContractValue > afterEvent * event.ratioTarget;
+          }
+          let trancheRepayment = row.principalRepayment;
+          for (const tranche of row.trancheBalances ?? []) {
+            const paid = Math.min(tranche.principal, trancheRepayment);
+            tranche.principal = money(tranche.principal - paid);
+            trancheRepayment = money(trancheRepayment - paid);
+          }
+          if (row.trancheBalances) row.trancheBalances = row.trancheBalances.filter(tranche => tranche.principal > 0);
+          if (row.isRevolver && row.canDraw) {
+            row.undrawnCommitment = money(row.undrawnCommitment + row.principalRepayment);
+          }
+        }
 
-        const requestedDebt = (p.newDebt ?? 0) * availFactor * refiFactor + refiRollover;
-        const allowedDebt = Number(Math.max(0, Math.min(requestedDebt, Math.max(0, ocean.maxCapacity - oceanUsedThisQ))).toFixed(4));
+        if (useAudit4Contracts && repaymentRoom > 0 && facilities?.length) {
+          const namedBudget = money(Math.max(0, repaymentRoom - unidentifiedOpening));
+          const eligible = facilities.filter(row => !row.defaulted && !row.trancheBalances && !row.principalRepaymentRequiresSchedule && !modeledInstallments.has(row.txId) && row.endingOutstanding > 0);
+          const inferredRepayments = allocateFunding(Object.fromEntries(eligible.map(row =>
+            [row.txId, row.endingOutstanding])), namedBudget);
+          for (const row of eligible) {
+            const repayment = inferredRepayments[row.txId];
+            if (repayment <= 0) continue;
+            row.inferredPrincipalRepayment = repayment;
+            row.principalRepayment = money(row.principalRepayment + repayment);
+            row.endingOutstanding = money(row.endingOutstanding - repayment);
+            if (row.isRevolver && row.canDraw) row.undrawnCommitment = money(row.undrawnCommitment + repayment);
+          }
+        }
+
+        if (hasNamedFacility) undrawn = money((revolvers ?? []).reduce((sum, row) => sum + row.undrawnCommitment, 0));
+        let contractualTermDraw = 0;
+        for (const row of facilities ?? []) {
+          if (row.isRevolver || row.undrawnCommitment == null || row.undrawnCommitment <= 0) continue;
+          const requestedDraw = ov?.facilityDrawdowns?.[row.txId]?.[q] ?? options.facilityDrawdowns?.[row.txId]?.[q];
+          const draw = money(Math.min(row.undrawnCommitment, nonnegative(requestedDraw)));
+          row.newDrawdown = draw;
+          row.endingOutstanding = money(row.endingOutstanding + draw);
+          if (row.cumulativeDrawdown !== null) row.cumulativeDrawdown = money(row.cumulativeDrawdown + draw);
+          row.remainingCommitment = money(row.remainingCommitment - draw);
+          row.undrawnCommitment = money(row.undrawnCommitment - draw);
+          if (row.drawTenorQuarters && draw > 0) {
+            const maturity = parseQuarterNumber(q) + row.drawTenorQuarters;
+            row.trancheBalances.push({ drawQuarter: q, maturityQuarter: Math.floor(maturity / 4) + "Q" + (maturity % 4 + 1), principal: draw });
+          }
+          contractualTermDraw = money(contractualTermDraw + draw);
+        }
+        const configuredForecast = ov?.financing;
+        const forecastConfig = configuredForecast?.curve === "historical" && configuredForecast.history == null
+          ? { ...configuredForecast, history: e.verifiedFinancingHistory } : configuredForecast;
+        const remaining = forecastConfig && !forecastConfig.frozen
+          ? financingRemaining[e.id] ?? nonnegative(forecastConfig.capacity) : 0;
+        const funding = forecastConfig ? scenarioFunding(forecastConfig, q, remaining, availFactor, refiFactor) : null;
+        const assumedDebt = funding ? funding.amounts.debt + funding.amounts.assetBacked : (p.newDebt ?? 0) * availFactor * refiFactor;
+        const requestedDebt = assumedDebt + refiRollover;
+        const sharedDebtRoom = Math.max(0, ocean.maxCapacity - oceanUsedThisQ);
+        const fundedRollover = funding ? Math.floor(Math.min(refiRollover, sharedDebtRoom) * 10000 + 1e-8) / 10000 : null;
+        if (funding) {
+          const debt = allocateFunding({ debt: funding.amounts.debt, assetBacked: funding.amounts.assetBacked },
+            Math.max(0, sharedDebtRoom - fundedRollover));
+          Object.assign(funding.amounts, debt);
+        }
+        const allowedDebt = funding ? money(fundedRollover + funding.amounts.debt + funding.amounts.assetBacked)
+          : money(Math.max(0, Math.min(requestedDebt, sharedDebtRoom)));
+        if (trackTermDebt) {
+          const realizedRollover = fundedRollover ?? money(Math.min(refiRollover, allowedDebt));
+          const principalByFacility = Object.fromEntries(Object.entries(maturityByFacility)
+            .filter(([, due]) => due > 0)
+            .map(([txId, due]) => [txId, Math.min(due, financingLedger[txId]?.principalRepayment ?? 0)]));
+          const allocation = allocateFunding(principalByFacility, realizedRollover);
+          for (const [txId, amount] of Object.entries(allocation)) {
+            if (amount <= 0) continue;
+            const terms = options.refinancingTerms?.[txId];
+            const validMaturity = /^\d{4}Q[1-4]$/.test(terms?.maturityQuarter ?? "") &&
+              compareQuarter(terms.maturityQuarter, q) > 0;
+            const lender = validMaturity && entityById[terms.lender] && terms.lender !== e.id ? terms.lender : null;
+            const replacementTxId = validMaturity ? `REFI-${txId}-${q}` : null;
+            refinancingOriginations.push({ borrower: e.id, lender, replacesTxId: txId,
+              replacementTxId, newDrawdown: amount, principalAtOrigination: amount, dataType: "Assumption" });
+            if (replacementTxId === null || transactions.some(tx => tx.id === replacementTxId)) continue;
+            const replacement = {
+              id: replacementTxId, payer: lender, receiver: e.id, type: "Direct Loan",
+              startQ: q, endQ: terms.maturityQuarter, totalCommitment: amount, amountDrawn: amount, amountRepaid: 0,
+              remainingCommitment: 0, networkLayer: "Financial", isFloatingRate: terms.isFloatingRate === true,
+              exposureBasis: "Modeled replacement facility with scenario terms"
+            };
+            transactions.push(replacement);
+            activeTxs.push(replacement);
+            financingLedger[replacementTxId] = {
+              txId: replacementTxId, borrower: e.id, lender, instrumentType: replacement.type, isRevolver: false,
+              beginningOutstanding: 0, newDrawdown: amount, principalRepayment: 0, nonCashConversion: 0,
+              endingOutstanding: amount, remainingCommitment: 0, cumulativeDrawdown: amount, lettersOfCredit: null,
+              canDraw: false, undrawnCommitment: 0, defaultExposure: 0, defaulted: false, accruedInterest: 0,
+              dataType: "Assumption", exposureBasis: replacement.exposureBasis
+            };
+            (facilityByBorrower[e.id] ??= []).push(financingLedger[replacementTxId]);
+          }
+          const unallocated = money(realizedRollover - Object.values(allocation).reduce((sum, amount) => sum + amount, 0));
+          if (unallocated > 0) refinancingOriginations.push({ borrower: e.id, lender: null, replacesTxId: null,
+            newDrawdown: unallocated, principalAtOrigination: unallocated, dataType: "Assumption" });
+        }
         oceanUsedThisQ += allowedDebt;
 
-        const scheduledEq = (e.scheduledEquityInflows && e.scheduledEquityInflows[q]) ? e.scheduledEquityInflows[q] : 0;
-        const equityInflow = Number((scheduledEq + (p.equityInflow ?? 0) * availFactor).toFixed(4));
+        const observedRoundReceipt = useAudit4Contracts && q === QUARTER_PARTIAL && ov?.includeObservedRoundReceipt === true
+          ? e.audit4RoundReconciliation?.verifiedAdditionalOctoberPayment?.SOFTBANK : null;
+        const scheduledEq = ov?.includeScheduledEquity === false ? 0
+          : (disclosedOpening?.estimatedNetProceeds ?? observedRoundReceipt ?? e.scheduledEquityInflows?.[q] ?? 0);
+        const scheduledEquityStatus = ov?.includeScheduledEquity === false ? "Excluded by scenario"
+          : observedRoundReceipt != null ? "Investor-confirmed payment; scenario assumes opening cash excludes it"
+          : disclosedOpening ? "Issuer estimate; full option exercise confirmed"
+          : e.id === "ANTHROPIC" && q === "2026Q4" ? "Unverified legacy input" : "Scheduled model input";
+        const assumedNonDebt = funding
+          ? funding.amounts.equity + funding.amounts.strategic + funding.amounts.prepayment + funding.amounts.other
+          : (p.equityInflow ?? 0) * availFactor;
+        const equityInflow = money(scheduledEq + assumedNonDebt);
+        const scenarioEquityIssued = funding?.amounts.equity ?? 0;
+        const equityValuation = nonnegative(p.equityPreMoneyValuation);
+        const scenarioEquityDilution = scenarioEquityIssued === 0 ? 0
+          : equityValuation > 0 ? scenarioEquityIssued / (equityValuation + scenarioEquityIssued) : null;
+        const priorRetention = Object.hasOwn(equityOwnershipRetention, e.id) ? equityOwnershipRetention[e.id] : 1;
+        const retention = priorRetention === null || scenarioEquityDilution === null ? null : priorRetention * (1 - scenarioEquityDilution);
+        equityOwnershipRetention[e.id] = retention;
+        const fundedScenarioDebt = funding ? money(funding.amounts.debt + funding.amounts.assetBacked) : 0;
+        if (funding) financingRemaining[e.id] = money(Math.max(0, remaining - fundedScenarioDebt - assumedNonDebt));
 
-        const capex = Number((p.capex ?? 0).toFixed(4));
+        const fleetConfig = ov?.gpuRefresh;
+        const refresh = fleetConfig
+          ? fleetRefresh(fleets[e.id] ?? fleetConfig.cohorts ?? [], q, fleetConfig)
+          : { replacementCapex: 0, disposalProceeds: 0 };
+        const baseCapex = money(nonnegative(p.capex) * (1 + Math.max(-1, p.capexGrowth ?? 0)) ** stepIdx);
+        const purchase = fleetConfig?.gpuPurchasesByQuarter?.[q];
+        const countedPurchase = purchase && hasGpuUnitBasis(purchase) && purchase.unitCostUsd > 0;
+        const purchaseUnits = countedPurchase
+          ? Math.min(purchase.quantity, Math.floor((baseCapex * 1e9 + 1e-6) / purchase.unitCostUsd)) : 0;
+        const gpuPurchases = countedPurchase ? purchaseUnits * purchase.unitCostUsd / 1e9
+          : Math.min(baseCapex, nonnegative(purchase));
+        if (fleetConfig) {
+          fleets[e.id] = [...refresh.cohorts];
+          if (gpuPurchases > 0) fleets[e.id].push(countedPurchase
+            ? { acquired: q, cost: gpuPurchases, quantity: purchaseUnits, unitCostUsd: purchase.unitCostUsd,
+                generation: purchase.generation,
+                ...(purchase.performanceUnitsPerGpu != null ? { performanceUnitsPerGpu: gpuPerformanceUnits(purchase) } : {}) }
+            : { acquired: q, cost: gpuPurchases });
+        }
+        const closingFleet = fleets[e.id] ?? [];
+        const pledgedGpuValues = Object.fromEntries((fleetConfig?.cohorts ?? [])
+          .filter(cohort => gpuDebtTxs.some(tx => tx.id === cohort.pledgedTo))
+          .map(cohort => [cohort.pledgedTo, 0]));
+        for (const cohort of closingFleet) {
+          if (!gpuDebtTxs.some(tx => tx.id === cohort.pledgedTo)) continue;
+          pledgedGpuValues[cohort.pledgedTo] = (pledgedGpuValues[cohort.pledgedTo] ?? 0) +
+            valueGpuCohort(cohort) * (1 - Math.min(1, nonnegative(gpuCollateralHaircut)));
+        }
+        const countedFleet = closingFleet.filter(hasGpuUnitBasis);
+        const gpuFleetQuantities = countedFleet.length === 0 ? null : {
+          countedDevices: countedFleet.reduce((sum, cohort) => sum + cohort.quantity, 0),
+          primaryCapacityUnits: money(countedFleet.filter(cohort => !cohort.lowTier)
+            .reduce((sum, cohort) => sum + cohort.quantity * gpuPerformanceUnits(cohort), 0)),
+          includesEveryModeledCohort: countedFleet.length === closingFleet.length
+        };
+        let gpuBookValueBridge = null;
+        if (Number.isFinite(fleetConfig?.accountingLife) && fleetConfig.accountingLife > 0) {
+          const lifeQuarters = fleetConfig.accountingLife * 4;
+          const remainingBookValue = (cohort, periodsAgo) => {
+            const age = Math.max(0, parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired) - periodsAgo);
+            return gpuCohortCost(cohort) * Math.max(0, 1 - age / lifeQuarters);
+          };
+          const opening = openingFleet.reduce((sum, cohort) => sum + remainingBookValue(cohort, 1), 0);
+          const depreciated = openingFleet.reduce((sum, cohort) => sum + remainingBookValue(cohort, 0), 0);
+          const closing = closingFleet.reduce((sum, cohort) => sum + remainingBookValue(cohort, 0), 0);
+          gpuBookValueBridge = { opening: money(opening), additions: money(gpuPurchases + refresh.replacementCapex),
+            depreciation: money(opening - depreciated), disposedNetBookValue: refresh.netBookValueDisposed,
+            closing: money(closing) };
+        }
+        const closingFleetCost = closingFleet.reduce((sum, cohort) => sum + gpuCohortCost(cohort), 0);
+        const gpuGrossCostBridge = fleetConfig ? {
+          opening: money(fleetOriginalCost), basePurchases: money(gpuPurchases),
+          replacements: refresh.replacementCapex, disposals: refresh.grossCostDisposed,
+          closing: money(closingFleetCost)
+        } : null;
+        const gpuFleetAgeYears = closingFleetCost > 0 ? money(closingFleet.reduce((sum, cohort) =>
+          sum + cohort.cost * (parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired)) / 4, 0) / closingFleetCost) : null;
+        const gpuMaintenanceCapex = money(nonnegative(fleetConfig?.quarterlyMaintenanceCapex));
+        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex);
+        const legacyLease = ov?.incrementalLease;
+        const disclosedLeaseBuckets = useAudit4Contracts && e.id === "NVDA" && ov?.includeNvidiaLeaseBuckets
+          ? e.audit4LeaseDisclosure?.uncommencedLeasePayments.slice(1, 5).map((commitment, index) => ({
+              commitment, termQuarters: 4, startQuarter: (2027 + index) + "Q2", type: "operating"
+            })) : null;
+        const amazonLeaseBuckets = useAudit4Contracts && e.id === "AMZN" && ov?.includeAmazonLeaseBuckets
+          ? e.audit4LeaseDisclosure?.uncommencedPaymentBuckets.flatMap(({ year, quarters, amount }) =>
+              quarters.map((quarter, index) => ({
+                startQuarter: year + "Q" + quarter, termQuarters: 1, type: "unclassified",
+                commitment: money(money(amount * (index + 1) / quarters.length) -
+                  money(amount * index / quarters.length))
+              }))) : null;
+        const leaseStressYears = ov?.disclosedLeaseStressYears;
+        const stressStartYears = e.audit4LeaseDisclosure?.scenarioCalendarStartYears;
+        const validLeaseStress = stressStartYears
+          ? (e.audit4LeaseDisclosure.scenarioTermYears ?? [10, 20]).includes(leaseStressYears) :
+          e.id === "ANTHROPIC" ? leaseStressYears === 10 : e.id === "CRWV" && [7, 17].includes(leaseStressYears);
+        const leaseStress = useAudit4Contracts && validLeaseStress && e.audit4LeaseDisclosure ? (() => {
+          const [first, last] = stressStartYears ?? [2026, 2026];
+          const phases = last - first + 1;
+          const financeShare = Math.min(1, nonnegative(ov?.disclosedLeaseFinanceShare));
+          const disclosure = e.audit4LeaseDisclosure;
+          const firstYearPayments = Math.min(disclosure.uncommencedUndiscountedPayments,
+            nonnegative(disclosure.remainingNextTwelveMonths));
+          const phaseCommitment = (disclosure.uncommencedUndiscountedPayments - firstYearPayments) / phases;
+          const startQuarter = disclosure.scenarioStartQuarterOfYear ?? (stressStartYears ? 1 : 4);
+          const phaseStart = (year, offset) => {
+            const index = parseQuarterNumber(year + "Q" + startQuarter) + offset;
+            return Math.floor(index / 4) + "Q" + (index % 4 + 1);
+          };
+          const initialCash = firstYearPayments > 0 ? Array.from({ length: 4 }, (_, index) => ({
+            startQuarter: phaseStart(first, index), termQuarters: 1,
+            commitment: money(money(firstYearPayments * (index + 1) / 4) - money(firstYearPayments * index / 4)),
+            type: "operating"
+          })) : [];
+          const annualDiscountRate = nonnegative(ov?.disclosedLeaseFinanceRate ?? 0.05);
+          const laterTranches = Array.from({ length: phases }, (_, index) => {
+            const offset = firstYearPayments > 0 && index === 0 ? 4 : 0;
+            const phase = { termQuarters: leaseStressYears * 4 - offset,
+              startQuarter: phaseStart(first + index, offset) };
+            return [
+              { ...phase, commitment: phaseCommitment * (1 - financeShare), type: "operating" },
+              { ...phase, commitment: phaseCommitment * financeShare, type: "finance", annualDiscountRate }
+            ].filter(tranche => tranche.commitment > 0);
+          }).flat();
+          return [...initialCash, ...laterTranches];
+        })() : null;
+        const tranches = ov?.incrementalLeaseTranches ?? (legacyLease ? [legacyLease]
+          : disclosedLeaseBuckets ?? amazonLeaseBuckets ?? leaseStress ?? (useAudit4Contracts && e.id === "ORCL" ? ORACLE_LEASE_SCENARIO : []));
+        const leaseSchedule = incrementalLeaseSchedule(tranches, q, ov?.leaseDelayQuarters ?? 0);
+        const leasePayment = leaseSchedule.payment;
+        const leaseOperatingCash = leaseSchedule.ocfCashPayment;
+        const recognizedFinanceLease = useAudit4Contracts && ov?.includeExistingFinanceLease !== false
+          ? (e.id === "ORCL" && ov?.includeOracleCommencedFinanceLease
+            ? oracleCommencedFinanceLeaseQuarter(e.audit4FiscalCashFlow, q)
+            : financeLeaseQuarter(e.audit4FiscalCashFlow, q, prev.recognizedFinanceLease?.ending))
+          : null;
+        const leasePrincipal = money((recognizedFinanceLease?.principal ?? 0) + leaseSchedule.financePrincipal);
+        const hasEmbeddedLeaseInterest = ocfCalibById[e.id]?.hasCalib && ov?.opex === undefined &&
+          !Number.isFinite(ov?.ocfMarginBeforeFinancing);
+        const leaseInterestAdjustment = recognizedFinanceLease?.interest == null ? 0 :
+          recognizedFinanceLease.interest - (hasEmbeddedLeaseInterest
+            ? (recognizedFinanceLease.historicalInterestEmbedded ? recognizedFinanceLease.interest :
+              e.audit4FiscalCashFlow.financeLeaseInterestPaid) : 0);
         const grossMargin = Math.max(0.05, Math.min(0.98, p.grossMargin ?? 0.55));
         const cashConv = Math.max(0.3, Math.min(1.0, p.cashConv ?? 0.88));
         const minCash = p.minCash ?? 1.0;
@@ -795,12 +1798,22 @@
           projRev = Number(Math.max(0, prevRev * (1 + boundedG)).toFixed(4));
         }
 
+        const gpuRevenueShare = fleetOriginalCost > 0 ? Math.min(1, nonnegative(fleetConfig?.utilizationRevenueShare)) : 0;
+        const referenceUtilization = fleetConfig?.referenceUtilizationRate ?? 1;
+        const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
+          ? money(projRev * gpuRevenueShare * (gpuUtilization / Math.min(1, referenceUtilization) - 1)) : 0;
+        projRev = money(projRev + gpuUtilizationRevenueAdjustment);
+
         // Calibrated OCF
         const calib = ocfCalibById[e.id];
         const grossProfitCash = projRev * grossMargin * cashConv;
         let ocf;
         const incrementalCompute = ov?.computePay !== undefined ? Number(ov.computePay) : 0;
-        if (calib && calib.hasCalib && ov?.opex === undefined) {
+        const calibrated = Boolean(calib?.hasCalib && ov?.opex === undefined);
+        const operatingCashCosts = (calibrated ? calib.impliedFixedOpCash : money(p.opex ?? 0)) + incrementalCompute + interestPaid;
+        const taxThreshold = calibrated ? calib.baseRev * grossMargin * cashConv - calib.impliedFixedOpCash : 0;
+        const marginalTaxRate = calibrated ? 0.15 : 0.18;
+        if (calibrated) {
           const fixedOp = calib.impliedFixedOpCash;
           const preTaxDelta = (grossProfitCash - fixedOp - incrementalCompute - interestPaid);
           const incrementalTax = preTaxDelta > (calib.baseRev * grossMargin * cashConv - fixedOp)
@@ -814,27 +1827,53 @@
           ocf = Number((preTax - taxes).toFixed(4));
         }
 
+        const marginOverride = Number.isFinite(p.ocfMarginBeforeFinancing) ? p.ocfMarginBeforeFinancing : null;
+        if (marginOverride !== null) ocf = projRev * marginOverride - incrementalCompute - interestPaid;
+        const researchCashCost = nonnegative(p.incrementalResearchCashCost);
+        const workingCapitalCashUse = Number.isFinite(p.workingCapitalCashUse) ? p.workingCapitalCashUse : 0;
+        const operatingCashBridge = {
+          cashBeforeIncrementalResearchWorkingCapitalAndLease: money(ocf),
+          incrementalComputeCashCost: money(incrementalCompute), interestPaid,
+          researchCashCost, workingCapitalCashUse, gpuUsageMaintenanceCash, gpuUtilizationRevenueAdjustment,
+          leaseOperatingCash, leaseInterestAdjustment
+        };
+        ocf = money(ocf - researchCashCost - workingCapitalCashUse - gpuUsageMaintenanceCash - leaseOperatingCash - leaseInterestAdjustment);
         const fcf = Number((ocf - capex).toFixed(4));
-        const totalCashOblig = (p.opex ?? 0) + capex + interestPaid + principalRepay + gpuMarginCall;
-        const requiredRev = Math.max(0, (totalCashOblig + minCash - begCash - allowedDebt - equityInflow - undrawn * 0.5) / Math.max(0.1, grossMargin * cashConv));
+        const ocfBeforeLeaseTarget = capex + researchCashCost + workingCapitalCashUse + gpuUsageMaintenanceCash + leaseOperatingCash + leaseInterestAdjustment;
+        const preTaxTarget = ocfBeforeLeaseTarget <= taxThreshold ? ocfBeforeLeaseTarget
+          : (ocfBeforeLeaseTarget - marginalTaxRate * taxThreshold) / (1 - marginalTaxRate);
+        const fcfBreakEvenRevenue = marginOverride === null
+          ? money(Math.max(0, (preTaxTarget + operatingCashCosts) / (grossMargin * cashConv)))
+          : marginOverride > 0 ? money(Math.max(0, (ocfBeforeLeaseTarget + incrementalCompute + interestPaid) / marginOverride)) : null;
+        const minimumRequiredRevenueGrowth = priorQuarterRevenue > 0 && fcfBreakEvenRevenue !== null
+          ? money(fcfBreakEvenRevenue / priorQuarterRevenue - 1) : null;
+        const totalCashOblig = (p.opex ?? 0) + incrementalCompute + capex + interestPaid + principalRepay + gpuMarginCall + leaseOperatingCash + leasePrincipal + leaseInterestAdjustment;
+        const assetSaleCash = refresh.disposalProceeds + investmentSale;
+        const revenueCashNeed = totalCashOblig + researchCashCost + workingCapitalCashUse + gpuUsageMaintenanceCash + minCash - begCash - allowedDebt - contractualTermDraw - equityInflow - assetSaleCash - undrawn * 0.5;
+        const marginCashNeed = revenueCashNeed - (p.opex ?? 0);
+        const requiredRev = marginOverride === null ? Math.max(0, revenueCashNeed / Math.max(0.1, grossMargin * cashConv))
+          : marginOverride > 0 ? Math.max(0, marginCashNeed / marginOverride) : null;
 
         // Exact Accounting Conservation + Auto-RCF Drawdown
-        const preDrawCash = Number((begCash + ocf - capex + allowedDebt + equityInflow - principalRepay - gpuMarginCall).toFixed(4));
+        const preDrawCash = Number((begCash + ocf - capex + allowedDebt + contractualTermDraw + equityInflow - principalRepay - leasePrincipal - gpuMarginCall + assetSaleCash).toFixed(4));
         let rcfDraw = 0;
         let endCash = preDrawCash;
         let undrawnAfter = undrawn;
         if (preDrawCash < 0 && undrawn > 0) {
-          rcfDraw = Number(Math.min(-preDrawCash, undrawn).toFixed(4));
+          rcfDraw = drawFacilities(e.id, Math.min(-preDrawCash, undrawn));
           endCash = Number((preDrawCash + rcfDraw).toFixed(4));
           undrawnAfter = Number(Math.max(0, undrawn - rcfDraw).toFixed(4));
         }
-        const endDebt = Number(Math.max(0, begDebt + allowedDebt + rcfDraw - principalRepay).toFixed(4));
+        const endDebt = Number(Math.max(0, begDebt + allowedDebt + contractualTermDraw + rcfDraw - principalRepay - nonCashDebtConversion).toFixed(4));
 
         states[e.id] = {
           quarter: q,
           mode: p.mode || "B",
           revenue: projRev,
-          requiredRevenue: Number(requiredRev.toFixed(2)),
+          requiredRevenue: requiredRev === null ? null : Number(requiredRev.toFixed(2)),
+          fcfBreakEvenRevenue,
+          minimumRequiredRevenueGrowth,
+          priorQuarterRevenue,
           begCash: Number(begCash.toFixed(4)),
           cash: endCash,
           debt: endDebt,
@@ -843,11 +1882,62 @@
           fcf,
           interestExp: interestPaid,
           principalRepay,
+          nonCashDebtConversion,
           gpuMarginCall,
+          gpuMarginByFacility,
           computePay: incrementalCompute,
-          newDebt: allowedDebt,
+          operatingCashBridge,
+          newDebt: money(allowedDebt + contractualTermDraw),
+          contractualTermDraw,
+          financingCashSources: {
+            scheduledEquity: scheduledEq,
+            scenarioEquity: funding?.amounts.equity ?? 0,
+            strategicInvestment: funding?.amounts.strategic ?? 0,
+            customerPrepayment: funding?.amounts.prepayment ?? 0,
+            otherFinancing: funding?.amounts.other ?? 0,
+            legacyNonDebtFinancing: funding ? 0 : money(assumedNonDebt),
+            scenarioDebt: funding?.amounts.debt ?? 0,
+            assetBackedFinancing: funding?.amounts.assetBacked ?? 0,
+            debtRollover: fundedRollover ?? money(Math.min(refiRollover, allowedDebt)),
+            legacyNewDebt: funding ? 0 : money(allowedDebt - Math.min(refiRollover, allowedDebt)),
+            contractualTermDraw
+          },
+          assumedNewDebt: funding ? fundedScenarioDebt : null,
+          financingForecast: funding ? { ...funding, fundedDebt: fundedScenarioDebt, remainingCapacity: financingRemaining[e.id], scheduledEquity: scheduledEq, scheduledEquityStatus, fundedRollover, rcfDraw } : null,
+          replacementCapex: refresh.replacementCapex,
+          disposalProceeds: refresh.disposalProceeds,
+          gpuNetBookValueDisposed: refresh.netBookValueDisposed ?? null,
+          gpuBookValueBridge,
+          gpuGrossCostBridge,
+          gpuDisposalGainLoss: refresh.disposalGainLoss ?? null,
+          netGpuReplacementCashOutflow: money(refresh.replacementCapex - refresh.disposalProceeds),
+          gpuFleetAgeYears,
+          gpuFleetQuantities,
+          gpuUtilizationRevenueAdjustment,
+          gpuUtilizationRate: closingFleetCost > 0 ? gpuUtilization : null,
+          openingInvestmentSale: investmentSale,
+          openingLiquidityDisclosure: liquidityOpening || null,
+          openingFiscalCashFlowDisclosure: fiscalOpening || null,
+          laterFiscalDisclosure: useAudit4Contracts && e.audit4LaterFiscalDisclosure?.disclosedDate <= quarterEndDate(q) ? e.audit4LaterFiscalDisclosure : null,
+          openingQuarterCashFlow: useAudit4Contracts && q === QUARTER_PARTIAL ? auditCashFlowObservation(e.audit4CashFlowBridge) : null,
+          incrementalLeasePayment: leasePayment,
+          leaseSchedule,
+          recognizedFinanceLease,
+          leasePrincipal,
+          leaseInterestAdjustment,
+          gpuPurchases,
+          gpuMaintenanceCapex,
+          gpuClosingCohorts: fleetConfig ? closingFleet : null,
+          pledgedGpuValues,
+          gpuCollateralValue: fleetOriginalCost > 0 ? money(fleetCollateral) : null,
+          gpuAccountingLife: fleetConfig?.accountingLife ?? null,
+          gpuPhysicalLife: fleetConfig?.physicalLife ?? null,
+          gpuEconomicLife: fleetConfig?.economicLife ?? null,
           rcfDraw,
           equityInflow,
+          scenarioEquityIssued,
+          scenarioEquityDilution: scenarioEquityDilution === null ? null : money(scenarioEquityDilution),
+          cumulativeScenarioEquityDilution: retention === null ? null : money(1 - retention),
           undrawnCredit: undrawnAfter,
           rpo: prev.rpo ?? 0,
           ar: prev.ar !== undefined ? prev.ar : (e.financials?.["2026Q3"]?.ar ?? null),
@@ -867,6 +1957,12 @@
           operationalCostHit: 0,
           operationalRevDelay: 0,
           secondaryFinancingHit: secondaryIntAdd,
+          secondaryOpeningSpreadBps: secondarySpreadBpsById[e.id] ?? 0,
+          secondaryClosingSpreadBps: secondarySpreadBpsById[e.id] ?? 0,
+          secondaryFloatingPrincipal: money(begDebt * floatShare),
+          secondaryRefinancingMultiplier: secRefiPenalty,
+          auditedRefinancingFactor: useAudit4Contracts ? refiFactor : null,
+          auditedRefinancingPrincipalDue: useAudit4Contracts ? maturingPrincipal : null,
           inducedCapexCut: 0
         };
       });
@@ -875,18 +1971,29 @@
         const st = states[id];
         if (!st || isPoolId(id) || st.insufficientData) return;
         st.ocf = Number((st.ocf + ocfDelta).toFixed(4));
-        st.capex = Number(Math.max(0, st.capex + capexDelta).toFixed(4));
+        const previousCapex = st.capex;
+        st.capex = Number(Math.max(st.replacementCapex ?? 0, st.capex + capexDelta).toFixed(4));
         st.fcf = Number((st.ocf - st.capex).toFixed(4));
-        const netDelta = ocfDelta - capexDelta;
-        let newCash = Number((st.cash + netDelta).toFixed(4));
+        adjustCash(id, ocfDelta - (st.capex - previousCapex));
+      }
+
+      function adjustCash(id, delta) {
+        const st = states[id];
+        let newCash = money(st.cash + delta);
         if (newCash < 0 && st.undrawnCredit > 0) {
-          const extraDraw = Number(Math.min(-newCash, st.undrawnCredit).toFixed(4));
+          const extraDraw = drawFacilities(id, Math.min(-newCash, st.undrawnCredit));
           st.rcfDraw = Number((st.rcfDraw + extraDraw).toFixed(4));
           st.debt = Number((st.debt + extraDraw).toFixed(4));
           st.undrawnCredit = Number(Math.max(0, st.undrawnCredit - extraDraw).toFixed(4));
           newCash = Number((newCash + extraDraw).toFixed(4));
         }
         st.cash = newCash;
+      }
+
+      function settleSbEnergyGuarantee(guarantor, amount) {
+        const state = states[guarantor];
+        state.projectGuaranteeCashPaid = money((state.projectGuaranteeCashPaid ?? 0) + amount);
+        adjustCash(guarantor, -amount);
       }
 
       function evaluateDistress(entityId) {
@@ -900,7 +2007,7 @@
           st.isSimulatedEvent = false;
           return;
         }
-        const mandatoryNextQ = (st.interestExp || 0) + (st.principalRepay || 0);
+        const mandatoryNextQ = (st.interestExp || 0) + (st.principalRepay || 0) + (st.leasePrincipal ?? 0) + (st.recognizedFinanceLease?.interest ?? 0) + (st.leaseSchedule?.financeInterest ?? 0);
         const totalLiq = (st.cash || 0) + (st.undrawnCredit || 0);
 
         if (forcedDefaults.has(entityId)) {
@@ -931,10 +2038,78 @@
         }
       }
 
+      if (useAudit4Contracts) {
+        for (const entity of entities) {
+          const disclosure = entity.audit4GuaranteeDisclosure;
+          const state = states[entity.id];
+          if (!disclosure || !state || state.insufficientData || disclosure.disclosedDate > quarterEndDate(q)) continue;
+          for (const category of disclosure.categories) {
+            if (transactions.some(tx => tx.id === category.id)) continue;
+            const previouslyCalled = cumCreditLossByTx[category.id] ?? 0;
+            const remaining = money(category.maximum - previouslyCalled);
+            const requested = nonnegative(overrides[entity.id]?.unallocatedGuaranteeCalls?.[category.id]?.[q]);
+            const calledThisQuarter = money(Math.min(remaining, requested));
+            const calledGuarantee = money(previouslyCalled + calledThisQuarter);
+            cumCreditLossByTx[category.id] = calledGuarantee;
+            guaranteeLedger[category.id] = {
+              guarantor: entity.id, label: category.label, counterparty: null,
+              disclosedMaximum: category.maximum, effectiveExposure: null, contingentExposure: null,
+              calledThisQuarter, calledGuarantee, remainingDisclosedCap: money(category.maximum - calledGuarantee),
+              sourceUrl: disclosure.sourceUrl, asOf: disclosure.asOf, dataType: "Disclosed cap; assumed calls"
+            };
+            if (calledThisQuarter <= 0) continue;
+            state.cash = money(state.cash - calledThisQuarter);
+            state.creditLoss = money(state.creditLoss + calledThisQuarter);
+            state.unallocatedGuaranteeCashPaid = money((state.unallocatedGuaranteeCashPaid ?? 0) + calledThisQuarter);
+            contagionLog.push({ hop: 0, layer: "L1_FINANCIAL", from: null, to: entity.id, txId: category.id,
+              channel: "Assumed cash call on unallocated guarantee", impactB: calledThisQuarter });
+          }
+        }
+      }
+      if (useAudit4Contracts) {
+        for (const tx of transactions) {
+          const terms = tx.residualSupportTerms;
+          const guarantor = states[tx.payer];
+          if (!terms || !guarantor || guarantor.insufficientData || !getTransactionLifecycle(tx, q).isActive) continue;
+          const input = overrides[tx.payer]?.residualSupportScenarios?.[tx.id]?.[q];
+          const previouslyCalled = cumCreditLossByTx[tx.id] ?? 0;
+          const remainingCap = money(Math.max(0, terms.maximumUndiscounted - previouslyCalled));
+          const hasValuation = Number.isFinite(input?.coveredOutstanding) && Number.isFinite(input?.rackSaleValue);
+          const effectiveExposure = hasValuation ? money(Math.min(remainingCap, Math.max(0,
+            terms.leaseObligationShare * nonnegative(input.coveredOutstanding) - nonnegative(input.rackSaleValue)))) : null;
+          const cashCall = input?.customerLeaseDefault === true ? effectiveExposure ?? 0 : 0;
+          cumCreditLossByTx[tx.id] = money(previouslyCalled + cashCall);
+          guaranteeLedger[tx.id] = {
+            guarantor: tx.payer, disclosedMaximum: terms.maximumUndiscounted, effectiveExposure,
+            calledThisQuarter: cashCall, remainingDisclosedCap: money(remainingCap - cashCall),
+            remainingGuaranteeLiability: effectiveExposure == null ? null : money(effectiveExposure - cashCall),
+            customerLeaseDefault: input?.customerLeaseDefault === true,
+            sourceUrl: terms.sourceUrl, dataType: hasValuation ? "Assumption" : "Disclosed maximum only"
+          };
+          if (cashCall === 0) continue;
+          guarantor.cash = money(guarantor.cash - cashCall);
+          guarantor.creditLoss = money(guarantor.creditLoss + cashCall);
+          guarantor.projectGuaranteeCashPaid = money((guarantor.projectGuaranteeCashPaid ?? 0) + cashCall);
+          contagionLog.push({ hop: 0, layer: "L1_FINANCIAL", from: terms.leaseCustomer, to: tx.payer, txId: tx.id,
+            channel: "Residual support paid after assumed customer lease default", impactB: cashCall });
+          creditEvents.push({ quarter: q, txId: tx.id, borrower: terms.leaseCustomer, lender: tx.payer,
+            type: tx.type, fundedEAD: 0, undrawnEAD: 0, guaranteeEAD: effectiveExposure, totalEAD: effectiveExposure,
+            lgd: 1, recognizedLoss: cashCall, expectedRecovery: 0, remainingExposure: 0,
+            eadBasis: "Assumed covered lease balance and rack sale recovery" });
+        }
+      }
+      const sbEnergyLedger = guaranteeLedger.TX11;
+      if (sbEnergyLedger?.projects) {
+        const settlement = sbEnergySettlementQueue.get(q);
+        sbEnergyLedger.cashSettledThisQuarter = settlement?.amount ?? 0;
+        if (settlement) {
+          settleSbEnergyGuarantee(settlement.guarantor, settlement.amount);
+          sbEnergySettlementQueue.delete(q);
+        }
+      }
       entities.forEach(e => evaluateDistress(e.id));
 
       // Step 2B: Dynamic Multi-Hop 4-Layer Contagion (strictly on activeTxs!)
-      const contagionLog = [];
       const propagatedDefaults = new Set();
       const propagatedCrisisCuts = new Set();
       const secondaryHitPeersThisQ = new Set();
@@ -1024,11 +2199,15 @@
               if (isPoolId(custId) || !states[custId] || states[custId].insufficientData) return;
               const cust = states[custId];
               const opCat = tx.operationalCategory || tx.type;
-              const subAvail = tx.substitutionAvailability ?? 0.60;
+              const operationalScenario = overrides[custId] ?? {};
+              const scenarioSubstitution = operationalScenario.operationalSubstitutionAvailability;
+              const subAvail = Number.isFinite(scenarioSubstitution)
+                ? Math.min(1, nonnegative(scenarioSubstitution)) : tx.substitutionAvailability ?? 0.60;
               const switchWks = tx.switchingTimeWeeks ?? 12;
               const costPrem = tx.replacementCostPremium ?? 0.25;
               const disruptionMult = tx.disruptionMode === "FULL" ? 1.0 : 0.70;
-              const friction = Math.max(0.05, 1 - subAvail);
+              const friction = Number.isFinite(scenarioSubstitution)
+                ? 1 - subAvail : Math.max(0.05, 1 - subAvail);
 
               // Anchor operational exposure: disclosed quarterlyPayment if > 0; else operationalExposureShare * customer CapEx/Rev
               const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 20 : 0);
@@ -1052,7 +2231,7 @@
                     hop, layer: "L3_OPERATIONAL", operationalCategory: opCat,
                     from: defId, to: custId, txId: tx.id,
                     channel: `L3 Operational (${opCat}): Switching/Migration Cost (Sub ${Math.round(subAvail * 100)}%)`,
-                    impactB: migCost
+                    migrationCashCost: migCost, impactB: migCost
                   });
                 }
               }
@@ -1064,14 +2243,41 @@
                 const decay = Math.pow(0.5, quartersElapsed);
                 const revDelay = Number((opBase * Math.min(1, switchWks / 13) * friction * 0.45 * disruptionMult * decay).toFixed(4));
                 if (revDelay > 0) {
-                  cust.operationalRevDelay = Number((cust.operationalRevDelay + revDelay).toFixed(4));
-                  cust.revenue = Number(Math.max(0, cust.revenue - revDelay).toFixed(4));
-                  applyCashDelta(custId, -(revDelay * cust.grossMargin * cust.cashConv), 0);
+                  const lostCapacityRevenue = money(Math.min(cust.revenue, revDelay));
+                  const recoveryRate = Math.min(1, nonnegative(operationalScenario.operationalRecoveryRate ?? 0.75));
+                  const deferred = money(lostCapacityRevenue * recoveryRate);
+                  const cashFactor = cust.grossMargin * cust.cashConv;
+                  cust.operationalRevDelay = money(cust.operationalRevDelay + deferred);
+                  cust.operationalPermanentRevenueLoss = money((cust.operationalPermanentRevenueLoss ?? 0) + lostCapacityRevenue - deferred);
+                  cust.operationalCapacityRevenueImpact = money((cust.operationalCapacityRevenueImpact ?? 0) + lostCapacityRevenue);
+                  cust.operationalBaselineRevenue = money((cust.operationalBaselineRevenue ?? cust.revenue) - (lostCapacityRevenue - deferred));
+                  cust.revenue = money(cust.revenue - lostCapacityRevenue);
+                  applyCashDelta(custId, -lostCapacityRevenue * cashFactor);
+                  if (deferred > 0) {
+                    const firstDue = operationalStartQByTx[tx.id] + switchQuarters +
+                      Math.trunc(nonnegative(operationalScenario.operationalRecoveryDelayQuarters));
+                    const installments = Math.min(12, Math.max(1,
+                      Math.trunc(nonnegative(operationalScenario.operationalRecoveryInstallments))));
+                    if (installments === 1) {
+                      deferredRevenue.push({ txId: tx.id, customer: custId, originated: stepIdx,
+                        due: firstDue, amount: deferred, cashFactor });
+                    } else {
+                      const weights = Object.fromEntries(Array.from({ length: installments }, (_, index) => [index, deferred]));
+                      const amounts = allocateFunding(weights, deferred);
+                      const cashAmounts = allocateFunding(weights, money(deferred * cashFactor));
+                      for (const [index, amount] of Object.entries(amounts)) {
+                        if (amount <= 0) continue;
+                        deferredRevenue.push({ txId: tx.id, customer: custId, originated: stepIdx,
+                          due: firstDue + Number(index), amount, cashFactor, cashAmount: cashAmounts[index] });
+                      }
+                    }
+                  }
                   contagionLog.push({
                     hop, layer: "L3_OPERATIONAL", operationalCategory: opCat,
                     from: defId, to: custId, txId: tx.id,
                     channel: `L3 Operational (${opCat}): Capacity/Service Disruption (${switchWks}w switch)`,
-                    impactB: revDelay
+                    deferredRevenue: deferred, permanentRevenueLoss: money(lostCapacityRevenue - deferred),
+                    impactB: lostCapacityRevenue
                   });
                 }
               }
@@ -1081,11 +2287,24 @@
             // P0-3 Layer 1 (Direct Financial): TRUE ONE-TIME Debt Credit Loss using computeTransactionEAD
             if (tx.receiver === defId && DEBT_TX_TYPES.includes(tx.type)) {
               if (defaultedTxIds.has(tx.id)) return;
-              const lenderId = tx.payer;
-              if (!states[lenderId]) return;
-              const eadInfo = computeTransactionEAD(tx, q, { lgd, guaranteeCallRate });
-              const cLoss = eadInfo.creditLossAtDefault;
-              if (cLoss > 0) {
+              const row = financingLedger[tx.id];
+              const lenderId = row ? row.lender : tx.payer;
+              const eadInfo = row && row.endingOutstanding !== null
+                ? computeTransactionEAD({ ...tx, principalOutstanding: row.endingOutstanding,
+                    principalAsOfQuarter: q, remainingCommitment: row.isRevolver ? 0 : row.undrawnCommitment },
+                    q, { lgd, guaranteeCallRate })
+                : computeTransactionEAD(tx, q, { lgd, guaranteeCallRate });
+              if (row && row.endingOutstanding !== null) {
+                row.defaultExposure = eadInfo.totalEAD;
+                row.defaulted = true;
+                row.undrawnCommitment = 0;
+              }
+              const collateralValue = states[defId]?.pledgedGpuValues?.[tx.id];
+              const collateralRecovery = collateralValue == null ? null :
+                money(Math.min(eadInfo.fundedEAD, collateralValue));
+              const cLoss = collateralRecovery == null ? eadInfo.creditLossAtDefault :
+                money((eadInfo.totalEAD - collateralRecovery) * eadInfo.lgd);
+              if (cLoss > 0 || collateralRecovery > 0 || (useAudit4Contracts && eadInfo.totalEAD > 0)) {
                 defaultedTxIds.add(tx.id);
                 cumCreditLossByTx[tx.id] = cLoss;
                 creditEvents.push({
@@ -1097,36 +2316,75 @@
                   type: tx.type,
                   fundedEAD: eadInfo.fundedEAD,
                   undrawnEAD: eadInfo.undrawnEAD,
+                  undrawnCommitment: eadInfo.undrawnCommitment,
+                  exposureCoverage: eadInfo.exposureCoverage,
                   guaranteeEAD: 0,
                   totalEAD: eadInfo.totalEAD,
                   lgd: eadInfo.lgd,
                   recognizedLoss: cLoss,
+                  collateralRecovery,
                   expectedRecovery: Number((eadInfo.totalEAD - cLoss).toFixed(4)),
                   remainingExposure: 0,
                   eadBasis: eadInfo.eadBasis
                 });
-                states[lenderId].creditLoss = Number((states[lenderId].creditLoss + cLoss).toFixed(4));
-                evaluateDistress(lenderId);
+                if (cLoss === 0 && !(collateralRecovery > 0)) return;
+                if (states[lenderId]) {
+                  states[lenderId].creditLoss = money(states[lenderId].creditLoss + cLoss);
+                  evaluateDistress(lenderId);
+                }
                 contagionLog.push({
-                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId, txId: tx.id,
-                  channel: `L1 Direct Financial: ${tx.type} Credit Loss (EAD $${eadInfo.totalEAD.toFixed(2)}B x ${Math.round(eadInfo.lgd * 100)}% LGD)`,
+                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId ?? defId, txId: tx.id,
+                  channel: `L1 Direct Financial: ${tx.type} Credit Loss (EAD $${eadInfo.totalEAD.toFixed(2)}B with ${Math.round(eadInfo.lgd * 100)}% residual LGD)`,
                   impactB: cLoss
                 });
               }
             }
 
             // P0-5 Layer 1 (Direct Financial): Dynamic Phased Guarantee Call (fires ONCE when active!)
-            if (tx.receiver === defId && tx.type === "Loan Guarantee") {
-              if (defaultedTxIds.has(tx.id)) return;
+            if (tx.receiver === defId && tx.type === "Loan Guarantee" && !tx.residualSupportTerms) {
+              const scenario = guaranteeLedger[tx.id];
+              if (!scenario?.projects && defaultedTxIds.has(tx.id)) return;
               const guarId = tx.payer;
               if (isPoolId(guarId) || !states[guarId] || states[guarId].insufficientData) return;
-              const eadInfo = computeTransactionEAD(tx, q, { lgd, guaranteeCallRate });
-              const callAmt = eadInfo.creditLossAtDefault;
+              const eligibleProjects = scenario?.projects?.filter(project => project.calledGuarantee === 0);
+              const exposure = eligibleProjects
+                ? money(eligibleProjects.reduce((sum, project) => sum + project.remainingGuaranteeLiability, 0)) : undefined;
+              const projectClaims = eligibleProjects?.some(project => project.replacementLeaseOrSaleProceeds != null)
+                ? Object.fromEntries(eligibleProjects.map(project => [project.projectIndex,
+                  project.replacementLeaseOrSaleProceeds == null
+                    ? project.remainingGuaranteeLiability * guaranteeCallRate
+                    : Math.max(0, project.remainingGuaranteeLiability - project.replacementLeaseOrSaleProceeds)]))
+                : null;
+              const eadInfo = exposure === undefined
+                ? computeTransactionEAD(tx, q, { lgd, guaranteeCallRate })
+                : { guaranteeEAD: exposure, totalEAD: exposure, lgd: guaranteeCallRate,
+                    creditLossAtDefault: money(projectClaims
+                      ? Object.values(projectClaims).reduce((sum, claim) => sum + claim, 0)
+                      : exposure * guaranteeCallRate),
+                    eadBasis: projectClaims ? "Project phase scenario with assumed recovery" : "Project phase scenario" };
+              const callAmt = eligibleProjects
+                ? money(Math.min(eadInfo.creditLossAtDefault, Math.max(0, scenario.disclosedMaximum - scenario.calledGuarantee)))
+                : eadInfo.creditLossAtDefault;
               if (callAmt > 0) {
-                defaultedTxIds.add(tx.id);
-                cumCreditLossByTx[tx.id] = callAmt;
+                if (eligibleProjects) {
+                  const allocation = allocateFunding(projectClaims ?? Object.fromEntries(eligibleProjects.map(project =>
+                    [project.projectIndex, project.remainingGuaranteeLiability])), callAmt);
+                  for (const project of eligibleProjects) {
+                    project.calledThisQuarter = allocation[project.projectIndex];
+                    if (!project.calledThisQuarter) continue;
+                    project.calledGuarantee = sbEnergyCalls[project.projectIndex] = project.calledThisQuarter;
+                    project.remainingGuaranteeLiability = money(project.remainingGuaranteeLiability - project.calledThisQuarter);
+                  }
+                  scenario.remainingGuaranteeLiability = money(scenario.projects.reduce((sum, row) =>
+                    sum + row.remainingGuaranteeLiability, 0));
+                } else {
+                  defaultedTxIds.add(tx.id);
+                }
+                cumCreditLossByTx[tx.id] = money((cumCreditLossByTx[tx.id] ?? 0) + callAmt);
                 creditEvents.push({
                   defaultEventId: `GUAR-${q}-${tx.id}`,
+                  projectCalls: eligibleProjects?.filter(project => project.calledThisQuarter > 0)
+                    .map(project => ({ projectIndex: project.projectIndex, amount: project.calledThisQuarter })) ?? null,
                   quarter: q,
                   txId: tx.id,
                   borrower: defId,
@@ -1143,7 +2401,21 @@
                   eadBasis: eadInfo.eadBasis
                 });
                 states[guarId].creditLoss = Number((states[guarId].creditLoss + callAmt).toFixed(4));
-                applyCashDelta(guarId, -callAmt, 0);
+                if (eligibleProjects && sbEnergySettlementLag > 0) {
+                  const settlementIndex = parseQuarterNumber(q) + sbEnergySettlementLag;
+                  const settlementQuarter = Math.floor(settlementIndex / 4) + "Q" + (settlementIndex % 4 + 1);
+                  const amount = sbEnergySettlementQueue.get(settlementQuarter)?.amount ?? 0;
+                  sbEnergySettlementQueue.set(settlementQuarter, { guarantor: guarId, amount: money(amount + callAmt) });
+                  creditEvents.at(-1).scenarioCashSettlementQuarter = settlementQuarter;
+                } else {
+                  if (eligibleProjects) {
+                    settleSbEnergyGuarantee(guarId, callAmt);
+                    scenario.cashSettledThisQuarter = money(scenario.cashSettledThisQuarter + callAmt);
+                    creditEvents.at(-1).scenarioCashSettlementQuarter = q;
+                  } else {
+                    applyCashDelta(guarId, -callAmt, 0);
+                  }
+                }
                 evaluateDistress(guarId);
                 contagionLog.push({
                   hop, layer: "L1_FINANCIAL", from: defId, to: guarId, txId: tx.id,
@@ -1178,18 +2450,27 @@
               if (secondaryHitPeersThisQ.has(peer.id)) return;
               const pst = states[peer.id];
               if (!pst || pst.insufficientData || pst.debt <= 1.0) return;
-              const sameTier = peer.type === defEnt.type || (peer.isCloudOrNeocloud && defEnt.isCloudOrNeocloud);
+              const comparableType = useAudit4Contracts
+                ? Boolean(defEnt.type && peer.type === defEnt.type) : peer.type === defEnt.type;
+              const commonSector = useAudit4Contracts && defEnt.sector && peer.sector === defEnt.sector;
+              const sameTier = comparableType || commonSector || (peer.isCloudOrNeocloud && defEnt.isCloudOrNeocloud);
               const peerLiq = Math.max(0.5, (pst.cash || 0) + (pst.undrawnCredit || 0));
               const highLeverage = (pst.debt / peerLiq) >= 1.5;
               if (sameTier && highLeverage) {
                 secondaryHitPeersThisQ.add(peer.id);
-                const spreadWideningBps = 100; // +100 bps secondary market spread shock
-                secondarySpreadBpsById[peer.id] = Math.min(250, (secondarySpreadBpsById[peer.id] || 0) + spreadWideningBps);
-                const quarterlySpreadCost = Number(((pst.debt * 0.35 * (spreadWideningBps / 10000)) / 4).toFixed(4));
+                const priorBps = secondarySpreadBpsById[peer.id] ?? 0;
+                const spreadWideningBps = useAudit4Contracts ? Math.min(100, 250 - priorBps) : 100;
+                secondarySpreadBpsById[peer.id] = Math.min(250, priorBps + spreadWideningBps);
+                pst.secondaryClosingSpreadBps = secondarySpreadBpsById[peer.id];
+                const exposedPrincipal = useAudit4Contracts ? pst.secondaryFloatingPrincipal : pst.debt * 0.35;
+                const quarterlySpreadCost = money(exposedPrincipal * spreadWideningBps / 40000);
                 if (quarterlySpreadCost > 0) {
                   pst.secondaryFinancingHit = Number((pst.secondaryFinancingHit + quarterlySpreadCost).toFixed(4));
+                  if (useAudit4Contracts) pst.interestExp = money(pst.interestExp + quarterlySpreadCost);
                   applyCashDelta(peer.id, -quarterlySpreadCost, 0);
                   evaluateDistress(peer.id);
+                }
+                if (quarterlySpreadCost > 0 || (useAudit4Contracts && spreadWideningBps > 0)) {
                   contagionLog.push({
                     hop: Math.min(5, hop + 1),
                     layer: "L4_SECONDARY",
@@ -1197,7 +2478,8 @@
                     to: peer.id,
                     txId: "L4_SPREAD",
                     channel: `L4 Secondary Contagion: Peer Credit Spread Widening (+${spreadWideningBps} bps)`,
-                    impactB: quarterlySpreadCost
+                    impactB: quarterlySpreadCost,
+                    spreadWideningBps, floatingPrincipal: exposedPrincipal
                   });
                 }
               }
@@ -1254,18 +2536,117 @@
         }
       }
 
+      const operationalRecoverySchedule = {};
+      const operationalRevenueLedger = deferredRevenue.map(entry => {
+        const customer = states[entry.customer];
+        const canRecover = entry.due <= stepIdx && customer && !customer.insufficientData;
+        const recovered = canRecover ? entry.amount : 0;
+        const cashRecovered = canRecover ? entry.cashAmount ?? money(recovered * entry.cashFactor) : 0;
+        if (canRecover) {
+          customer.operationalRecoveryRevenue = money((customer.operationalRecoveryRevenue ?? 0) + recovered);
+          customer.operationalRecoveryCash = money((customer.operationalRecoveryCash ?? 0) + cashRecovered);
+          customer.operationalBaselineRevenue ??= customer.revenue;
+          customer.revenue = money(customer.revenue + recovered);
+          applyCashDelta(entry.customer, entry.cashAmount ?? recovered * entry.cashFactor);
+          evaluateDistress(entry.customer);
+          entry.settled = true;
+        }
+        const due = parseQuarterNumber(QUARTER_PARTIAL) + entry.due;
+        const dueQuarter = `${Math.floor(due / 4)}Q${due % 4 + 1}`;
+        if (!entry.settled) {
+          const byQuarter = operationalRecoverySchedule[entry.customer] ??= {};
+          const pending = byQuarter[dueQuarter] ??= { revenue: 0, cash: 0 };
+          pending.revenue = money(pending.revenue + entry.amount);
+          pending.cash = money(pending.cash + (entry.cashAmount ?? money(entry.amount * entry.cashFactor)));
+        }
+        return { txId: entry.txId, customer: entry.customer, originQuarter: forwardQs[entry.originated],
+          dueQuarter,
+          beginning: entry.originated === stepIdx ? 0 : entry.amount,
+          added: entry.originated === stepIdx ? entry.amount : 0,
+          recovered, cashRecovered, ending: money(entry.amount - recovered), dataType: "Forecast" };
+      });
+      deferredRevenue = deferredRevenue.filter(entry => !entry.settled);
+      for (const row of Object.values(financingLedger)) {
+        if (row.endingOutstanding === null) continue;
+        const prior = facilityBalances[row.txId]?.forecastPrincipalMovements;
+        row.forecastPrincipalMovements = {
+          openingPrincipal: prior?.openingPrincipal ?? row.beginningOutstanding,
+          cumulativeDrawdown: money((prior?.cumulativeDrawdown ?? 0) + row.newDrawdown),
+          cumulativeRepayment: money((prior?.cumulativeRepayment ?? 0) + row.principalRepayment),
+          cumulativeNonCashConversion: money((prior?.cumulativeNonCashConversion ?? 0) + (row.nonCashConversion ?? 0))
+        };
+        facilityBalances[row.txId] = row;
+      }
+      for (const [id, guarantee] of Object.entries(guaranteeLedger)) {
+        guarantee.calledGuarantee = cumCreditLossByTx[id] ?? 0;
+        if (!guarantee.projects && guarantee.customerLeaseDefault === undefined) {
+          guarantee.remainingGuaranteeLiability = guarantee.effectiveExposure == null ? null
+            : money(Math.max(0, guarantee.effectiveExposure - guarantee.calledGuarantee));
+        }
+        if (id === "TX11" && guarantee.projects) {
+          guarantee.cashSettlementPending = money([...sbEnergySettlementQueue.values()]
+            .reduce((sum, settlement) => sum + settlement.amount, 0));
+          guarantee.cashSettledCumulative = money(guarantee.calledGuarantee - guarantee.cashSettlementPending);
+        }
+      }
+
       entities.forEach(e => {
+        const state = states[e.id];
+        if (!state.insufficientData && Number.isFinite(state.cash) && Number.isFinite(state.fcf)) {
+          const minimumCash = overrides[e.id]?.minCash ?? e.defaults?.minCash ?? 1;
+          const burn = Math.max(0, -state.fcf);
+          state.quarterlyCashBurn = burn;
+          state.monthlyCashBurn = money(burn / 3);
+          state.availableLiquidity = money(Math.max(0, state.cash + (state.undrawnCredit ?? 0)));
+          state.requiredFinancing = money(Math.max(0, minimumCash - state.cash - (state.undrawnCredit ?? 0)));
+          const newFinancing = (state.newDebt ?? 0) + (state.rcfDraw ?? 0) + (state.equityInflow ?? 0);
+          if (state.financingCashSources) {
+            state.financingCashSources.rcfDraw = state.rcfDraw ?? 0;
+            state.totalFinancingCashInflow = money(newFinancing);
+          }
+          const leaseInterest = (state.recognizedFinanceLease?.interest ?? 0) + (state.leaseSchedule?.financeInterest ?? 0);
+          const obligations = (state.principalRepay ?? 0) + (state.interestExp ?? 0) + (state.leasePrincipal ?? 0) + leaseInterest;
+          if (useAudit4Contracts) state.auditedFixedCashObligations = money(obligations +
+            (state.computePay ?? 0) + (state.leaseSchedule?.ocfCashPayment ?? 0) -
+            (state.leaseSchedule?.financeInterest ?? 0));
+          const cashBeforeDebtService = state.ocf + (state.interestExp ?? 0) + leaseInterest;
+          state.debtServiceCoverage = obligations > 0 ? money(cashBeforeDebtService / obligations) : null;
+          const cashUses = burn + (state.principalRepay ?? 0) + (state.leasePrincipal ?? 0) + (state.gpuMarginCall ?? 0) + (state.unallocatedGuaranteeCashPaid ?? 0) + (state.projectGuaranteeCashPaid ?? 0);
+          state.financingDependency = cashUses > 0 ? money(newFinancing / cashUses) : null;
+          state.revenueGrowth = state.priorQuarterRevenue > 0 ? money(state.revenue / state.priorQuarterRevenue - 1) : null;
+          state.cashRunwayMonths = burn > 0 ? money(3 * Math.max(0, state.cash - minimumCash) / burn) : null;
+          state.fundingGap = money(Math.max(0, minimumCash - state.cash));
+          const summary = scenarioSummary[e.id] ??= { defaultQuarter: null, breakEvenQuarter: null };
+          if (state.distressLevel === 3) summary.defaultQuarter ??= q;
+          if (state.fcf >= 0) summary.breakEvenQuarter ??= q;
+        }
         const frag = computeFragilityScore(e, states[e.id], ocean, visibleTxs);
         states[e.id].fragilityScore = frag.score;
         states[e.id].fragilityDrivers = frag.drivers;
       });
 
-      timeline[q] = { quarter: q, status, entities: states, contagionLog };
+      const debtReconciliation = {};
+      for (const entity of entities) {
+        const state = states[entity.id];
+        if (!Number.isFinite(state.debt) || entity.isOcean || state.insufficientData) continue;
+        const rows = facilityByBorrower[entity.id] ?? [];
+        const namedRevolverPrincipal = money(rows.filter(row => row.isRevolver)
+          .reduce((sum, row) => sum + row.endingOutstanding, 0));
+        const namedTermPrincipal = money(rows.filter(row => !row.isRevolver)
+          .reduce((sum, row) => sum + row.endingOutstanding, 0));
+        const unattributedDebt = money(state.debt - namedRevolverPrincipal - namedTermPrincipal);
+        debtReconciliation[entity.id] = {
+          modeledDebt: state.debt, namedRevolverPrincipal, namedTermPrincipal, unattributedDebt,
+          coverage: unattributedDebt < 0 ? "Overallocated: review debt classification"
+            : unattributedDebt > 0 ? "Partial instrument coverage" : "Reconciled"
+        };
+      }
+      timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule };
       prevStates = states;
     });
 
     const parentSpvReconciliation = reconcileParentSpvDebt(entities, transactions);
-    return { timeline, allQuarters: ALL_QUARTERS, cumCreditLossByTx, creditEvents, parentSpvReconciliation };
+    return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation };
   }
 
   return {
@@ -1289,6 +2670,10 @@
     getEdgeVisual,
     computeFragilityScore,
     computeEntityMetrics,
+    financingForecast,
+    fleetRefresh,
+    incrementalLeaseSchedule,
+    phasedGuarantee,
     runSimulation
   };
 });
