@@ -508,6 +508,8 @@ Using the same CoreWeave data and no bilateral transactions, supplying only the 
 
 ### Customer contract scope
 
+The field matrix separately lists reported income-statement interest expense and the historical calibration input for Broadcom, AMD, Micron, Dell and Supermicro. The calibration values retain their scenario classification. HPE's July 10-Q discusses net interest movements without establishing the gross quarterly figure used by the calibration, so its reported gross field remains blank. These changes improve provenance without substituting income-statement amounts for cash interest.
+
 Microsoft's $683B total RPO includes a $677B commercial subset. Amazon's $578B is an issuer estimate for commitments under customer contracts with original terms exceeding one year, primarily AWS. Oracle's $664B is an August 31 balance with separate expected recognition windows. CoreWeave reports $132.3B of unsatisfied RPO and two anonymous September-quarter revenue concentrations of 30% and 24%. Revenue recognition expectations establish neither cash collection dates nor lender exposure. [Microsoft 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm), [Amazon 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm), [Oracle 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm), [CoreWeave 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm).
 
 ### Scenario equity dilution

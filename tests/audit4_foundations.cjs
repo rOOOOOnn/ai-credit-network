@@ -1794,6 +1794,16 @@ assert.equal(microsoftSep.accountsPayable, 42.625);
 assert.equal(microsoftSep.propertyAndEquipmentInAccountsPayable, 26.5);
 assert.equal(usd(microsoftSep.ocf - microsoftSep.capex), 18.633);
 const issuerBalance = id => entities.find(entity => entity.id === id).audit4BalanceSheetEvidence;
+for (const [id, forecastInput, reportedExpense] of [
+  ["AVGO", 0.6, 0.778], ["AMD", 0.09, 0.062], ["MU", 0.07, 0],
+  ["DELL", 0.44, 0.4], ["SMCI", 0.15, 0.082539], ["HPE", 0.22, undefined]
+]) {
+  const snapshot = entities.find(entity => entity.id === id).financials["2026Q3"];
+  assert.equal(snapshot.interestExp, forecastInput, id);
+  assert.equal(snapshot.interestExpDataType, "Assumption", id);
+  assert.equal(snapshot.reportedGrossInterestExpense, reportedExpense, id);
+  if (reportedExpense !== undefined) assert.match(snapshot.reportedGrossInterestExpenseSourceUrl, /^https:\/\/www\.sec\.gov\//, id);
+}
 assert.equal(issuerBalance("GOOGL").accountsPayable, 21.975);
 assert.equal(usd(issuerBalance("GOOGL").currentPortionOfLongTermDebt + issuerBalance("GOOGL").nonCurrentBorrowings), 126.118);
 assert.equal(issuerBalance("AMZN").accountsPayable, 158.715);
