@@ -2,6 +2,17 @@ const { writeFileSync } = require("node:fs");
 const path = require("node:path");
 const entities = require("../data/entities.json");
 const concentrationFields = new Set(["customerConcentration", "customerConcentrationExclusiveUpperBound"]);
+const cashFlowFields = new Set(["ocf", "capex", "fcf"]);
+
+function snapshotCashFlowSources(bridge, quarter, key, value) {
+  if (bridge?.quarter !== quarter || !cashFlowFields.has(key)) return [];
+  const { direct, nineMonths, sixMonths } = bridge;
+  const ocf = direct?.ocf ?? (nineMonths.ocf - sixMonths.ocf);
+  const capex = direct ? direct.capex + (direct.capitalizedSoftware ?? 0) : nineMonths.capex - sixMonths.capex;
+  const amounts = { ocf, capex, fcf: ocf - capex };
+  if (Math.abs(amounts[key] - value) > 0.0000005) return [];
+  return (direct ? [direct.sourceUrl] : [nineMonths.sourceUrl, sixMonths.sourceUrl]).filter(url => url?.startsWith("https://"));
+}
 
 const fields = [
   ["Revenue", "revenue"], ["OCF", "ocf"], ["FCF", "fcf"], ["CapEx", "capex"],
@@ -57,16 +68,18 @@ function renderFieldCoverage(rows) {
         : concentrationFields.has(key) && typeof value === "number" ? Number((value * 100).toFixed(2)) + "%"
         : String(value).replaceAll("|", "\\|");
       const basis = record[key + "Basis"];
-      const fieldSource = record[key + "SourceUrl"];
-      if (classification === "Actual" && !fieldSource?.startsWith("https://")) {
+      const explicitSource = record[key + "SourceUrl"];
+      const fieldSources = explicitSource?.startsWith("https://") ? [explicitSource]
+        : snapshotCashFlowSources(entity.audit4CashFlowBridge, quarter, key, value);
+      if (classification === "Actual" && fieldSources.length === 0) {
         actualWithoutFieldPointer.get(key).entities.push(entity.id);
       }
       populated++;
-      if (fieldSource?.startsWith("https://")) fieldPointers++;
+      if (fieldSources.length) fieldPointers++;
       else if (record?.sourceUrl?.startsWith("https://")) recordPointers++;
       else if (entity.sourceUrl?.startsWith("https://")) entityPointers++;
       return display + " · " + classification + (basis ? " (" + basis.replaceAll("|", "\\|") + ")" : "") +
-        (fieldSource?.startsWith("https://") ? " [Source](" + fieldSource + ")" : "");
+        fieldSources.map((url, index) => " [" + (fieldSources.length === 1 ? "Source" : "Source " + (index + 1)) + "](" + url + ")").join("");
     });
     return row([entity.id, quarter ?? "—", record?.periodEnd ?? "—", record?.disclosedDate ?? "—", source, ...cells]);
   });
