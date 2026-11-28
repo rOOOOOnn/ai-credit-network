@@ -368,6 +368,11 @@ assert.equal(coreweaveHistorical.offBalanceLeases, 47.4);
 assert.equal(coreweaveHistorical.undrawnCredit, usd(2.5 - 1.2 - 0.546));
 assert.equal(coreweaveHistorical.rpo, 132.3);
 assert.equal(coreweaveHistorical.customerConcentration, Math.max(0.24, 0.30));
+assert.equal(coreweaveHistorical.interestExp, 0.846);
+assert.equal(coreweaveHistorical.reportedCashInterestPaid, usd(1.339 - 0.806));
+const amazonInterestSnapshot = entities.find(entity => entity.id === "AMZN").financials["2026Q3"];
+assert.equal(amazonInterestSnapshot.interestExp, 1.691);
+assert.equal(amazonInterestSnapshot.reportedCashInterestPaid, usd(1.172 + 0.116 + 0.089));
 assert.deepEqual([coreweaveHistorical.ocf, coreweaveHistorical.capex, coreweaveHistorical.fcf],
   [1.975, 9.441, usd(1.975 - 9.441)]);
 const coreweaveEntity = entities.find(entity => entity.id === "CRWV");

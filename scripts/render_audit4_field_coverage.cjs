@@ -14,6 +14,7 @@ const fields = [
   ["Uncommenced leases", "offBalanceLeases"], ["Interest input", "interestExp"],
   ["Reported gross interest expense", "reportedGrossInterestExpense"],
   ["Reported net interest expense", "reportedNetInterestExpense"],
+  ["Cash interest paid", "reportedCashInterestPaid"],
   ["Debt maturities", "debtMaturity"], ["RPO", "rpo"],
   ["Customer concentration", "customerConcentration"],
   ["Individual customer concentration upper bound (exclusive)", "customerConcentrationExclusiveUpperBound"],
@@ -29,7 +30,7 @@ const fields = [
 ];
 
 function renderFieldCoverage(rows) {
-  const headers = ["Entity", "Period", "Disclosure", "Default record source", ...fields.map(([label]) => label)];
+  const headers = ["Entity", "Calendar bucket", "Fiscal period end", "Disclosure", "Default record source", ...fields.map(([label]) => label)];
   const row = cells => "| " + cells.join(" | ") + " |";
   const titles = ["# Audit 4 historical field coverage", "",
     "Cells show the latest historical snapshot in USD billions, except customer concentration (percent) and GPU fleet age (years).",
@@ -41,6 +42,7 @@ function renderFieldCoverage(rows) {
   let fieldPointers = 0;
   let recordPointers = 0;
   let entityPointers = 0;
+  const actualWithoutFieldPointer = new Map(fields.map(([label, key]) => [key, { label, entities: [] }]));
   const body = rows.map(entity => {
     const quarter = Object.keys(entity.financials ?? {}).sort().at(-1);
     const record = entity.financials?.[quarter];
@@ -56,6 +58,9 @@ function renderFieldCoverage(rows) {
         : String(value).replaceAll("|", "\\|");
       const basis = record[key + "Basis"];
       const fieldSource = record[key + "SourceUrl"];
+      if (classification === "Actual" && !fieldSource?.startsWith("https://")) {
+        actualWithoutFieldPointer.get(key).entities.push(entity.id);
+      }
       populated++;
       if (fieldSource?.startsWith("https://")) fieldPointers++;
       else if (record?.sourceUrl?.startsWith("https://")) recordPointers++;
@@ -63,7 +68,7 @@ function renderFieldCoverage(rows) {
       return display + " · " + classification + (basis ? " (" + basis.replaceAll("|", "\\|") + ")" : "") +
         (fieldSource?.startsWith("https://") ? " [Source](" + fieldSource + ")" : "");
     });
-    return row([entity.id, quarter ?? "—", record?.disclosedDate ?? "—", source, ...cells]);
+    return row([entity.id, quarter ?? "—", record?.periodEnd ?? "—", record?.disclosedDate ?? "—", source, ...cells]);
   });
   const coverage = [
     "| Evidence pointer scope | Latest-snapshot fields |",
@@ -77,6 +82,10 @@ function renderFieldCoverage(rows) {
     "Pointer counts measure traceability. Field confirmation additionally requires checking the period, reporting entity, definition and amount against the cited disclosure.",
     ""
   ];
+  const remainingHeaders = ["Historical field", "Count", "Entities"];
+  const remainingRows = [...actualWithoutFieldPointer.values()].filter(entry => entry.entities.length)
+    .sort((left, right) => right.entities.length - left.entities.length)
+    .map(({ label, entities }) => row([label, entities.length, entities.join(", ")]));
   const bridgeHeaders = ["Entity", "Calendar bucket", "Nine-month OCF / CapEx",
     "Six-month OCF / CapEx", "Quarter OCF / CapEx / FCF", "Filing evidence"];
   const bridgeRows = rows.filter(entity => entity.audit4CashFlowBridge?.nineMonths)
@@ -100,6 +109,9 @@ function renderFieldCoverage(rows) {
       row([entity.id, asOf, name, principal, maturityYears?.join("–") ?? "—", "[Debt note](" + sourceUrl + ")"]));
   });
   return [...titles, ...coverage, row(headers), row(headers.map(() => "---")), ...body, "",
+    "## Actual values without a field-level source link", "",
+    "This list identifies populated fields labeled Actual that use general provenance or lack a source link. Some can be reconciled using the report or paired-filing tables below.", "",
+    row(remainingHeaders), row(remainingHeaders.map(() => "---")), ...remainingRows, "",
     "## Quarterly cash flow computed from cumulative filings", "",
     "Quarterly OCF and cash CapEx are nine-month amounts less six-month amounts. FCF is the resulting OCF less CapEx. The model uses the direct quarterly disclosure where indicated.", "",
     row(bridgeHeaders), row(bridgeHeaders.map(() => "---")), ...bridgeRows, "",
