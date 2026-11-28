@@ -548,6 +548,42 @@ async function checkPage(browser, url) {
     assert.deepEqual(equipmentFacility.trancheBalances, [
       { drawQuarter: "2027Q1", maturityQuarter: "2032Q1", principal: 2 }
     ]);
+    await page.locator("#closeDataModalBtn").click();
+    for (const id of ["OPENAI", "ANTHROPIC", "CRWV"]) {
+      await page.locator('[data-network-entity="' + id + '"]').dispatchEvent("click");
+      await page.locator("#tabBtnForecast").click();
+      if (await panel.getAttribute("open") === null) await panel.locator("summary").click();
+      const companySettings = JSON.parse(await scenario.inputValue());
+      companySettings.financing = { mode: "manual", capacity: 40, quarterlyLimit: 10, annual: { 2027: { equity: 4 } } };
+      await scenario.fill(JSON.stringify(companySettings));
+      await panel.locator("button").click();
+      const year = panel.locator("tbody tr").first();
+      const receipts = year.locator("td").nth(7);
+      const closingCash = year.locator("td").last();
+      const chartCashMeter = panel.locator('[data-financing-closing-cash="2027"] meter');
+      assert.equal(await receipts.innerText(), "4.00", id);
+      await year.locator("input").first().fill("8");
+      await year.locator("input").first().press("Tab");
+      assert.equal(await receipts.innerText(), "8.00", id);
+      const enabledCash = await closingCash.innerText();
+      assert.equal(Number(await chartCashMeter.getAttribute("value")).toFixed(2), enabledCash, id);
+      await panel.locator("[data-scenario-financing-freeze]").selectOption("freeze");
+      assert.equal(await receipts.innerText(), "0.00", id);
+      const frozenCash = await closingCash.innerText();
+      assert.notEqual(frozenCash, enabledCash, id);
+      assert.equal(Number(await chartCashMeter.getAttribute("value")).toFixed(2), frozenCash, id);
+      await panel.locator("[data-scenario-financing-freeze]").selectOption("enabled");
+      await panel.locator("select").first().selectOption("curve");
+      const growth = panel.getByLabel(/Initial financing growth|初始融资增速/);
+      await growth.fill("0");
+      await growth.press("Tab");
+      const equity = panel.getByLabel("equity ($B)", { exact: true });
+      await equity.fill("6");
+      await equity.press("Tab");
+      assert.equal(await receipts.innerText(), "6.00", id);
+      await panel.locator("select").first().selectOption("manual");
+      assert.equal(await receipts.innerText(), "8.00", id);
+    }
     assert.deepEqual(errors, []);
     console.log("Browser interaction passed:", url.split("/").at(-1));
   } finally {
