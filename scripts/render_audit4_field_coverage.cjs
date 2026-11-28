@@ -124,7 +124,9 @@ function renderFieldCoverage(rows) {
   return [...titles, ...coverage, row(headers), row(headers.map(() => "---")), ...body, "",
     "## Actual values without a field-level source link", "",
     "This list identifies populated fields labeled Actual that use general provenance or lack a source link. Some can be reconciled using the report or paired-filing tables below.", "",
-    row(remainingHeaders), row(remainingHeaders.map(() => "---")), ...remainingRows, "",
+    ...(remainingRows.length
+      ? [row(remainingHeaders), row(remainingHeaders.map(() => "---")), ...remainingRows]
+      : ["Every populated field labeled Actual has a field-level source link."]), "",
     "## Quarterly cash flow computed from cumulative filings", "",
     "Quarterly OCF and cash CapEx are nine-month amounts less six-month amounts. FCF is the resulting OCF less CapEx. The model uses the direct quarterly disclosure where indicated.", "",
     row(bridgeHeaders), row(bridgeHeaders.map(() => "---")), ...bridgeRows, "",

@@ -58,6 +58,7 @@ const { renderFieldCoverage } = require("../scripts/render_audit4_field_coverage
 const fieldCoverage = readFileSync(path.join(root, "docs/audit4_field_coverage.md"), "utf8");
 assert.equal(fieldCoverage.replace(/\r\n/g, "\n"), renderFieldCoverage(entities),
   "Regenerate the historical field coverage matrix after updating entity data");
+assert.match(fieldCoverage, /Every populated field labeled Actual has a field-level source link\./);
 const coverageRow = id => fieldCoverage.split(/\r?\n/).find(row => row.startsWith("| " + id + " |"));
 assert.match(coverageRow("SMCI"), /44% · Actual \(Share of quarterly net sales/);
 assert.match(coverageRow("IREN"), /28% · Actual \(Share of consolidated quarterly revenue/);
@@ -82,7 +83,7 @@ const digitalRealty = entitiesById.get("DLR").financials["2026Q3"];
 assert.equal(Object.values(digitalRealty.debtMaturity).reduce((sum, amount) => sum + amount, 0).toFixed(6), "19.618975");
 assert.equal((digitalRealty.reportedBorrowingPrincipal - digitalRealty.unamortizedNetDebtDiscounts -
   digitalRealty.unamortizedDeferredFinancingCosts).toFixed(6), "19.494615");
-assert.match(coverageRow("EQIX"), /\| — \| 1\.425 · Actual \|/);
+assert.match(coverageRow("EQIX"), /\| — \| 1\.425 · Actual \[Source\]/);
 assert.match(coverageRow("EQIX"), /0\.27 · Assumption \(Legacy quarterly model input\) \| 0\.128 · Actual/);
 assert.match(coverageRow("EQIX"), /10% · Actual \(Individual customer revenue and receivables\)/);
 const equinix = entitiesById.get("EQIX").financials["2026Q3"];
