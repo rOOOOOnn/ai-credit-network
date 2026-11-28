@@ -366,6 +366,8 @@ assert.equal(coreweaveHistorical.financeLeaseLiability, usd(0.296 + 0.353));
 assert.equal(coreweaveHistorical.leaseLiab, usd(18.697 + 0.649));
 assert.equal(coreweaveHistorical.offBalanceLeases, 47.4);
 assert.equal(coreweaveHistorical.undrawnCredit, usd(2.5 - 1.2 - 0.546));
+assert.equal(coreweaveHistorical.rpo, 132.3);
+assert.equal(coreweaveHistorical.customerConcentration, Math.max(0.24, 0.30));
 assert.deepEqual([coreweaveHistorical.ocf, coreweaveHistorical.capex, coreweaveHistorical.fcf],
   [1.975, 9.441, usd(1.975 - 9.441)]);
 const coreweaveEntity = entities.find(entity => entity.id === "CRWV");

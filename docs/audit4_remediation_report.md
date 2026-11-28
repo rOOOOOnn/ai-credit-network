@@ -506,6 +506,10 @@ Status below applies to the audited research profile. Model acceptance requires 
 
 Using the same CoreWeave data and no bilateral transactions, supplying only the $0.754B opening credit override caused the legacy forecast to flag insufficient data and leave opening cash and OCF null. The calibration now overlays the explicitly provided values onto the historical snapshot. With that same override, 2026Q4 begins with $4.122B cash, has $2.1814B forecast OCF and retains $0.754B of undrawn credit. The added regression verifies these outputs and checks that OCF agrees with the equivalent run without the override.
 
+### Customer contract scope
+
+Microsoft's $683B total RPO includes a $677B commercial subset. Amazon's $578B is an issuer estimate for commitments under customer contracts with original terms exceeding one year, primarily AWS. Oracle's $664B is an August 31 balance with separate expected recognition windows. CoreWeave reports $132.3B of unsatisfied RPO and two anonymous September-quarter revenue concentrations of 30% and 24%. Revenue recognition expectations establish neither cash collection dates nor lender exposure. [Microsoft 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm), [Amazon 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm), [Oracle 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm), [CoreWeave 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm).
+
 ### Scenario equity dilution
 
 The company panel accepts a scenario pre-money valuation and reports quarterly and cumulative dilution derived only from funded scenario equity. Each modeled raise dilutes existing ownership by equity issued divided by pre-money value plus equity issued. Cumulative ownership multiplies retained ownership across raises. Missing valuation for a positive raise leaves cumulative dilution unavailable. Strategic funding, customer prepayment, debt, and separately modeled closing events do not enter this calculation because their equity terms are not established.
