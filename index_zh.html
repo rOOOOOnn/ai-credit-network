@@ -5220,6 +5220,14 @@ const INITIAL_ENTITIES = [
         "rpo": null,
         "leaseLiab": 1.192434,
         "interestExp": 0.22,
+        "interestExpDataType": "Assumption",
+        "interestExpBasis": "Legacy forecast calibration input",
+        "reportedGrossInterestExpense": 0.093273,
+        "reportedGrossInterestExpenseBasis": "Consolidated quarterly interest expense after applicable interest capitalization",
+        "reportedGrossInterestExpenseSourceUrl": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm",
+        "customerConcentration": 0.11,
+        "customerConcentrationBasis": "Largest disclosed customer share of total revenue, approximately 11%; second-largest approximately 10%",
+        "customerConcentrationSourceUrl": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm",
         "undrawnCredit": 3,
         "dataType": "Actual",
         "disclosedDate": "2026-10-30",
@@ -6936,6 +6944,11 @@ const INITIAL_ENTITIES = [
         "longTermBorrowingsUnamortizedAdjustments": {"netDiscounts":0.019,"fairValueAdjustment":0.016,"issuanceCosts":0.091},
         "longTermBorrowingsPrincipalByType": {"seniorUnsecured":13.033,"taxExempt":0.412,"otherNotes":0.111,"variableRateProjectFinance":5.090,"fixedRateProjectFinance":0.878},
         "interestExp": 0.285,
+        "interestExpDataType": "Assumption",
+        "interestExpBasis": "Legacy forecast calibration input",
+        "reportedNetInterestExpense": 0.217,
+        "reportedNetInterestExpenseBasis": "Quarterly income-statement interest expense, net",
+        "reportedNetInterestExpenseSourceUrl": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
         "undrawnCredit": 4.787,
         "dataType": "Actual",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000116/ceg-20261109991.htm"
@@ -6994,6 +7007,9 @@ const INITIAL_ENTITIES = [
         "fcfBasis": "Calculated as quarterly OCF less capital expenditures on the same basis",
         "rpo": 7.847,
         "rpoBasis": "Minimum guaranteed capacity revenue",
+        "reportedGrossInterestExpense": 0.282,
+        "reportedGrossInterestExpenseBasis": "Interest expense component before swaps, amortization, capitalized interest and other charges; total interest expense and related charges was $0.254B",
+        "reportedGrossInterestExpenseSourceUrl": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm",
         "rpoRecognitionBuckets": {"2026Remaining":0.491,"2027":1.713,"2028":1.420,"2029":0.715,"2030":0.215,"2031AndThereafter":3.293},
         "shortTermDebt": 2.877,
         "longTermDebt": 18.269,
@@ -9863,6 +9879,7 @@ const I18N = {
     },
     dataTypes: { Actual: "实际披露", Estimated: "估算", Assumption: "模型假设", Unavailable: "未公开披露", "Partial / Est.": "当季未完结", Forecast: "模型预测", "System Pool": "系统资金池" },
     finLabels: ["季度营收", "期末现金", "总债务余额", "经营现金流", "资本开支", "自由现金流", "未提款授信", "合同承诺总额", "单季利息支出", "传染损失与坏账"],
+    reportedInterestLabels: { reportedGrossInterestExpense: "财报利息费用", reportedNetInterestExpense: "财报净利息费用" },
     paramLabels: ["预期季度增速", "毛利率", "经营费用（十亿）", "资本开支（十亿）", "算力与租赁（十亿）", "债务利率", "新增债务（十亿）", "股权融资（十亿）", "本金偿还（十亿）", "安全现金储备（十亿）"],
     ttType: "性质", ttAmt: "承诺 / 已提款", ttStatus: "状态 / 置信度", ttFrag: "脆弱性评分", ttRev: "当季营收", ttCash: "现金", ttDebt: "债务", ttState: "状态", hopPrefix: "第", hopSuffix: "跳"
   },
@@ -10013,6 +10030,7 @@ const I18N = {
     },
     dataTypes: { Actual: "Actual", Estimated: "Estimated", Assumption: "Assumption", Unavailable: "Unavailable", "Partial / Est.": "Partial / Est.", Forecast: "Forecast", "System Pool": "System Pool" },
     finLabels: ["Quarterly Revenue", "Ending Cash", "Total Debt", "Operating Cash Flow", "CapEx", "Free Cash Flow", "Undrawn Credit", "Commitments / RPO", "Interest Expense", "Contagion / Credit Loss"],
+    reportedInterestLabels: { reportedGrossInterestExpense: "Reported Interest Expense", reportedNetInterestExpense: "Reported Net Interest Expense" },
     paramLabels: ["Rev Growth / Qtr", "Gross Margin", "OpEx ($B)", "CapEx ($B)", "Compute / Lease ($B)", "Interest Rate", "New Debt ($B)", "Equity Raise ($B)", "Debt Repay ($B)", "Min Cash Reserve ($B)"],
     ttType: "Type", ttAmt: "Commit / Drawn", ttStatus: "Status / Conf", ttFrag: "Fragility Score", ttRev: "Revenue", ttCash: "Cash", ttDebt: "Debt", ttState: "Status", hopPrefix: "Hop ", hopSuffix: ""
   }
@@ -11250,8 +11268,11 @@ const I18N = {
     const dt = st.dataType || entity.dataType;
     document.getElementById("finDataTypeBadge").textContent = `${t.dataTypes[dt] || dt} · ${entity.confidence}`;
     const financialFields = ["revenue", "cash", "debt", "ocf", "capex", "fcf", "undrawnCredit", "rpo", "interestExp"];
-    document.getElementById("financialsTable").innerHTML = t.finLabels.map((lbl, i) => {
-      const field = financialFields[i];
+    const financialRows = t.finLabels.map((label, i) => [financialFields[i], label]);
+    for (const field of ["reportedGrossInterestExpense", "reportedNetInterestExpense"]) {
+      if (st[field] != null) financialRows.push([field, t.reportedInterestLabels[field]]);
+    }
+    document.getElementById("financialsTable").innerHTML = financialRows.map(([field, lbl]) => {
       const value = field ? st[field] : (st.lostReceipts || 0) + (st.creditLoss || 0);
       const fieldType = st[field + "DataType"];
       const classification = value != null && fieldType !== dt && Object.hasOwn(t.dataTypes, fieldType)

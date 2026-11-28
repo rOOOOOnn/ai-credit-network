@@ -13,6 +13,7 @@ const fields = [
   ["Noncurrent operating lease liability", "noncurrentOperatingLeaseLiability"],
   ["Uncommenced leases", "offBalanceLeases"], ["Interest input", "interestExp"],
   ["Reported gross interest expense", "reportedGrossInterestExpense"],
+  ["Reported net interest expense", "reportedNetInterestExpense"],
   ["Debt maturities", "debtMaturity"], ["RPO", "rpo"],
   ["Customer concentration", "customerConcentration"],
   ["Individual customer concentration upper bound (exclusive)", "customerConcentrationExclusiveUpperBound"],

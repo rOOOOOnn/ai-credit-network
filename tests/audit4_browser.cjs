@@ -31,6 +31,12 @@ async function checkPage(browser, url) {
     await page.locator("#tabBtnFinancials").click();
     const historicalRpo = page.locator('[data-financial-field="rpo"]');
     assert.match(await historicalRpo.innerText(), /578.*(?:Estimated|估算)/s);
+    await page.locator('[data-network-entity="DLR"]').dispatchEvent("click");
+    await page.locator("#tabBtnFinancials").click();
+    assert.match(await page.locator('[data-financial-field="interestExp"]').innerText(),
+      /\$0\.22B.*(?:Assumption|模型假设)/s);
+    assert.match(await page.locator('[data-financial-field="reportedGrossInterestExpense"]').innerText(),
+      /(?:Reported Interest Expense|财报利息费用).*\$0\.09B/s);
     await page.locator("#stepFwdBtn").click();
     await page.locator("#stepFwdBtn").click();
     await page.locator(".wl-row").first().click();
