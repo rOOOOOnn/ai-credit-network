@@ -27,6 +27,10 @@ async function checkPage(browser, url) {
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.locator('[data-network-entity="AMZN"]').dispatchEvent("click");
+    await page.locator("#tabBtnFinancials").click();
+    const historicalRpo = page.locator('[data-financial-field="rpo"]');
+    assert.match(await historicalRpo.innerText(), /578.*(?:Estimated|估算)/s);
     await page.locator("#stepFwdBtn").click();
     await page.locator("#stepFwdBtn").click();
     await page.locator(".wl-row").first().click();

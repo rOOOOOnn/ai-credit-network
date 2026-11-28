@@ -4907,6 +4907,8 @@ const INITIAL_ENTITIES = [
         "fcf": 0.986,
         "ar": 22.918,
         "rpo": 132,
+        "rpoBasis": "July 31 deferred revenue plus eligible unbilled amounts; issuer expects 77% within 12 months and 14% in the following 12 months",
+        "rpoSourceUrl": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
         "leaseLiab": null,
         "interestExp": 0.44,
         "undrawnCredit": 5.9,
@@ -4998,6 +5000,11 @@ const INITIAL_ENTITIES = [
         "fcf": -0.475609,
         "ar": 9.685158,
         "rpo": 5.6657,
+        "rpoBasis": "Excludes contracts with original expected duration of one year or less; issuer expects 76% recognized within 12 months",
+        "rpoSourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+        "customerConcentration": 0.44,
+        "customerConcentrationBasis": "Share of quarterly net sales to one anonymized customer",
+        "customerConcentrationSourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
         "leaseLiab": 0.532533,
         "interestExp": 0.15,
         "undrawnCredit": 1.5,
@@ -5369,6 +5376,8 @@ const INITIAL_ENTITIES = [
         "fcf": -7.5734,
         "ar": 4.0399,
         "rpo": 38.7,
+        "rpoBasis": "Nebius AI Cloud unsatisfied obligations, including estimated variable consideration; excludes original contract durations of one year or less",
+        "rpoSourceUrl": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
         "leaseLiab": 1.8815,
         "interestExp": 0.1125,
         "undrawnCredit": null,
@@ -5387,7 +5396,9 @@ const INITIAL_ENTITIES = [
         "offBalanceGuarantees": null,
         "revenueGrowth": null,
         "offBalanceLeases": 13.2426,
-        "customerConcentration": 0.33
+        "customerConcentration": 0.33,
+        "customerConcentrationBasis": "Share of quarterly consolidated revenue for anonymized Customer E; D and C contributed 22% and 15%. Customer D accounts for 75% of quarter-end net receivables.",
+        "customerConcentrationSourceUrl": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"
       }
     },
     "defaults": {
@@ -5512,6 +5523,8 @@ const INITIAL_ENTITIES = [
         "fcf": -4.295,
         "ar": 0.192,
         "rpo": 6.347,
+        "rpoBasis": "ASC 606 contracts only; excludes minimum operating lease revenue under ASC 842",
+        "rpoSourceUrl": "https://irisenergy.gcs-web.com/node/12706/xbrl-viewer",
         "leaseLiab": 0.318,
         "interestExp": null,
         "undrawnCredit": null,
@@ -5528,7 +5541,9 @@ const INITIAL_ENTITIES = [
         "accountsPayable": 2.117,
         "offBalanceGuarantees": null,
         "revenueGrowth": null,
-        "customerConcentration": 0.28
+        "customerConcentration": 0.28,
+        "customerConcentrationBasis": "Share of consolidated quarterly revenue for anonymized Customer A; B and C contributed 24% and 18%. All three are in AI Cloud.",
+        "customerConcentrationSourceUrl": "https://irisenergy.gcs-web.com/node/12706/xbrl-viewer"
       }
     },
     "defaults": {
@@ -11054,10 +11069,15 @@ const I18N = {
 
     const dt = st.dataType || entity.dataType;
     document.getElementById("finDataTypeBadge").textContent = `${t.dataTypes[dt] || dt} · ${entity.confidence}`;
-    const finVals = [st.revenue, st.cash, st.debt, st.ocf, st.capex, st.fcf, st.undrawnCredit, st.rpo, st.interestExp, (st.lostReceipts || 0) + (st.creditLoss || 0)];
-    document.getElementById("financialsTable").innerHTML = t.finLabels.map((lbl, i) => `
-      <div class="flex justify-between py-2 text-xs"><span class="text-slate-400">${lbl}</span><span class="mono text-slate-200">${fmtB(finVals[i])}</span></div>
-    `).join("");
+    const financialFields = ["revenue", "cash", "debt", "ocf", "capex", "fcf", "undrawnCredit", "rpo", "interestExp"];
+    document.getElementById("financialsTable").innerHTML = t.finLabels.map((lbl, i) => {
+      const field = financialFields[i];
+      const value = field ? st[field] : (st.lostReceipts || 0) + (st.creditLoss || 0);
+      const fieldType = st[field + "DataType"];
+      const classification = value != null && fieldType !== dt && Object.hasOwn(t.dataTypes, fieldType)
+        ? `<span class="ml-2 text-slate-400">${t.dataTypes[fieldType]}</span>` : "";
+      return `<div class="flex justify-between py-2 text-xs" data-financial-field="${field || "contagionLoss"}"><span class="text-slate-400">${lbl}</span><span class="mono text-slate-200">${fmtB(value)}${classification}</span></div>`;
+    }).join("");
 
     document.getElementById("txCountBadge").textContent = t.txCount(visibleTxs.length);
     document.getElementById("detailTxList").innerHTML = visibleTxs.length === 0

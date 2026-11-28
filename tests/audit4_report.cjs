@@ -59,6 +59,9 @@ const fieldCoverage = readFileSync(path.join(root, "docs/audit4_field_coverage.m
 assert.equal(fieldCoverage.replace(/\r\n/g, "\n"), renderFieldCoverage(entities),
   "Regenerate the historical field coverage matrix after updating entity data");
 const coverageRow = id => fieldCoverage.split(/\r?\n/).find(row => row.startsWith("| " + id + " |"));
+assert.match(coverageRow("SMCI"), /44% · Actual \(Share of quarterly net sales/);
+assert.match(coverageRow("IREN"), /28% · Actual \(Share of consolidated quarterly revenue/);
+assert.match(coverageRow("NBIS"), /33% · Actual \(Share of quarterly consolidated revenue/);
 const vertiv = entitiesById.get("VERTIV").financials["2026Q3"];
 assert.equal(Object.values(vertiv.noncurrentDeferredRevenueRecognition).reduce((sum, value) => sum + value, 0).toFixed(4), "0.1252");
 assert.equal(vertiv.rpo, undefined);
@@ -81,7 +84,7 @@ assert.equal((digitalRealty.reportedBorrowingPrincipal - digitalRealty.unamortiz
   digitalRealty.unamortizedDeferredFinancingCosts).toFixed(6), "19.494615");
 assert.match(coverageRow("EQIX"), /\| — \| 1\.425 · Actual \|/);
 assert.match(coverageRow("EQIX"), /0\.27 · Assumption \(Legacy quarterly model input\) \| 0\.128 · Actual/);
-assert.match(coverageRow("EQIX"), /0\.1 · Actual \(Individual customer revenue and receivables\)/);
+assert.match(coverageRow("EQIX"), /10% · Actual \(Individual customer revenue and receivables\)/);
 const equinix = entitiesById.get("EQIX").financials["2026Q3"];
 assert.equal(Object.values(equinix.debtMaturity).reduce((sum, value) => sum + value, 0).toFixed(3), "22.839");
 const leaseMaturities = equinix.commencedLeaseMaturities;

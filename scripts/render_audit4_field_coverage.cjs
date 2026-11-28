@@ -1,6 +1,7 @@
 const { writeFileSync } = require("node:fs");
 const path = require("node:path");
 const entities = require("../data/entities.json");
+const concentrationFields = new Set(["customerConcentration", "customerConcentrationExclusiveUpperBound"]);
 
 const fields = [
   ["Revenue", "revenue"], ["OCF", "ocf"], ["FCF", "fcf"], ["CapEx", "capex"],
@@ -30,7 +31,7 @@ function renderFieldCoverage(rows) {
   const headers = ["Entity", "Period", "Disclosure", "Default record source", ...fields.map(([label]) => label)];
   const row = cells => "| " + cells.join(" | ") + " |";
   const titles = ["# Audit 4 historical field coverage", "",
-    "Cells show the latest historical snapshot in USD billions, except customer concentration (a fraction) and GPU fleet age (years).",
+    "Cells show the latest historical snapshot in USD billions, except customer concentration (percent) and GPU fleet age (years).",
     "Each populated cell shows its repository classification. A source link within a cell applies to that field. An em dash means the snapshot field is absent or null.",
     "The source column identifies the row's source pointer or a general entity pointer. Presence of a value or source pointer does not certify the underlying disclosure.",
     "Forecast-side disclosures, source verification and scope limitations are tracked in the [entity source register](audit4_entity_source_register.md) and [audit report](audit4_remediation_report.md).",
@@ -49,7 +50,9 @@ function renderFieldCoverage(rows) {
       const value = record?.[key];
       if (value == null) return "—";
       const classification = record[key + "DataType"] ?? record.dataType ?? "Unclassified";
-      const display = typeof value === "object" ? "Structured" : String(value).replaceAll("|", "\\|");
+      const display = typeof value === "object" ? "Structured"
+        : concentrationFields.has(key) && typeof value === "number" ? Number((value * 100).toFixed(2)) + "%"
+        : String(value).replaceAll("|", "\\|");
       const basis = record[key + "Basis"];
       const fieldSource = record[key + "SourceUrl"];
       populated++;
