@@ -93,7 +93,7 @@ assert.equal((leaseMaturities.operatingPayments.reduce((sum, value) => sum + val
 assert.equal((leaseMaturities.financePayments.reduce((sum, value) => sum + value, 0) -
   leaseMaturities.financeImputedInterest).toFixed(3), "2.378");
 assert.equal((equinix.operatingLeaseLiability + equinix.financeLeaseLiability).toFixed(3), "3.764");
-assert.match(coverageRow("EQIX"), /3\.764 · Actual \| 1\.386 · Actual \[Source\]\([^)]+\) \| 2\.378 · Actual \[Source\]/);
+assert.match(coverageRow("EQIX"), /3\.764 · Actual \[Source\]\([^)]+\) \| 1\.386 · Actual \[Source\]\([^)]+\) \| 2\.378 · Actual \[Source\]/);
 const appliedDigital = entitiesById.get("APLD").financials["2026Q3"];
 assert.equal(Object.values(appliedDigital.debtMaturity).reduce((sum, amount) => sum + amount, 0).toFixed(6), "6.721605");
 assert.equal((appliedDigital.reportedBorrowingPrincipal - appliedDigital.unamortizedDeferredFinancingCosts).toFixed(6), "6.376592");

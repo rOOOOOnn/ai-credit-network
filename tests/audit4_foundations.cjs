@@ -1305,6 +1305,11 @@ assert.equal(usd(dell.openingFiscalCashFlowDisclosure.currentBorrowings + dell.o
 assert.equal(dell.laterFiscalDisclosure.periodEnd, "2026-10-30");
 assert.equal(usd(dell.laterFiscalDisclosure.ocf - dell.laterFiscalDisclosure.capex), 3.474);
 const apldOpening = liquid.timeline["2026Q4"].entities.APLD;
+const appliedLeaseSnapshot = entities.find(entity => entity.id === "APLD").financials["2026Q3"];
+assert.equal(appliedLeaseSnapshot.operatingLeaseLiability, 0.060869);
+assert.equal(appliedLeaseSnapshot.financeLeaseLiability, 0.045947);
+assert.equal(appliedLeaseSnapshot.leaseLiab,
+  Number((appliedLeaseSnapshot.operatingLeaseLiability + appliedLeaseSnapshot.financeLeaseLiability).toFixed(6)));
 assert.equal(apldOpening.begCash, 2.9499);
 assert.equal(apldOpening.openingQuarterCashFlow.grossCashFcf, -2.0108);
 assert.equal(usd(apldOpening.openingFiscalCashFlowDisclosure.currentBorrowings +
