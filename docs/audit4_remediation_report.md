@@ -1539,3 +1539,26 @@ Oracle's September permitting statement distinguishes the data center campus and
 ### Sopaipilla project attribution
 
 The September Meta filing supplies aggregate data-center venture exposures without a project-level Sopaipilla allocation. TX40B–D remove the previous $14.2B guarantee, $12.55B funded bond and $2.8B equity amounts from model exposures pending issuer or contractual evidence. The project relationship remains in the dataset with missing financial terms. The audited forecast does not use the synthetic SPV opening balances. [Meta September 10-Q](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm).
+
+### GPU cohort cost sensitivity at four and five years
+
+Run `node scripts/replay_audit4_gpu.cjs --cohort-range`. The $5B and $15B endpoints bracket the normalized $10B input. They are illustrative stresses, with no implication about the issuers' actual fleet values. The first quarter's replacement purchases are 25% of original cost times 90%, or $1.125B and $3.375B. Resale produces $0.250B and $0.750B, leaving $0.875B and $2.625B in net cash use before other modeled effects. Cash and gaps are in USD billions.
+
+| Entity | Life | Cohort cost | First refresh | Purchase | Resale | Net cash use | 2030Q4 cash | 2030Q4 gap | 2032Q4 cash | 2032Q4 gap | First default |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| CRWV | 4 | 5 | 2030Q4 | 1.125 | 0.25 | 0.875 | -13.9278 | 15.9278 | -29.5996 | 31.5996 | 2030Q1 |
+| CRWV | 4 | 15 | 2030Q4 | 3.375 | 0.75 | 2.625 | -15.6778 | 17.6778 | -36.0739 | 38.0739 | 2030Q1 |
+| CRWV | 5 | 5 | 2031Q4 | 1.125 | 0.25 | 0.875 | -11.058 | 13.058 | -27.4628 | 29.4628 | 2030Q3 |
+| CRWV | 5 | 15 | 2031Q4 | 3.375 | 0.75 | 2.625 | -11.058 | 13.058 | -32.8016 | 34.8016 | 2030Q3 |
+| OPENAI | 4 | 5 | 2030Q4 | 1.125 | 0.25 | 0.875 | 51.7879 | 0 | 30.9774 | 0 | — |
+| OPENAI | 4 | 15 | 2030Q4 | 3.375 | 0.75 | 2.625 | 50.0379 | 0 | 24.5031 | 0 | — |
+| OPENAI | 5 | 5 | 2031Q4 | 1.125 | 0.25 | 0.875 | 52.6629 | 0 | 31.5452 | 0 | — |
+| OPENAI | 5 | 15 | 2031Q4 | 3.375 | 0.75 | 2.625 | 52.6629 | 0 | 26.2064 | 0 | — |
+| ANTHROPIC | 4 | 5 | 2030Q4 | 1.125 | 0.25 | 0.875 | 238.7812 | 0 | 200.8905 | 0 | — |
+| ANTHROPIC | 4 | 15 | 2030Q4 | 3.375 | 0.75 | 2.625 | 237.0312 | 0 | 194.4162 | 0 | — |
+| ANTHROPIC | 5 | 5 | 2031Q4 | 1.125 | 0.25 | 0.875 | 239.6562 | 0 | 201.4583 | 0 | — |
+| ANTHROPIC | 5 | 15 | 2031Q4 | 3.375 | 0.75 | 2.625 | 239.6562 | 0 | 196.1195 | 0 | — |
+| ORCL | 4 | 5 | 2030Q4 | 1.125 | 0.25 | 0.875 | 19.8252 | 0 | 25.4138 | 0 | — |
+| ORCL | 4 | 15 | 2030Q4 | 3.375 | 0.75 | 2.625 | 18.0752 | 0 | 18.9395 | 0 | — |
+| ORCL | 5 | 5 | 2031Q4 | 1.125 | 0.25 | 0.875 | 20.7002 | 0 | 25.9816 | 0 | — |
+| ORCL | 5 | 15 | 2031Q4 | 3.375 | 0.75 | 2.625 | 20.7002 | 0 | 20.6428 | 0 | — |
