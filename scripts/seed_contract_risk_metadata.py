@@ -140,6 +140,24 @@ def contract_terms(tx):
             fieldEvidence={"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.",
                            "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."},
         )
+    if tx["id"] in {"TX53", "TX54"}:
+        openai = tx["id"] == "TX53"
+        result.update(
+            legalStatus="executed", obligationClass="minimum_purchase", evidenceStatus="Disclosed",
+            disclosedAt="2025-10-06" if openai else "2026-02-23",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189d8k.htm" if openai else tx["sourceUrl"],
+            capacityMW=1000, warrantFullVestingPurchaseThresholdMW=6000,
+            fieldEvidence={"capacityMW": "Binding initial purchase of one gigawatt-equivalent, including authorized purchasing routes.",
+                           "warrantFullVestingPurchaseThresholdMW": "Six gigawatts is a warrant purchase milestone, separate from the initial binding tranche.",
+                           "remainingObligation": "Cash price, buyer allocation and quarterly installments are unavailable."},
+        )
+    if tx["id"] == "TX55":
+        result.update(
+            legalStatus="announced", evidenceStatus="Disclosed", disclosedAt="2025-10-13", sourceUrl=tx["sourceUrl"],
+            announcedDeploymentMW=10000,
+            fieldEvidence={"legalStatus": "The parties announced a signed deployment term sheet.",
+                           "announcedDeploymentMW": "Advertised deployment scope, without a disclosed enforceable minimum cash amount."},
+        )
     if tx["id"] == "TX67":
         result.update(
             legalStatus="executed", evidenceStatus="Disclosed", sourceUrl=tx["sourceUrl"], disclosedAt="2024-09-20",

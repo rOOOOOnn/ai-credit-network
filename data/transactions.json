@@ -1362,7 +1362,7 @@
   },
   {
     "id": "TX53",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "minimum_purchase", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189d8k.htm", "disclosedAt": "2025-10-06", "fieldEvidence": {"capacityMW": "Binding initial purchase of one gigawatt-equivalent, including authorized purchasing routes.", "warrantFullVestingPurchaseThresholdMW": "Six gigawatts is a warrant purchase milestone, separate from the initial binding tranche.", "remainingObligation": "Cash price, buyer allocation and quarterly installments are unavailable."}, "legacyQuarterlyPaymentEvidence": "Unavailable", "capacityMW": 1000, "warrantFullVestingPurchaseThresholdMW": 6000},
     "payer": "OPENAI",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -1396,7 +1396,7 @@
   },
   {
     "id": "TX54",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "minimum_purchase", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm", "disclosedAt": "2026-02-23", "fieldEvidence": {"capacityMW": "Binding initial purchase of one gigawatt-equivalent, including authorized purchasing routes.", "warrantFullVestingPurchaseThresholdMW": "Six gigawatts is a warrant purchase milestone, separate from the initial binding tranche.", "remainingObligation": "Cash price, buyer allocation and quarterly installments are unavailable."}, "legacyQuarterlyPaymentEvidence": "Unavailable", "capacityMW": 1000, "warrantFullVestingPurchaseThresholdMW": 6000},
     "payer": "META",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -1430,7 +1430,7 @@
   },
   {
     "id": "TX55",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "announced", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/openai-and-broadcom-announce-strategic-collaboration-deploy-10", "disclosedAt": "2025-10-13", "fieldEvidence": {"legalStatus": "The parties announced a signed deployment term sheet.", "announcedDeploymentMW": "Advertised deployment scope, without a disclosed enforceable minimum cash amount."}, "legacyQuarterlyPaymentEvidence": "Unavailable", "announcedDeploymentMW": 10000},
     "payer": "OPENAI",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",

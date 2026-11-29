@@ -620,6 +620,13 @@ async function checkPage(browser, url) {
     assert.equal(await vistra.locator("td").nth(13).innerText(), "2609");
     assert.equal(await vistra.locator("td").nth(14).innerText(), "20");
     assert.equal(await vistra.locator("td").nth(5).innerText(), "—");
+    await dashboard.locator("#contractRiskCompany").selectOption("OPENAI");
+    const contractRows = dashboard.locator("table").nth(3).locator("tbody tr");
+    assert.equal(await contractRows.filter({ hasText: "TX53" }).locator("td").nth(13).innerText(), "1000");
+    const broadcom = contractRows.filter({ hasText: "TX55" }).locator("td");
+    assert.equal(await broadcom.nth(13).innerText(), "—");
+    assert.equal(await broadcom.nth(15).innerText(), "10000");
+    assert.equal(await broadcom.nth(5).innerText(), "—");
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);

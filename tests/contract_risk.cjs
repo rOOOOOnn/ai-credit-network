@@ -85,6 +85,21 @@ assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" ||
 const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
 const vistraPpa = transactions.find(tx => tx.id === "TX69").contractTerms;
 assert.equal(vistraPpa.operatingCapacityMW + vistraPpa.uprateCapacityMW, 2609);
+for (const id of ["TX53", "TX54", "TX55"]) {
+  const terms = transactions.find(tx => tx.id === id).contractTerms;
+  const row = baseline.timeline["2027Q1"].contractPaymentLedger[id];
+  assert.equal(row.actualCashPaid, null, id);
+  assert.equal(row.mandatoryPaymentDue, null, id);
+  if (id === "TX55") {
+    assert.equal(terms.legalStatus, "announced");
+    assert.equal(terms.announcedDeploymentMW, 10000);
+    assert.equal(terms.capacityMW, undefined);
+  } else {
+    assert.equal(terms.legalStatus, "executed");
+    assert.equal(terms.capacityMW, 1000);
+    assert.equal(terms.warrantFullVestingPurchaseThresholdMW, 6000);
+  }
+}
 for (const id of ["TX68", "TX69"]) {
   const row = baseline.timeline["2027Q4"].contractPaymentLedger[id];
   assert.equal(row.evidenceStatus, "Disclosed");
