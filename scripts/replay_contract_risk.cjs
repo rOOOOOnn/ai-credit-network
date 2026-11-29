@@ -64,6 +64,22 @@ if (process.argv.includes("--json")) {
       money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,
       row.firstSimulatedDefault, money(row.runwayMonths)])));
   console.log("\n### CapEx and contractual evidence\n");
+  const coverage = new Map([
+    ["Capital-only quarter disclosed", []],
+    ["Capital-only aggregate or estimated scope", []],
+    ["Mixed or operating purchase disclosure", []],
+    ["No comparable commitment figure in current inputs", []]
+  ]);
+  for (const { id, capexComposition: capex } of entities) {
+    const status = Number.isFinite(capex.committedByQuarter?.["2026Q4"]) ? "Capital-only quarter disclosed"
+      : Number.isFinite(capex.disclosedCapitalCommitments) ? "Capital-only aggregate or estimated scope"
+      : Number.isFinite(capex.materialPurchaseCommitments) ? "Mixed or operating purchase disclosure"
+      : "No comparable commitment figure in current inputs";
+    coverage.get(status).push(id);
+  }
+  console.log(table(["Opening-quarter CapEx evidence", "Count", "Entities"],
+    [...coverage].map(([status, ids]) => [status, ids.length, ids.join(", ")])));
+  console.log("");
   const comparableCapex = results.flexible.riskRanking.filter(row => row.rank != null && row.capexRigidityRange);
   const possibleRigidityRank = row => {
     if (row.rank == null || !row.capexRigidityRange) return "—";

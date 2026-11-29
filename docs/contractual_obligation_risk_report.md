@@ -88,6 +88,18 @@ The payment coverage table shows which obligations enter the quarterly model. Th
 
 Cash, revolver terms, alternative customers, substitute capacity, and net asset realization determine company-specific recovery options. Differences between the documented-only and sensitivity cases show where assumption risk matters most. Credit follow-up should prioritize the companies that retain a modeled gap under flexibility assumptions and those with large disclosed commitments whose bilateral cash calendar is missing. A security-level short thesis needs separate work on pricing and market expectations.
 
+## Deliverables and acceptance evidence
+
+| Area | Changed files | Acceptance evidence |
+| --- | --- | --- |
+| Cash and risk engine | `engine/contagion_engine.js` | Contract fixture covers dated commencement, notice, expiry, arrears, matched cash receipts, transfer, deferral, CapEx protection and independent funding channels. The systemic replay records all four contagion layers. |
+| Evidence and data | `data/entities.json`, `data/entities.csv`, `data/transactions.json`, `data/transactions.csv`, `data/schema.json`, `scripts/seed_contract_risk_metadata.py` | Schema and data check confirms 50 entities and 82 transactions. The contract fixture verifies JSON/CSV agreement for every new metadata record. |
+| Three simulator pages | `index.html`, `index_zh.html`, `index_en.html`, `scripts/contract_risk_dashboard.js`, `scripts/contract_risk_labels.json`, `scripts/sync_frontend_and_docs.py` | Browser checks preserve existing workflows and exercise disclosure links, scenario changes, liquidity comparisons and bilateral contract cash in all three entry points. |
+| Reports and provenance | `README.md`, `docs/audit4_remediation_report.md`, `docs/audit4_field_coverage.md`, `docs/audit4_entity_source_register.md`, `docs/entity_data_coverage_matrix.md`, `docs/contract_rigidity_worklist.md`, this report, `scripts/replay_contract_risk.cjs`, `scripts/render_audit4_field_coverage.cjs` | The contract replay compares generated tables against this report. The Audit 4 replay continues to check the earlier research outputs. |
+| Regression and CI | `tests/contract_risk.cjs`, `tests/audit4_report.cjs`, `tests/audit4_browser.cjs`, `.github/workflows/ci.yml` | Compare the run for the exact commit on Ubuntu, Windows and macOS, plus the Chrome job. [Independent branch runs](https://github.com/rOOOOOnn/ai-credit-network/actions?query=branch%3Acontract-rigidity-systemic-risk) |
+
+An issuer-wide top ten by actual investment rigidity still requires comparable contract or invoice data. For each candidate, record the same quarter's binding capital-only cash amount, dates and eligibility conditions, legal cancellation and deferral rights, associated fees, reimbursements, and amounts already embedded in CapEx, leases or debt service. Use the same denominator across issuers. A purchase cap, a forecast budget, and an enforceable minimum with an invoice date describe different quantities.
+
 ## Reproduction
 
 Run `node scripts/replay_contract_risk.cjs` for the tables, or append `--json` for all quarterly ledgers, risk metrics and contagion events. The browser panel uses the same scenario runner. The historical Audit 4 report and its replay remain separate.
@@ -185,6 +197,13 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | VANTAGE | — | — | — | — | — | — | — | — | — | — |
 
 ### CapEx and contractual evidence
+
+| Opening-quarter CapEx evidence | Count | Entities |
+| --- | --- | --- |
+| Capital-only quarter disclosed | 1 | AMZN |
+| Capital-only aggregate or estimated scope | 4 | CRWV, DLR, IREN, CORZ |
+| Mixed or operating purchase disclosure | 8 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, EQIX |
+| No comparable commitment figure in current inputs | 37 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, SMCI, HPE, NBIS, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
 
 | Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
