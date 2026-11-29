@@ -31,7 +31,15 @@
       "funding100": "Funding +100 bps",
       "funding200": "Funding +200 bps",
       "funding300": "Funding +300 bps",
-      "systemic": "Systemic stress"
+      "systemic": "Systemic stress",
+      "bankTightening": "Bank lines −50%",
+      "privateCreditStress": "Market funding availability −50%",
+      "collateralStress": "GPU collateral −40%",
+      "refinancingStress": "Refinancing market multiplier 40%",
+      "rolloverFailure": "Debt rollover failure",
+      "spread100": "Credit spread only +100 bps",
+      "spread200": "Credit spread only +200 bps",
+      "spread300": "Credit spread only +300 bps"
     },
     "columns": {
       "scenario": "Scenario",
@@ -120,7 +128,15 @@
       "funding100": "融资利差上升 100 基点",
       "funding200": "融资利差上升 200 基点",
       "funding300": "融资利差上升 300 基点",
-      "systemic": "系统性压力"
+      "systemic": "系统性压力",
+      "bankTightening": "银行授信减半",
+      "privateCreditStress": "市场融资可得性减半",
+      "collateralStress": "GPU 抵押价值下降 40%",
+      "refinancingStress": "再融资市场系数 40%",
+      "rolloverFailure": "债务无法展期",
+      "spread100": "仅信用利差上升 100 基点",
+      "spread200": "仅信用利差上升 200 基点",
+      "spread300": "仅信用利差上升 300 基点"
     },
     "columns": {
       "scenario": "情景",

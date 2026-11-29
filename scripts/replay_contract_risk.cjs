@@ -25,9 +25,9 @@ if (process.argv.includes("--json")) {
         ranked.filter(row => row.metrics.liquidityRisk > 0).length];
     })));
   console.log("\n### All-entity results\n");
-  const ids = ["baseline", "rigid", "flexible", "systemic"];
+  const ids = ["baseline", "rigid", "flexible", "flexible25", "systemic"];
   const indexed = ids.map(id => new Map(results[id].riskRanking.map(row => [row.id, row])));
-  console.log(table(["Entity", "Base rank", "Rigid rank", "Flexible rank", "Systemic rank", "Systemic closing cash",
+  console.log(table(["Entity", "Base rank", "Rigid rank", "Documented flexibility rank", "25% flexibility rank", "Systemic rank", "Systemic closing cash",
     "Systemic peak funding gap", "Systemic warning", "Systemic simulated default", "Closing runway (months)"],
     results.systemic.riskRanking.map(row => [row.id, ...indexed.map(ranks => ranks.get(row.id).rank),
       money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,

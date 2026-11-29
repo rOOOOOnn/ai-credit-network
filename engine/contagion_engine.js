@@ -1099,6 +1099,14 @@
     funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
     funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },
     funding300: { spread: 300, availability: 25, refi: 15, bankCredit: 0.25, collateral: 0.4 },
+    spread100: { spread: 100 },
+    spread200: { spread: 200 },
+    spread300: { spread: 300 },
+    bankTightening: { bankCredit: 0.5 },
+    privateCreditStress: { availability: 50 },
+    collateralStress: { collateral: 0.4 },
+    refinancingStress: { refi: 40 },
+    rolloverFailure: { refi: 0 },
     systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25, disposalHaircut: 0.4,
       refi: 15, bankCredit: 0.25, collateral: 0.4, modelCompanyFundingStress: true, renegotiate: true }
   };
@@ -1124,8 +1132,9 @@
       ...options, overrides, audit4Contracts: true, forecastThrough: options.forecastThrough ?? 2029,
       gpuCollateralHaircut: scenario.collateral ?? options.gpuCollateralHaircut,
       ocean: { ...options.ocean,
-        ...(scenario.spread ? { creditTighteningBps: scenario.spread,
-          fundingAvailability: scenario.availability, refiSuccessRate: scenario.refi } : {}) },
+        ...(scenario.spread != null ? { creditTighteningBps: scenario.spread } : {}),
+        ...(scenario.availability != null ? { fundingAvailability: scenario.availability } : {}),
+        ...(scenario.refi != null ? { refiSuccessRate: scenario.refi } : {}) },
       contractRisk: { ...scenario, demandExposure, ...options.contractRisk }
     });
   }

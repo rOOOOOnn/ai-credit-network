@@ -144,6 +144,37 @@ const funded = engine.runContractRiskScenario(entities, transactions, "funding30
 const fundedRow = funded.timeline["2026Q4"].entities.OPENAI;
 assert.equal(fundedRow.begCash, baseline.timeline["2026Q4"].entities.OPENAI.begCash);
 assert.ok(fundedRow.undrawnCredit <= baseline.timeline["2026Q4"].entities.OPENAI.undrawnCredit * 0.25);
+const independent = id => engine.runContractRiskScenario(entities, transactions, id);
+for (const [id, expectedInterest] of [["spread100", 0.9961], ["spread200", 1.1132], ["spread300", 1.2304]]) {
+  const borrower = independent(id).timeline["2026Q4"].entities.CRWV;
+  assert.equal(borrower.interestExp, expectedInterest, id);
+  assert.equal(borrower.undrawnCredit, baseline.timeline["2026Q4"].entities.CRWV.undrawnCredit, id);
+}
+const bankOnly = independent("bankTightening").timeline["2026Q4"].entities.OPENAI;
+assert.equal(bankOnly.undrawnCredit, 2.35);
+assert.equal(bankOnly.interestExp, baseline.timeline["2026Q4"].entities.OPENAI.interestExp);
+const partialRollover = independent("refinancingStress").timeline["2028Q1"].entities.CRWV;
+assert.equal(partialRollover.auditedRefinancingPrincipalDue, 1.139);
+assert.equal(partialRollover.financingCashSources.debtRollover, 0.3287);
+assert.equal(baseline.timeline["2028Q1"].entities.CRWV.financingCashSources.debtRollover, 0.7174);
+const blockedRollover = independent("rolloverFailure");
+assert.ok(blockedRollover.allQuarters.flatMap(q => Object.values(blockedRollover.timeline[q].entities))
+  .every(row => (row.financingCashSources?.debtRollover ?? 0) === 0));
+const deferrablePlan = {
+  overrides: { MSFT: { capexComposition: { deferrable: 4, evidenceStatus: "Assumption" } } },
+  contractRisk: { capexDeferrals: { MSFT: {
+    "2027Q1": { amount: 3, cost: 0.5, dueQuarter: "2027Q2" }
+  } } }
+};
+const projectDeferral = engine.runContractRiskScenario(entities, transactions, "renegotiation", deferrablePlan);
+const projectControl = engine.runContractRiskScenario(entities, transactions, "renegotiation",
+  { overrides: deferrablePlan.overrides });
+for (const [quarter, difference] of [["2027Q1", -3], ["2027Q2", 3.5]]) {
+  const model = projectDeferral.timeline[quarter].entities.MSFT;
+  const reference = projectControl.timeline[quarter].entities.MSFT;
+  close(model.capex - reference.capex, difference);
+  close(model.fcf - reference.fcf, -difference);
+}
 const systemic = engine.runContractRiskScenario(entities, transactions, "systemic");
 assert.deepEqual(new Set(systemic.allQuarters.flatMap(q =>
   (systemic.timeline[q].contagionLog ?? []).map(event => event.layer))),
