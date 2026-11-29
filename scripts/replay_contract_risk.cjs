@@ -148,6 +148,23 @@ if (process.argv.includes("--json")) {
   console.log("\n### Core Scientific construction reimbursement timing\n");
   console.log(table(["Collection lag in quarters", "Illustrative gross cash per quarter", "Net cash used at month 24",
     "Peak cumulative cash used", "Net cash used after full reimbursement"], constructionRows));
+  console.log("\n### Dalton 1 development credit depletion\n");
+  const license = transactions.find(tx => tx.id === "TX66").contractTerms;
+  const monthlyFee = license.illustrativeSiteBasis.capacityMW * license.monthlyBaseFeeUsdPerKW / 1000;
+  console.log(table(["Assumed opening credit ($M)", "Quarter", "Gross base fees ($M)", "Credits applied ($M)",
+    "Net base cash due ($M)", "Closing credit ($M)"], [0, 6, 45].flatMap(opening => {
+    let balance = opening;
+    return [1, 2].map(quarter => {
+      let applied = 0;
+      for (let month = 0; month < 3; month++) {
+        const credit = Math.min(balance, monthlyFee * license.developmentCreditShareOfInvoice);
+        balance -= credit;
+        applied += credit;
+      }
+      const gross = 3 * monthlyFee;
+      return [opening, quarter, money(gross), money(applied), money(gross - applied), money(balance)];
+    });
+  })));
   console.log("\n### Abilene phase-one quarterly contractual base rent\n");
   const phaseOne = transactions.find(tx => tx.id === "TX29").phaseOneLeaseEvidence;
   const initialMonthly = phaseOne.dataHallsPerBuilding * phaseOne.monthlyBaseRentPerHall +

@@ -31,6 +31,8 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 
 ## Contract evidence and transmission
 
+- CoreWeave's Core Scientific licenses link construction reimbursements to future license fees. The site disclosures specify a $100/kW monthly base for most sites, with a separate Austin rate, and eligible credits up to 50% of the monthly base fee until the credit balance is exhausted. At Dalton 1, 30 MW at the un-escalated rate implies a $3M monthly base fee. With at least $1.5M of eligible credits remaining, the illustrative net base fee is $1.5M. This calculation excludes utility costs, ramp schedules and outage adjustments. Current credit balances and site invoices remain unavailable, so TX66 stays outside incremental cash posting. [Core Scientific bond offering disclosure](https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm)
+- The Dalton 1 replay uses illustrative opening credit balances of $0M, $6M and the disclosed $45M site cap. With $6M available, $4.5M is applied during the first three months and $1.5M during the next three. Gross six-month base fees of $18M leave $12M of net modeled cash due. Applying a construction credit is a reduction in the fee due. It does not record a second cash receipt of the initial construction reimbursement. Actual credit usage remains unknown.
 - AMD disclosed binding initial purchase tranches of one gigawatt-equivalent each for OpenAI and Meta. Six gigawatts is separately reported as a purchase threshold for full warrant vesting. The public filings do not provide quarterly hardware invoices or establish the dollars owed by each direct and authorized purchaser. Broadcom and OpenAI disclosed a signed deployment term sheet for 10 GW, without a disclosed firm cash floor. [AMD OpenAI 8-K](https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189d8k.htm), [AMD Meta 8-K](https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm), [Broadcom term-sheet announcement](https://investors.broadcom.com/news-releases/news-release-details/openai-and-broadcom-announce-strategic-collaboration-deploy-10)
 - Meta's Clinton PPA is signed for 20 years and covers 1,121 MW starting in June 2027. The signed Vistra agreements cover 2,176 MW of operating capacity and 433 MW of planned uprates, with different expected delivery periods. Vistra expects less than 20% of aggregate uprate CapEx through 2028, but does not identify the dollar budget in that disclosure. There is no quarterly invoice schedule or price for either edge in these sources. [Constellation agreement](https://investors.constellationenergy.com/news-releases/news-release-details/constellation-meta-sign-20-year-deal-clean-reliable-nuclear), [Vistra September 10-Q](https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm)
 - Microsoft disclosed an incremental $250B Azure purchase under the October 2025 agreement. The April 2026 amendment changed the partnership terms without publishing an updated purchase balance or quarterly cash calendar. The evidence table retains the $250B as a historical announcement and leaves the current amount due unavailable. Amazon and OpenAI separately disclosed an initial $38B agreement and an incremental $100B expansion. The amounts are contract values with no disclosed bilateral quarterly cash schedule. [Microsoft filing](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/R26.htm), [April amendment announcement](https://openai.com/index/next-phase-of-microsoft-partnership/), [AWS initial agreement](https://openai.com/index/aws-and-openai-partnership/), [AWS expansion](https://openai.com/index/amazon-partnership/)
@@ -105,7 +107,7 @@ Cash, revolver terms, alternative customers, substitute capacity, and net asset 
 
 An issuer-wide top ten by actual investment rigidity still requires comparable contract or invoice data. For each candidate, record the same quarter's binding capital-only cash amount, dates and eligibility conditions, legal cancellation and deferral rights, associated fees, reimbursements, and amounts already embedded in CapEx, leases or debt service. Use the same denominator across issuers. A purchase cap, a forecast budget, and an enforceable minimum with an invoice date describe different quantities.
 
-The transaction table accounts for all 82 network edges. Of these, 33 are commercial edges with contract metadata. Seventeen have a linked disclosure supporting at least one legal or monetary field, and 16 lack verified contract terms in the current data. None supplies an incremental bilateral cash schedule in the baseline. The other 49 edges use the existing financial or equity handling. Company-level lease schedules are reported separately. A zero bilateral schedule count is a data-coverage result, independent of whether a company has lease cash elsewhere in the model.
+The transaction table accounts for all 82 network edges. Of these, 33 are commercial edges with contract metadata. Eighteen have a linked disclosure supporting at least one legal or monetary field, and 15 lack verified contract terms in the current data. None supplies an incremental bilateral cash schedule in the baseline. The other 49 edges use the existing financial or equity handling. Company-level lease schedules are reported separately. A zero bilateral schedule count is a data-coverage result, independent of whether a company has lease cash elsewhere in the model.
 
 ## Reproduction
 
@@ -230,7 +232,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | TX63 | GOOGL | AVGO | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
 | TX64 | CRWV | DELL | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
 | TX65 | CRWV | VERTIV | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
-| TX66 | CRWV | CORZ | Data Center Lease | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX66 | CRWV | CORZ | Data Center Lease | executed | fixed_commitment | Disclosed | — | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm) |
 | TX67 | MSFT | CEG | Power Purchase Agreement | executed | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html) |
 | TX68 | META | CEG | Power Purchase Agreement | executed | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://investors.constellationenergy.com/news-releases/news-release-details/constellation-meta-sign-20-year-deal-clean-reliable-nuclear) |
 | TX69 | META | VST | Power Purchase Agreement | executed | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm) |
@@ -453,6 +455,17 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0 | 0.5500 | 4.1978 | 4.1978 | 4.1978 |
 | 1 | 0.5500 | 4.2231 | 4.2231 | 4.1978 |
 | 2 | 0.5500 | 4.2484 | 4.2484 | 4.1978 |
+
+### Dalton 1 development credit depletion
+
+| Assumed opening credit ($M) | Quarter | Gross base fees ($M) | Credits applied ($M) | Net base cash due ($M) | Closing credit ($M) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 9.0000 | 0.0000 | 9.0000 | 0.0000 |
+| 0 | 2 | 9.0000 | 0.0000 | 9.0000 | 0.0000 |
+| 6 | 1 | 9.0000 | 4.5000 | 4.5000 | 1.5000 |
+| 6 | 2 | 9.0000 | 1.5000 | 7.5000 | 0.0000 |
+| 45 | 1 | 9.0000 | 4.5000 | 4.5000 | 40.5000 |
+| 45 | 2 | 9.0000 | 4.5000 | 4.5000 | 36.0000 |
 
 ### Abilene phase-one quarterly contractual base rent
 

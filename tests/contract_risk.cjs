@@ -84,6 +84,12 @@ assert.equal(result.riskRanking.find(row => row.id === "MSFT").contractCoverage3
 assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" || row.rank === null));
 const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
 const vistraPpa = transactions.find(tx => tx.id === "TX69").contractTerms;
+const coreweaveColocation = transactions.find(tx => tx.id === "TX66").contractTerms;
+const daltonGross = coreweaveColocation.illustrativeSiteBasis.capacityMW *
+  coreweaveColocation.monthlyBaseFeeUsdPerKW / 1e6;
+assert.equal(daltonGross, 0.003);
+assert.equal(daltonGross * (1 - coreweaveColocation.developmentCreditShareOfInvoice), 0.0015);
+assert.equal(baseline.timeline["2027Q4"].contractPaymentLedger.TX66.actualCashPaid, null);
 assert.equal(vistraPpa.operatingCapacityMW + vistraPpa.uprateCapacityMW, 2609);
 for (const id of ["TX53", "TX54", "TX55"]) {
   const terms = transactions.find(tx => tx.id === id).contractTerms;

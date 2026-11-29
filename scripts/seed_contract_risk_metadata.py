@@ -158,6 +158,17 @@ def contract_terms(tx):
             fieldEvidence={"legalStatus": "The parties announced a signed deployment term sheet.",
                            "announcedDeploymentMW": "Advertised deployment scope, without a disclosed enforceable minimum cash amount."},
         )
+    if tx["id"] == "TX66":
+        result.update(
+            legalStatus="executed", obligationClass="fixed_commitment", evidenceStatus="Disclosed", disclosedAt="2026-04-21",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm",
+            capacityMW=590, monthlyBaseFeeUsdPerKW=100, annualEscalator=0.035,
+            separateAustinMonthlyBaseFeeUsdPerKW=115, austinAnnualEscalator=0.03,
+            developmentCreditShareOfInvoice=0.5, developmentCreditCapUsdPerMW=1500000,
+            illustrativeSiteBasis={"site": "Dalton 1", "capacityMW": 30, "maximumDevelopmentCreditBillions": 0.045},
+            fieldEvidence={"obligationClass": "Fixed base license fee with site-level ramp schedules and delivery, development, and outage credits.",
+                           "remainingObligation": "Current credits outstanding and actual site-by-site invoices and collections are unavailable."},
+        )
     if tx["id"] == "TX67":
         result.update(
             legalStatus="executed", evidenceStatus="Disclosed", sourceUrl=tx["sourceUrl"], disclosedAt="2024-09-20",
