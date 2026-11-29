@@ -239,6 +239,12 @@ assert.deepEqual(companyRisk("AMZN").capexRigidityRange, { lower: 0.1938, upper:
 assert.deepEqual(companyRisk("GOOGL").capexRigidityRange, { lower: 0, upper: 1 });
 assert.equal(entities.find(row => row.id === "DLR").capexComposition.disclosedCapitalCommitments, 4.1);
 assert.equal(entities.find(row => row.id === "EQIX").capexComposition.materialPurchaseCommitments, 8.759);
+const irenCommitments = entities.find(row => row.id === "IREN").capexComposition;
+close(irenCommitments.capitalCommitmentObservations["2026-09-30"] -
+  irenCommitments.capitalCommitmentObservations["2026-06-30"], 5.137);
+assert.equal(irenCommitments.somePurchaseCommitmentsCancellable, true);
+assert.equal(irenCommitments.cancellationCost, null);
+assert.equal(baseline.timeline["2026Q4"].entities.IREN.capexComposition.committed, null);
 const amdCommitments = entities.find(row => row.id === "AMD").capexComposition;
 close(Object.values(amdCommitments.materialCommitmentBuckets).reduce((sum, amount) => sum + amount, 0), 48.761);
 assert.deepEqual([amdCommitments.separateCloudCapacityMaximum, amdCommitments.separatePartnerUncommencedLeasePayments,

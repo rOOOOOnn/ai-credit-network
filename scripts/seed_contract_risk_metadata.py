@@ -136,6 +136,9 @@ def capex_composition(entity):
     if entity["id"] == "IREN":
         evidence = entity["audit4ContractAndDebtEvidence"]
         result.update(disclosedCapitalCommitments=evidence["capitalExpenditureCommitments"],
+                      capitalCommitmentObservations={"2026-06-30": 13.810, "2026-09-30": 18.947},
+                      somePurchaseCommitmentsCancellable=True,
+                      cancellationTermsBasis="Supplier-specific rights can include cancellation charges or reimbursement of supplier costs. Eligible amount and charges are unavailable.",
                       sourceUrl=evidence["sourceUrl"], evidenceStatus="Disclosed")
     if entity["id"] == "AMZN":
         result.update(

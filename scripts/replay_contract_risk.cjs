@@ -169,4 +169,12 @@ if (process.argv.includes("--json")) {
     return [name, money(allocation[0]), money(rows.reduce((sum, row) => sum + row.capexComposition.committedFloorTopUp, 0)),
       money(rows.reduce((sum, row) => sum + row.capex, 0)), money(Math.min(...rows.map(row => row.cash)))];
   })));
+  const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
+  console.log("\n### IREN hypothetical cancellation economics\n");
+  console.log(table(["Illustrative share cancelled", "Fee share of cancelled face amount", "Gross cancelled",
+    "Cancellation fee or supplier reimbursement", "Net avoided outlay"], [0, 0.1, 0.25].flatMap(share =>
+    (share ? [0, 0.25, 0.5] : [0]).map(fee => {
+      const cancelled = irenCapital * share;
+      return [share, fee, money(cancelled), money(cancelled * fee), money(cancelled * (1 - fee))];
+    }))));
 }

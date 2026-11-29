@@ -34,7 +34,8 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 - Anthropic disclosed minimum-period spending of $110B with Amazon and approximately $121.3B with Google, with shortfall true-ups and limited exceptions. These amounts are aggregate floors. The prospectus also estimates $70.7B of aggregate next-12-month contractual payments as of September 30, 2026, including $4.2B exposed to conditions or precommencement termination rights. This portfolio figure overlaps individual agreements and mixes obligation types, so it is not booked as incremental bilateral cash. The amount of spend already credited against each floor and the true-up dates are still needed. [Anthropic prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
 - CoreWeave disclosed an up-to-$11.9B initial OpenAI contract. Its payment calendar, enforceable minimum, and ordinary cancellation costs are unavailable. A collection interruption can affect CoreWeave, its equipment lenders and suppliers. A service interruption can propagate back to the customer through Layer 3. [CoreWeave announcement](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx)
 - The Abilene phase-one filing supports fixed rent with an annual escalation across the two buildings. The existing Oracle lease cash bridge remains the accounting owner. Full-campus payment and guarantee terms require separate evidence. [Abilene audited financial statements](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm)
-- IREN disclosed $18.947B of capital commitments. Cancellable and deferrable shares, termination costs and a quarterly funding calendar remain unavailable. In the absence of a verified maturity allocation, the aggregate is displayed beside modeled CapEx. [IREN September 10-Q](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer)
+- IREN disclosed capital commitments of $18.947B at September 30, up $5.137B from $13.810B at June 30. That is a change in the disclosed balance. The filing does not break it into new purchase orders, cash paid, and cancellations. Note 24 confirms that some orders can be cancelled, with supplier-specific charges or reimbursements possible. The eligible share, termination fees, and quarterly cash schedule remain unavailable, so the aggregate is displayed beside modeled CapEx. [IREN September 10-Q, Note 24](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer)
+- The cancellation sensitivity below applies illustrative cancellation shares of 0%, 10% and 25% of IREN's total commitments, and fees of up to 50% of the selected amount. It computes avoided lifetime spending after fees. The inputs are not estimates of exercisable rights or penalty rates. The table does not release cash in a simulated quarter because actual eligibility and settlement dates are unavailable.
 - Amazon disclosed $159.640B in unconditional PP&E commitments, including $13.955B in 2026Q4 and $63.900B in calendar 2027. The model protects the disclosed quarter inside base CapEx and limits any overlap with modeled GPU purchases. It leaves later annual buckets unallocated to quarters. Amazon separately disclosed $94.759B of other unconditional purchases covering energy, content and software. Those obligations and the separate lease schedule do not increase the CapEx reserve. [Amazon September 10-Q, Note 4](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)
 - Alphabet disclosed $924.4B of mixed purchase commitments, with $213.4B due within 12 months. The $802.1B multiyear portion includes infrastructure, inventory, energy and content. A CapEx-only allocation cannot be derived from the total. [Alphabet September 10-Q, Note 10 and Future Cash Commitments](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)
 - Oracle disclosed $34.150B of unconditional purchase and other obligations, mostly cloud components and data-center power, including $5.449B in the remaining nine months of fiscal 2027. The buckets mix capital and operating obligations and sit outside the separate $288B uncommenced lease disclosure. Management describes some CapEx timing flexibility without quantifying the adjustable amount. [Oracle August 10-Q, Note 6](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)
@@ -375,4 +376,16 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Even | 15.9750 | 0.0000 | 80.0000 | 93.8559 |
 | Half in first quarter | 31.9500 | 11.9500 | 91.9500 | 81.9059 |
 | All in first quarter | 63.9000 | 43.9000 | 123.9000 | 49.9559 |
+
+### IREN hypothetical cancellation economics
+
+| Illustrative share cancelled | Fee share of cancelled face amount | Gross cancelled | Cancellation fee or supplier reimbursement | Net avoided outlay |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| 0.1 | 0 | 1.8947 | 0.0000 | 1.8947 |
+| 0.1 | 0.25 | 1.8947 | 0.4737 | 1.4210 |
+| 0.1 | 0.5 | 1.8947 | 0.9474 | 0.9474 |
+| 0.25 | 0 | 4.7367 | 0.0000 | 4.7367 |
+| 0.25 | 0.25 | 4.7367 | 1.1842 | 3.5526 |
+| 0.25 | 0.5 | 4.7367 | 2.3684 | 2.3684 |
 <!-- END GENERATED CONTRACT RISK TABLES -->
