@@ -195,6 +195,21 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/R15.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "CORZ":
+        result.update(
+            disclosedCapitalCommitments=4.4, reimbursableConstructionCommitments=0.2022,
+            expectedSpendWindowMonths=24, commitmentAmountStatus="Estimated",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "MU":
+        result.update(
+            materialPurchaseCommitments=10.8,
+            materialCommitmentBuckets={"FY2027": 1.3, "FY2028": 1.8, "FY2029": 1.4,
+                                       "FY2030": 1.1, "FY2031": 0.8, "thereafter": 4.4},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/723125/000072312526000037/a202610karscopy.pdf",
+            evidenceStatus="Disclosed",
+        )
     return result
 
 

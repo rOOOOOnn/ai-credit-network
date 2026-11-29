@@ -26,6 +26,22 @@ const trueUpRows = [0, 5.5, 11].map(amount => {
     money(ledger.unpaidObligations), money(companies.ANTHROPIC.cash), money(companies.AMZN.cash),
     money(borrower.metrics.liquidityRisk), borrower.firstSimulatedDefault];
 });
+const construction = entities.find(entity => entity.id === "CORZ").capexComposition;
+const constructionQuarters = construction.expectedSpendWindowMonths / 3;
+const constructionRows = [0, 1, 2].map(lag => {
+  const grossPerQuarter = construction.disclosedCapitalCommitments / constructionQuarters;
+  const reimbursablePerQuarter = construction.reimbursableConstructionCommitments / constructionQuarters;
+  let cashUse = 0;
+  let peak = 0;
+  let atWindowEnd;
+  for (let quarter = 0; quarter < constructionQuarters + lag; quarter++) {
+    if (quarter < constructionQuarters) cashUse += grossPerQuarter;
+    if (quarter >= lag && quarter < constructionQuarters + lag) cashUse -= reimbursablePerQuarter;
+    peak = Math.max(peak, cashUse);
+    if (quarter === constructionQuarters - 1) atWindowEnd = cashUse;
+  }
+  return [lag, money(grossPerQuarter), money(atWindowEnd), money(peak), money(cashUse)];
+});
 
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(results, null, 2));
@@ -100,4 +116,7 @@ if (process.argv.includes("--json")) {
   console.log(table(["Extra billed cash, 2027Q4", "Anthropic paid", "Amazon collected", "Unpaid",
     "Anthropic 2027Q4 cash", "Amazon 2027Q4 cash", "Anthropic peak funding gap", "Anthropic first modeled default"],
     trueUpRows));
+  console.log("\n### Core Scientific construction reimbursement timing\n");
+  console.log(table(["Collection lag in quarters", "Illustrative gross cash per quarter", "Net cash used at month 24",
+    "Peak cumulative cash used", "Net cash used after full reimbursement"], constructionRows));
 }

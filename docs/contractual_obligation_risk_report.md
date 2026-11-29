@@ -40,6 +40,9 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 - CoreWeave disclosed $2.1B of contracted data-center construction and infrastructure and estimated $0.188B–$0.817B for lessee-owned equipment through 2028. The filing does not provide a quarter-by-quarter allocation or establish whether these scopes overlap. About $4B of other binding obligations mix equipment, software and services. The model shows the construction amount separately and leaves the quarterly reserve unallocated. [CoreWeave September 10-Q, Notes 5 and 8 and Contractual Obligations](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm)
 - Digital Realty reported about $4.1B of open construction commitments, including $0.314B reimbursable by customers. Its separate $0.8B–$1.2B estimate for the remainder of 2026 is total CapEx guidance on a different scope. The model retains the gross commitment and reimbursement separately and leaves the quarterly committed portion unknown. [Digital Realty September 10-Q](https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm)
 - Equinix reported $8.759B of future purchase commitments, including $2.211B in the remainder of 2026. The note discusses both unaccrued capital costs and noncapital purchases without identifying the capital share of each time bucket. The model retains the mixed total and leaves the quarter's capital floor unknown. [Equinix September 10-Q, commitments note](https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/R15.htm)
+- Core Scientific estimated $4.4B of cash spending tied to purchase and construction commitments, substantially all expected within 24 months, including $0.2022B passed through to CoreWeave as invoiced. The model keeps the reimbursement separate from gross commitments. No single-quarter CapEx floor follows from the 24-month disclosure. [Core Scientific September 10-Q, Note 10](https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm)
+- The Core Scientific timing table assumes eight equal construction installments and eight equal reimbursements. Shifting collections by one or two quarters leaves one or two reimbursements outstanding when construction spending ends. The calculation is a standalone cash sensitivity. The filing does not supply an invoice schedule or identify overlap with baseline CapEx, so the table does not change the network forecast. [Core Scientific September 10-Q, Note 10](https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm)
+- Micron disclosed $10.8B of long-term noncancelable purchase commitments. These fiscal-year buckets include goods, services, PP&E and embedded gas-supply leases. The model leaves the capital-only quarterly amount unknown. [Micron annual report, Note 10](https://www.sec.gov/Archives/edgar/data/723125/000072312526000037/a202610karscopy.pdf)
 - A separate CoreWeave order obliges NVIDIA to buy residual unsold capacity subject to service availability and termination terms. The $6.3B initial value is separate from any quarterly minimum. CoreWeave's September OpenAI order similarly discloses an up-to-$6.5B value conditional on delivery and availability. [CoreWeave Form 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm), [CoreWeave prospectus](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm)
 - Broadcom's filing confirms five-year lease-related support in the XPV structure. Its $29B maximum support is contingent and separate from scheduled rent and project debt. Applied Digital's amended Polaris Forge 1 leases confirm the need for a hall-level schedule before allocating quarterly cash. [Broadcom June 10-Q](https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b), [Applied Digital February 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm)
 
@@ -175,7 +178,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | AMZN | 72.0000 | 13.9550 | 0.0000 | 0.0000 | 58.0450 | 0.1938–1.0000 | 1–26 | 159.6400 | — | — | — |
 | META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | 0.0000–1.0000 | 1–26 | 4.1000 | — | — | — |
-| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | 1–26 | 4.4000 | — | — | — |
 | NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | 0.0000–1.0000 | 1–26 | — | — | — | 4.2354 |
 | SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
@@ -316,4 +319,12 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0.0000 | — | — | — | 206.4412 | -138.6376 | 0.0000 | — |
 | 5.5000 | 5.5000 | 5.5000 | 0.0000 | 200.9412 | -133.1376 | 0.0000 | — |
 | 11.0000 | 11.0000 | 11.0000 | 0.0000 | 195.4412 | -127.6376 | 0.0000 | — |
+
+### Core Scientific construction reimbursement timing
+
+| Collection lag in quarters | Illustrative gross cash per quarter | Net cash used at month 24 | Peak cumulative cash used | Net cash used after full reimbursement |
+| --- | --- | --- | --- | --- |
+| 0 | 0.5500 | 4.1978 | 4.1978 | 4.1978 |
+| 1 | 0.5500 | 4.2231 | 4.2231 | 4.1978 |
+| 2 | 0.5500 | 4.2484 | 4.2484 | 4.1978 |
 <!-- END GENERATED CONTRACT RISK TABLES -->
