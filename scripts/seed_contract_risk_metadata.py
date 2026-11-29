@@ -137,6 +137,48 @@ def capex_composition(entity):
         evidence = entity["audit4ContractAndDebtEvidence"]
         result.update(disclosedCapitalCommitments=evidence["capitalExpenditureCommitments"],
                       sourceUrl=evidence["sourceUrl"], evidenceStatus="Disclosed")
+    if entity["id"] == "AMZN":
+        result.update(
+            disclosedCapitalCommitments=159.640, committedByQuarter={"2026Q4": 13.955},
+            capitalCommitmentBuckets={"2026Q4": 13.955, "2027": 63.900, "2028": 25.220,
+                                      "2029": 25.400, "2030": 28.941, "thereafter": 2.224},
+            separateUnconditionalPurchaseObligations=94.759,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "GOOGL":
+        result.update(
+            materialPurchaseCommitments=924.4, materialPurchaseCommitmentsDue12m=213.4,
+            materialMultiYearMixedCommitments=802.1,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "META":
+        result.update(
+            materialPurchaseCommitments=454.52,
+            materialCommitmentBuckets={"2026Q4": 45.85, "2027": 121.41},
+            separateContingentCloudCapacityMaximum=14.72,
+            restrictedCashForInfrastructurePurchases=10.80,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "CRWV":
+        result.update(
+            disclosedCapitalCommitments=2.1,
+            separateOrdinaryCourseMixedCommitments=4,
+            lesseeEquipmentCommitmentEstimate={"low": 0.188, "high": 0.817, "throughYear": 2028,
+                                               "evidenceStatus": "Estimated"},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "ORCL":
+        result.update(
+            materialPurchaseCommitments=34.150,
+            materialCommitmentBuckets={"FY2027 remainder": 5.449, "FY2028": 6.176, "FY2029": 3.863,
+                                       "FY2030": 4.318, "FY2031": 6.768, "FY2032": 0.954, "thereafter": 6.622},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+            evidenceStatus="Disclosed",
+        )
     return result
 
 

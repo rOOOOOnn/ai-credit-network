@@ -132,6 +132,28 @@ assert.deepEqual(new Set(systemic.allQuarters.flatMap(q =>
 new Set(["L1_FINANCIAL", "L2_COMMERCIAL", "L3_OPERATIONAL", "L4_SECONDARY"]));
 const debtControl = engine.runSimulation(entities, transactions, { audit4Contracts: true, forecastThrough: 2029 });
 assert.deepEqual(baseline.parentSpvReconciliation, debtControl.parentSpvReconciliation);
+assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capexComposition.committed, 13.955);
+assert.equal(baseline.timeline["2027Q1"].entities.AMZN.capexComposition.committed, null);
+assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capex, debtControl.timeline["2026Q4"].entities.AMZN.capex);
+assert.equal(baseline.timeline["2026Q4"].entities.GOOGL.capexComposition.committed, null);
+assert.equal(entities.find(row => row.id === "META").capexComposition.materialPurchaseCommitments, 454.52);
+assert.equal(baseline.timeline["2026Q4"].entities.META.capexComposition.committed, null);
+assert.equal(entities.find(row => row.id === "CRWV").capexComposition.disclosedCapitalCommitments, 2.1);
+assert.equal(baseline.timeline["2026Q4"].entities.CRWV.capexComposition.committed, null);
+const sale = { cohorts: [{ acquired: "2023Q1", cost: 10 }], economicLife: 4,
+  replacementRatio: 0.5, residualValue: 0.2, disposalHaircut: 0.4 };
+const refresh = engine.fleetRefresh(sale.cohorts, "2027Q1", sale);
+assert.equal(refresh.disposalProceeds, 0.6);
+assert.equal(refresh.replacementCapex, 5);
+const fleetOptions = { overrides: { MSFT: { gpuRefresh: { ...sale, disposalHaircut: 0 } } } };
+const cashAt = haircut => engine.runContractRiskScenario(entities, transactions, "baseline",
+  { ...fleetOptions, contractRisk: { disposalHaircut: haircut } }).timeline["2027Q1"].entities.MSFT;
+const unhaircutSale = cashAt(0);
+const stressedSale = cashAt(0.4);
+assert.equal(unhaircutSale.disposalProceeds, 1);
+assert.equal(stressedSale.disposalProceeds, 0.6);
+assert.equal(stressedSale.fcf, unhaircutSale.fcf);
+close(unhaircutSale.cash - stressedSale.cash, 0.4);
 
 for (const [file, records, field] of [
   ["entities", entities, "capexComposition"], ["transactions", transactions, "contractTerms"]

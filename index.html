@@ -1096,7 +1096,8 @@
       if (config.accountingLife > 0) {
         disposedBookValue += disposed * (1 - Math.min(1, Math.max(0, age) / (4 * config.accountingLife)));
       }
-      disposalProceeds += disposed * Math.min(1, nonnegative(residual));
+      disposalProceeds += disposed * Math.min(1, nonnegative(residual)) *
+        (1 - Math.min(1, nonnegative(config.disposalHaircut)));
       if (counted) {
         if (cohort.quantity > replacedUnits) next.push({
           ...cohort, quantity: cohort.quantity - replacedUnits, cost: cost - replaced
@@ -1412,7 +1413,7 @@
     funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
     funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },
     funding300: { spread: 300, availability: 25, refi: 15, bankCredit: 0.25, collateral: 0.4 },
-    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25,
+    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25, disposalHaircut: 0.4,
       refi: 15, bankCredit: 0.25, collateral: 0.4, modelCompanyFundingStress: true, renegotiate: true }
   };
 
@@ -2112,7 +2113,9 @@
 
         const fleetConfig = ov?.gpuRefresh;
         const refresh = fleetConfig
-          ? fleetRefresh(fleets[e.id] ?? fleetConfig.cohorts ?? [], q, fleetConfig)
+          ? fleetRefresh(fleets[e.id] ?? fleetConfig.cohorts ?? [], q, {
+              ...fleetConfig, disposalHaircut: contractPolicy?.disposalHaircut ?? fleetConfig.disposalHaircut
+            })
           : { replacementCapex: 0, disposalProceeds: 0 };
         const baseCapex = money(nonnegative(p.capex) * (1 + Math.max(-1, p.capexGrowth ?? 0)) ** stepIdx);
         const purchase = fleetConfig?.gpuPurchasesByQuarter?.[q];
@@ -2168,8 +2171,13 @@
         const gpuFleetAgeYears = closingFleetCost > 0 ? money(closingFleet.reduce((sum, cohort) =>
           sum + cohort.cost * (parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired)) / 4, 0) / closingFleetCost) : null;
         const gpuMaintenanceCapex = money(nonnegative(fleetConfig?.quarterlyMaintenanceCapex));
+        const capexInput = ov?.capexComposition ?? e.capexComposition;
+        // A disclosed equipment bucket can overlap modeled GPU purchases.
+        const quarterCommitment = capexInput?.committedByQuarter?.[q];
+        const capexBasis = Number.isFinite(quarterCommitment) ? { ...capexInput,
+          committed: Math.max(capexInput.committed ?? 0, quarterCommitment - gpuPurchases) } : capexInput;
         const capexComposition = contractPolicy ? capexFlexibility(baseCapex, refresh.replacementCapex,
-          gpuMaintenanceCapex, gpuPurchases, ov?.capexComposition ?? e.capexComposition,
+          gpuMaintenanceCapex, gpuPurchases, capexBasis,
           contractPolicy.discretionaryCut, contractPolicy.assumedFlexShare) : null;
         let capexTimingAdjustment = 0;
         if (capexComposition) {
@@ -3748,7 +3756,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "GOOGL",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 924.4, "materialPurchaseCommitmentsDue12m": 213.4, "materialMultiYearMixedCommitments": 802.1},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
@@ -3983,7 +3991,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "AMZN",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 159.64, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm", "evidenceStatus": "Disclosed", "committedByQuarter": {"2026Q4": 13.955}, "capitalCommitmentBuckets": {"2026Q4": 13.955, "2027": 63.9, "2028": 25.22, "2029": 25.4, "2030": 28.941, "thereafter": 2.224}, "separateUnconditionalPurchaseObligations": 94.759},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
@@ -4195,7 +4203,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "ORCL",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 34.15, "materialCommitmentBuckets": {"FY2027 remainder": 5.449, "FY2028": 6.176, "FY2029": 3.863, "FY2030": 4.318, "FY2031": 6.768, "FY2032": 0.954, "thereafter": 6.622}},
     "audit4DebtMaturityEvidence": {"asOf":"2026-05-31","dataType":"Actual","principalByFiscalYear":{"FY2027":7.21,"FY2028":10.145,"FY2029":5.5,"FY2030":7.25,"FY2031":9.75,"Thereafter":90.25},"totalPrincipal":130.105,"unamortizedDiscountAndIssuanceCosts":0.564,"carryingValue":129.541,"commercialPaperOutstanding":1.468,"termLoan2":{"originalCommitment":5.63,"principalOutstanding":5.137,"maturityDate":"2027-08-16","quarterlyPrincipalFraction":0.025,"firstQuarterlyPaymentDate":"2026-09-30","lastQuarterlyPaymentDate":"2027-06-30","borrowerExtensionOptionYears":2,"laterPrincipalOutstanding":null},"laterPeriodEnd":"2026-08-31","laterAggregateRepayments":4.202,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","laterSourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"},
     "audit4Facilities": [{"id":"ORCL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"ORCL","announcedDate":"2026-03-06","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-06","totalCommitment":10,"principalOutstanding":0,"principalAsOfQuarter":"2026Q2","amountDrawn":null,"amountRepaid":null,"remainingCommitment":10,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","exposureBasis":"Reported May 31 zero draw carried into forecast as assumption; August revolver-only availability and lender shares unverified"}],
     "audit4RevolverEvidence": {"asOf":"2026-08-31","combinedRevolverAndCommercialPaperAvailable":19.7,"commercialPaperProgramLimit":10,"revolverOnlyAvailable":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm"},
@@ -4382,7 +4390,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "META",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 454.52, "materialCommitmentBuckets": {"2026Q4": 45.85, "2027": 121.41}, "separateContingentCloudCapacityMaximum": 14.72, "restrictedCashForInfrastructurePurchases": 10.8},
     "legacyForecastOpening": {"revenue":64.6,"cash":45,"debt":37.5,"ocf":32.8,"interestExp":0.48,"undrawnCredit":5,"dataType":"Assumption"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":355.73,"uncommencedStartYears":[2026,2036],"leaseTermYears":[1,30],"termLowerBoundExclusive":true,"scenarioCalendarStartYears":[2027,2036],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","accountsPayable":19.097,"nonCurrentBorrowings":80.922,"currentPortionOfLongTermDebt":2.747,"borrowingsPrincipal":84,"unamortizedDiscountAndIssuanceCosts":0.331,"annualNotePrincipalMaturities":{"2026Remaining":0,"2027":2.75,"2028":1.5,"2029":1,"2030":5,"thereafter":73.75},"currentOperatingLeaseLiability":2.522,"nonCurrentOperatingLeaseLiability":28.651,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
@@ -4817,7 +4825,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "CRWV",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 2.1, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm", "evidenceStatus": "Disclosed", "separateOrdinaryCourseMixedCommitments": 4, "lesseeEquipmentCommitmentEstimate": {"low": 0.188, "high": 0.817, "throughYear": 2028, "evidenceStatus": "Estimated"}},
     "audit4AdditionalDdtlDisclosure": {
       "asOf":"2026-09-30",
       "legacyRecourseDdtlPrincipal":{"DDTL 1.0":1.139,"DDTL 2.0":2.796,"DDTL 2.1":2.494,"DDTL 3.0":2.323},
@@ -12480,14 +12488,14 @@ const I18N = {
       table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
         [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
           [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
-      const state = result.timeline[q].entities[primary.id];
-      const capex = state.capexComposition ?? {};
+      const quarterState = result.timeline[q].entities[primary.id];
+      const capex = quarterState.capexComposition ?? {};
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
-        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, state.capex, capex.maintenance, capex.replacement,
+        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
         capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
       table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
-          primary.leaseCash12m, state.undrawnCredit, state.debtServiceCoverage]]);
+          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
@@ -12499,6 +12507,11 @@ const I18N = {
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
       table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
         Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+      const source = state.entities.find(row => row.id === primary.id)?.capexComposition;
+      if (source?.sourceUrl) {
+        table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
+          [[source.disclosedCapitalCommitments, source.materialPurchaseCommitments, source.sourceUrl]]);
+      }
       table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
         result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
           row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
@@ -12554,7 +12567,7 @@ const I18N = {
       dialog.showModal();
     });
   }
-  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "\u5408\u540c\u4e0e\u8d44\u672c\u5f00\u652f\u538b\u529b", "scenario": "\u60c5\u666f", "comparison": "\u5bf9\u6bd4\u60c5\u666f", "company": "\u516c\u53f8", "quarter": "\u5b63\u5ea6", "download": "\u5bfc\u51fa\u53f0\u8d26", "close": "\u5173\u95ed", "unavailable": "\u2014", "source": "\u67e5\u770b\u6765\u6e90", "assumptionContract": "\u5408\u540c\u73b0\u91d1\u654f\u611f\u6027", "assumptionAmount": "\u57fa\u51c6\u672a\u542b\u7684\u989d\u5916\u4ed8\u6b3e\uff08\u60c5\u666f\u5047\u8bbe\uff09", "note": "\u91d1\u989d\u5355\u4f4d\u4e3a\u5341\u4ebf\u7f8e\u5143\uff0c\u8dd1\u9053\u4ee5\u6708\u8ba1\u3002\u8fdd\u7ea6\u65e5\u671f\u6765\u81ea\u60c5\u666f\u6a21\u62df\u3002\u6a2a\u7ebf\u8868\u793a\u8d44\u6599\u4e0d\u8db3\u6216\u4e0d\u9002\u7528\u3002\u62ab\u9732\u627f\u8bfa\u4e0e\u6a21\u578b\u73b0\u91d1\u5206\u522b\u5217\u793a\u3002", "liquidity": "\u6d41\u52a8\u6027\u4e0e\u60c5\u666f\u5bf9\u6bd4", "capex": "\u8d44\u672c\u5f00\u652f\u7075\u6d3b\u6027", "obligations": "\u5408\u540c\u4e49\u52a1", "ledger": "\u9010\u7b14\u5408\u540c\u73b0\u91d1\u53f0\u8d26", "timeline": "\u5408\u540c\u4ed8\u6b3e\u65f6\u95f4\u7ebf", "ranking": "\u7f51\u7edc\u4fe1\u7528\u98ce\u9669\u6392\u540d", "scenarios": {"baseline": "\u57fa\u51c6", "demand25": "AI \u9700\u6c42\u4e0b\u964d 25%", "demand50": "AI \u9700\u6c42\u4e0b\u964d 50%", "demand75": "AI \u9700\u6c42\u4e0b\u964d 75%", "rigid": "\u521a\u6027\u4ed8\u6b3e", "flexible": "\u7075\u6d3b\u524a\u51cf\u8d44\u672c\u5f00\u652f\uff08\u5df2\u5206\u7c7b\uff09", "flexible10": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 10% \u53ef\u524a\u51cf", "flexible25": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 25% \u53ef\u524a\u51cf", "renegotiation": "\u5408\u540c\u91cd\u8c08", "funding100": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "funding200": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "funding300": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9", "systemic": "\u7cfb\u7edf\u6027\u538b\u529b"}, "columns": {"scenario": "\u60c5\u666f", "rank": "\u6392\u540d", "cash": "\u671f\u672b\u73b0\u91d1", "gap": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "runway": "\u73b0\u91d1\u8dd1\u9053\uff08\u6708\uff09", "warning": "\u9996\u6b21\u9884\u8b66", "default": "\u9996\u6b21\u6a21\u578b\u8fdd\u7ea6", "paymentShortfall": "\u9996\u6b21\u6a21\u578b\u4ed8\u6b3e\u7f3a\u53e3", "company": "\u516c\u53f8", "total": "\u8d44\u672c\u5f00\u652f\u5408\u8ba1", "maintenance": "\u7ef4\u62a4", "replacement": "\u66f4\u65b0", "committed": "\u5df2\u627f\u8bfa", "gpu": "\u53d7\u4fdd\u62a4\u7684 GPU \u91c7\u8d2d", "discretionary": "\u53ef\u81ea\u7531\u524a\u51cf", "deferrable": "\u53ef\u5ef6\u671f", "cut": "\u524a\u51cf\u989d", "unknown": "\u672a\u5206\u7c7b", "evidence": "\u8bc1\u636e", "mandatory": "\u672a\u6765\u56db\u5b63\u521a\u6027\u5e94\u4ed8", "paid": "\u6a21\u578b\u5df2\u4ed8", "commitment": "\u672a\u6765 36 \u4e2a\u6708\u521a\u6027\u5e94\u4ed8", "lease": "\u672a\u6765 12 \u4e2a\u6708\u6a21\u578b\u79df\u8d41\u73b0\u91d1", "credit": "\u672a\u63d0\u6388\u4fe1", "dscr": "\u507f\u503a\u8986\u76d6\u7387", "id": "\u5408\u540c", "payer": "\u4ed8\u6b3e\u65b9", "receiver": "\u6536\u6b3e\u65b9", "disclosed": "\u62ab\u9732\u7684\u6700\u4f4e\u627f\u8bfa", "due": "\u521a\u6027\u5e94\u4ed8", "received": "\u6a21\u578b\u5df2\u6536", "unpaid": "\u672a\u4ed8\u4e49\u52a1", "remaining": "\u5269\u4f59\u627f\u8bfa", "source": "\u6765\u6e90", "quarter": "\u5b63\u5ea6", "metric": "\u6307\u6807"}, "riskDrivers": "\u4fe1\u7528\u98ce\u9669\u5206\u9879", "riskMetrics": {"liquidityRisk": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "leverageRisk": "\u503a\u52a1\uff0f\u5e74\u5316\u6536\u5165", "debtServiceRisk": "\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u507f\u503a\u8986\u76d6\u7387", "contractualObligationRisk": "\u5408\u540c\u521a\u6027\u5e94\u4ed8\uff0f\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u6d41\u52a8\u6027", "capexRigidity": "\u5df2\u8bc6\u522b\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4", "customerConcentrationRisk": "\u6700\u5927\u5df2\u62ab\u9732\u5ba2\u6237\u6536\u5165\u5360\u6bd4", "refinancingDependency": "\u672a\u6765\u56db\u5b63\u5230\u671f\u672c\u91d1\uff0f\u6d41\u52a8\u6027", "assetImpairmentRisk": "\u6a21\u578b GPU \u8ffd\u52a0\u4fdd\u8bc1\u91d1\u5cf0\u503c", "networkContagionRisk": "\u6536\u5230\u7684\u4f20\u67d3\u4e8b\u4ef6\u6570"}}));
+  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "\u5408\u540c\u4e0e\u8d44\u672c\u5f00\u652f\u538b\u529b", "scenario": "\u60c5\u666f", "comparison": "\u5bf9\u6bd4\u60c5\u666f", "company": "\u516c\u53f8", "quarter": "\u5b63\u5ea6", "download": "\u5bfc\u51fa\u53f0\u8d26", "close": "\u5173\u95ed", "unavailable": "\u2014", "source": "\u67e5\u770b\u6765\u6e90", "assumptionContract": "\u5408\u540c\u73b0\u91d1\u654f\u611f\u6027", "assumptionAmount": "\u57fa\u51c6\u672a\u542b\u7684\u989d\u5916\u4ed8\u6b3e\uff08\u60c5\u666f\u5047\u8bbe\uff09", "note": "\u91d1\u989d\u5355\u4f4d\u4e3a\u5341\u4ebf\u7f8e\u5143\uff0c\u8dd1\u9053\u4ee5\u6708\u8ba1\u3002\u8fdd\u7ea6\u65e5\u671f\u6765\u81ea\u60c5\u666f\u6a21\u62df\u3002\u6a2a\u7ebf\u8868\u793a\u8d44\u6599\u4e0d\u8db3\u6216\u4e0d\u9002\u7528\u3002\u62ab\u9732\u627f\u8bfa\u4e0e\u6a21\u578b\u73b0\u91d1\u5206\u522b\u5217\u793a\u3002", "liquidity": "\u6d41\u52a8\u6027\u4e0e\u60c5\u666f\u5bf9\u6bd4", "capex": "\u8d44\u672c\u5f00\u652f\u7075\u6d3b\u6027", "obligations": "\u5408\u540c\u4e49\u52a1", "ledger": "\u9010\u7b14\u5408\u540c\u73b0\u91d1\u53f0\u8d26", "timeline": "\u5408\u540c\u4ed8\u6b3e\u65f6\u95f4\u7ebf", "ranking": "\u7f51\u7edc\u4fe1\u7528\u98ce\u9669\u6392\u540d", "scenarios": {"baseline": "\u57fa\u51c6", "demand25": "AI \u9700\u6c42\u4e0b\u964d 25%", "demand50": "AI \u9700\u6c42\u4e0b\u964d 50%", "demand75": "AI \u9700\u6c42\u4e0b\u964d 75%", "rigid": "\u521a\u6027\u4ed8\u6b3e", "flexible": "\u7075\u6d3b\u524a\u51cf\u8d44\u672c\u5f00\u652f\uff08\u5df2\u5206\u7c7b\uff09", "flexible10": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 10% \u53ef\u524a\u51cf", "flexible25": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 25% \u53ef\u524a\u51cf", "renegotiation": "\u5408\u540c\u91cd\u8c08", "funding100": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "funding200": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "funding300": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9", "systemic": "\u7cfb\u7edf\u6027\u538b\u529b"}, "columns": {"scenario": "\u60c5\u666f", "rank": "\u6392\u540d", "cash": "\u671f\u672b\u73b0\u91d1", "gap": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "runway": "\u73b0\u91d1\u8dd1\u9053\uff08\u6708\uff09", "warning": "\u9996\u6b21\u9884\u8b66", "default": "\u9996\u6b21\u6a21\u578b\u8fdd\u7ea6", "paymentShortfall": "\u9996\u6b21\u6a21\u578b\u4ed8\u6b3e\u7f3a\u53e3", "company": "\u516c\u53f8", "total": "\u8d44\u672c\u5f00\u652f\u5408\u8ba1", "maintenance": "\u7ef4\u62a4", "replacement": "\u66f4\u65b0", "committed": "\u5df2\u627f\u8bfa", "gpu": "\u53d7\u4fdd\u62a4\u7684 GPU \u91c7\u8d2d", "discretionary": "\u53ef\u81ea\u7531\u524a\u51cf", "deferrable": "\u53ef\u5ef6\u671f", "cut": "\u524a\u51cf\u989d", "unknown": "\u672a\u5206\u7c7b", "evidence": "\u8bc1\u636e", "mandatory": "\u672a\u6765\u56db\u5b63\u521a\u6027\u5e94\u4ed8", "paid": "\u6a21\u578b\u5df2\u4ed8", "commitment": "\u672a\u6765 36 \u4e2a\u6708\u521a\u6027\u5e94\u4ed8", "lease": "\u672a\u6765 12 \u4e2a\u6708\u6a21\u578b\u79df\u8d41\u73b0\u91d1", "credit": "\u672a\u63d0\u6388\u4fe1", "dscr": "\u507f\u503a\u8986\u76d6\u7387", "id": "\u5408\u540c", "payer": "\u4ed8\u6b3e\u65b9", "receiver": "\u6536\u6b3e\u65b9", "disclosed": "\u62ab\u9732\u7684\u6700\u4f4e\u627f\u8bfa", "due": "\u521a\u6027\u5e94\u4ed8", "received": "\u6a21\u578b\u5df2\u6536", "unpaid": "\u672a\u4ed8\u4e49\u52a1", "remaining": "\u5269\u4f59\u627f\u8bfa", "source": "\u6765\u6e90", "quarter": "\u5b63\u5ea6", "metric": "\u6307\u6807", "capitalCommitments": "\u62ab\u9732\u7684\u8d44\u672c\u652f\u51fa\u627f\u8bfa", "mixedCommitments": "\u62ab\u9732\u7684\u6df7\u5408\u91c7\u8d2d\u627f\u8bfa"}, "riskDrivers": "\u4fe1\u7528\u98ce\u9669\u5206\u9879", "riskMetrics": {"liquidityRisk": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "leverageRisk": "\u503a\u52a1\uff0f\u5e74\u5316\u6536\u5165", "debtServiceRisk": "\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u507f\u503a\u8986\u76d6\u7387", "contractualObligationRisk": "\u5408\u540c\u521a\u6027\u5e94\u4ed8\uff0f\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u6d41\u52a8\u6027", "capexRigidity": "\u5df2\u8bc6\u522b\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4", "customerConcentrationRisk": "\u6700\u5927\u5df2\u62ab\u9732\u5ba2\u6237\u6536\u5165\u5360\u6bd4", "refinancingDependency": "\u672a\u6765\u56db\u5b63\u5230\u671f\u672c\u91d1\uff0f\u6d41\u52a8\u6027", "assetImpairmentRisk": "\u6a21\u578b GPU \u8ffd\u52a0\u4fdd\u8bc1\u91d1\u5cf0\u503c", "networkContagionRisk": "\u6536\u5230\u7684\u4f20\u67d3\u4e8b\u4ef6\u6570"}, "capexEvidence": "\u516c\u53f8\u62ab\u9732\u7684\u627f\u8bfa"}));
   // END CONTRACT RISK DASHBOARD
   window.addEventListener("DOMContentLoaded", () => {
     initSvg();

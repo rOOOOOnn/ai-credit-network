@@ -776,7 +776,8 @@
       if (config.accountingLife > 0) {
         disposedBookValue += disposed * (1 - Math.min(1, Math.max(0, age) / (4 * config.accountingLife)));
       }
-      disposalProceeds += disposed * Math.min(1, nonnegative(residual));
+      disposalProceeds += disposed * Math.min(1, nonnegative(residual)) *
+        (1 - Math.min(1, nonnegative(config.disposalHaircut)));
       if (counted) {
         if (cohort.quantity > replacedUnits) next.push({
           ...cohort, quantity: cohort.quantity - replacedUnits, cost: cost - replaced
@@ -1092,7 +1093,7 @@
     funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
     funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },
     funding300: { spread: 300, availability: 25, refi: 15, bankCredit: 0.25, collateral: 0.4 },
-    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25,
+    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25, disposalHaircut: 0.4,
       refi: 15, bankCredit: 0.25, collateral: 0.4, modelCompanyFundingStress: true, renegotiate: true }
   };
 
@@ -1792,7 +1793,9 @@
 
         const fleetConfig = ov?.gpuRefresh;
         const refresh = fleetConfig
-          ? fleetRefresh(fleets[e.id] ?? fleetConfig.cohorts ?? [], q, fleetConfig)
+          ? fleetRefresh(fleets[e.id] ?? fleetConfig.cohorts ?? [], q, {
+              ...fleetConfig, disposalHaircut: contractPolicy?.disposalHaircut ?? fleetConfig.disposalHaircut
+            })
           : { replacementCapex: 0, disposalProceeds: 0 };
         const baseCapex = money(nonnegative(p.capex) * (1 + Math.max(-1, p.capexGrowth ?? 0)) ** stepIdx);
         const purchase = fleetConfig?.gpuPurchasesByQuarter?.[q];
@@ -1848,8 +1851,13 @@
         const gpuFleetAgeYears = closingFleetCost > 0 ? money(closingFleet.reduce((sum, cohort) =>
           sum + cohort.cost * (parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired)) / 4, 0) / closingFleetCost) : null;
         const gpuMaintenanceCapex = money(nonnegative(fleetConfig?.quarterlyMaintenanceCapex));
+        const capexInput = ov?.capexComposition ?? e.capexComposition;
+        // A disclosed equipment bucket can overlap modeled GPU purchases.
+        const quarterCommitment = capexInput?.committedByQuarter?.[q];
+        const capexBasis = Number.isFinite(quarterCommitment) ? { ...capexInput,
+          committed: Math.max(capexInput.committed ?? 0, quarterCommitment - gpuPurchases) } : capexInput;
         const capexComposition = contractPolicy ? capexFlexibility(baseCapex, refresh.replacementCapex,
-          gpuMaintenanceCapex, gpuPurchases, ov?.capexComposition ?? e.capexComposition,
+          gpuMaintenanceCapex, gpuPurchases, capexBasis,
           contractPolicy.discretionaryCut, contractPolicy.assumedFlexShare) : null;
         let capexTimingAdjustment = 0;
         if (capexComposition) {

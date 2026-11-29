@@ -603,6 +603,9 @@ async function checkPage(browser, url) {
     assert.equal(await tx13.locator("td").nth(5).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(6).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(9).innerText(), "Assumption");
+    await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
+    assert.match(await dashboard.locator("table").nth(6).innerText(), /159\.64/);
+    assert.match(await dashboard.locator("table").nth(6).locator("a").getAttribute("href"), /amzn-20260930/);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);

@@ -423,7 +423,7 @@
   },
   {
     "id": "GOOGL",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 924.4, "materialPurchaseCommitmentsDue12m": 213.4, "materialMultiYearMixedCommitments": 802.1},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
@@ -658,7 +658,7 @@
   },
   {
     "id": "AMZN",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 159.64, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm", "evidenceStatus": "Disclosed", "committedByQuarter": {"2026Q4": 13.955}, "capitalCommitmentBuckets": {"2026Q4": 13.955, "2027": 63.9, "2028": 25.22, "2029": 25.4, "2030": 28.941, "thereafter": 2.224}, "separateUnconditionalPurchaseObligations": 94.759},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
@@ -870,7 +870,7 @@
   },
   {
     "id": "ORCL",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 34.15, "materialCommitmentBuckets": {"FY2027 remainder": 5.449, "FY2028": 6.176, "FY2029": 3.863, "FY2030": 4.318, "FY2031": 6.768, "FY2032": 0.954, "thereafter": 6.622}},
     "audit4DebtMaturityEvidence": {"asOf":"2026-05-31","dataType":"Actual","principalByFiscalYear":{"FY2027":7.21,"FY2028":10.145,"FY2029":5.5,"FY2030":7.25,"FY2031":9.75,"Thereafter":90.25},"totalPrincipal":130.105,"unamortizedDiscountAndIssuanceCosts":0.564,"carryingValue":129.541,"commercialPaperOutstanding":1.468,"termLoan2":{"originalCommitment":5.63,"principalOutstanding":5.137,"maturityDate":"2027-08-16","quarterlyPrincipalFraction":0.025,"firstQuarterlyPaymentDate":"2026-09-30","lastQuarterlyPaymentDate":"2027-06-30","borrowerExtensionOptionYears":2,"laterPrincipalOutstanding":null},"laterPeriodEnd":"2026-08-31","laterAggregateRepayments":4.202,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","laterSourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"},
     "audit4Facilities": [{"id":"ORCL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"ORCL","announcedDate":"2026-03-06","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-06","totalCommitment":10,"principalOutstanding":0,"principalAsOfQuarter":"2026Q2","amountDrawn":null,"amountRepaid":null,"remainingCommitment":10,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","exposureBasis":"Reported May 31 zero draw carried into forecast as assumption; August revolver-only availability and lender shares unverified"}],
     "audit4RevolverEvidence": {"asOf":"2026-08-31","combinedRevolverAndCommercialPaperAvailable":19.7,"commercialPaperProgramLimit":10,"revolverOnlyAvailable":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm"},
@@ -1057,7 +1057,7 @@
   },
   {
     "id": "META",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 454.52, "materialCommitmentBuckets": {"2026Q4": 45.85, "2027": 121.41}, "separateContingentCloudCapacityMaximum": 14.72, "restrictedCashForInfrastructurePurchases": 10.8},
     "legacyForecastOpening": {"revenue":64.6,"cash":45,"debt":37.5,"ocf":32.8,"interestExp":0.48,"undrawnCredit":5,"dataType":"Assumption"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":355.73,"uncommencedStartYears":[2026,2036],"leaseTermYears":[1,30],"termLowerBoundExclusive":true,"scenarioCalendarStartYears":[2027,2036],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","accountsPayable":19.097,"nonCurrentBorrowings":80.922,"currentPortionOfLongTermDebt":2.747,"borrowingsPrincipal":84,"unamortizedDiscountAndIssuanceCosts":0.331,"annualNotePrincipalMaturities":{"2026Remaining":0,"2027":2.75,"2028":1.5,"2029":1,"2030":5,"thereafter":73.75},"currentOperatingLeaseLiability":2.522,"nonCurrentOperatingLeaseLiability":28.651,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
@@ -1492,7 +1492,7 @@
   },
   {
     "id": "CRWV",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 2.1, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm", "evidenceStatus": "Disclosed", "separateOrdinaryCourseMixedCommitments": 4, "lesseeEquipmentCommitmentEstimate": {"low": 0.188, "high": 0.817, "throughYear": 2028, "evidenceStatus": "Estimated"}},
     "audit4AdditionalDdtlDisclosure": {
       "asOf":"2026-09-30",
       "legacyRecourseDdtlPrincipal":{"DDTL 1.0":1.139,"DDTL 2.0":2.796,"DDTL 2.1":2.494,"DDTL 3.0":2.323},

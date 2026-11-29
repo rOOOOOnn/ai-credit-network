@@ -102,14 +102,14 @@
       table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
         [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
           [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
-      const state = result.timeline[q].entities[primary.id];
-      const capex = state.capexComposition ?? {};
+      const quarterState = result.timeline[q].entities[primary.id];
+      const capex = quarterState.capexComposition ?? {};
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
-        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, state.capex, capex.maintenance, capex.replacement,
+        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
         capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
       table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
-          primary.leaseCash12m, state.undrawnCredit, state.debtServiceCoverage]]);
+          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
@@ -121,6 +121,11 @@
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
       table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
         Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+      const source = state.entities.find(row => row.id === primary.id)?.capexComposition;
+      if (source?.sourceUrl) {
+        table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
+          [[source.disclosedCapitalCommitments, source.materialPurchaseCommitments, source.sourceUrl]]);
+      }
       table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
         result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
           row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
