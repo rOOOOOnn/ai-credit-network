@@ -33,7 +33,7 @@
       "funding300": "Funding +300 bps",
       "systemic": "Systemic stress",
       "bankTightening": "Bank lines −50%",
-      "privateCreditStress": "Market funding availability −50%",
+      "privateCreditStress": "Modeled private credit lines −50%",
       "collateralStress": "GPU collateral −40%",
       "refinancingStress": "Refinancing market multiplier 40%",
       "rolloverFailure": "Debt rollover failure",
@@ -89,7 +89,10 @@
       "openingRange": "Protected share range, opening quarter",
       "openingArrears": "Opening arrears",
       "netArrearsChange": "Net change in arrears",
-      "floorTopUp": "Top-up to committed spending floor"
+      "floorTopUp": "Top-up to committed spending floor",
+      "lender": "Lender",
+      "modeledDrawable": "Modeled available after draws",
+      "drawn": "Drawn in quarter"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -103,7 +106,8 @@
       "assetImpairmentRisk": "Peak modeled GPU margin call",
       "networkContagionRisk": "Incoming contagion events"
     },
-    "capexEvidence": "Issuer commitment disclosures"
+    "capexEvidence": "Issuer commitment disclosures",
+    "creditFacilities": "Revolving credit by lender"
   },
   "zh": {
     "title": "合同与资本开支压力",
@@ -139,7 +143,7 @@
       "funding300": "融资利差上升 300 基点",
       "systemic": "系统性压力",
       "bankTightening": "银行授信减半",
-      "privateCreditStress": "市场融资可得性减半",
+      "privateCreditStress": "模型私募信贷可提款额减半",
       "collateralStress": "GPU 抵押价值下降 40%",
       "refinancingStress": "再融资市场系数 40%",
       "rolloverFailure": "债务无法展期",
@@ -195,7 +199,10 @@
       "openingRange": "首个预测季度受保护投资占比区间",
       "openingArrears": "期初欠款",
       "netArrearsChange": "欠款净变动",
-      "floorTopUp": "已承诺支出补足额"
+      "floorTopUp": "已承诺支出补足额",
+      "lender": "贷款人",
+      "modeledDrawable": "提款后模型可用额度",
+      "drawn": "本季已提"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
@@ -209,6 +216,7 @@
       "assetImpairmentRisk": "模型 GPU 追加保证金峰值",
       "networkContagionRisk": "收到的传染事件数"
     },
-    "capexEvidence": "公司披露的承诺"
+    "capexEvidence": "公司披露的承诺",
+    "creditFacilities": "按贷款人列示的循环授信"
   }
 }

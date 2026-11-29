@@ -135,6 +135,14 @@
         table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
           [[source.disclosedCapitalCommitments, source.materialPurchaseCommitments, source.sourceUrl]]);
       }
+      const facilities = Object.values(result.timeline[q].financingLedger ?? {})
+        .filter(row => row.isRevolver && row.borrower === primary.id);
+      if (facilities.length) {
+        table(labels.creditFacilities, [c.id, c.lender, c.remaining, c.modeledDrawable, c.drawn],
+          facilities.map(row => [row.txId, row.lender, row.remainingCommitment,
+            row.undrawnCommitment == null ? null : Math.min(row.scenarioDrawLimit ?? Infinity, row.undrawnCommitment),
+            row.newDrawdown]));
+      }
       table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
         result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
           row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));

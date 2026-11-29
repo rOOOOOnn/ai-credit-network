@@ -174,8 +174,20 @@ for (const [id, expectedInterest] of [["spread100", 0.9961], ["spread200", 1.113
   assert.equal(borrower.undrawnCredit, baseline.timeline["2026Q4"].entities.CRWV.undrawnCredit, id);
 }
 const bankOnly = independent("bankTightening").timeline["2026Q4"].entities.OPENAI;
-assert.equal(bankOnly.undrawnCredit, 2.35);
+assert.equal(bankOnly.undrawnCredit, 4.4);
 assert.equal(bankOnly.interestExp, baseline.timeline["2026Q4"].entities.OPENAI.interestExp);
+const privateOnlyQuarter = independent("privateCreditStress").timeline["2026Q4"];
+assert.equal(privateOnlyQuarter.entities.OPENAI.undrawnCredit, 2.65);
+assert.equal(privateOnlyQuarter.financingLedger.TX06A.scenarioDrawLimit, undefined);
+assert.equal(privateOnlyQuarter.financingLedger.TX06B.scenarioDrawLimit, 2.05);
+for (const [id, expected] of [["bankTightening", [0.3, 4.1]], ["privateCreditStress", [0.6, 2.05]]]) {
+  const stressed = engine.runContractRiskScenario(entities, transactions, id,
+    { overrides: { OPENAI: { computePay: 1000 } } }).timeline["2026Q4"];
+  const facilities = ["TX06A", "TX06B"].map(txId => stressed.financingLedger[txId]);
+  assert.deepEqual(facilities.map(row => row.newDrawdown), expected);
+  close(stressed.entities.OPENAI.rcfDraw, expected[0] + expected[1]);
+  for (const row of facilities) close(row.endingOutstanding, row.beginningOutstanding + row.newDrawdown - row.principalRepayment);
+}
 const partialRollover = independent("refinancingStress").timeline["2028Q1"].entities.CRWV;
 assert.equal(partialRollover.auditedRefinancingPrincipalDue, 1.139);
 assert.equal(partialRollover.financingCashSources.debtRollover, 0.3287);

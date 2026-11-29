@@ -1102,8 +1102,8 @@
     spread100: { spread: 100 },
     spread200: { spread: 200 },
     spread300: { spread: 300 },
-    bankTightening: { bankCredit: 0.5 },
-    privateCreditStress: { availability: 50 },
+    bankTightening: { bankCredit: 0.5, bankOnly: true },
+    privateCreditStress: { privateCredit: 0.5 },
     collateralStress: { collateral: 0.4 },
     refinancingStress: { refi: 40 },
     rolloverFailure: { refi: 0 },
@@ -1392,7 +1392,8 @@
       function drawFacilities(borrower, requested) {
         const rows = facilityByBorrower[borrower]?.filter(row => row.isRevolver);
         if (!rows?.length) return money(requested);
-        const available = Object.fromEntries(rows.map(row => [row.txId, row.undrawnCommitment]));
+        const available = Object.fromEntries(rows.map(row =>
+          [row.txId, Math.min(row.undrawnCommitment, row.scenarioDrawLimit ?? Infinity)]));
         const allocation = allocateFunding(available, requested);
         for (const row of rows) {
           const draw = allocation[row.txId];
@@ -1401,6 +1402,7 @@
           if (row.cumulativeDrawdown !== null) row.cumulativeDrawdown = money(row.cumulativeDrawdown + draw);
           if (row.remainingCommitment !== null) row.remainingCommitment = money(Math.max(0, row.remainingCommitment - draw));
           row.undrawnCommitment = money(row.undrawnCommitment - draw);
+          if (row.scenarioDrawLimit != null) row.scenarioDrawLimit = money(row.scenarioDrawLimit - draw);
         }
         return money(Object.values(allocation).reduce((sum, draw) => sum + draw, 0));
       }
@@ -1708,8 +1710,22 @@
           }
         }
 
-        if (hasNamedFacility) undrawn = money((revolvers ?? []).reduce((sum, row) => sum + row.undrawnCommitment, 0));
-        if (Number.isFinite(contractPolicy?.bankCredit) && (hasNamedFacility || stepIdx === 0)) {
+        if (hasNamedFacility) {
+          let scenarioAvailable = 0;
+          for (const row of revolvers ?? []) {
+            const lenderId = revolving.find(tx => tx.id === row.txId)?.payer;
+            const lender = entityById[lenderId];
+            const bankLender = lenderId === "JPM" || lenderId === "MS";
+            const privateLender = lenderId === "PRIVATE_CREDIT_OCEAN" ||
+              (!bankLender && lender?.sector === "Capital Provider" && lender.lossAbsorbingInvestor);
+            const factor = privateLender ? contractPolicy?.privateCredit : bankLender && contractPolicy?.bankOnly
+              ? contractPolicy.bankCredit : null;
+            if (Number.isFinite(factor)) row.scenarioDrawLimit = money(row.undrawnCommitment * Math.max(0, Math.min(1, factor)));
+            scenarioAvailable += row.scenarioDrawLimit ?? row.undrawnCommitment;
+          }
+          undrawn = money(scenarioAvailable);
+        }
+        if (Number.isFinite(contractPolicy?.bankCredit) && !contractPolicy.bankOnly && (hasNamedFacility || stepIdx === 0)) {
           undrawn = money(undrawn * Math.max(0, Math.min(1, contractPolicy.bankCredit)));
         }
         let contractualTermDraw = 0;

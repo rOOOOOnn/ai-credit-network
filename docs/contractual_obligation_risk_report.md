@@ -10,6 +10,8 @@ At 25% assumed flexibility, DLR, SMCI and CORZ still reach a model default trigg
 
 The system scenario combines a half-sized AI-demand segment, funding stress of +300 bps, 25% remaining bank-line availability under the model cap, 25% market funding availability, a 15% refinancing-market multiplier and a 40% GPU collateral haircut. It also applies a 40% haircut to proceeds when a modeled GPU cohort is actually sold. Proceeds change cash separately from FCF and are recorded once. The scenario freezes uncommitted financing for OpenAI and Anthropic. Existing signed funding remains subject to its own conditions. Demand shocks apply to an assumed AI-exposed revenue share, with the company-specific map in the engine. The engine removes the prior period's one-time level adjustment before calculating the next period's shock. The combined funding variants use +100, +200 and +300 bps. Separate cases isolate bank-line tightening, market funding availability, collateral haircut, and partial and complete rollover failure.
 
+The separate bank and private-credit line cases apply draw caps only where the modeled lender channel is identified. For OpenAI in 2026Q4, the $0.6B bank line and $4.1B private-credit line give $4.7B modeled availability before stress. Halving the bank line gives $4.4B combined availability. Halving the private-credit line gives $2.65B. The caps do not change contractual commitments and are assumptions about usable credit. The private-credit case leaves unidentified market borrowing and the separate bank line under their original rules.
+
 ## Interpreting the ten highest systemic ranks
 
 | Entity | Main model channels to review |
@@ -118,7 +120,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | spread200 | 31 | 19 | 3 | 7 | 7 |
 | spread300 | 31 | 19 | 3 | 7 | 7 |
 | bankTightening | 31 | 19 | 3 | 6 | 6 |
-| privateCreditStress | 31 | 19 | 8 | 10 | 10 |
+| privateCreditStress | 31 | 19 | 3 | 6 | 6 |
 | collateralStress | 31 | 19 | 4 | 7 | 7 |
 | refinancingStress | 31 | 19 | 7 | 10 | 10 |
 | rolloverFailure | 31 | 19 | 7 | 10 | 10 |
