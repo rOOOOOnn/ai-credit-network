@@ -83,6 +83,14 @@ assert.equal(companyRisk("OPENAI").contractCoverage36m.scheduledContracts, 0);
 assert.equal(result.riskRanking.find(row => row.id === "MSFT").contractCoverage36m.scheduledContracts, 1);
 assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" || row.rank === null));
 const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
+const vistraPpa = transactions.find(tx => tx.id === "TX69").contractTerms;
+assert.equal(vistraPpa.operatingCapacityMW + vistraPpa.uprateCapacityMW, 2609);
+for (const id of ["TX68", "TX69"]) {
+  const row = baseline.timeline["2027Q4"].contractPaymentLedger[id];
+  assert.equal(row.evidenceStatus, "Disclosed");
+  assert.equal(row.mandatoryPaymentDue, null);
+  assert.equal(row.actualCashPaid, null);
+}
 for (const [id, field, amount] of [["TX02", "historicalDisclosedPurchaseAmount", 250],
   ["TX04A", "disclosedContractValue", 38], ["TX04B", "disclosedContractValue", 100]]) {
   const terms = transactions.find(tx => tx.id === id).contractTerms;

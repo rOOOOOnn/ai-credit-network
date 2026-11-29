@@ -615,6 +615,11 @@ async function checkPage(browser, url) {
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
     await dashboard.locator("#contractRiskCompany").selectOption("MSFT");
     assert.match(await dashboard.locator("table").nth(2).innerText(), /8\.0468/);
+    await dashboard.locator("#contractRiskCompany").selectOption("META");
+    const vistra = dashboard.locator("table").nth(3).locator("tbody tr").filter({ hasText: "TX69" });
+    assert.equal(await vistra.locator("td").nth(13).innerText(), "2609");
+    assert.equal(await vistra.locator("td").nth(14).innerText(), "20");
+    assert.equal(await vistra.locator("td").nth(5).innerText(), "—");
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);

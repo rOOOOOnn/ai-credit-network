@@ -2552,7 +2552,7 @@
   },
   {
     "id": "TX68",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-meta-sign-20-year-deal-clean-reliable-nuclear", "disclosedAt": "2025-06-03", "fieldEvidence": {"legalStatus": "Signed Clinton output agreement.", "remainingObligation": "No price, minimum cash or quarterly payment schedule was disclosed."}, "legacyQuarterlyPaymentEvidence": "Unavailable", "capacityMW": 1121, "termYears": 20, "disclosedDeliveryStart": "2027-06"},
     "payer": "META",
     "receiver": "CEG",
     "type": "Power Purchase Agreement",
@@ -2586,7 +2586,7 @@
   },
   {
     "id": "TX69",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm", "disclosedAt": "2026-11-09", "fieldEvidence": {"legalStatus": "Executed PJM nuclear PPAs. Operating deliveries and uprates have distinct expected dates.", "remainingObligation": "No prices, quarterly collections, or independently allocated uprate capital costs were disclosed."}, "legacyQuarterlyPaymentEvidence": "Unavailable", "capacityMW": 2609, "termYears": 20, "operatingCapacityMW": 2176, "uprateCapacityMW": 433, "operatingDelivery": {"initial": "late 2026", "fullBy": 2027}, "uprateDelivery": {"initialBy": 2031, "fullBy": 2034}},
     "payer": "META",
     "receiver": "VST",
     "type": "Power Purchase Agreement",

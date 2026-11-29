@@ -92,7 +92,9 @@
       "floorTopUp": "Top-up to committed spending floor",
       "lender": "Lender",
       "modeledDrawable": "Modeled available after draws",
-      "drawn": "Drawn in quarter"
+      "drawn": "Drawn in quarter",
+      "capacity": "Disclosed capacity (MW)",
+      "term": "Contract term (years)"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -202,7 +204,9 @@
       "floorTopUp": "已承诺支出补足额",
       "lender": "贷款人",
       "modeledDrawable": "提款后模型可用额度",
-      "drawn": "本季已提"
+      "drawn": "本季已提",
+      "capacity": "披露容量（MW）",
+      "term": "合同期限（年）"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {

@@ -145,6 +145,24 @@ def contract_terms(tx):
             legalStatus="executed", evidenceStatus="Disclosed", sourceUrl=tx["sourceUrl"], disclosedAt="2024-09-20",
             fieldEvidence={"legalStatus": "Issuer announced a signed 20-year power purchase agreement. Pricing and minimum cash due are unavailable."},
         )
+    if tx["id"] == "TX68":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2025-06-03",
+            sourceUrl="https://investors.constellationenergy.com/news-releases/news-release-details/constellation-meta-sign-20-year-deal-clean-reliable-nuclear",
+            capacityMW=1121, termYears=20, disclosedDeliveryStart="2027-06",
+            fieldEvidence={"legalStatus": "Signed Clinton output agreement.",
+                           "remainingObligation": "No price, minimum cash or quarterly payment schedule was disclosed."},
+        )
+    if tx["id"] == "TX69":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2026-11-09",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm",
+            capacityMW=2609, termYears=20, operatingCapacityMW=2176, uprateCapacityMW=433,
+            operatingDelivery={"initial": "late 2026", "fullBy": 2027},
+            uprateDelivery={"initialBy": 2031, "fullBy": 2034},
+            fieldEvidence={"legalStatus": "Executed PJM nuclear PPAs. Operating deliveries and uprates have distinct expected dates.",
+                           "remainingObligation": "No prices, quarterly collections, or independently allocated uprate capital costs were disclosed."},
+        )
     return result
 
 
