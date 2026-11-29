@@ -88,7 +88,8 @@
       "contractCoverage": "Cash-scheduled / visible contracts, 36m",
       "openingRange": "Protected share range, opening quarter",
       "openingArrears": "Opening arrears",
-      "netArrearsChange": "Net change in arrears"
+      "netArrearsChange": "Net change in arrears",
+      "floorTopUp": "Top-up to committed spending floor"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -193,7 +194,8 @@
       "contractCoverage": "有现金排期／可见合同数（36个月）",
       "openingRange": "首个预测季度受保护投资占比区间",
       "openingArrears": "期初欠款",
-      "netArrearsChange": "欠款净变动"
+      "netArrearsChange": "欠款净变动",
+      "floorTopUp": "已承诺支出补足额"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {

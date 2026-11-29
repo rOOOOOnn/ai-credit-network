@@ -1869,9 +1869,14 @@
         const capexInput = ov?.capexComposition ?? e.capexComposition;
         // A disclosed equipment bucket can overlap modeled GPU purchases.
         const quarterCommitment = capexInput?.committedByQuarter?.[q];
+        const committedFloor = contractPolicy && Number.isFinite(quarterCommitment) ? money(nonnegative(quarterCommitment)) : 0;
+        const adjustedBaseCapex = Math.max(baseCapex, committedFloor);
+        // Reserve the verified floor before assigning any other protected purchases within the same base CapEx.
+        const floorAvailableForMaintenance = Math.max(0, adjustedBaseCapex - Math.max(committedFloor, gpuPurchases));
         const capexBasis = Number.isFinite(quarterCommitment) ? { ...capexInput,
+          maintenance: Math.min(nonnegative(capexInput.maintenance), floorAvailableForMaintenance),
           committed: Math.max(capexInput.committed ?? 0, quarterCommitment - gpuPurchases) } : capexInput;
-        const capexComposition = contractPolicy ? capexFlexibility(baseCapex, refresh.replacementCapex,
+        const capexComposition = contractPolicy ? capexFlexibility(adjustedBaseCapex, refresh.replacementCapex,
           gpuMaintenanceCapex, gpuPurchases, capexBasis,
           contractPolicy.discretionaryCut, contractPolicy.assumedFlexShare) : null;
         let capexTimingAdjustment = 0;
@@ -1888,10 +1893,11 @@
           const cost = deferral > 0 ? money(plan.cost) : 0;
           if (deferral > 0) schedule.set(plan.dueQuarter, money((schedule.get(plan.dueQuarter) ?? 0) + deferral + cost));
           capexTimingAdjustment = money(due - deferral);
-          Object.assign(capexComposition, { deferredThisQuarter: deferral, priorDeferralsDue: due,
+          Object.assign(capexComposition, { committedFloorTopUp: money(adjustedBaseCapex - baseCapex),
+            deferredThisQuarter: deferral, priorDeferralsDue: due,
             deferralCost: cost, outstandingDeferrals: money([...schedule.values()].reduce((sum, amount) => sum + amount, 0)) });
         }
-        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex -
+        const capex = money(adjustedBaseCapex + refresh.replacementCapex + gpuMaintenanceCapex -
           (capexComposition?.cut ?? 0) + capexTimingAdjustment);
         const legacyLease = ov?.incrementalLease;
         const disclosedLeaseBuckets = useAudit4Contracts && e.id === "NVDA" && ov?.includeNvidiaLeaseBuckets

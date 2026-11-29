@@ -217,6 +217,12 @@ new Set(["L1_FINANCIAL", "L2_COMMERCIAL", "L3_OPERATIONAL", "L4_SECONDARY"]));
 const debtControl = engine.runSimulation(entities, transactions, { audit4Contracts: true, forecastThrough: 2029 });
 assert.deepEqual(baseline.parentSpvReconciliation, debtControl.parentSpvReconciliation);
 assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capexComposition.committed, 13.955);
+const belowFloor = engine.runContractRiskScenario(entities, transactions, "flexible25",
+  { overrides: { AMZN: { capex: 10 } } }).timeline["2026Q4"].entities.AMZN;
+assert.equal(belowFloor.capexComposition.committedFloorTopUp, 3.955);
+assert.equal(belowFloor.capexComposition.cut, 0);
+assert.equal(belowFloor.capex, 13.955);
+close(belowFloor.ocf - belowFloor.fcf, 13.955);
 assert.deepEqual(companyRisk("AMZN").capexRigidityRange, { lower: 0.1938, upper: 1 });
 assert.deepEqual(companyRisk("GOOGL").capexRigidityRange, { lower: 0, upper: 1 });
 assert.equal(entities.find(row => row.id === "DLR").capexComposition.disclosedCapitalCommitments, 4.1);
