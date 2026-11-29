@@ -247,6 +247,21 @@ const amdBaseline = baseline.timeline["2026Q4"].entities.AMD;
 const amdControl = debtControl.timeline["2026Q4"].entities.AMD;
 assert.equal(amdBaseline.capexComposition.committed, null);
 assert.deepEqual([amdBaseline.cash, amdBaseline.ocf, amdBaseline.capex], [amdControl.cash, amdControl.ocf, amdControl.capex]);
+for (const [id, expected] of [["NVDA", 390], ["DELL", 34.8]]) {
+  const commitments = entities.find(row => row.id === id).capexComposition;
+  assert.equal(commitments.materialPurchaseCommitments, expected);
+  close(Object.values(commitments.materialCommitmentBuckets).reduce((sum, amount) => sum + amount, 0), expected);
+  assert.equal(commitments.disclosedCapitalCommitments, null);
+  for (const quarter of ["2026Q4", "2027Q1"]) {
+    const observed = baseline.timeline[quarter].entities[id];
+    const control = debtControl.timeline[quarter].entities[id];
+    assert.equal(observed.capexComposition.committed, null);
+    assert.deepEqual([observed.cash, observed.ocf, observed.capex], [control.cash, control.ocf, control.capex]);
+  }
+}
+const nvidiaCommitments = entities.find(row => row.id === "NVDA").capexComposition;
+assert.deepEqual([nvidiaCommitments.separateCloudServices, nvidiaCommitments.separateUncommencedLeasePayments,
+  nvidiaCommitments.separateEquityCommitments, nvidiaCommitments.separateConditionalNeocloudMaximum], [28, 74, 20, 32]);
 for (const id of ["DLR", "EQIX"]) {
   assert.equal(baseline.timeline["2026Q4"].entities[id].capexComposition.committed, null);
 }

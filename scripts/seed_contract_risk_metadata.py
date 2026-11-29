@@ -212,6 +212,24 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "NVDA":
+        result.update(
+            materialPurchaseCommitments=390,
+            materialCommitmentBuckets={"FY2027 remainder": 69, "FY2028": 203, "FY2029": 92,
+                                       "FY2030": 10, "FY2031": 8, "FY2032 and thereafter": 8},
+            separateCloudServices=28, separateUncommencedLeasePayments=74,
+            separateEquityCommitments=20, separateConditionalNeocloudMaximum=32,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "DELL":
+        result.update(
+            materialPurchaseCommitments=34.8,
+            materialCommitmentBuckets={"FY2027 remainder": 22.4, "FY2028": 4.9, "FY2029": 6.1,
+                                       "FY2030": 0.8, "FY2031 and thereafter": 0.6},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
+            evidenceStatus="Disclosed",
+        )
     if entity["id"] == "MU":
         result.update(
             materialPurchaseCommitments=10.8,
