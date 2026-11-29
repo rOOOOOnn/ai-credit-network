@@ -58,6 +58,10 @@ The protected-share bounds use opening-quarter classified model CapEx. The lower
 
 When a specific quarter has an identified capital spending floor, the forecast retains that floor even if the starting budget is lower. The engine tops up only the uncovered amount. For example, lowering Amazon's modeled opening CapEx from $72B to $10B still produces $13.955B of cash CapEx in that quarter, including a $3.955B top-up. The flexibility scenario cannot cut that floor.
 
+For Amazon's 2027–2029 disclosures, the annual comparison checks the committed PP&E against the modeled budget in the same calendar year. In 2027 the $63.9B commitment represents 22.19% of the $288B baseline budget and 29.58% of the $216B flexibility budget. An annual budget above the floor does not establish that each invoice can be paid when due. Quarterly timing and supplier allocation remain unavailable. The comparison does not add the annual amounts to forecast cash flows. [Amazon September 10-Q, Note 4](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)
+
+A separate timing stress uses three hypothetical allocations of the same $63.9B and a reduced $20B quarterly budget. Each quarter tops up the uncovered floor, and later budgets are held constant, so total annual spending can increase even with the same annual contract amount. Putting half the commitment in Q1 adds $11.95B to the year. Putting it all in Q1 adds $43.9B. These are scenarios for concentration and limited budget reallocation. The filing does not establish these dates.
+
 The possible-rank column compares the 26 entities with usable forecasts and positive classified opening-quarter CapEx. An entity must rank behind every peer whose lower bound exceeds its upper bound, and ahead of every peer whose upper bound is below its lower bound. Overlap and ties remain unresolved. None of the 325 distinct pairs has strictly separated intervals in this case. Amazon can still occupy any position from 1 to 26 under these model bounds, so its disclosed procurement bucket alone does not establish a top-ten position.
 
 The payment coverage table shows which obligations enter the quarterly model. The totals combine modeled incremental lease cash, modeled payments from recognized finance leases, and mandatory amounts from incrementally scheduled commercial contracts. They exclude operating leases already embedded in baseline costs where no independent schedule is applied, and exclude debt service. Counts are distinct visible outgoing commercial edges over the first 12 forecast quarters. Entity-level lease schedules are listed separately because they need not map to a single edge. A blank total signals a coverage gap. Microsoft’s modeled finance lease total for the first 12 months is $8.0468B, from $6.006B for the remainder of fiscal 2027 plus a modeled quarter of its $8.163B fiscal 2028 bucket. The allocation of that fiscal-year bucket across quarters is a scenario convention. [Microsoft September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)
@@ -331,4 +335,20 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0 | 0.5500 | 4.1978 | 4.1978 | 4.1978 |
 | 1 | 0.5500 | 4.2231 | 4.2231 | 4.1978 |
 | 2 | 0.5500 | 4.2484 | 4.2484 | 4.1978 |
+
+### Amazon annual disclosed capital floor versus modeled budgets
+
+| Calendar year | Unconditional PP&E commitments | Baseline modeled CapEx | 25% flexibility modeled CapEx | Commitment share of baseline budget | Commitment share of flexibility budget |
+| --- | --- | --- | --- | --- | --- |
+| 2027 | 63.9000 | 288.0000 | 216.0000 | 0.2219 | 0.2958 |
+| 2028 | 25.2200 | 288.0000 | 216.0000 | 0.0876 | 0.1168 |
+| 2029 | 25.4000 | 288.0000 | 216.0000 | 0.0882 | 0.1176 |
+
+### Amazon 2027 payment timing under a reduced budget
+
+| Assumed timing | First-quarter committed floor | 2027 CapEx top-up | 2027 modeled CapEx | Lowest quarterly closing cash in 2027 |
+| --- | --- | --- | --- | --- |
+| Even | 15.9750 | 0.0000 | 80.0000 | 93.8559 |
+| Half in first quarter | 31.9500 | 11.9500 | 91.9500 | 81.9059 |
+| All in first quarter | 63.9000 | 43.9000 | 123.9000 | 49.9559 |
 <!-- END GENERATED CONTRACT RISK TABLES -->

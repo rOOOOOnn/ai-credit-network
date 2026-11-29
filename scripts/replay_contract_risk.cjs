@@ -119,4 +119,38 @@ if (process.argv.includes("--json")) {
   console.log("\n### Core Scientific construction reimbursement timing\n");
   console.log(table(["Collection lag in quarters", "Illustrative gross cash per quarter", "Net cash used at month 24",
     "Peak cumulative cash used", "Net cash used after full reimbursement"], constructionRows));
+  console.log("\n### Amazon annual disclosed capital floor versus modeled budgets\n");
+  const capitalBuckets = entities.find(entity => entity.id === "AMZN").capexComposition.capitalCommitmentBuckets;
+  console.log(table(["Calendar year", "Unconditional PP&E commitments", "Baseline modeled CapEx",
+    "25% flexibility modeled CapEx", "Commitment share of baseline budget", "Commitment share of flexibility budget"],
+    Object.entries(capitalBuckets).flatMap(([year, floor]) => {
+      const quarters = results.baseline.allQuarters.filter(q =>
+        q.startsWith(year + "Q") && results.baseline.timeline[q].contractPaymentLedger);
+      if (quarters.length !== 4) return [];
+      const capex = id => quarters.reduce((sum, q) => sum + results[id].timeline[q].entities.AMZN.capex, 0);
+      const baseline = capex("baseline");
+      const flexible = capex("flexible25");
+      return [[year, money(floor), money(baseline), money(flexible),
+        baseline > 0 ? money(floor / baseline) : "—", flexible > 0 ? money(floor / flexible) : "—"]];
+    })));
+  console.log("\n### Amazon 2027 payment timing under a reduced budget\n");
+  const amazon = entities.find(entity => entity.id === "AMZN");
+  const quarters2027 = ["2027Q1", "2027Q2", "2027Q3", "2027Q4"];
+  console.log(table(["Assumed timing", "First-quarter committed floor", "2027 CapEx top-up",
+    "2027 modeled CapEx", "Lowest quarterly closing cash in 2027"], [
+    ["Even", [15.975, 15.975, 15.975, 15.975]],
+    ["Half in first quarter", [31.95, 10.65, 10.65, 10.65]],
+    ["All in first quarter", [capitalBuckets["2027"], 0, 0, 0]]
+  ].map(([name, allocation]) => {
+    const committedByQuarter = { ...amazon.capexComposition.committedByQuarter,
+      ...Object.fromEntries(quarters2027.map((quarter, index) => [quarter, allocation[index]])) };
+    const result = runContractRiskScenario(entities, transactions, "rigid", { overrides: {
+      AMZN: { capex: 20, capexGrowth: 0, capexComposition: {
+        ...amazon.capexComposition, committedByQuarter, evidenceStatus: "Assumption"
+      } }
+    } });
+    const rows = quarters2027.map(quarter => result.timeline[quarter].entities.AMZN);
+    return [name, money(allocation[0]), money(rows.reduce((sum, row) => sum + row.capexComposition.committedFloorTopUp, 0)),
+      money(rows.reduce((sum, row) => sum + row.capex, 0)), money(Math.min(...rows.map(row => row.cash)))];
+  })));
 }
