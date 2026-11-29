@@ -115,9 +115,11 @@ assert.equal((consolidated.currentDebtAndFinanceLeases + consolidated.noncurrent
 assert.match(coverageRow("SPCX_XAI"), /7\.56 · Actual \(SpaceX Super Intelligence segment only\)/);
 
 assert.equal(spacex.dataType, "Assumption");
-const spacexCsv = readFileSync(path.join(root, "data/entities.csv"), "utf8")
-  .split(/\r?\n/).find(line => line.startsWith("SPCX_XAI,"));
-assert.equal(spacexCsv.split(",").at(-1), "Assumption");
+const entityCsv = readFileSync(path.join(root, "data/entities.csv"), "utf8").split(/\r?\n/);
+const parseCsvRow = line => Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g),
+  ([, quoted, plain]) => quoted === undefined ? plain : quoted.replaceAll('""', '"'));
+const spacexCsv = parseCsvRow(entityCsv.find(line => line.startsWith("SPCX_XAI,")));
+assert.equal(spacexCsv[parseCsvRow(entityCsv[0]).indexOf("q3_2026_dataType")], "Assumption");
 const historicalSi = require("../engine/contagion_engine.js").getHistoricalSnapshot(spacex, "2026Q3");
 assert.equal(historicalSi.dataType, "Assumption");
 assert.equal(historicalSi.revenueDataType, "Actual");

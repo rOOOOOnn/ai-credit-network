@@ -1,5 +1,5 @@
 {
-  "version": "v3.0-audit3-remediated-2026-11-25",
+  "version": "v4.1-contract-rigidity",
   "retrievedAt": "2026-11-25",
   "currency": "USD",
   "unit": "Billions",
@@ -39,7 +39,15 @@
       "2028Q4"
     ]
   },
+  "contractMetadata": {
+    "obligationClasses": ["fixed_commitment", "take_or_pay", "minimum_purchase", "committed_purchase_order", "fixed_lease", "variable_usage", "cancellable", "deferrable", "forecast", "unknown"],
+    "evidenceStatuses": ["Actual", "Disclosed", "Estimated", "Assumption", "Unavailable"],
+    "postingModes": ["incremental", "reference_only", "existing_lease", "included_in_capex", "included_in_ocf"]
+  },
   "antiDoubleCountingRules": [
+    "Only an explicitly scheduled incremental commercial obligation may post new contract cash. Existing lease, OCF, base CapEx and financing ledgers retain their existing cash ownership.",
+    "Attributable base GPU purchases remain within base CapEx. Separately modeled replacement and maintenance cash is protected from discretionary cuts.",
+    "A managed contract's unpaid scheduled cash does not also create a synthetic commercial receipt loss or AR write-off on the same edge.",
     "Google DeepMind consolidated into Alphabet (GOOGL); Meta AI consolidated into Meta Platforms (META).",
     "AirTrunk 2025 A$16B SLL explicitly replaces 2024 A$5.5B LBO loan (not double-counted).",
     "Meta Beignet ($27.3B) & Sopaipilla ($12.55B) debt kept on unconsolidated SPV nodes; Meta holds 20% equity + $41.5B RVG.",

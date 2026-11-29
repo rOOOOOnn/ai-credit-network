@@ -1311,6 +1311,135 @@
     };
   }
 
+  function contractPaymentDue(tx, quarter, previous, policy = {}) {
+    const terms = tx.contractTerms;
+    if (!terms || terms.posting !== "incremental" || terms.legalStatus !== "executed" ||
+        !Number.isFinite(terms.remainingObligation) || !tx.startQ || !tx.endQ) return null;
+    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0)) return null;
+    const openingCommitment = previous?.remainingCommitment ?? 0;
+    const newCommitment = previous ? 0 : money(nonnegative(terms.remainingObligation));
+    const outstanding = previous?.unpaidObligations ?? 0;
+    const pending = previous?.deferredBalance ?? 0;
+    const scheduled = compareQuarter(quarter, tx.endQ) <= 0
+      ? (terms.paymentSchedule ?? []).find(row => row.quarter === quarter) : null;
+    const freeCommitment = money(Math.max(0, openingCommitment + newCommitment - outstanding - pending));
+    const cancelled = policy.cancel === true && terms.cancellationAllowed === true &&
+      Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
+    const cancelledCommitment = cancelled ? freeCommitment : 0;
+    const newPenalty = cancelled ? money(nonnegative(terms.cancellationPenalty)) : 0;
+    const mandatory = cancelled ? 0 : money(Math.min(freeCommitment, nonnegative(scheduled?.mandatory)));
+    const usage = Math.min(1, nonnegative(policy.usage ?? 1));
+    const variable = cancelled ? 0 : money(Math.min(freeCommitment - mandatory,
+      nonnegative(nonnegative(scheduled?.variable) * usage + (policy.variableAdjustment ?? 0)),
+      nonnegative(scheduled?.variable)));
+    const release = previous?.deferredUntil && compareQuarter(quarter, previous.deferredUntil) >= 0;
+    const canDefer = !pending && mandatory + variable > 0 && terms.deferralAllowed === true &&
+      typeof policy.deferUntil === "string" && /^\d{4}Q[1-4]$/.test(policy.deferUntil) &&
+      compareQuarter(policy.deferUntil, quarter) > 0;
+    const deferredPayment = canDefer ? money(mandatory + variable) : 0;
+    const due = money(outstanding + mandatory + variable - deferredPayment + (release ? pending : 0));
+    return {
+      txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter, openingCommitment,
+      newCommitment, mandatoryPaymentDue: mandatory, variablePaymentDue: variable,
+      due, deferredPayment, deferredUntil: canDefer ? policy.deferUntil : release ? null : previous?.deferredUntil ?? null,
+      deferredBalance: money((release ? 0 : pending) + deferredPayment), cancelledCommitment,
+      cancellationCost: newPenalty, penaltyDue: money((previous?.unpaidPenalty ?? 0) + newPenalty),
+      evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl ?? null
+    };
+  }
+
+  function capexFlexibility(base, replacement, maintenance, purchases, composition, cutShare, assumedFlexShare = 0) {
+    const attributable = Math.min(base, money(nonnegative(purchases)));
+    const baseMaintenance = money(Math.min(base - attributable, nonnegative(composition?.maintenance)));
+    const otherCommitted = money(Math.min(base - attributable - baseMaintenance, nonnegative(composition?.committed)));
+    const adjustable = money(Math.max(0, base - attributable - baseMaintenance - otherCommitted));
+    const forecast = money(Math.min(adjustable, nonnegative(composition?.forecast)));
+    const identifiedDiscretionary = money(Math.min(adjustable - forecast, nonnegative(composition?.discretionary)));
+    const deferrable = money(Math.min(adjustable - forecast - identifiedDiscretionary, nonnegative(composition?.deferrable)));
+    const unclassified = money(adjustable - forecast - identifiedDiscretionary - deferrable);
+    const assumedDiscretionary = money(unclassified * Math.min(1, nonnegative(assumedFlexShare)));
+    const discretionary = money(identifiedDiscretionary + assumedDiscretionary);
+    const fraction = Math.min(1, nonnegative(cutShare));
+    const cut = money((forecast + discretionary) * fraction);
+    return { maintenance: money(maintenance + baseMaintenance), replacement,
+      committed: composition?.committed == null ? null : otherCommitted,
+      protectedGpuPurchases: attributable, forecast, discretionary, assumedDiscretionary, deferrable, cut,
+      remainingDiscretionary: money(discretionary * (1 - fraction)),
+      unknown: money(adjustable - forecast - discretionary - deferrable),
+      evidenceStatus: assumedDiscretionary > 0 ? "Assumption" : composition?.evidenceStatus ?? "Unavailable" };
+  }
+
+  function substituteContractUsage(transactions, quarter, policy, balances) {
+    const adjustments = new Map();
+    if (!policy.renegotiate) return adjustments;
+    const byId = new Map(transactions.map(tx => [tx.id, tx]));
+    for (const transfer of policy.procurementTransfers?.[quarter] ?? []) {
+      const from = byId.get(transfer.from);
+      const to = byId.get(transfer.to);
+      if (!from || !to || !OPERATIONAL_TX_TYPES.includes(from.type) || !OPERATIONAL_TX_TYPES.includes(to.type) ||
+          from.type === "Data Center Lease" || to.type === "Data Center Lease" ||
+          from.payer !== to.payer || from.receiver === to.receiver ||
+          from.contractTerms?.substitutionAllowed !== true ||
+          from.contractTerms.cashFlowClass !== to.contractTerms?.cashFlowClass ||
+          adjustments.has(from.id) || adjustments.has(to.id) ||
+          policy.byTransaction?.[from.id] || policy.byTransaction?.[to.id] ||
+          policy.renegotiationActions?.[from.id] || policy.renegotiationActions?.[to.id]) continue;
+      const usage = 1 - Math.min(1, nonnegative(policy.demandShock) *
+        nonnegative(policy.demandExposure?.[from.payer]));
+      const source = contractPaymentDue(from, quarter, balances.get(from.id), { usage });
+      const target = contractPaymentDue(to, quarter, balances.get(to.id), { usage });
+      const maximum = contractPaymentDue(to, quarter, balances.get(to.id), { usage: 1 });
+      if (!source?.variablePaymentDue || !target || !maximum) continue;
+      const amount = money(Math.min(nonnegative(transfer.amount), source.variablePaymentDue,
+        maximum.variablePaymentDue - target.variablePaymentDue));
+      if (amount <= 0) continue;
+      adjustments.set(from.id, { delta: -amount, otherContract: to.id });
+      adjustments.set(to.id, { delta: amount, otherContract: from.id });
+    }
+    return adjustments;
+  }
+
+  const CONTRACT_RISK_SCENARIOS = {
+    baseline: {}, demand25: { demandShock: 0.25 }, demand50: { demandShock: 0.5 },
+    demand75: { demandShock: 0.75 }, rigid: { demandShock: 0.5 },
+    flexible: { demandShock: 0.5, discretionaryCut: 1 },
+    flexible10: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.10 },
+    flexible25: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.25 },
+    renegotiation: { demandShock: 0.5, discretionaryCut: 1, renegotiate: true },
+    funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
+    funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },
+    funding300: { spread: 300, availability: 25, refi: 15, bankCredit: 0.25, collateral: 0.4 },
+    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25,
+      refi: 15, bankCredit: 0.25, collateral: 0.4, modelCompanyFundingStress: true, renegotiate: true }
+  };
+
+  function runContractRiskScenario(entities, transactions, id, options = {}) {
+    const scenario = CONTRACT_RISK_SCENARIOS[id];
+    if (!scenario) throw new RangeError("Unknown contract risk scenario: " + id);
+    const demandExposure = {};
+    for (const entity of entities) {
+      if (entity.isCloudOrNeocloud || entity.isHardwareSupplier) demandExposure[entity.id] = 0.25;
+    }
+    Object.assign(demandExposure, { OPENAI: 1, ANTHROPIC: 1, SPCX_XAI: 0.75, CRWV: 0.75, NBIS: 0.75,
+      LAMBDA: 0.75, COHERE: 1, MISTRAL: 1, CRUSOE: 0.5, IREN: 0.5, APLD: 0.5 });
+    const overrides = { ...options.overrides };
+    if (scenario.modelCompanyFundingStress) {
+      for (const company of ["OPENAI", "ANTHROPIC"]) {
+        overrides[company] = { ...overrides[company], financing: {
+          mode: "manual", capacity: 0, quarterlyLimit: 0
+        } };
+      }
+    }
+    return runSimulation(entities, transactions, {
+      ...options, overrides, audit4Contracts: true, forecastThrough: options.forecastThrough ?? 2029,
+      gpuCollateralHaircut: scenario.collateral ?? options.gpuCollateralHaircut,
+      ocean: { ...options.ocean,
+        ...(scenario.spread ? { creditTighteningBps: scenario.spread,
+          fundingAvailability: scenario.availability, refiSuccessRate: scenario.refi } : {}) },
+      contractRisk: { ...scenario, demandExposure, ...options.contractRisk }
+    });
+  }
+
   function runSimulation(entities, transactions, options = {}) {
     const ocean = Object.assign({
       fundingAvailability: 100,
@@ -1325,6 +1454,9 @@
     const equityOwnershipRetention = {};
     const fleets = {};
     const scenarioSummary = {};
+    const contractPolicy = options.contractRisk ?? null;
+    const contractBalances = new Map();
+    const deferredCapex = new Map();
     const facilityBalances = {};
     const sbEnergyCalls = {};
     const sbEnergySettlementQueue = new Map();
@@ -1642,7 +1774,8 @@
           : disclosedOpening ? disclosedOpening.principalAtQ3 : prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0));
         const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
-        const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0));
+        const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0) +
+          (prev.contractDemandRevenueLoss ?? 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
         const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
@@ -1877,6 +2010,9 @@
         }
 
         if (hasNamedFacility) undrawn = money((revolvers ?? []).reduce((sum, row) => sum + row.undrawnCommitment, 0));
+        if (Number.isFinite(contractPolicy?.bankCredit) && (hasNamedFacility || stepIdx === 0)) {
+          undrawn = money(undrawn * Math.max(0, Math.min(1, contractPolicy.bankCredit)));
+        }
         let contractualTermDraw = 0;
         for (const row of facilities ?? []) {
           if (row.isRevolver || row.undrawnCommitment == null || row.undrawnCommitment <= 0) continue;
@@ -2029,7 +2165,28 @@
         const gpuFleetAgeYears = closingFleetCost > 0 ? money(closingFleet.reduce((sum, cohort) =>
           sum + cohort.cost * (parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired)) / 4, 0) / closingFleetCost) : null;
         const gpuMaintenanceCapex = money(nonnegative(fleetConfig?.quarterlyMaintenanceCapex));
-        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex);
+        const capexComposition = contractPolicy ? capexFlexibility(baseCapex, refresh.replacementCapex,
+          gpuMaintenanceCapex, gpuPurchases, ov?.capexComposition ?? e.capexComposition,
+          contractPolicy.discretionaryCut, contractPolicy.assumedFlexShare) : null;
+        let capexTimingAdjustment = 0;
+        if (capexComposition) {
+          const plan = contractPolicy.capexDeferrals?.[e.id]?.[q];
+          const schedule = deferredCapex.get(e.id) ?? new Map();
+          deferredCapex.set(e.id, schedule);
+          const due = schedule.get(q) ?? 0;
+          schedule.delete(q);
+          const valid = contractPolicy.renegotiate && typeof plan?.dueQuarter === "string" &&
+            /^\d{4}Q[1-4]$/.test(plan.dueQuarter) && compareQuarter(plan.dueQuarter, q) > 0 &&
+            Number.isFinite(plan.cost) && plan.cost >= 0;
+          const deferral = valid ? money(Math.min(capexComposition.deferrable, nonnegative(plan.amount))) : 0;
+          const cost = deferral > 0 ? money(plan.cost) : 0;
+          if (deferral > 0) schedule.set(plan.dueQuarter, money((schedule.get(plan.dueQuarter) ?? 0) + deferral + cost));
+          capexTimingAdjustment = money(due - deferral);
+          Object.assign(capexComposition, { deferredThisQuarter: deferral, priorDeferralsDue: due,
+            deferralCost: cost, outstandingDeferrals: money([...schedule.values()].reduce((sum, amount) => sum + amount, 0)) });
+        }
+        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex -
+          (capexComposition?.cut ?? 0) + capexTimingAdjustment);
         const legacyLease = ov?.incrementalLease;
         const disclosedLeaseBuckets = useAudit4Contracts && e.id === "NVDA" && ov?.includeNvidiaLeaseBuckets
           ? e.audit4LeaseDisclosure?.uncommencedLeasePayments.slice(1, 5).map((commitment, index) => ({
@@ -2115,6 +2272,10 @@
           projRev = Number(Math.max(0, prevRev * (1 + boundedG)).toFixed(4));
         }
 
+        const demandExposure = contractPolicy?.demandExposure?.[e.id] ?? 0;
+        const contractDemandRevenueLoss = money(projRev * Math.min(1, nonnegative(demandExposure)) *
+          Math.min(1, nonnegative(contractPolicy?.demandShock)));
+        projRev = money(projRev - contractDemandRevenueLoss);
         const gpuRevenueShare = fleetOriginalCost > 0 ? Math.min(1, nonnegative(fleetConfig?.utilizationRevenueShare)) : 0;
         const referenceUtilization = fleetConfig?.referenceUtilizationRate ?? 1;
         const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
@@ -2222,6 +2383,7 @@
           assumedNewDebt: funding ? fundedScenarioDebt : null,
           financingForecast: funding ? { ...funding, fundedDebt: fundedScenarioDebt, remainingCapacity: financingRemaining[e.id], scheduledEquity: scheduledEq, scheduledEquityStatus, fundedRollover, rcfDraw } : null,
           replacementCapex: refresh.replacementCapex,
+          ...(capexComposition ? { capexComposition, contractDemandRevenueLoss } : {}),
           disposalProceeds: refresh.disposalProceeds,
           gpuNetBookValueDisposed: refresh.netBookValueDisposed ?? null,
           gpuBookValueBridge,
@@ -2424,6 +2586,91 @@
           sbEnergySettlementQueue.delete(q);
         }
       }
+      const contractPaymentLedger = {};
+      if (contractPolicy) {
+        // Incoming settlements cannot fund another payment in the same quarterly batch.
+        const paymentCash = Object.fromEntries(entities.map(entity => [entity.id,
+          money(Math.max(0, states[entity.id]?.cash ?? 0))]));
+        const substitutions = substituteContractUsage(transactions, q, contractPolicy, contractBalances);
+        const postingOrder = [...transactions].sort((left, right) => left.id.localeCompare(right.id));
+        for (const tx of postingOrder) {
+          const baseTerms = tx.contractTerms;
+          if (!OPERATIONAL_TX_TYPES.includes(tx.type) || !baseTerms) continue;
+          const scenarioSchedule = contractPolicy.incrementalSchedules?.[tx.id];
+          // A scenario schedule is the portion outside existing cash projections.
+          // It does not replace the disclosed agreement terms or infer the unused floor.
+          const supplemental = baseTerms.legalStatus === "executed" && baseTerms.posting === "reference_only" &&
+            scenarioSchedule?.confirmedOutsideBaseCash === true &&
+            Number.isFinite(scenarioSchedule.remainingObligation) && Array.isArray(scenarioSchedule.paymentSchedule);
+          const terms = supplemental ? { ...baseTerms, posting: "incremental", evidenceStatus: "Assumption",
+            remainingObligation: scenarioSchedule.remainingObligation, paymentSchedule: scenarioSchedule.paymentSchedule } : baseTerms;
+          const canPost = tx.type !== "Data Center Lease" &&
+            ["operating_expense", "capital_expenditure"].includes(terms.cashFlowClass);
+          const explicitAction = contractPolicy.byTransaction?.[tx.id];
+          const usage = 1 - Math.min(1, nonnegative(contractPolicy.demandShock) *
+            nonnegative(contractPolicy.demandExposure?.[tx.payer]));
+          const actions = contractPolicy.renegotiate ? contractPolicy.renegotiationActions?.[tx.id] : null;
+          const substitution = substitutions.get(tx.id);
+          const policy = { usage, ...actions, ...explicitAction, variableAdjustment: substitution?.delta ?? 0 };
+          const row = canPost ? contractPaymentDue({ ...tx, contractTerms: terms }, q,
+            contractBalances.get(tx.id), policy) : null;
+          if (!row) {
+            if (getTransactionLifecycle(tx, q).isActive) {
+              contractPaymentLedger[tx.id] = {
+                txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter: q,
+                posting: terms.posting, obligationClass: terms.obligationClass,
+                evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl,
+                disclosedMinimum: terms.minimumPayment, openingCommitment: null, newCommitment: null,
+                mandatoryPaymentDue: null, variablePaymentDue: null, actualCashPaid: null,
+                actualCashReceived: null, unpaidObligations: null, remainingCommitment: null,
+                deferredPayment: null, cancelledCommitment: null, cancellationCost: null,
+                settlementStatus: "Schedule unavailable in contract ledger"
+              };
+            }
+            continue;
+          }
+          const payer = states[tx.payer];
+          const receiver = states[tx.receiver];
+          const settleable = payer && receiver && !payer.insufficientData && !receiver.insufficientData &&
+            !isPoolId(tx.payer) && !isPoolId(tx.receiver);
+          let available = settleable ? paymentCash[tx.payer] : 0;
+          if (settleable && payer.undrawnCredit > 0 && row.due + row.penaltyDue > available) {
+            const draw = drawFacilities(tx.payer, Math.min(payer.undrawnCredit, money(row.due + row.penaltyDue - available)));
+            payer.rcfDraw = money((payer.rcfDraw ?? 0) + draw);
+            payer.debt = money(payer.debt + draw);
+            payer.cash = money(payer.cash + draw);
+            payer.undrawnCredit = money(payer.undrawnCredit - draw);
+            available = money(available + draw);
+          }
+          const paid = money(Math.min(available, row.due));
+          const penaltyPaid = money(Math.min(available - paid, row.penaltyDue));
+          const settlement = money(paid + penaltyPaid);
+          if (settleable) paymentCash[tx.payer] = money(available - settlement);
+          if (settlement > 0) {
+            const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";
+            applyCashDelta(tx.payer, capital ? -penaltyPaid : -settlement, capital ? paid : 0);
+            applyCashDelta(tx.receiver, settlement);
+          }
+          Object.assign(row, {
+            posting: "incremental", obligationClass: terms.obligationClass,
+            procurementTransfer: substitution ?? null,
+            disclosedMinimum: terms.minimumPayment ?? null,
+            actualCashPaid: settleable ? settlement : null, actualCashReceived: settleable ? settlement : null,
+            principalPayment: settleable ? paid : null,
+            unpaidObligations: money(row.due - paid), unpaidPenalty: money(row.penaltyDue - penaltyPaid),
+            remainingCommitment: money(row.openingCommitment + row.newCommitment - row.cancelledCommitment - paid),
+            settlementStatus: !settleable ? "Unavailable" : paid < row.due || penaltyPaid < row.penaltyDue ? "Unpaid" : "Settled"
+          });
+          contractBalances.set(tx.id, row);
+          contractPaymentLedger[tx.id] = row;
+          if (row.settlementStatus === "Unpaid") {
+            payer.contractPaymentShortfall = money((payer.contractPaymentShortfall ?? 0) + row.unpaidObligations + row.unpaidPenalty);
+            receiver.contractReceivableAtRisk = money((receiver.contractReceivableAtRisk ?? 0) + row.unpaidObligations + row.unpaidPenalty);
+            contagionLog.push({ hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
+              channel: "Unpaid modeled contract cash", impactB: money(row.unpaidObligations + row.unpaidPenalty) });
+          }
+        }
+      }
       entities.forEach(e => evaluateDistress(e.id));
 
       // Step 2B: Dynamic Multi-Hop 4-Layer Contagion (strictly on activeTxs!)
@@ -2448,7 +2695,8 @@
         newCrisisBuyers.forEach(buyerId => {
           propagatedCrisisCuts.add(buyerId);
           activeTxs.forEach(tx => {
-            if (tx.payer === buyerId && tx.type === "GPU / Server Purchase") {
+            if (tx.payer === buyerId && tx.type === "GPU / Server Purchase" && (!contractPolicy ||
+                tx.contractTerms?.cancellationAllowed === true && contractPaymentLedger[tx.id]?.posting !== "incremental")) {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
               const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 16 : 0);
@@ -2472,7 +2720,8 @@
 
           activeTxs.forEach(tx => {
             // Layer 2 (Commercial) + Layer 1 (AR Bad-Debt): Defaulter is PAYER (Customer Defaults -> Supplier Loses Revenue & AR)
-            if (tx.payer === defId && OPERATIONAL_TX_TYPES.includes(tx.type)) {
+            if (tx.payer === defId && OPERATIONAL_TX_TYPES.includes(tx.type) &&
+                contractPaymentLedger[tx.id]?.posting !== "incremental") {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
               const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 20 : 0);
@@ -2808,7 +3057,8 @@
         const netIncrementalHwShock = Object.entries(cloudRevLossThisQ).reduce((acc, [cloudId, lostRev]) => {
           const cst = states[cloudId];
           if (!cst || cst.insufficientData || lostRev <= 0 || cst.inducedCapexCut > 0) return acc;
-          const cut = Number(Math.min(cst.capex * maxCapexCutShare, lostRev * capexElasticity).toFixed(4));
+          const cuttable = contractPolicy ? cst.capexComposition?.remainingDiscretionary ?? 0 : cst.capex;
+          const cut = Number(Math.min(cuttable * maxCapexCutShare, lostRev * capexElasticity).toFixed(4));
           if (cut > 0) {
             cst.inducedCapexCut = cut;
             applyCashDelta(cloudId, 0, -cut);
@@ -2958,12 +3208,82 @@
             : unattributedDebt > 0 ? "Partial instrument coverage" : "Reconciled"
         };
       }
-      timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule };
+      timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule,
+        ...(contractPolicy ? { contractPaymentLedger } : {}) };
       prevStates = states;
     });
 
     const parentSpvReconciliation = reconcileParentSpvDebt(entities, transactions);
-    return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation };
+    const riskRanking = contractPolicy ? rankContractRisk(entities, timeline, forwardQs, scenarioSummary, overrides) : null;
+    return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation,
+      ...(riskRanking ? { riskRanking } : {}) };
+  }
+
+  function rankContractRisk(entities, timeline, quarters, summary, overrides) {
+    const ratio = (numerator, denominator) => Number.isFinite(numerator) && denominator > 0
+      ? money(numerator / denominator) : null;
+    const rows = entities.map(entity => {
+      const id = entity.id;
+      const series = quarters.map(q => timeline[q].entities[id]);
+      const first = series[0];
+      const last = series.at(-1);
+      const usable = !first.insufficientData && !entity.isOcean && Number.isFinite(first.cash) &&
+        Number.isFinite(first.fcf) && Number.isFinite(last.cash);
+      const minCash = overrides[id]?.minCash ?? entity.defaults?.minCash ?? 1;
+      const payments = quarters.map(q => Object.values(timeline[q].contractPaymentLedger).filter(row => row.payer === id));
+      const sumPayments = (count, field) => {
+        const rows = payments.slice(0, count).flat().filter(row => Number.isFinite(row[field]));
+        return rows.length ? money(rows.reduce((sum, row) => sum + row[field], 0)) : null;
+      };
+      const leasePayments = series.slice(0, 4).map(state => state.leaseSchedule?.payment);
+      const leaseCash12m = leasePayments.some(amount => amount > 0)
+        ? money(leasePayments.reduce((sum, amount) => sum + (amount ?? 0), 0)) : null;
+      const mandatory4q = sumPayments(4, "mandatoryPaymentDue");
+      const capex = first.capexComposition;
+      const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
+        capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
+        (capex.committed ?? 0)) : null;
+      const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
+      const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;
+      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id));
+      const refinancingDue = money(series.slice(0, 4).reduce((sum, state) =>
+        sum + (state.auditedRefinancingPrincipalDue ?? 0), 0));
+      const marginCalls = series.filter(state => state.gpuCollateralValue != null || state.gpuMarginCall > 0)
+        .map(state => state.gpuMarginCall ?? 0);
+      return {
+        id, inputStatus: usable ? first.dataType ?? "Forecast" : "Unavailable",
+        metrics: {
+          liquidityRisk: peakFundingGap,
+          leverageRisk: usable ? ratio(first.debt, first.revenue * 4) : null,
+          debtServiceRisk: usable ? first.debtServiceCoverage : null,
+          contractualObligationRisk: usable ? ratio(mandatory4q, first.availableLiquidity) : null,
+          capexRigidity: ratio(knownProtectedCapex, first.capex + (capex?.cut ?? 0)),
+          customerConcentrationRisk: concentration ? Math.max(...Object.values(concentration)) : null,
+          refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
+          assetImpairmentRisk: usable && marginCalls.length ? money(Math.max(...marginCalls)) : null,
+          networkContagionRisk: usable ? incoming.length : null
+        },
+        capex, totalCapex: usable ? first.capex : null, mandatory4q,
+        contractCash12m: sumPayments(4, "actualCashPaid"),
+        scheduledCommitments36m: sumPayments(12, "mandatoryPaymentDue"),
+        leaseCash12m, openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
+        undrawnCredit: usable ? first.undrawnCredit : null,
+        runwayMonths: usable ? last.cashRunwayMonths : null,
+        firstLiquidityWarning: usable ? quarters.find(q => timeline[q].entities[id].cash < minCash) ?? null : null,
+        firstModeledPaymentShortfall: usable ? quarters.find(q => timeline[q].entities[id].contractPaymentShortfall > 0) ?? null : null,
+        firstSimulatedDefault: usable ? summary[id]?.defaultQuarter ?? null : null,
+        covenantBreach: null, legalDefault: null
+      };
+    });
+    rows.sort((left, right) => {
+      if (left.inputStatus === "Unavailable" || right.inputStatus === "Unavailable") {
+        return Number(left.inputStatus === "Unavailable") - Number(right.inputStatus === "Unavailable") || left.id.localeCompare(right.id);
+      }
+      return (left.firstSimulatedDefault ?? "9999Q4").localeCompare(right.firstSimulatedDefault ?? "9999Q4") ||
+        right.metrics.liquidityRisk - left.metrics.liquidityRisk || left.id.localeCompare(right.id);
+    });
+    let rank = 0;
+    return rows.map(row => ({ ...row, rank: row.inputStatus === "Unavailable" ? null : ++rank }));
   }
 
   return {
@@ -2991,6 +3311,10 @@
     fleetRefresh,
     incrementalLeaseSchedule,
     phasedGuarantee,
+    contractPaymentDue,
+    capexFlexibility,
+    CONTRACT_RISK_SCENARIOS,
+    runContractRiskScenario,
     runSimulation
   };
 });
@@ -2999,6 +3323,7 @@
 const INITIAL_ENTITIES = [
   {
     "id": "NVDA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4LeaseDisclosure": {"asOf":"2026-10-25","disclosedDate":"2026-11-17","uncommencedUndiscountedPayments":74,"fiscalBuckets":["FY2027 remaining","FY2028","FY2029","FY2030","FY2031","FY2032 and later"],"uncommencedLeasePayments":[0,1,2,4,4,63],"separateCloudServicePayments":[2,7,7,6,4,2],"expectedCommencementFiscalYears":[2027,2033],"maximumLeaseTermYears":20,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"},
     "audit4HardwareDisclosure": {"assetClass":"Depreciable property and equipment, excluding buildings","accountingUsefulLifeRangeYears":[2,7],"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"},
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q2","periodStart":"2026-04-27","periodEnd":"2026-07-26","calendarBucket":"2026Q3","revenue":96.221,"ocf":24.077,"capex":2.677,"currentBorrowings":1,"nonCurrentBorrowings":32.366,"accountsPayable":15.059,"nonCurrentOperatingLeaseLiability":4.985,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm","cashFlowSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"},
@@ -3236,6 +3561,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "MSFT",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "legacyForecastOpening": {"revenue":92.3,"cash":60.5,"debt":35.5,"ocf":48.98,"interestExp":0.45,"undrawnCredit":10,"dataType":"Assumption"},
     "audit4OpenAIRelatedPartyEvidence": {"asOf":"2026-09-30","quarterCommercialRevenue":10,"accountsReceivable":7.2,"totalInvestmentFundingCommitment":13,"fundedInvestment":12,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":364.6,"uncommencedFiscalStartYears":[2027,2034],"leaseTermYears":[1,20],"scenarioCalendarStartYears":[2027,2034],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"},
@@ -3419,6 +3745,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "GOOGL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
@@ -3653,6 +3980,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "AMZN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
@@ -3864,6 +4192,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "ORCL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtMaturityEvidence": {"asOf":"2026-05-31","dataType":"Actual","principalByFiscalYear":{"FY2027":7.21,"FY2028":10.145,"FY2029":5.5,"FY2030":7.25,"FY2031":9.75,"Thereafter":90.25},"totalPrincipal":130.105,"unamortizedDiscountAndIssuanceCosts":0.564,"carryingValue":129.541,"commercialPaperOutstanding":1.468,"termLoan2":{"originalCommitment":5.63,"principalOutstanding":5.137,"maturityDate":"2027-08-16","quarterlyPrincipalFraction":0.025,"firstQuarterlyPaymentDate":"2026-09-30","lastQuarterlyPaymentDate":"2027-06-30","borrowerExtensionOptionYears":2,"laterPrincipalOutstanding":null},"laterPeriodEnd":"2026-08-31","laterAggregateRepayments":4.202,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","laterSourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"},
     "audit4Facilities": [{"id":"ORCL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"ORCL","announcedDate":"2026-03-06","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-06","totalCommitment":10,"principalOutstanding":0,"principalAsOfQuarter":"2026Q2","amountDrawn":null,"amountRepaid":null,"remainingCommitment":10,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","exposureBasis":"Reported May 31 zero draw carried into forecast as assumption; August revolver-only availability and lender shares unverified"}],
     "audit4RevolverEvidence": {"asOf":"2026-08-31","combinedRevolverAndCommercialPaperAvailable":19.7,"commercialPaperProgramLimit":10,"revolverOnlyAvailable":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm"},
@@ -4050,6 +4379,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "META",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "legacyForecastOpening": {"revenue":64.6,"cash":45,"debt":37.5,"ocf":32.8,"interestExp":0.48,"undrawnCredit":5,"dataType":"Assumption"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":355.73,"uncommencedStartYears":[2026,2036],"leaseTermYears":[1,30],"termLowerBoundExclusive":true,"scenarioCalendarStartYears":[2027,2036],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","accountsPayable":19.097,"nonCurrentBorrowings":80.922,"currentPortionOfLongTermDebt":2.747,"borrowingsPrincipal":84,"unamortizedDiscountAndIssuanceCosts":0.331,"annualNotePrincipalMaturities":{"2026Remaining":0,"2027":2.75,"2028":1.5,"2029":1,"2030":5,"thereafter":73.75},"currentOperatingLeaseLiability":2.522,"nonCurrentOperatingLeaseLiability":28.651,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
@@ -4231,6 +4561,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "OPENAI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "reportedFinancingTranches": [{"quarter":"2025Q2","amount":7.5,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2025 round","sourceUrl":"https://group.softbank/en/news/press/20251231"},{"date":"2025-12-26","amount":22.5,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2025 round","sourceUrl":"https://group.softbank/en/news/press/20251231"},{"date":"2026-04-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"date":"2026-07-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"date":"2026-10-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"quarter":"2026Q1","amount":15,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},{"quarter":"2026Q2","amount":13.7,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},{"quarter":"2026Q3","amount":21.3,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"}],
     "audit4RoundReconciliation":{"announcementDate":"2026-03-31","committedCapital":122,"verifiedInvestorPaymentsBySeptemberEnd":{"AMZN":50,"SOFTBANK":20},"verifiedAdditionalOctoberPayment":{"SOFTBANK":10},"otherInvestorSettlementDates":null,"issuerUnrestrictedCashReconciliation":null},
     "financingAnnouncements": [
@@ -4356,6 +4687,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "ANTHROPIC",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"ANTHROPIC_RCF_RESTATED","type":"Direct Loan","payer":null,"receiver":"ANTHROPIC","announcedDate":"2026-11-18","startQ":"2026Q3","endQ":"2031Q3","maturityDate":"2031-09-04","totalCommitment":15,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":14.795,"lettersOfCredit":0.205,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","supersedesFacilityIds":["TX17A","TX17B"],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","exposureBasis":"Reported restated revolving commitment net of standby letters of credit; lender shares and earlier springing maturity inputs unavailable"}],
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":451.2,"uncommencedStartYears":[2026,2028],"uncommencedWeightedAverageTermYears":10,"postCutoffSeparateCommitments":105.7,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","fiscalBuckets":["2026 remaining","2027","2028","2029","2030","Thereafter"],"operatingPayments":[0.057,0.303,0.462,0.445,0.466,2.491],"financePayments":[0.121,0.438,0.422,0.406,0.39,0.173],"operatingImputedInterest":1.414,"financeImputedInterest":0.276,"operatingLeaseLiability":2.81,"financeLeaseLiability":1.674,"separatePurchaseCommitments":[5.053,28.424,43.473,46.901,44.214,145.754]},
     "verifiedFinancingHistory": {
@@ -4482,6 +4814,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "CRWV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4AdditionalDdtlDisclosure": {
       "asOf":"2026-09-30",
       "legacyRecourseDdtlPrincipal":{"DDTL 1.0":1.139,"DDTL 2.0":2.796,"DDTL 2.1":2.494,"DDTL 3.0":2.323},
@@ -4614,6 +4947,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPCX_XAI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ConsolidatedEvidence": {"asOf":"2026-09-30","dataType":"Actual","quarterRevenue":14.575,"cashAndEquivalents":51.294,"marketableSecurities":38.561,"currentDebtAndFinanceLeases":2.698,"noncurrentDebtAndFinanceLeases":36.146,"accountsPayable":13.259,"quarterInterestExpense":0.675,"nineMonthOCF":13.097,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"},
     "name": "SpaceX / xAI (SI Segment)",
     "ticker": "SPCX",
@@ -4682,6 +5016,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "AVGO",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"AVGO_RCF_2025","type":"Direct Loan","payer":null,"receiver":"AVGO","announcedDate":"2025-01-13","startQ":"2025Q1","endQ":"2030Q1","maturityDate":"2030-01-13","totalCommitment":7.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":7,"lettersOfCredit":0.5,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm","exposureBasis":"Reported commitment and zero funded balance. Scenario conservatively reserves the full letter-of-credit sublimit; actual usage and lender shares unavailable."}],
     "name": "Broadcom Inc.",
     "ticker": "AVGO",
@@ -4793,6 +5128,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "AMD",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"AMD_RCF_2026","type":"Direct Loan","payer":null,"receiver":"AMD","announcedDate":"2026-05-14","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-05-14","totalCommitment":5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":4.75,"lettersOfCredit":0.25,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm","exposureBasis":"Reported commitment and zero funded balance. Scenario conservatively reserves the full letter-of-credit sublimit; actual usage and lender shares unavailable."}],
     "name": "AMD, Inc.",
     "ticker": "AMD",
@@ -4904,6 +5240,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "MU",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"MU_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"MU","announcedDate":"2026-10-09","startQ":"2026Q2","endQ":"2030Q1","maturityDate":"2030-03-12","totalCommitment":2,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm","exposureBasis":"Reported available capacity and zero funded balance; subject to borrowing conditions and leverage covenant; lender allocations unavailable"}],
     "name": "Micron Technology",
     "ticker": "MU",
@@ -5015,6 +5352,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "DELL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"DELL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"DELL","announcedDate":"2026-09-08","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-06-10","totalCommitment":6,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.884,"lettersOfCredit":0.116,"lettersOfCreditDataType":"Derived from disclosed capacity and availability","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm","exposureBasis":"Disclosed July net availability; commercial paper backstop is included; lender allocations unavailable"}],
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q2","periodStart":"2026-05-02","periodEnd":"2026-07-31","calendarBucket":"2026Q3","revenue":46.971,"ocf":2.225,"capex":1.239,"currentBorrowings":8.481,"nonCurrentBorrowings":25.985,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm","cashFlowSourceUrl":"https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000039/exhibit991earnings8kq2fy27.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":2.225,"capex":1.239,"sourceUrl":"https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000039/exhibit991earnings8kq2fy27.htm"}},
@@ -5126,6 +5464,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SMCI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"SMCI_JPM_RCF","type":"Direct Loan","payer":null,"receiver":"SMCI","announcedDate":"2025-12-29","startQ":"2025Q4","endQ":"2030Q4","maturityDate":"2030-12-29","totalCommitment":2,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":1.8,"lettersOfCredit":0.2,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm","exposureBasis":"Reported syndicate commitment and zero September principal. Scenario reserves full letter-of-credit sublimit; actual usage, covenant availability and lender shares unavailable."}],
     "name": "Super Micro Computer",
     "ticker": "SMCI",
@@ -5242,6 +5581,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "HPE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"HPE_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"HPE","announcedDate":"2026-09-03","startQ":"2024Q3","endQ":"2029Q3","totalCommitment":5.25,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.25,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm","exposureBasis":"Reported revolving commitment and zero funded principal; commercial paper and revolver share a $5.75B ceiling; lender allocations unavailable"}],
     "name": "Hewlett Packard Enterprise",
     "ticker": "HPE",
@@ -5323,6 +5663,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "DLR",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"DLR_GLOBAL_RCF","type":"Direct Loan","payer":null,"receiver":"DLR","announcedDate":"2026-10-30","startQ":"2026Q3","endQ":"2029Q1","maturityDate":"2029-01-24","totalCommitment":4.47,"principalOutstanding":1.65557,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2.7136,"lettersOfCredit":0.1008,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm","exposureBasis":"Combined USD-equivalent commitments, principal and letters of credit; FX-sensitive availability and individual lender allocations unverified"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":1.977486,"capex":3.166212,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm"},"sixMonths":{"ocf":1.595227,"capex":1.784229,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm"}},
     "name": "Digital Realty Trust",
@@ -5468,6 +5809,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "EQIX",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"EQIX_RCF_2026","type":"Direct Loan","payer":null,"receiver":"EQIX","announcedDate":"2026-10-28","startQ":"2026Q3","endQ":"2031Q3","maturityDate":"2031-07-25","totalCommitment":5.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.494,"lettersOfCredit":0.006,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm","exposureBasis":"Reported commitments, zero principal and letters of credit; individual lender allocations unverified"}],
     "audit4FiscalCashFlow": {"fiscalPeriod":"2026Q3","periodStart":"2026-07-01","periodEnd":"2026-09-30","calendarBucket":"2026Q3","revenue":2.571,"ocf":1.243,"capex":1.558,"currentBorrowings":1.671,"nonCurrentBorrowings":20.976,"borrowingsPrincipal":22.839,"operatingLeaseLiability":1.386,"financeLeaseLiability":2.378,"uncommencedLeaseCommitment":0.694,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":3.027,"capex":4.392,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"},"sixMonths":{"ocf":1.784,"capex":2.834,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000147/eqix-20260630.htm"}},
@@ -5592,6 +5934,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "NBIS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4CustomerCashEvidence": {"asOf":"2026-09-30","rpo":38.7,"rpoRecognitionShares":[0.4,0.4,0.2],"deferredRevenueCurrent":1.4455,"deferredRevenueNoncurrent":7.9637,"quarterDeferredRevenueCashFlowContribution":3.434,"quarterReceivablesCashFlowContribution":-3.7618,"nineMonthDeferredRevenueBalanceIncrease":7.8317,"nineMonthDeferredRevenueCashFlowContribution":7.829,"quarterRevenueConcentration":{"C":0.15,"D":0.22,"E":0.33},"receivableConcentration":{"D":0.75,"E":0.1},"counterpartyIdentityVerified":false,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"},
     "verifiedFinancingHistory": {"2024":{"dataType":"Actual","fullYear":true,"amounts":{"equity":0.6675,"debt":0},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"},"2025":{"dataType":"Actual","fullYear":true,"amounts":{"equity":1.1262,"debt":4.0732},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"},"2026":{"dataType":"Actual","fullYear":false,"amounts":{"equity":5.8597,"debt":9.9718,"assetBacked":0.7528},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm","periodEnd":"2026-09-30"}},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":13.2426,"uncommencedGrossPayments":13.8623,"uncommencedPrepayments":0.6197,"remainingNextTwelveMonths":0.5727,"scenarioCalendarStartYears":[2026,2029],"scenarioStartQuarterOfYear":4,"scenarioTermYears":[8,12],"operatingLeaseLiability":1.8815,"financeLeaseLiability":0,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"},
@@ -5686,6 +6029,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "APLD",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q1","periodStart":"2026-06-01","periodEnd":"2026-08-31","calendarBucket":"2026Q3","revenue":0.341875,"ocf":0.063921,"capex":2.074698,"currentBorrowings":0.112645,"nonCurrentBorrowings":6.263947,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":0.063921,"capex":2.074698,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm"}},
     "name": "Applied Digital Corp.",
@@ -5772,6 +6116,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "IREN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 18.947, "sourceUrl": "https://irisenergy.gcs-web.com/node/12706/xbrl-viewer", "evidenceStatus": "Disclosed"},
     "audit4ContractAndDebtEvidence": {"asOf":"2026-09-30","sourceUrl":"https://irisenergy.gcs-web.com/node/12706/xbrl-viewer","accountsPayable":2.117,"accruedExpenses":0.466,"combinedPayablesAndAccruals":2.583,"principalByFiscalYear":{"FY2027 remaining":0.723,"FY2028":1.059,"FY2029":0.821,"FY2030":0.733,"FY2031":0.274,"thereafter":6.431},"unamortizedDebtIssuanceCosts":0.144,"asc606Rpo":6.347,"asc606RecognitionBuckets":[1.529,1.652,3.166],"asc606RpoFinancingComponent":0.05,"asc842LessorMinimumPayments":1.841,"quarterRevenueConcentration":{"A":0.28,"B":0.24,"C":0.18},"capitalExpenditureCommitments":18.947},
     "audit4Facilities": [{"payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q4","principalAsOfQuarter":"2026Q3","maturityDate":"2031-12-31","networkLayer":"Financial","lenderAllocationVerified":false,"consolidatedBorrower":"IREN","legalBorrower":"IE US Hardware 3, LLC","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported facility-level non-recourse principal; lender shares unavailable","id":"IREN_GPU1_DDTL","type":"Direct Loan","totalCommitment":1.545,"principalOutstanding":0.409,"amountDrawn":0.413,"amountRepaid":0.004,"remainingCommitment":1.132,"isFloatingRate":true,"subsequentDraw":{"date":"2026-10-01","amount":0.388,"sourceUrl":"https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm"}},{"payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q4","principalAsOfQuarter":"2026Q3","maturityDate":"2031-12-31","networkLayer":"Financial","lenderAllocationVerified":false,"consolidatedBorrower":"IREN","legalBorrower":"IE US Hardware 3, LLC","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported facility-level non-recourse principal; lender shares unavailable","id":"IREN_GPU1_USPP","type":"Corporate Bond","totalCommitment":2.1,"principalOutstanding":1.571,"amountDrawn":1.575,"amountRepaid":0.004,"remainingCommitment":0.525,"isFloatingRate":false,"restrictedProceedsEscrow":1.05,"subsequentEscrowRelease":{"date":"2026-10-01","amount":0.525,"sourceUrl":"https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm"}},{"id":"IREN_NOTE_2030","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2030Q2","maturityDate":"2030-06-15","principalAsOfQuarter":"2026Q3","principalOutstanding":0.212,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0387,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2029","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q4","maturityDate":"2029-12-15","principalAsOfQuarter":"2026Q3","principalOutstanding":0.233,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0422,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2031","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q3","maturityDate":"2031-07-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0037,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2032","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2032Q2","maturityDate":"2032-06-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1.15,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0045,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2033_JUN","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2033Q2","maturityDate":"2033-06-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1.15,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0118,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2033_DEC","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2033Q4","maturityDate":"2033-12-01","principalAsOfQuarter":"2026Q3","principalOutstanding":3,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0118,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_GPU2","type":"Direct Loan","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q2","maturityDate":"2029-05-31","principalAsOfQuarter":"2026Q3","principalOutstanding":0.947,"totalCommitment":2.447,"amountDrawn":0.947,"amountRepaid":null,"remainingCommitment":1.5,"commitmentTerminationDate":"2026-12-31","drawEligibilityRequired":true,"reportedCashCoupon":0.09,"reportedAmortizationMonths":30,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.107,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_GPU3","type":"Direct Loan","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q3","maturityDate":"2029-08-31","principalAsOfQuarter":"2026Q3","principalOutstanding":0.355,"totalCommitment":0.363,"amountDrawn":0.363,"amountRepaid":null,"remainingCommitment":0,"commitmentTerminationDate":"2026-09-30","reportedCashCoupon":0.0951,"reportedAmortizationMonths":36,"amortizationRemainingMonthsAtOpening":35,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.1038,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"}],
     "audit4HardwareDisclosure": {"assetClass":"GPU financing subsidiary pledged GPUs and related infrastructure","accountingUsefulLifeYears":5,"accountingLifeScope":"pledgedAssets","pledgedNetCarryingValue":1.4871,"pledgedCarryingValueAsOf":"2026-06-30","gpuHardwareGrossCarryingValue":5.819,"gpuHardwareBalanceAsOf":"2026-09-30","signedSupplyOrders":{"signedDate":"2026-09-28","supplier":"Dell Marketing L.P.","purchasers":["IE US Hardware 5 LLC","IE US Hardware 6 LLC"],"bundledOrderValue":6.7,"firstScheduledDeliveryHalfYear":"2027H2","paymentDaysAfterShipment":30,"parentGuaranteesPurchaserObligations":true,"gpuOnlyPurchaseCost":null,"deliveredUnitsByQuarter":null,"sourceUrl":"https://iren.gcs-web.com/static-files/67ed720a-021d-471a-8d9c-ea109edec817"},"procurementDisclosure": {"announcedDate":"2026-03-04","gpuModel":"NVIDIA B300","orderedUnitsLowerBoundExclusive":50000,"estimatedBundledCapex":3.5,"estimatedDeliveryWindow":"2026H2","includes":["GPUs","servers","storage","networking","labor","ancillary equipment"],"gpuOnlyPurchaseCost":null,"deliveredUnitsByQuarter":null,"sourceUrl":"https://iren.com/resources/news/iren-expands-ai-cloud-capacity-to-150000-gpus"},"fleetDisclosures":{"installedOrOrderedUnits":150000,"approximate":true,"asOf":"2026-03-31","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm","modelMixAsOf":"2026-06-30","installedOrOrderedModels":["AMD MI350X","NVIDIA H100","NVIDIA H200","NVIDIA B200","NVIDIA B300","NVIDIA GB300","NVIDIA VR200"],"mixSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm","installedOnlyUnits":null,"unitsByModel":null},"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm","assetSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm"},
@@ -5858,6 +6203,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "CRUSOE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Crusoe Energy Systems",
     "ticker": "PRIVATE",
     "cik": null,
@@ -5895,6 +6241,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "LAMBDA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Lambda, Inc.",
     "ticker": "PRIVATE",
     "cik": null,
@@ -5932,6 +6279,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "COHERE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Cohere Inc.",
     "ticker": "PRIVATE",
     "cik": null,
@@ -5969,6 +6317,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "MISTRAL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Mistral AI SAS",
     "ticker": "PRIVATE",
     "cik": null,
@@ -6006,6 +6355,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "VANTAGE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Vantage Data Centers",
     "ticker": "PRIVATE",
     "cik": null,
@@ -6070,6 +6420,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "QTS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtEvidence": {"consolidatedAsOf":"2026-09-30","consolidatedPrincipal":null,"consolidatedCarryingValue":null,"issuerEvidenceTransaction":"TX46"},
     "name": "QTS Data Centers (BX)",
     "ticker": "PRIVATE",
@@ -6135,6 +6486,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "ALIGNED",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Aligned Data Centers (AIP)",
     "ticker": "PRIVATE",
     "cik": null,
@@ -6172,6 +6524,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "AIRTRUNK",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "AirTrunk (BX / CPPIB)",
     "ticker": "PRIVATE",
     "cik": null,
@@ -6236,6 +6589,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_BEIGNET",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Beignet Investor LLC (Meta Hyperion SPV)",
     "ticker": "SPV-144A",
@@ -6303,6 +6657,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_JUPITER",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Project Jupiter SPV (Stargate NM)",
     "ticker": "SPV-LOAN",
@@ -6370,6 +6725,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_ABILENE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Abilene / Stargate JV SPV (TX)",
     "ticker": "SPV-LOAN",
@@ -6437,6 +6793,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_CRWV8",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "CoreWeave Acq. Co. VIII SPV",
     "ticker": "SPV-DDTL",
     "cik": null,
@@ -6511,6 +6868,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_XPV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Broadcom AI XPV Compute SPV",
     "ticker": "SPV-XPV",
@@ -6578,6 +6936,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_VALOR",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Valor Compute Infra SPV (xAI)",
     "ticker": "SPV-GPU",
@@ -6645,6 +7004,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "BX_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Blackstone Credit & Infra Funds",
     "ticker": "BX (Funds)",
     "cik": "0001393818",
@@ -6682,6 +7042,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "APOLLO_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Apollo Managed Credit & Athene",
     "ticker": "APO (Funds)",
     "cik": "0001858681",
@@ -6719,6 +7080,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "BLUEOWL_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Blue Owl Digital Infra Funds",
     "ticker": "OWL (Funds)",
     "cik": "0001823945",
@@ -6756,6 +7118,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "BLK_AIP",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "BlackRock GIP / AIP Consortium",
     "ticker": "BLK (AIP)",
     "cik": "0001364742",
@@ -6793,6 +7156,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "PIMCO_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "PIMCO Managed Accounts",
     "ticker": "PRIVATE",
     "cik": null,
@@ -6830,6 +7194,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "JPM",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "JPMorgan Chase (Arranger/Lender)",
     "ticker": "JPM",
     "cik": "0000019617",
@@ -6867,6 +7232,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "MS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Morgan Stanley (Arranger)",
     "ticker": "MS",
     "cik": "0000895421",
@@ -6904,6 +7270,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SOFTBANK",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "SoftBank Group / MGX",
     "ticker": "9984.T",
     "cik": null,
@@ -6941,6 +7308,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "PRIVATE_CREDIT_OCEAN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "External Capital Market / Private Credit Ocean",
     "ticker": "OCEAN",
     "cik": null,
@@ -6979,6 +7347,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "EXTERNAL_EQUITY_POOL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "External Institutional Equity Pool",
     "ticker": "EQUITY-POOL",
     "cik": null,
@@ -7018,6 +7387,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "SPV_SOPAIPILLA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Sopaipilla Investor LLC (Meta El Paso SPV)",
     "ticker": "SPV-144A",
@@ -7085,6 +7455,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "VERTIV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"VERTIV_RCF_2026","type":"Direct Loan","payer":null,"receiver":"VERTIV","announcedDate":"2026-10-28","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-03","totalCommitment":2.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2.484,"lettersOfCredit":0.016,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm","exposureBasis":"Reported replacement revolver net of standby letters of credit; lender allocations unavailable"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":0.794,"capex":0.1391,"capitalizedSoftware":0.0027,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm"}},
     "name": "Vertiv Holdings Co.",
@@ -7166,6 +7537,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "CEG",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"CEG_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"CEG","announcedDate":"2026-11-06","startQ":"2026Q1","endQ":"2030Q3","totalCommitment":7,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":4.787,"lettersOfCredit":0.121,"commercialPaperBackstop":2.092,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm","exposureBasis":"Reported corporate revolver net of letters of credit and commercial paper backstop; lender shares unavailable"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":4.979,"capex":3.461,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm"},"sixMonths":{"ocf":1.553,"capex":2.521,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000104/ceg-20260630.htm"}},
     "name": "Constellation Energy Corp.",
@@ -7245,6 +7617,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "VST",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":4.33,"capex":2.319,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},"sixMonths":{"ocf":2.222,"capex":1.572,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000019/vistra-20260630.htm"}},
     "audit4FiscalCashFlow": {"fiscalPeriod":"Q3 2026","periodStart":"2026-07-01","periodEnd":"2026-09-30","calendarBucket":"2026Q3","revenue":6.347,"ocf":2.108,"capex":0.747,"currentBorrowings":2.877,"nonCurrentBorrowings":18.269,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},
     "audit4Liquidity": {"asOf":"2026-09-30","cashAndEquivalents":2.743,"currentInvestments":0,"knownRestrictedWithinCurrentInvestments":0,"restrictedCashSeparate":0.033,"commodityFacilityAvailability":1.466,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},
@@ -7333,6 +7706,7 @@ const INITIAL_ENTITIES = [
   },
   {
     "id": "CORZ",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4LetterOfCreditFacility": {"commitment":0.5,"outstanding":0,"asOfQuarter":"2026Q3","maturityDate":"2029-08-25","optionalExtensionDate":"2030-08-25","conditionalRestrictedCashReleaseEstimate":0.3,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"},
     "audit4Facilities": [{"id":"CORZ_RCF_2026","type":"Direct Loan","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-08-27","startQ":"2026Q3","endQ":"2029Q3","maturityDate":"2029-08-25","optionalExtensionDate":"2030-08-25","totalCommitment":0.1,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":0.1,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"contractualSofrSpread":0.0175,"unusedCommitmentFee":0.0025,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"General-purpose funded revolver; administrative agent does not establish lender allocation"},{"id":"CORZ_SECURED_2031","principalSchedule":{"originalPrincipal":3.3,"annualRate":0.115,"paymentsPerYear":2,"paymentMonths":[5,11],"firstInstallmentDate":null,"firstInstallmentCondition":"First scheduled semiannual payment at least 15 days after both rent commencement and abatement of revenue credits","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435dex41.htm"},"principalRepaymentRequiresSchedule":true,"type":"Corporate Bond","payer":null,"receiver":"CORZ","issuer":"Core Scientific Finance I LLC","announcedDate":"2026-11-04","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-05-15","totalCommitment":3.3,"amountDrawn":3.3,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0.0775,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"},{"id":"CORZ_CONVERTIBLE_2029","principalRepaymentRequiresSchedule":true,"type":"Convertible Debt","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-11-04","startQ":"2024Q3","endQ":"2029Q3","maturityDate":"2029-09-01","totalCommitment":0.46,"amountDrawn":0.46,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0.03,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"},{"id":"CORZ_CONVERTIBLE_2031","principalRepaymentRequiresSchedule":true,"type":"Convertible Debt","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-11-04","startQ":"2024Q4","endQ":"2031Q2","maturityDate":"2031-06-15","totalCommitment":0.625,"amountDrawn":0.625,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"}],
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","borrowingsPrincipal":4.385,"borrowingsCarryingValue":4.302175,"unamortizedDiscountAndIssuanceCosts":0.082825,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"},
@@ -7427,6 +7801,7 @@ const INITIAL_ENTITIES = [
 const INITIAL_TRANSACTIONS = [
   {
     "id": "TX01",
+    "contractTerms": null,
     "counterpartyFinancialObservations": [{"asOf":"2026-06-30","commitment":13,"funded":11.9,"counterpartyReceivable":6,"commercialRevenue":24.1,"commercialRevenuePeriod":"FY2026","sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"},{"asOf":"2026-09-30","commitment":13,"funded":12,"counterpartyReceivable":7.2,"commercialRevenue":10,"commercialRevenuePeriod":"FY2027Q1","sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"}],
     "payer": "MSFT",
     "receiver": "OPENAI",
@@ -7456,6 +7831,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX02",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "MSFT",
     "type": "Cloud Computing Purchase",
@@ -7489,6 +7865,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX03",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "ORCL",
     "type": "Cloud Computing Purchase",
@@ -7522,6 +7899,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX07",
+    "contractTerms": null,
     "payer": "SOFTBANK",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -7550,6 +7928,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX08",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -7578,6 +7957,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX09",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -7606,6 +7986,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX11",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "OPENAI",
     "type": "Loan Guarantee",
@@ -7648,6 +8029,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX13",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "take_or_pay", "cashFlowClass": "operating_expense", "minimumPayment": 110, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm", "disclosedAt": "2026-11-19", "fieldEvidence": {"minimumPayment": "Contractual obligations section. Aggregate minimum spend, with a shortfall true-up subject to adjustments and exceptions.", "remainingObligation": "Spend credited to the floor and quarter-by-quarter true-up timing are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "minimumPaymentPeriod": {"start": "2026-05", "end": "2036-04"}, "cancellationException": "Amazon uncured material breach"},
     "payer": "ANTHROPIC",
     "receiver": "AMZN",
     "type": "Take-or-Pay Contract",
@@ -7681,6 +8063,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX15",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "take_or_pay", "cashFlowClass": "operating_expense", "minimumPayment": 121.3, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm", "disclosedAt": "2026-11-19", "fieldEvidence": {"minimumPayment": "Contractual obligations section. Aggregate minimum spend, with a shortfall true-up subject to adjustments and exceptions.", "remainingObligation": "Spend credited to the floor and quarter-by-quarter true-up timing are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "minimumPaymentPeriod": {"start": "2026-04", "end": "2033-07"}, "cancellationException": "Google uncured material breach"},
     "payer": "ANTHROPIC",
     "receiver": "GOOGL",
     "type": "Take-or-Pay Contract",
@@ -7714,6 +8097,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX16",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -7742,6 +8126,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX18",
+    "contractTerms": null,
     "reportedPlatformTranche": {"amount":35,"fundedPrincipal":null,"financierShare":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"},
     "payer": "APOLLO_FUNDS",
     "receiver": "SPV_XPV",
@@ -7772,6 +8157,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX19",
+    "contractTerms": null,
     "payer": "BX_FUNDS",
     "receiver": "SPV_XPV",
     "type": "Project Finance",
@@ -7801,6 +8187,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX20",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b", "disclosedAt": "2026-06-09", "fieldEvidence": {"legalStatus": "June 10-Q, Note 11 describes transfer of rack purchase and related five-year lease contracts.", "remainingObligation": "The project financing and the guarantee cap do not establish lease cash."}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ANTHROPIC",
     "receiver": "SPV_XPV",
     "type": "Data Center Lease",
@@ -7834,6 +8221,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX21",
+    "contractTerms": null,
     "residualSupportTerms": {"leaseCustomer":"ANTHROPIC","maximumUndiscounted":29,"asOf":"2026-08-02","leaseObligationShare":0.85,"leaseTermYears":5,"paidToDate":0,"trigger":"Customer lease default; net qualifying AI-rack sale value","effectiveExposure":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"},
     "payer": "AVGO",
     "receiver": "SPV_XPV",
@@ -7863,6 +8251,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX22",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "CRWV",
     "type": "Equity Investment",
@@ -7891,6 +8280,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX23",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "minimum_purchase", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm", "disclosedAt": "2025-09-15", "fieldEvidence": {"obligationClass": "Residual unsold capacity purchase through April 13, 2032, conditional on service delivery and availability.", "initialContractValue": "Initial order value. Not a fixed minimum, nor scheduled cash."}, "legacyQuarterlyPaymentEvidence": "Assumption", "initialContractValue": 6.3, "cancellationException": "Agreement termination rights for specified breach or insolvency"},
     "payer": "NVDA",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -7924,6 +8314,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX24",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "CRWV",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -7958,6 +8349,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX25",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "MSFT",
     "receiver": "CRWV",
     "type": "Cloud Computing Purchase",
@@ -7991,6 +8383,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX26",
+    "contractTerms": null,
     "conditionalReconciliationBounds": {
       "asOf": "2026-09-30",
       "basis": "Derived conditional bounds; not observed flows or drawable credit",
@@ -8052,6 +8445,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX27",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "CRWV",
     "type": "GPU-backed Financing",
@@ -8080,6 +8474,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX28",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm", "disclosedAt": "2026-04-09", "fieldEvidence": {"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.", "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "CRWV",
     "receiver": "APLD",
     "type": "Data Center Lease",
@@ -8113,6 +8508,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX29",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "fixed_lease", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm", "disclosedAt": "2026-03-12", "fieldEvidence": {"legalStatus": "Phase-one audited lessor statements, Note 5", "obligationClass": "Phase-one base rent escalates 3% annually"}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ORCL",
     "receiver": "SPV_ABILENE",
     "type": "Data Center Lease",
@@ -8148,6 +8544,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX30",
+    "contractTerms": null,
     "payer": "JPM",
     "receiver": "SPV_ABILENE",
     "type": "Project Finance",
@@ -8179,6 +8576,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX31",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_ABILENE",
     "type": "Equity Investment",
@@ -8209,6 +8607,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX32",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ORCL",
     "receiver": "SPV_JUPITER",
     "type": "Data Center Lease",
@@ -8242,6 +8641,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX33",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_JUPITER",
@@ -8273,6 +8673,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX34",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_JUPITER",
     "type": "Equity Investment",
@@ -8301,6 +8702,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX36",
+    "contractTerms": null,
     "separateFinancingDisclosures": [{"announcementDate":"2026-02-10","facilityAmount":2.4,"sourceUrl":"https://ir.ares.com/news/ares-arranges-dollar24-billion-debt-facility-to-vantage-data-centers/c5a34084-ddb2-48c4-af66-db5c60c5c961"},{"announcementDate":"2026-09-14","facilityAmount":2,"sourceUrl":"https://vantage-dc.com/news/vantage-secures-2b-credit-facility-expanding-financing-to-support-growing-demand/"}],
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "VANTAGE",
@@ -8331,6 +8733,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX37",
+    "contractTerms": null,
     "issuerNotesEvidence": {"legalIssuer":"Beignet Investor LLC","issueDate":"2025-10-21","originalNotePrincipal":27.293849,"coupon":0.06581,"maturityDate":"2049-05-30","jvOwnershipShare":0.8,"currentPrincipal":null,"fundedLenderShares":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1944366/000194436625000126/R26.htm"},
     "payer": "PIMCO_FUNDS",
     "receiver": "SPV_BEIGNET",
@@ -8361,6 +8764,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX38",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_BEIGNET",
     "type": "Corporate Bond",
@@ -8390,6 +8794,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX39",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_BEIGNET",
     "type": "Equity Investment",
@@ -8418,6 +8823,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX41",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "reportedCapitalSolution": 3.5,
     "payer": "APOLLO_FUNDS",
@@ -8448,6 +8854,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX42",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "reportedInfrastructureTransactionValue": 5.4,
     "payer": "SPCX_XAI",
     "receiver": "SPV_VALOR",
@@ -8482,6 +8889,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX43",
+    "contractTerms": null,
     "payer": "APOLLO_FUNDS",
     "receiver": "SPCX_XAI",
     "type": "Equipment Financing",
@@ -8512,6 +8920,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX44",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPCX_XAI",
     "type": "Corporate Bond",
@@ -8540,6 +8949,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX45",
+    "contractTerms": null,
     "payer": "BLK_AIP",
     "receiver": "ALIGNED",
     "type": "Asset Acquisition",
@@ -8569,6 +8979,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX46",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "QTS",
     "type": "Corporate Bond",
@@ -8599,6 +9010,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX47",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "AIRTRUNK",
     "type": "Direct Loan",
@@ -8629,6 +9041,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX49",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "NBIS",
     "type": "Equity Investment",
@@ -8657,6 +9070,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX50",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "NVDA",
     "receiver": "IREN",
     "type": "Cloud Computing Purchase",
@@ -8690,6 +9104,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX51",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "NVDA",
     "type": "Corporate Bond",
@@ -8718,6 +9133,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX52",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "AMD",
     "type": "Corporate Bond",
@@ -8746,6 +9162,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX53",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "OPENAI",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -8779,6 +9196,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX54",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -8812,6 +9230,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX55",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "OPENAI",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",
@@ -8845,6 +9264,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX56",
+    "contractTerms": null,
     "payer": "CRUSOE",
     "receiver": "SPV_ABILENE",
     "type": "Equity Investment",
@@ -8875,6 +9295,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX57",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "EQIX",
     "type": "Corporate Bond",
@@ -8903,6 +9324,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX04A",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "AMZN",
     "type": "Cloud Computing Purchase",
@@ -8935,6 +9357,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX04B",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "AMZN",
     "type": "Cloud Computing Purchase",
@@ -8967,6 +9390,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX05A",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx", "disclosedAt": "2025-03-10", "fieldEvidence": {"contractValueCeiling": "Issuer announcement gives an up-to value. Minimum spend and termination provisions are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "contractValueCeiling": 11.9},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -8999,6 +9423,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX05B",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -9031,6 +9456,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX05C",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "committed_purchase_order", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm", "disclosedAt": "2025-09-25", "fieldEvidence": {"contractValueCeiling": "September order form, subject to delivery and availability through May 31, 2031. No quarterly cash schedule."}, "legacyQuarterlyPaymentEvidence": "Assumption", "contractValueCeiling": 6.5, "cancellationException": "Termination for cause under master services agreement"},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -9063,6 +9489,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX06A",
+    "contractTerms": null,
     "payer": "JPM",
     "receiver": "OPENAI",
     "type": "Direct Loan",
@@ -9093,6 +9520,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX06B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "OPENAI",
     "type": "Direct Loan",
@@ -9123,6 +9551,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX10",
+    "contractTerms": null,
     "payer": "EXTERNAL_EQUITY_POOL",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -9150,6 +9579,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX12A",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -9177,6 +9607,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX12B",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -9204,6 +9635,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX12C",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -9231,6 +9663,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX14A",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -9258,6 +9691,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX14B",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -9285,6 +9719,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX14C",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -9312,6 +9747,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX17A",
+    "contractTerms": null,
     "payer": "MS",
     "receiver": "ANTHROPIC",
     "type": "Direct Loan",
@@ -9342,6 +9778,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX17B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "ANTHROPIC",
     "type": "Direct Loan",
@@ -9372,6 +9809,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX35A",
+    "contractTerms": null,
     "projectInvestmentEvidence": {"announcementDate":"2025-08-19","investmentLowerBoundExclusive":25,"currency":"USD","sourceUrl":"https://vantage-dc.com/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/"},
     "payer": "JPM",
     "receiver": "VANTAGE",
@@ -9402,6 +9840,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX35B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "VANTAGE",
     "type": "Project Finance",
@@ -9431,6 +9870,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX40A",
+    "contractTerms": null,
     "payer": "META",
     "receiver": "SPV_BEIGNET",
     "type": "Loan Guarantee",
@@ -9459,6 +9899,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX40B",
+    "contractTerms": null,
     "payer": "META",
     "receiver": "SPV_SOPAIPILLA",
     "type": "Loan Guarantee",
@@ -9487,6 +9928,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX40C",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_SOPAIPILLA",
@@ -9516,6 +9958,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX40D",
+    "contractTerms": null,
     "payer": "BLK_AIP",
     "receiver": "SPV_SOPAIPILLA",
     "type": "Equity Investment",
@@ -9543,6 +9986,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX48",
+    "contractTerms": null,
     "payer": "DLR",
     "receiver": "BX_FUNDS",
     "type": "Asset Acquisition",
@@ -9570,6 +10014,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX58",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "MSFT",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -9603,6 +10048,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX59",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "AMZN",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -9636,6 +10082,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX60",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "GOOGL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -9669,6 +10116,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX61",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -9702,6 +10150,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX62",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "ORCL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -9735,6 +10184,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX63",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "GOOGL",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",
@@ -9768,6 +10218,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX64",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "DELL",
     "type": "GPU / Server Purchase",
@@ -9800,6 +10251,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX65",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "VERTIV",
     "type": "GPU / Server Purchase",
@@ -9832,6 +10284,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX66",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "CORZ",
     "type": "Data Center Lease",
@@ -9865,6 +10318,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX67",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html", "disclosedAt": "2024-09-20", "fieldEvidence": {"legalStatus": "Issuer announced a signed 20-year power purchase agreement. Pricing and minimum cash due are unavailable."}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "MSFT",
     "receiver": "CEG",
     "type": "Power Purchase Agreement",
@@ -9898,6 +10352,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX68",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "CEG",
     "type": "Power Purchase Agreement",
@@ -9931,6 +10386,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX69",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "VST",
     "type": "Power Purchase Agreement",
@@ -9964,7 +10420,7 @@ const INITIAL_TRANSACTIONS = [
   }
 ];
 const INITIAL_SCHEMA = {
-  "version": "v3.0-audit3-remediated-2026-11-25",
+  "version": "v4.1-contract-rigidity",
   "retrievedAt": "2026-11-25",
   "currency": "USD",
   "unit": "Billions",
@@ -10004,7 +10460,15 @@ const INITIAL_SCHEMA = {
       "2028Q4"
     ]
   },
+  "contractMetadata": {
+    "obligationClasses": ["fixed_commitment", "take_or_pay", "minimum_purchase", "committed_purchase_order", "fixed_lease", "variable_usage", "cancellable", "deferrable", "forecast", "unknown"],
+    "evidenceStatuses": ["Actual", "Disclosed", "Estimated", "Assumption", "Unavailable"],
+    "postingModes": ["incremental", "reference_only", "existing_lease", "included_in_capex", "included_in_ocf"]
+  },
   "antiDoubleCountingRules": [
+    "Only an explicitly scheduled incremental commercial obligation may post new contract cash. Existing lease, OCF, base CapEx and financing ledgers retain their existing cash ownership.",
+    "Attributable base GPU purchases remain within base CapEx. Separately modeled replacement and maintenance cash is protected from discretionary cuts.",
+    "A managed contract's unpaid scheduled cash does not also create a synthetic commercial receipt loss or AR write-off on the same edge.",
     "Google DeepMind consolidated into Alphabet (GOOGL); Meta AI consolidated into Meta Platforms (META).",
     "AirTrunk 2025 A$16B SLL explicitly replaces 2024 A$5.5B LBO loan (not double-counted).",
     "Meta Beignet ($27.3B) & Sopaipilla ($12.55B) debt kept on unconsolidated SPV nodes; Meta holds 20% equity + $41.5B RVG.",
@@ -11757,6 +12221,187 @@ const I18N = {
     });
   }
 
+  // BEGIN CONTRACT RISK DASHBOARD
+  function installContractRiskDashboard(labels) {
+    const anchor = document.getElementById("openDataModalBtn");
+    const button = document.createElement("button");
+    button.id = "openContractRisk";
+    button.className = anchor.className;
+    button.textContent = labels.title;
+    anchor.after(button);
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "contractRiskDialog";
+    dialog.className = "bg-[#111827] text-slate-100 border border-slate-600 rounded-lg p-5 w-[94vw] max-w-7xl max-h-[90vh] overflow-auto";
+    document.body.append(dialog);
+
+    const add = (parent, tag, value) => {
+      const element = document.createElement(tag);
+      if (value != null) element.textContent = value;
+      parent.append(element);
+      return element;
+    };
+    const heading = add(dialog, "h2", labels.title);
+    heading.className = "text-xl font-semibold mb-3";
+    const controls = add(dialog, "div");
+    controls.className = "flex flex-wrap gap-3 mb-4";
+    const select = (name, id) => {
+      const label = add(controls, "label", name + " ");
+      const input = add(label, "select");
+      input.id = id;
+      input.className = "bg-slate-800 border border-slate-600 rounded p-1";
+      return input;
+    };
+    const scenario = select(labels.scenario, "contractRiskScenario");
+    const comparison = select(labels.comparison, "contractRiskComparison");
+    const company = select(labels.company, "contractRiskCompany");
+    company.setAttribute("aria-label", labels.company);
+    const pickQuarter = select(labels.quarter, "contractRiskQuarter");
+    const contractInput = select(labels.assumptionContract, "contractRiskAssumptionContract");
+    const assumptionLabel = add(controls, "label", labels.assumptionAmount + " ");
+    const cashInput = add(assumptionLabel, "input");
+    cashInput.id = "contractRiskAssumptionCash";
+    cashInput.type = "number";
+    cashInput.min = "0";
+    cashInput.step = "any";
+    cashInput.className = "w-24 bg-slate-800 border border-slate-600 rounded p-1";
+    const option = (input, id, title) => { add(input, "option", title).value = id; };
+    for (const [id, title] of Object.entries(labels.scenarios)) {
+      option(scenario, id, title);
+      option(comparison, id, title);
+    }
+    comparison.value = "systemic";
+    const download = add(controls, "button", labels.download);
+    download.type = "button";
+    const close = add(controls, "button", labels.close);
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    const note = add(dialog, "p", labels.note);
+    note.className = "text-sm text-slate-300 mb-3";
+    const content = add(dialog, "div");
+    content.id = "contractRiskOutput";
+    const available = value => value == null ? labels.unavailable : String(value);
+    let report;
+
+    function table(title, columns, rows) {
+      const subtitle = add(content, "h3", title);
+      subtitle.className = "text-lg font-medium mt-4 mb-2";
+      const wrap = add(content, "div");
+      wrap.className = "overflow-auto max-h-80 mb-3 border border-slate-700 rounded";
+      const table = add(wrap, "table");
+      table.className = "w-full text-left text-sm";
+      const header = add(add(table, "thead"), "tr");
+      for (const name of columns) {
+        const th = add(header, "th", name);
+        th.className = "sticky top-0 bg-slate-800 px-2 py-1";
+      }
+      const body = add(table, "tbody");
+      for (const values of rows) {
+        const tr = add(body, "tr");
+        tr.className = "border-t border-slate-800";
+        for (const value of values) {
+          const td = add(tr, "td");
+          td.className = "px-2 py-1";
+          if (typeof value === "string" && /^https:\/\//.test(value)) {
+            const link = add(td, "a", labels.source);
+            link.href = value;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "text-blue-300 underline";
+          } else {
+            td.textContent = available(value);
+          }
+        }
+      }
+    }
+
+    function render() {
+      const { result, compared } = report;
+      const primary = result.riskRanking.find(row => row.id === company.value);
+      const other = compared.riskRanking.find(row => row.id === company.value);
+      if (!primary || !other) return;
+      const q = pickQuarter.value;
+      content.replaceChildren();
+      const c = labels.columns;
+      table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
+        [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
+          [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
+      const state = result.timeline[q].entities[primary.id];
+      const capex = state.capexComposition ?? {};
+      table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
+        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, state.capex, capex.maintenance, capex.replacement,
+        capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
+      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr],
+        [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
+          primary.leaseCash12m, state.undrawnCredit, state.debtServiceCoverage]]);
+      const rows = Object.values(result.timeline[q].contractPaymentLedger)
+        .filter(row => row.payer === primary.id || row.receiver === primary.id);
+      table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
+        c.unpaid, c.remaining, c.evidence, c.source], rows.map(row => [row.txId, row.payer, row.receiver,
+        row.disclosedMinimum, row.mandatoryPaymentDue, row.actualCashPaid, row.actualCashReceived,
+        row.unpaidObligations, row.remainingCommitment, row.evidenceStatus, row.sourceUrl]));
+      table(labels.timeline, [c.quarter, c.id, c.due, c.paid, c.remaining], result.allQuarters.flatMap(quarter =>
+        Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
+          .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
+      table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
+        Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+      table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
+        result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
+          row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
+    }
+
+    function recalculate() {
+      const options = { ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
+        gpuCollateralHaircut: state.gpuCollateralHaircut };
+      const incrementalCash = cashInput.valueAsNumber;
+      const quarter = pickQuarter.value;
+      if (contractInput.value && Number.isFinite(incrementalCash) && incrementalCash > 0 && quarter) {
+        options.contractRisk = { incrementalSchedules: { [contractInput.value]: {
+          confirmedOutsideBaseCash: true,
+          remainingObligation: incrementalCash,
+          paymentSchedule: [{ quarter, mandatory: incrementalCash }]
+        } } };
+      }
+      const run = id => Engine.runContractRiskScenario(state.entities, state.transactions, id, options);
+      report = { result: run(scenario.value), compared: run(comparison.value) };
+      const old = pickQuarter.value;
+      pickQuarter.replaceChildren();
+      for (const q of report.result.allQuarters.filter(q => report.result.timeline[q].contractPaymentLedger)) option(pickQuarter, q, q);
+      if ([...pickQuarter.options].some(o => o.value === old)) pickQuarter.value = old;
+      render();
+    }
+    scenario.addEventListener("change", recalculate);
+    comparison.addEventListener("change", recalculate);
+    company.addEventListener("change", render);
+    pickQuarter.addEventListener("change", recalculate);
+    contractInput.addEventListener("change", recalculate);
+    cashInput.addEventListener("change", recalculate);
+    download.addEventListener("click", () => triggerDownload("contract_risk_ledger.json", JSON.stringify({
+      currency: "USD billions", scenario: scenario.value, comparison: comparison.value,
+      result: report.result, compared: report.compared
+    }, null, 2), "application/json"));
+    button.addEventListener("click", () => {
+      const old = company.value;
+      company.replaceChildren();
+      for (const row of state.entities) option(company, row.id, row.name ?? row.id);
+      company.value = [...company.options].some(o => o.value === old) ? old : "ANTHROPIC";
+      const oldContract = contractInput.value;
+      contractInput.replaceChildren();
+      option(contractInput, "", labels.unavailable);
+      for (const tx of state.transactions) {
+        const terms = tx.contractTerms;
+        if (terms?.legalStatus === "executed" && terms.posting === "reference_only" &&
+            ["operating_expense", "capital_expenditure"].includes(terms.cashFlowClass)) {
+          option(contractInput, tx.id, tx.id + " " + tx.payer + " → " + tx.receiver);
+        }
+      }
+      if ([...contractInput.options].some(o => o.value === oldContract)) contractInput.value = oldContract;
+      recalculate();
+      dialog.showModal();
+    });
+  }
+  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "Contract and CapEx stress", "scenario": "Scenario", "comparison": "Compare with", "company": "Company", "quarter": "Quarter", "download": "Export ledgers", "close": "Close", "unavailable": "\u2014", "source": "Source", "assumptionContract": "Contract cash sensitivity", "assumptionAmount": "Additional cash outside base forecast (assumption)", "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.", "liquidity": "Liquidity and scenario comparison", "capex": "CapEx flexibility", "obligations": "Contractual obligations", "ledger": "Contract cash ledger", "timeline": "Payment timeline", "ranking": "Network risk ranking", "scenarios": {"baseline": "Baseline", "demand25": "AI demand \u221225%", "demand50": "AI demand \u221250%", "demand75": "AI demand \u221275%", "rigid": "Rigid commitments", "flexible": "Flexible CapEx (documented only)", "flexible10": "Flexible CapEx (10% of unknown assumed adjustable)", "flexible25": "Flexible CapEx (25% of unknown assumed adjustable)", "renegotiation": "Renegotiation", "funding100": "Funding +100 bps", "funding200": "Funding +200 bps", "funding300": "Funding +300 bps", "systemic": "Systemic stress"}, "columns": {"scenario": "Scenario", "rank": "Rank", "cash": "Closing cash", "gap": "Peak funding gap", "runway": "Runway months", "warning": "First warning", "default": "First simulated default", "paymentShortfall": "First modeled payment shortfall", "company": "Company", "total": "Total CapEx", "maintenance": "Maintenance", "replacement": "Replacement", "committed": "Committed", "gpu": "Protected GPU purchases", "discretionary": "Discretionary", "deferrable": "Deferrable", "cut": "Cut", "unknown": "Unallocated", "evidence": "Evidence", "mandatory": "Mandatory due, 4Q", "paid": "Modeled cash paid", "commitment": "Scheduled mandatory, 36m", "lease": "Modeled lease cash, 12m", "credit": "Undrawn credit", "dscr": "DSCR", "id": "Contract", "payer": "Payer", "receiver": "Receiver", "disclosed": "Disclosed minimum", "due": "Mandatory due", "received": "Modeled cash received", "unpaid": "Unpaid", "remaining": "Remaining", "source": "Source", "quarter": "Quarter", "metric": "Measure"}, "riskDrivers": "Risk measures", "riskMetrics": {"liquidityRisk": "Peak funding gap", "leverageRisk": "Debt / annualized revenue", "debtServiceRisk": "Opening-quarter debt service coverage", "contractualObligationRisk": "Scheduled mandatory cash / opening-quarter liquidity", "capexRigidity": "Known protected CapEx share", "customerConcentrationRisk": "Largest disclosed customer revenue share", "refinancingDependency": "Next four quarters\u2019 maturing principal / liquidity", "assetImpairmentRisk": "Peak modeled GPU margin call", "networkContagionRisk": "Incoming contagion events"}}));
+  // END CONTRACT RISK DASHBOARD
   window.addEventListener("DOMContentLoaded", () => {
     initSvg();
     bindEvents();

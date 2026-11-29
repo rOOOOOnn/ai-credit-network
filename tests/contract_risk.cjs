@@ -1,0 +1,157 @@
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const engine = require("../engine/contagion_engine");
+const entities = require("../data/entities.json");
+const transactions = require("../data/transactions.json");
+
+const tx = {
+  ...transactions.find(row => row.id === "TX13"),
+  id: "TEST_CONTRACT", payer: "MSFT", receiver: "AMZN", startQ: "2027Q1", endQ: "2027Q2",
+  contractTerms: {
+    legalStatus: "executed", cashFlowClass: "operating_expense", obligationClass: "take_or_pay",
+    posting: "incremental", evidenceStatus: "Assumption", remainingObligation: 3,
+    deferralAllowed: true, cancellationAllowed: true, cancellationPenalty: 0.5,
+    paymentSchedule: [{ quarter: "2027Q1", mandatory: 2, variable: 1 },
+      { quarter: "2027Q2", mandatory: 2 }]
+  }
+};
+const scenarios = { contractRisk: { byTransaction: { TEST_CONTRACT: { usage: 0 } } } };
+const simulate = (extra = [], options = scenarios) => engine.runContractRiskScenario(
+  entities, [...transactions, ...extra], "baseline", options
+);
+const result = simulate([tx]);
+const baseline = simulate();
+const ledger = quarter => result.timeline[quarter].contractPaymentLedger.TEST_CONTRACT;
+const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.00011, `${actual} != ${expected}`);
+assert.equal(ledger("2026Q4"), undefined);
+assert.equal(ledger("2027Q1").mandatoryPaymentDue, 2);
+assert.equal(ledger("2027Q1").variablePaymentDue, 0);
+assert.equal(ledger("2027Q2").principalPayment, 1);
+assert.equal(ledger("2027Q2").remainingCommitment, 0);
+assert.equal(ledger("2027Q3").actualCashPaid, 0);
+assert.equal(ledger("2027Q1").actualCashPaid, ledger("2027Q1").actualCashReceived);
+for (const [id, delta] of [["MSFT", -2], ["AMZN", 2]]) {
+  const observed = result.timeline["2027Q1"].entities[id];
+  const control = baseline.timeline["2027Q1"].entities[id];
+  close(observed.cash - control.cash, delta);
+  close(observed.fcf - control.fcf, delta);
+}
+const deferred = engine.contractPaymentDue(tx, "2027Q1", null, { usage: 0, deferUntil: "2027Q3" });
+assert.equal(deferred.due, 0);
+assert.equal(deferred.deferredPayment, 2);
+const cancelled = engine.contractPaymentDue(tx, "2027Q1", null, { cancel: true });
+assert.equal(cancelled.cancelledCommitment, 3);
+assert.equal(cancelled.penaltyDue, 0.5);
+assert.equal(engine.contractPaymentDue({ ...tx, contractTerms: { ...tx.contractTerms, remainingObligation: null } },
+  "2027Q1", null), null);
+
+const composition = engine.capexFlexibility(20, 2, 1, 4,
+  { maintenance: 3, committed: 5, discretionary: 4, deferrable: 2 }, 1);
+assert.deepEqual(composition, { maintenance: 4, replacement: 2, committed: 5, protectedGpuPurchases: 4,
+  forecast: 0, discretionary: 4, assumedDiscretionary: 0, deferrable: 2, cut: 4, remainingDiscretionary: 0,
+  unknown: 2, evidenceStatus: "Unavailable" });
+assert.equal(baseline.riskRanking.length, 50);
+assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" || row.rank === null));
+const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
+assert.equal(identified.disclosedMinimum, 110);
+assert.equal(identified.actualCashPaid, null);
+assert.equal(identified.remainingCommitment, null);
+const schedule = {
+  confirmedOutsideBaseCash: true, remainingObligation: 2,
+  paymentSchedule: [{ quarter: "2027Q1", mandatory: 2 }]
+};
+const incremental = simulate([], { contractRisk: { incrementalSchedules: { TX13: schedule } } });
+const assumed = incremental.timeline["2027Q1"].contractPaymentLedger.TX13;
+assert.equal(assumed.evidenceStatus, "Assumption");
+assert.equal(assumed.disclosedMinimum, 110);
+assert.equal(assumed.actualCashPaid, 2);
+assert.equal(assumed.actualCashReceived, 2);
+assert.equal(assumed.remainingCommitment, 0);
+const overlap = simulate([], { contractRisk: {
+  incrementalSchedules: { TX13: { ...schedule, confirmedOutsideBaseCash: false }, TX29: schedule }
+} });
+assert.equal(overlap.timeline["2027Q1"].contractPaymentLedger.TX13.actualCashPaid, null);
+assert.equal(overlap.timeline["2027Q1"].contractPaymentLedger.TX29.actualCashPaid, null);
+const deferral = runRenegotiation({ deferUntil: "2027Q3", usage: 0 });
+assert.equal(deferral.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.deferredBalance, 2);
+assert.equal(deferral.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 0);
+assert.equal(deferral.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 1);
+assert.equal(deferral.timeline["2027Q3"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 2);
+const cancellation = runRenegotiation({ cancel: true });
+assert.equal(cancellation.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 0.5);
+assert.equal(cancellation.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 0);
+const originalSupplier = { ...tx, contractTerms: { ...tx.contractTerms, substitutionAllowed: true } };
+const alternateSupplier = { ...tx, id: "TEST_ALTERNATE", receiver: "GOOGL",
+  contractTerms: { ...tx.contractTerms, paymentSchedule: [{ quarter: "2027Q1", variable: 1 }] } };
+const transferSettings = {
+  demandExposure: { MSFT: 1 },
+  procurementTransfers: { "2027Q1": [{ from: tx.id, to: alternateSupplier.id, amount: 0.25 }] }
+};
+const transferRun = engine.runContractRiskScenario(entities, [...transactions, originalSupplier, alternateSupplier],
+  "renegotiation", { contractRisk: transferSettings,
+    overrides: { MSFT: { capex: 0, ocfMarginBeforeFinancing: 0.8 } } });
+const transfers = transferRun.timeline["2027Q1"].contractPaymentLedger;
+assert.equal(transfers.TEST_CONTRACT.mandatoryPaymentDue, 2);
+assert.equal(transfers.TEST_CONTRACT.actualCashReceived, 2.25);
+assert.equal(transfers.TEST_ALTERNATE.actualCashReceived, 0.75);
+assert.equal(transfers.TEST_CONTRACT.actualCashPaid + transfers.TEST_ALTERNATE.actualCashPaid, 3);
+assert.equal(transfers.TEST_CONTRACT.procurementTransfer.delta, -0.25);
+assert.equal(transfers.TEST_ALTERNATE.procurementTransfer.delta, 0.25);
+const withoutPermission = engine.runContractRiskScenario(entities, [...transactions, tx, alternateSupplier],
+  "renegotiation", { contractRisk: transferSettings });
+assert.equal(withoutPermission.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.procurementTransfer, null);
+
+function runRenegotiation(action) {
+  return engine.runContractRiskScenario(entities, [...transactions, tx], "renegotiation", {
+    contractRisk: { renegotiationActions: { TEST_CONTRACT: action } }
+  });
+}
+
+const unavailableCash = simulate([{ ...tx, payer: "EXTERNAL_EQUITY_POOL" }]);
+assert.equal(unavailableCash.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.settlementStatus, "Unavailable");
+assert.equal(unavailableCash.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.actualCashReceived, null);
+const bigInvoice = { ...tx, contractTerms: { ...tx.contractTerms, remainingObligation: 5000,
+  paymentSchedule: [{ quarter: "2027Q1", mandatory: 5000 }] } };
+const shortfall = simulate([bigInvoice]);
+const unpaid = shortfall.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT;
+assert.equal(unpaid.actualCashPaid, unpaid.actualCashReceived);
+close(unpaid.actualCashPaid + unpaid.unpaidObligations, 5000);
+assert.equal(unpaid.settlementStatus, "Unpaid");
+assert.equal(shortfall.timeline["2027Q1"].contagionLog.filter(event => event.txId === "TEST_CONTRACT" &&
+  event.layer === "L2_COMMERCIAL").length, 1);
+
+const funded = engine.runContractRiskScenario(entities, transactions, "funding300");
+const fundedRow = funded.timeline["2026Q4"].entities.OPENAI;
+assert.equal(fundedRow.begCash, baseline.timeline["2026Q4"].entities.OPENAI.begCash);
+assert.ok(fundedRow.undrawnCredit <= baseline.timeline["2026Q4"].entities.OPENAI.undrawnCredit * 0.25);
+const systemic = engine.runContractRiskScenario(entities, transactions, "systemic");
+assert.deepEqual(new Set(systemic.allQuarters.flatMap(q =>
+  (systemic.timeline[q].contagionLog ?? []).map(event => event.layer))),
+new Set(["L1_FINANCIAL", "L2_COMMERCIAL", "L3_OPERATIONAL", "L4_SECONDARY"]));
+const debtControl = engine.runSimulation(entities, transactions, { audit4Contracts: true, forecastThrough: 2029 });
+assert.deepEqual(baseline.parentSpvReconciliation, debtControl.parentSpvReconciliation);
+
+for (const [file, records, field] of [
+  ["entities", entities, "capexComposition"], ["transactions", transactions, "contractTerms"]
+]) {
+  const [header, ...rows] = readFileSync(join(__dirname, "..", "data", file + ".csv"), "utf8").trim().split(/\r?\n/);
+  const parse = line => Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g),
+    ([, quoted, plain]) => quoted === undefined ? plain : quoted.replaceAll('""', '"'));
+  const column = parse(header).indexOf(field);
+  const byId = new Map(rows.map(line => {
+    const cells = parse(line);
+    return [cells[0], cells[column]];
+  }));
+  for (const record of records) {
+    assert.deepEqual(JSON.parse(byId.get(record.id)), record[field] ?? null, record.id);
+  }
+}
+const root = join(__dirname, "..");
+const report = readFileSync(join(root, "docs", "contractual_obligation_risk_report.md"), "utf8").replaceAll("\r\n", "\n");
+const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
+  .replaceAll("\r\n", "\n").trim();
+assert.equal(report.split("<!-- BEGIN GENERATED CONTRACT RISK TABLES -->")[1]
+  .split("<!-- END GENERATED CONTRACT RISK TABLES -->")[0].trim(), replay);
+console.log("Contract cash reconciliation, CapEx classification and coverage checks passed.");

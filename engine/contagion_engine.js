@@ -994,6 +994,135 @@
     };
   }
 
+  function contractPaymentDue(tx, quarter, previous, policy = {}) {
+    const terms = tx.contractTerms;
+    if (!terms || terms.posting !== "incremental" || terms.legalStatus !== "executed" ||
+        !Number.isFinite(terms.remainingObligation) || !tx.startQ || !tx.endQ) return null;
+    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0)) return null;
+    const openingCommitment = previous?.remainingCommitment ?? 0;
+    const newCommitment = previous ? 0 : money(nonnegative(terms.remainingObligation));
+    const outstanding = previous?.unpaidObligations ?? 0;
+    const pending = previous?.deferredBalance ?? 0;
+    const scheduled = compareQuarter(quarter, tx.endQ) <= 0
+      ? (terms.paymentSchedule ?? []).find(row => row.quarter === quarter) : null;
+    const freeCommitment = money(Math.max(0, openingCommitment + newCommitment - outstanding - pending));
+    const cancelled = policy.cancel === true && terms.cancellationAllowed === true &&
+      Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
+    const cancelledCommitment = cancelled ? freeCommitment : 0;
+    const newPenalty = cancelled ? money(nonnegative(terms.cancellationPenalty)) : 0;
+    const mandatory = cancelled ? 0 : money(Math.min(freeCommitment, nonnegative(scheduled?.mandatory)));
+    const usage = Math.min(1, nonnegative(policy.usage ?? 1));
+    const variable = cancelled ? 0 : money(Math.min(freeCommitment - mandatory,
+      nonnegative(nonnegative(scheduled?.variable) * usage + (policy.variableAdjustment ?? 0)),
+      nonnegative(scheduled?.variable)));
+    const release = previous?.deferredUntil && compareQuarter(quarter, previous.deferredUntil) >= 0;
+    const canDefer = !pending && mandatory + variable > 0 && terms.deferralAllowed === true &&
+      typeof policy.deferUntil === "string" && /^\d{4}Q[1-4]$/.test(policy.deferUntil) &&
+      compareQuarter(policy.deferUntil, quarter) > 0;
+    const deferredPayment = canDefer ? money(mandatory + variable) : 0;
+    const due = money(outstanding + mandatory + variable - deferredPayment + (release ? pending : 0));
+    return {
+      txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter, openingCommitment,
+      newCommitment, mandatoryPaymentDue: mandatory, variablePaymentDue: variable,
+      due, deferredPayment, deferredUntil: canDefer ? policy.deferUntil : release ? null : previous?.deferredUntil ?? null,
+      deferredBalance: money((release ? 0 : pending) + deferredPayment), cancelledCommitment,
+      cancellationCost: newPenalty, penaltyDue: money((previous?.unpaidPenalty ?? 0) + newPenalty),
+      evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl ?? null
+    };
+  }
+
+  function capexFlexibility(base, replacement, maintenance, purchases, composition, cutShare, assumedFlexShare = 0) {
+    const attributable = Math.min(base, money(nonnegative(purchases)));
+    const baseMaintenance = money(Math.min(base - attributable, nonnegative(composition?.maintenance)));
+    const otherCommitted = money(Math.min(base - attributable - baseMaintenance, nonnegative(composition?.committed)));
+    const adjustable = money(Math.max(0, base - attributable - baseMaintenance - otherCommitted));
+    const forecast = money(Math.min(adjustable, nonnegative(composition?.forecast)));
+    const identifiedDiscretionary = money(Math.min(adjustable - forecast, nonnegative(composition?.discretionary)));
+    const deferrable = money(Math.min(adjustable - forecast - identifiedDiscretionary, nonnegative(composition?.deferrable)));
+    const unclassified = money(adjustable - forecast - identifiedDiscretionary - deferrable);
+    const assumedDiscretionary = money(unclassified * Math.min(1, nonnegative(assumedFlexShare)));
+    const discretionary = money(identifiedDiscretionary + assumedDiscretionary);
+    const fraction = Math.min(1, nonnegative(cutShare));
+    const cut = money((forecast + discretionary) * fraction);
+    return { maintenance: money(maintenance + baseMaintenance), replacement,
+      committed: composition?.committed == null ? null : otherCommitted,
+      protectedGpuPurchases: attributable, forecast, discretionary, assumedDiscretionary, deferrable, cut,
+      remainingDiscretionary: money(discretionary * (1 - fraction)),
+      unknown: money(adjustable - forecast - discretionary - deferrable),
+      evidenceStatus: assumedDiscretionary > 0 ? "Assumption" : composition?.evidenceStatus ?? "Unavailable" };
+  }
+
+  function substituteContractUsage(transactions, quarter, policy, balances) {
+    const adjustments = new Map();
+    if (!policy.renegotiate) return adjustments;
+    const byId = new Map(transactions.map(tx => [tx.id, tx]));
+    for (const transfer of policy.procurementTransfers?.[quarter] ?? []) {
+      const from = byId.get(transfer.from);
+      const to = byId.get(transfer.to);
+      if (!from || !to || !OPERATIONAL_TX_TYPES.includes(from.type) || !OPERATIONAL_TX_TYPES.includes(to.type) ||
+          from.type === "Data Center Lease" || to.type === "Data Center Lease" ||
+          from.payer !== to.payer || from.receiver === to.receiver ||
+          from.contractTerms?.substitutionAllowed !== true ||
+          from.contractTerms.cashFlowClass !== to.contractTerms?.cashFlowClass ||
+          adjustments.has(from.id) || adjustments.has(to.id) ||
+          policy.byTransaction?.[from.id] || policy.byTransaction?.[to.id] ||
+          policy.renegotiationActions?.[from.id] || policy.renegotiationActions?.[to.id]) continue;
+      const usage = 1 - Math.min(1, nonnegative(policy.demandShock) *
+        nonnegative(policy.demandExposure?.[from.payer]));
+      const source = contractPaymentDue(from, quarter, balances.get(from.id), { usage });
+      const target = contractPaymentDue(to, quarter, balances.get(to.id), { usage });
+      const maximum = contractPaymentDue(to, quarter, balances.get(to.id), { usage: 1 });
+      if (!source?.variablePaymentDue || !target || !maximum) continue;
+      const amount = money(Math.min(nonnegative(transfer.amount), source.variablePaymentDue,
+        maximum.variablePaymentDue - target.variablePaymentDue));
+      if (amount <= 0) continue;
+      adjustments.set(from.id, { delta: -amount, otherContract: to.id });
+      adjustments.set(to.id, { delta: amount, otherContract: from.id });
+    }
+    return adjustments;
+  }
+
+  const CONTRACT_RISK_SCENARIOS = {
+    baseline: {}, demand25: { demandShock: 0.25 }, demand50: { demandShock: 0.5 },
+    demand75: { demandShock: 0.75 }, rigid: { demandShock: 0.5 },
+    flexible: { demandShock: 0.5, discretionaryCut: 1 },
+    flexible10: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.10 },
+    flexible25: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.25 },
+    renegotiation: { demandShock: 0.5, discretionaryCut: 1, renegotiate: true },
+    funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
+    funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },
+    funding300: { spread: 300, availability: 25, refi: 15, bankCredit: 0.25, collateral: 0.4 },
+    systemic: { demandShock: 0.5, discretionaryCut: 1, spread: 300, availability: 25,
+      refi: 15, bankCredit: 0.25, collateral: 0.4, modelCompanyFundingStress: true, renegotiate: true }
+  };
+
+  function runContractRiskScenario(entities, transactions, id, options = {}) {
+    const scenario = CONTRACT_RISK_SCENARIOS[id];
+    if (!scenario) throw new RangeError("Unknown contract risk scenario: " + id);
+    const demandExposure = {};
+    for (const entity of entities) {
+      if (entity.isCloudOrNeocloud || entity.isHardwareSupplier) demandExposure[entity.id] = 0.25;
+    }
+    Object.assign(demandExposure, { OPENAI: 1, ANTHROPIC: 1, SPCX_XAI: 0.75, CRWV: 0.75, NBIS: 0.75,
+      LAMBDA: 0.75, COHERE: 1, MISTRAL: 1, CRUSOE: 0.5, IREN: 0.5, APLD: 0.5 });
+    const overrides = { ...options.overrides };
+    if (scenario.modelCompanyFundingStress) {
+      for (const company of ["OPENAI", "ANTHROPIC"]) {
+        overrides[company] = { ...overrides[company], financing: {
+          mode: "manual", capacity: 0, quarterlyLimit: 0
+        } };
+      }
+    }
+    return runSimulation(entities, transactions, {
+      ...options, overrides, audit4Contracts: true, forecastThrough: options.forecastThrough ?? 2029,
+      gpuCollateralHaircut: scenario.collateral ?? options.gpuCollateralHaircut,
+      ocean: { ...options.ocean,
+        ...(scenario.spread ? { creditTighteningBps: scenario.spread,
+          fundingAvailability: scenario.availability, refiSuccessRate: scenario.refi } : {}) },
+      contractRisk: { ...scenario, demandExposure, ...options.contractRisk }
+    });
+  }
+
   function runSimulation(entities, transactions, options = {}) {
     const ocean = Object.assign({
       fundingAvailability: 100,
@@ -1008,6 +1137,9 @@
     const equityOwnershipRetention = {};
     const fleets = {};
     const scenarioSummary = {};
+    const contractPolicy = options.contractRisk ?? null;
+    const contractBalances = new Map();
+    const deferredCapex = new Map();
     const facilityBalances = {};
     const sbEnergyCalls = {};
     const sbEnergySettlementQueue = new Map();
@@ -1325,7 +1457,8 @@
           : disclosedOpening ? disclosedOpening.principalAtQ3 : prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0));
         const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
-        const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0));
+        const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0) +
+          (prev.contractDemandRevenueLoss ?? 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
         const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
@@ -1560,6 +1693,9 @@
         }
 
         if (hasNamedFacility) undrawn = money((revolvers ?? []).reduce((sum, row) => sum + row.undrawnCommitment, 0));
+        if (Number.isFinite(contractPolicy?.bankCredit) && (hasNamedFacility || stepIdx === 0)) {
+          undrawn = money(undrawn * Math.max(0, Math.min(1, contractPolicy.bankCredit)));
+        }
         let contractualTermDraw = 0;
         for (const row of facilities ?? []) {
           if (row.isRevolver || row.undrawnCommitment == null || row.undrawnCommitment <= 0) continue;
@@ -1712,7 +1848,28 @@
         const gpuFleetAgeYears = closingFleetCost > 0 ? money(closingFleet.reduce((sum, cohort) =>
           sum + cohort.cost * (parseQuarterNumber(q) - parseQuarterNumber(cohort.acquired)) / 4, 0) / closingFleetCost) : null;
         const gpuMaintenanceCapex = money(nonnegative(fleetConfig?.quarterlyMaintenanceCapex));
-        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex);
+        const capexComposition = contractPolicy ? capexFlexibility(baseCapex, refresh.replacementCapex,
+          gpuMaintenanceCapex, gpuPurchases, ov?.capexComposition ?? e.capexComposition,
+          contractPolicy.discretionaryCut, contractPolicy.assumedFlexShare) : null;
+        let capexTimingAdjustment = 0;
+        if (capexComposition) {
+          const plan = contractPolicy.capexDeferrals?.[e.id]?.[q];
+          const schedule = deferredCapex.get(e.id) ?? new Map();
+          deferredCapex.set(e.id, schedule);
+          const due = schedule.get(q) ?? 0;
+          schedule.delete(q);
+          const valid = contractPolicy.renegotiate && typeof plan?.dueQuarter === "string" &&
+            /^\d{4}Q[1-4]$/.test(plan.dueQuarter) && compareQuarter(plan.dueQuarter, q) > 0 &&
+            Number.isFinite(plan.cost) && plan.cost >= 0;
+          const deferral = valid ? money(Math.min(capexComposition.deferrable, nonnegative(plan.amount))) : 0;
+          const cost = deferral > 0 ? money(plan.cost) : 0;
+          if (deferral > 0) schedule.set(plan.dueQuarter, money((schedule.get(plan.dueQuarter) ?? 0) + deferral + cost));
+          capexTimingAdjustment = money(due - deferral);
+          Object.assign(capexComposition, { deferredThisQuarter: deferral, priorDeferralsDue: due,
+            deferralCost: cost, outstandingDeferrals: money([...schedule.values()].reduce((sum, amount) => sum + amount, 0)) });
+        }
+        const capex = money(baseCapex + refresh.replacementCapex + gpuMaintenanceCapex -
+          (capexComposition?.cut ?? 0) + capexTimingAdjustment);
         const legacyLease = ov?.incrementalLease;
         const disclosedLeaseBuckets = useAudit4Contracts && e.id === "NVDA" && ov?.includeNvidiaLeaseBuckets
           ? e.audit4LeaseDisclosure?.uncommencedLeasePayments.slice(1, 5).map((commitment, index) => ({
@@ -1798,6 +1955,10 @@
           projRev = Number(Math.max(0, prevRev * (1 + boundedG)).toFixed(4));
         }
 
+        const demandExposure = contractPolicy?.demandExposure?.[e.id] ?? 0;
+        const contractDemandRevenueLoss = money(projRev * Math.min(1, nonnegative(demandExposure)) *
+          Math.min(1, nonnegative(contractPolicy?.demandShock)));
+        projRev = money(projRev - contractDemandRevenueLoss);
         const gpuRevenueShare = fleetOriginalCost > 0 ? Math.min(1, nonnegative(fleetConfig?.utilizationRevenueShare)) : 0;
         const referenceUtilization = fleetConfig?.referenceUtilizationRate ?? 1;
         const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
@@ -1905,6 +2066,7 @@
           assumedNewDebt: funding ? fundedScenarioDebt : null,
           financingForecast: funding ? { ...funding, fundedDebt: fundedScenarioDebt, remainingCapacity: financingRemaining[e.id], scheduledEquity: scheduledEq, scheduledEquityStatus, fundedRollover, rcfDraw } : null,
           replacementCapex: refresh.replacementCapex,
+          ...(capexComposition ? { capexComposition, contractDemandRevenueLoss } : {}),
           disposalProceeds: refresh.disposalProceeds,
           gpuNetBookValueDisposed: refresh.netBookValueDisposed ?? null,
           gpuBookValueBridge,
@@ -2107,6 +2269,91 @@
           sbEnergySettlementQueue.delete(q);
         }
       }
+      const contractPaymentLedger = {};
+      if (contractPolicy) {
+        // Incoming settlements cannot fund another payment in the same quarterly batch.
+        const paymentCash = Object.fromEntries(entities.map(entity => [entity.id,
+          money(Math.max(0, states[entity.id]?.cash ?? 0))]));
+        const substitutions = substituteContractUsage(transactions, q, contractPolicy, contractBalances);
+        const postingOrder = [...transactions].sort((left, right) => left.id.localeCompare(right.id));
+        for (const tx of postingOrder) {
+          const baseTerms = tx.contractTerms;
+          if (!OPERATIONAL_TX_TYPES.includes(tx.type) || !baseTerms) continue;
+          const scenarioSchedule = contractPolicy.incrementalSchedules?.[tx.id];
+          // A scenario schedule is the portion outside existing cash projections.
+          // It does not replace the disclosed agreement terms or infer the unused floor.
+          const supplemental = baseTerms.legalStatus === "executed" && baseTerms.posting === "reference_only" &&
+            scenarioSchedule?.confirmedOutsideBaseCash === true &&
+            Number.isFinite(scenarioSchedule.remainingObligation) && Array.isArray(scenarioSchedule.paymentSchedule);
+          const terms = supplemental ? { ...baseTerms, posting: "incremental", evidenceStatus: "Assumption",
+            remainingObligation: scenarioSchedule.remainingObligation, paymentSchedule: scenarioSchedule.paymentSchedule } : baseTerms;
+          const canPost = tx.type !== "Data Center Lease" &&
+            ["operating_expense", "capital_expenditure"].includes(terms.cashFlowClass);
+          const explicitAction = contractPolicy.byTransaction?.[tx.id];
+          const usage = 1 - Math.min(1, nonnegative(contractPolicy.demandShock) *
+            nonnegative(contractPolicy.demandExposure?.[tx.payer]));
+          const actions = contractPolicy.renegotiate ? contractPolicy.renegotiationActions?.[tx.id] : null;
+          const substitution = substitutions.get(tx.id);
+          const policy = { usage, ...actions, ...explicitAction, variableAdjustment: substitution?.delta ?? 0 };
+          const row = canPost ? contractPaymentDue({ ...tx, contractTerms: terms }, q,
+            contractBalances.get(tx.id), policy) : null;
+          if (!row) {
+            if (getTransactionLifecycle(tx, q).isActive) {
+              contractPaymentLedger[tx.id] = {
+                txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter: q,
+                posting: terms.posting, obligationClass: terms.obligationClass,
+                evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl,
+                disclosedMinimum: terms.minimumPayment, openingCommitment: null, newCommitment: null,
+                mandatoryPaymentDue: null, variablePaymentDue: null, actualCashPaid: null,
+                actualCashReceived: null, unpaidObligations: null, remainingCommitment: null,
+                deferredPayment: null, cancelledCommitment: null, cancellationCost: null,
+                settlementStatus: "Schedule unavailable in contract ledger"
+              };
+            }
+            continue;
+          }
+          const payer = states[tx.payer];
+          const receiver = states[tx.receiver];
+          const settleable = payer && receiver && !payer.insufficientData && !receiver.insufficientData &&
+            !isPoolId(tx.payer) && !isPoolId(tx.receiver);
+          let available = settleable ? paymentCash[tx.payer] : 0;
+          if (settleable && payer.undrawnCredit > 0 && row.due + row.penaltyDue > available) {
+            const draw = drawFacilities(tx.payer, Math.min(payer.undrawnCredit, money(row.due + row.penaltyDue - available)));
+            payer.rcfDraw = money((payer.rcfDraw ?? 0) + draw);
+            payer.debt = money(payer.debt + draw);
+            payer.cash = money(payer.cash + draw);
+            payer.undrawnCredit = money(payer.undrawnCredit - draw);
+            available = money(available + draw);
+          }
+          const paid = money(Math.min(available, row.due));
+          const penaltyPaid = money(Math.min(available - paid, row.penaltyDue));
+          const settlement = money(paid + penaltyPaid);
+          if (settleable) paymentCash[tx.payer] = money(available - settlement);
+          if (settlement > 0) {
+            const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";
+            applyCashDelta(tx.payer, capital ? -penaltyPaid : -settlement, capital ? paid : 0);
+            applyCashDelta(tx.receiver, settlement);
+          }
+          Object.assign(row, {
+            posting: "incremental", obligationClass: terms.obligationClass,
+            procurementTransfer: substitution ?? null,
+            disclosedMinimum: terms.minimumPayment ?? null,
+            actualCashPaid: settleable ? settlement : null, actualCashReceived: settleable ? settlement : null,
+            principalPayment: settleable ? paid : null,
+            unpaidObligations: money(row.due - paid), unpaidPenalty: money(row.penaltyDue - penaltyPaid),
+            remainingCommitment: money(row.openingCommitment + row.newCommitment - row.cancelledCommitment - paid),
+            settlementStatus: !settleable ? "Unavailable" : paid < row.due || penaltyPaid < row.penaltyDue ? "Unpaid" : "Settled"
+          });
+          contractBalances.set(tx.id, row);
+          contractPaymentLedger[tx.id] = row;
+          if (row.settlementStatus === "Unpaid") {
+            payer.contractPaymentShortfall = money((payer.contractPaymentShortfall ?? 0) + row.unpaidObligations + row.unpaidPenalty);
+            receiver.contractReceivableAtRisk = money((receiver.contractReceivableAtRisk ?? 0) + row.unpaidObligations + row.unpaidPenalty);
+            contagionLog.push({ hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
+              channel: "Unpaid modeled contract cash", impactB: money(row.unpaidObligations + row.unpaidPenalty) });
+          }
+        }
+      }
       entities.forEach(e => evaluateDistress(e.id));
 
       // Step 2B: Dynamic Multi-Hop 4-Layer Contagion (strictly on activeTxs!)
@@ -2131,7 +2378,8 @@
         newCrisisBuyers.forEach(buyerId => {
           propagatedCrisisCuts.add(buyerId);
           activeTxs.forEach(tx => {
-            if (tx.payer === buyerId && tx.type === "GPU / Server Purchase") {
+            if (tx.payer === buyerId && tx.type === "GPU / Server Purchase" && (!contractPolicy ||
+                tx.contractTerms?.cancellationAllowed === true && contractPaymentLedger[tx.id]?.posting !== "incremental")) {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
               const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 16 : 0);
@@ -2155,7 +2403,8 @@
 
           activeTxs.forEach(tx => {
             // Layer 2 (Commercial) + Layer 1 (AR Bad-Debt): Defaulter is PAYER (Customer Defaults -> Supplier Loses Revenue & AR)
-            if (tx.payer === defId && OPERATIONAL_TX_TYPES.includes(tx.type)) {
+            if (tx.payer === defId && OPERATIONAL_TX_TYPES.includes(tx.type) &&
+                contractPaymentLedger[tx.id]?.posting !== "incremental") {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
               const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 20 : 0);
@@ -2491,7 +2740,8 @@
         const netIncrementalHwShock = Object.entries(cloudRevLossThisQ).reduce((acc, [cloudId, lostRev]) => {
           const cst = states[cloudId];
           if (!cst || cst.insufficientData || lostRev <= 0 || cst.inducedCapexCut > 0) return acc;
-          const cut = Number(Math.min(cst.capex * maxCapexCutShare, lostRev * capexElasticity).toFixed(4));
+          const cuttable = contractPolicy ? cst.capexComposition?.remainingDiscretionary ?? 0 : cst.capex;
+          const cut = Number(Math.min(cuttable * maxCapexCutShare, lostRev * capexElasticity).toFixed(4));
           if (cut > 0) {
             cst.inducedCapexCut = cut;
             applyCashDelta(cloudId, 0, -cut);
@@ -2641,12 +2891,82 @@
             : unattributedDebt > 0 ? "Partial instrument coverage" : "Reconciled"
         };
       }
-      timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule };
+      timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule,
+        ...(contractPolicy ? { contractPaymentLedger } : {}) };
       prevStates = states;
     });
 
     const parentSpvReconciliation = reconcileParentSpvDebt(entities, transactions);
-    return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation };
+    const riskRanking = contractPolicy ? rankContractRisk(entities, timeline, forwardQs, scenarioSummary, overrides) : null;
+    return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation,
+      ...(riskRanking ? { riskRanking } : {}) };
+  }
+
+  function rankContractRisk(entities, timeline, quarters, summary, overrides) {
+    const ratio = (numerator, denominator) => Number.isFinite(numerator) && denominator > 0
+      ? money(numerator / denominator) : null;
+    const rows = entities.map(entity => {
+      const id = entity.id;
+      const series = quarters.map(q => timeline[q].entities[id]);
+      const first = series[0];
+      const last = series.at(-1);
+      const usable = !first.insufficientData && !entity.isOcean && Number.isFinite(first.cash) &&
+        Number.isFinite(first.fcf) && Number.isFinite(last.cash);
+      const minCash = overrides[id]?.minCash ?? entity.defaults?.minCash ?? 1;
+      const payments = quarters.map(q => Object.values(timeline[q].contractPaymentLedger).filter(row => row.payer === id));
+      const sumPayments = (count, field) => {
+        const rows = payments.slice(0, count).flat().filter(row => Number.isFinite(row[field]));
+        return rows.length ? money(rows.reduce((sum, row) => sum + row[field], 0)) : null;
+      };
+      const leasePayments = series.slice(0, 4).map(state => state.leaseSchedule?.payment);
+      const leaseCash12m = leasePayments.some(amount => amount > 0)
+        ? money(leasePayments.reduce((sum, amount) => sum + (amount ?? 0), 0)) : null;
+      const mandatory4q = sumPayments(4, "mandatoryPaymentDue");
+      const capex = first.capexComposition;
+      const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
+        capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
+        (capex.committed ?? 0)) : null;
+      const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
+      const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;
+      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id));
+      const refinancingDue = money(series.slice(0, 4).reduce((sum, state) =>
+        sum + (state.auditedRefinancingPrincipalDue ?? 0), 0));
+      const marginCalls = series.filter(state => state.gpuCollateralValue != null || state.gpuMarginCall > 0)
+        .map(state => state.gpuMarginCall ?? 0);
+      return {
+        id, inputStatus: usable ? first.dataType ?? "Forecast" : "Unavailable",
+        metrics: {
+          liquidityRisk: peakFundingGap,
+          leverageRisk: usable ? ratio(first.debt, first.revenue * 4) : null,
+          debtServiceRisk: usable ? first.debtServiceCoverage : null,
+          contractualObligationRisk: usable ? ratio(mandatory4q, first.availableLiquidity) : null,
+          capexRigidity: ratio(knownProtectedCapex, first.capex + (capex?.cut ?? 0)),
+          customerConcentrationRisk: concentration ? Math.max(...Object.values(concentration)) : null,
+          refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
+          assetImpairmentRisk: usable && marginCalls.length ? money(Math.max(...marginCalls)) : null,
+          networkContagionRisk: usable ? incoming.length : null
+        },
+        capex, totalCapex: usable ? first.capex : null, mandatory4q,
+        contractCash12m: sumPayments(4, "actualCashPaid"),
+        scheduledCommitments36m: sumPayments(12, "mandatoryPaymentDue"),
+        leaseCash12m, openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
+        undrawnCredit: usable ? first.undrawnCredit : null,
+        runwayMonths: usable ? last.cashRunwayMonths : null,
+        firstLiquidityWarning: usable ? quarters.find(q => timeline[q].entities[id].cash < minCash) ?? null : null,
+        firstModeledPaymentShortfall: usable ? quarters.find(q => timeline[q].entities[id].contractPaymentShortfall > 0) ?? null : null,
+        firstSimulatedDefault: usable ? summary[id]?.defaultQuarter ?? null : null,
+        covenantBreach: null, legalDefault: null
+      };
+    });
+    rows.sort((left, right) => {
+      if (left.inputStatus === "Unavailable" || right.inputStatus === "Unavailable") {
+        return Number(left.inputStatus === "Unavailable") - Number(right.inputStatus === "Unavailable") || left.id.localeCompare(right.id);
+      }
+      return (left.firstSimulatedDefault ?? "9999Q4").localeCompare(right.firstSimulatedDefault ?? "9999Q4") ||
+        right.metrics.liquidityRisk - left.metrics.liquidityRisk || left.id.localeCompare(right.id);
+    });
+    let rank = 0;
+    return rows.map(row => ({ ...row, rank: row.inputStatus === "Unavailable" ? null : ++rank }));
   }
 
   return {
@@ -2674,6 +2994,10 @@
     fleetRefresh,
     incrementalLeaseSchedule,
     phasedGuarantee,
+    contractPaymentDue,
+    capexFlexibility,
+    CONTRACT_RISK_SCENARIOS,
+    runContractRiskScenario,
     runSimulation
   };
 });

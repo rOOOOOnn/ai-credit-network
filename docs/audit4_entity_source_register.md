@@ -87,3 +87,7 @@ A disclosed aggregate can anchor a range or cap. It does not establish a counter
 | Oracle and other issuers' uncommenced site schedules, and NVIDIA's project-level effective guarantee caps | Quarter of lease cash pressure, guarantor outflow and downstream liquidity shortage | Verified aggregates constrain the disclosed amount. Activation, payment timing and calls in projected periods are scenario assumptions. |
 | GPU generation, in-service dates and financed equipment inventories | Replacement CapEx, sale proceeds, collateral value, margin calls and refinancing | Cohort estimates and equipment-only procurement assumptions drive sensitivities. Consolidated cash CapEx is not treated as a verified inventory or a collateral mark. |
 | Project SPV standalone cash, funded debt, and lender shares where only project announcements are public | Borrower default signals and bilateral loss allocation | Unsupported opening balances are excluded from the audited forecast. Signed relationships can still appear in the network with their disclosed basis. |
+
+## Follow-on contract sources
+
+The [contract report](contractual_obligation_risk_report.md) records field-level sources for the Anthropic Amazon and Google floors, Abilene lease terms, CoreWeave contract ceiling and IREN capital commitments. Missing quarterly timing, qualifying spend, and cancellation costs remain distinct from disclosed aggregate amounts.

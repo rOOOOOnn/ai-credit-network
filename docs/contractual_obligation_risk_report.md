@@ -1,0 +1,216 @@
+# Contractual obligations, CapEx flexibility and AI credit risk
+
+This report models 50 entities and 82 directed transactions over 2026Q4–2029Q4. The results use the inherited Audit 4 financial calibration. Amounts are USD billions. Negative modeled cash represents an unmet funding requirement along the simulated path. Rankings order first simulated default, then largest funding gap anywhere in the window, then entity ID. Financially unavailable entities and pools appear without a rank. Parent companies and SPVs are shown as separate risk locations. Group debt is reconciled through the existing consolidation view, and company rows are unsuitable for summing group debt.
+
+## What is left after expansion cuts
+
+The documented-only case cuts classified discretionary and unsigned planned CapEx. The current company disclosures rarely isolate those categories by quarter. Identical rigid and documented-only results indicate that a source-based saving cannot be quantified from these inputs. The 10% and 25% flexibility cases reclassify that fraction of otherwise unknown base CapEx as adjustable for sensitivity. They preserve maintenance, replacement, identified GPU purchases and classified committed CapEx. The percentages are common research assumptions and are not issuer estimates.
+
+At 25% assumed flexibility, DLR, SMCI and CORZ still reach a model default trigger. Amazon and Meta still cross their cash floors within the window. The generated table shows the remaining gaps and dates. The gaps combine operating cash, debt service, lease cash where covered and the modeled CapEx remainder. Their magnitudes cannot be attributed solely to fixed legal payments. The key sources needed for that attribution are facility-level rent calendars, noncancelable equipment orders, legally usable credit, and available asset-sale receipts.
+
+The system scenario combines a half-sized AI-demand segment, funding stress of +300 bps, 25% remaining bank-line availability under the model cap, 25% market funding availability, a 15% refinancing-market multiplier and a 40% GPU collateral haircut. It freezes uncommitted financing for OpenAI and Anthropic. Existing signed funding remains subject to its own conditions. Demand shocks apply to an assumed AI-exposed revenue share, with the company-specific map in the engine. The engine removes the prior period's one-time level adjustment before calculating the next period's shock. The standalone funding variants use +100, +200 and +300 bps.
+
+## Interpreting the ten highest systemic ranks
+
+| Entity | Main model channels to review |
+| --- | --- |
+| CRWV | Equipment financing, collateral haircuts, refinancing and replacement capital |
+| AMZN | The calibrated baseline already projects liquidity pressure with high CapEx. Standalone segment exposure and funding assumptions strongly influence the result. |
+| NBIS | Equipment and lease commitments alongside financing and maturity exposure |
+| META | Early financing and liquidity pressure. Positive terminal cash is compatible with an earlier modeled trigger. |
+| DLR | Existing leverage and modeled refinancing and cash floor |
+| ORCL | Commencement of unstarted leases alongside CapEx and funding stress |
+| OPENAI | Compute-related operating cash pressure and assumed funding freeze |
+| SPV_CRWV8 | SPV-level debt and collateral. Recourse and consolidation differ from the parent view. |
+| APLD | Construction, lease timing, and constrained financing |
+| CORZ | Customer concentration and financially stressed hosted capacity |
+
+These are model diagnostics. A modeled liquidity warning means cash fell below the selected cash floor. An unpaid contract is a separate modeled invoice shortfall. The engine's Level 3 is a simulated default trigger. Legal default and covenant breach require instrument-specific evidence and remain unavailable in these outputs. No calibrated probability of default is reported.
+
+## Contract evidence and transmission
+
+- Anthropic disclosed minimum-period spending of $110B with Amazon and approximately $121.3B with Google, with shortfall true-ups and limited exceptions. These amounts are aggregate floors. The prospectus also estimates $70.7B of aggregate next-12-month contractual payments as of September 30, 2026, including $4.2B exposed to conditions or precommencement termination rights. This portfolio figure overlaps individual agreements and mixes obligation types, so it is not booked as incremental bilateral cash. The amount of spend already credited against each floor and the true-up dates are still needed. [Anthropic prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- CoreWeave disclosed an up-to-$11.9B initial OpenAI contract. Its payment calendar, enforceable minimum, and ordinary cancellation costs are unavailable. A collection interruption can affect CoreWeave, its equipment lenders and suppliers. A service interruption can propagate back to the customer through Layer 3. [CoreWeave announcement](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx)
+- The Abilene phase-one filing supports fixed rent with an annual escalation across the two buildings. The existing Oracle lease cash bridge remains the accounting owner. Full-campus payment and guarantee terms require separate evidence. [Abilene audited financial statements](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm)
+- IREN disclosed $18.947B of capital commitments. Cancellable and deferrable shares, termination costs and a quarterly funding calendar remain unavailable. In the absence of a verified maturity allocation, the aggregate is displayed beside modeled CapEx. [IREN September 10-Q](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer)
+- A separate CoreWeave order obliges NVIDIA to buy residual unsold capacity subject to service availability and termination terms. The $6.3B initial value is separate from any quarterly minimum. CoreWeave's September OpenAI order similarly discloses an up-to-$6.5B value conditional on delivery and availability. [CoreWeave Form 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm), [CoreWeave prospectus](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm)
+- Broadcom's filing confirms five-year lease-related support in the XPV structure. Its $29B maximum support is contingent and separate from scheduled rent and project debt. Applied Digital's amended Polaris Forge 1 leases confirm the need for a hall-level schedule before allocating quarterly cash. [Broadcom June 10-Q](https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b), [Applied Digital February 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm)
+
+The network uses the existing four risk channels. L1 carries financial exposure and guarantee losses. L2 carries the commercial consequences of missed collections or reduced demand. L3 carries disruption, migration costs and recovery. L4 carries secondary refinancing and funding effects. For an incrementally managed contract, the matched settlement and unpaid balance replace the older synthetic collection hit on that edge. Booked revenue and cash collection remain separate.
+
+The systemic replay illustrates one path through CoreWeave. Its opening modeled distress affects the NVIDIA hardware edge and Applied Digital and Core Scientific lease edges. Service interruption leads to modeled substitution costs and capacity loss at Microsoft. Secondary credit spreads rise at cloud peers. Where a lender allocation is unavailable, an event may retain the borrower as its display endpoint. The financing ledger identifies the missing lender allocation. Those rows should not be read as the borrower holding its own loan.
+
+## Evidence limits and research priorities
+
+The available evidence does not support a ranked list of ten companies by legally rigid CapEx or the dollar amount they would save by cancelling specific projects. The all-entity schedule below gives the recognized fields and shows the unallocated balance explicitly. Request project calendars, cancellable shares, sunk costs, notice periods, and dollar penalties before attributing a CapEx cut to a specific contract.
+
+Cash, revolver terms, alternative customers, substitute capacity, and net asset realization determine company-specific recovery options. Differences between the documented-only and sensitivity cases show where assumption risk matters most. Credit follow-up should prioritize the companies that retain a modeled gap under flexibility assumptions and those with large disclosed commitments whose bilateral cash calendar is missing. A security-level short thesis needs separate work on pricing and market expectations.
+
+## Reproduction
+
+Run `node scripts/replay_contract_risk.cjs` for the tables, or append `--json` for all quarterly ledgers, risk metrics and contagion events. The browser panel uses the same scenario runner. The historical Audit 4 report and its replay remain separate.
+
+Use the panel's additional cash sensitivity to specify a hypothetical quarterly amount outside the base forecast for a disclosed executed contract. The model records the input as an assumption, caps total payment at the specified remaining scenario commitment, debits the customer, and credits the supplier only for modeled cash delivered. Leave this input blank when the baseline coverage is unknown. The reporting cutoffs for company-level contractual totals are the first four and first twelve forecast quarters.
+
+For negotiated procurement transfers, supply quarter-keyed `contractRisk.procurementTransfers` entries with `from`, `to`, and `amount` to the scenario runner. Both instruments must belong to the same buyer. The outgoing instrument must permit substitution, and the incoming instrument must have room in its scheduled variable capacity. The engine moves the matched variable amount between suppliers while preserving mandatory payments. The fixture moves $0.25B and reconciles $2.25B to the incumbent and $0.75B to the substitute. No public bilateral contract in the current inputs has sufficient transfer terms to enable this automatically.
+
+<!-- BEGIN GENERATED CONTRACT RISK TABLES -->
+### Scenario totals
+
+| Scenario | Ranked | Unranked | Simulated default | Liquidity warning | Reported peak gaps above zero |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 31 | 19 | 3 | 6 | 6 |
+| demand25 | 31 | 19 | 4 | 8 | 8 |
+| demand50 | 31 | 19 | 7 | 10 | 10 |
+| demand75 | 31 | 19 | 12 | 14 | 14 |
+| rigid | 31 | 19 | 7 | 10 | 10 |
+| flexible | 31 | 19 | 7 | 10 | 10 |
+| flexible10 | 31 | 19 | 4 | 6 | 6 |
+| flexible25 | 31 | 19 | 3 | 5 | 5 |
+| renegotiation | 31 | 19 | 7 | 10 | 10 |
+| funding100 | 31 | 19 | 7 | 9 | 9 |
+| funding200 | 31 | 19 | 8 | 11 | 11 |
+| funding300 | 31 | 19 | 9 | 14 | 14 |
+| systemic | 31 | 19 | 13 | 15 | 15 |
+
+### All-entity results
+
+| Entity | Base rank | Rigid rank | Flexible rank | Systemic rank | Systemic closing cash | Systemic peak funding gap | Systemic warning | Systemic simulated default | Closing runway (months) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CRWV | 16 | 20 | 20 | 1 | -65.9877 | 67.9877 | 2026Q4 | 2026Q4 | 0.0000 |
+| AMZN | 1 | 1 | 1 | 2 | -406.8370 | 441.8370 | 2026Q4 | 2027Q1 | 0.0000 |
+| NBIS | 6 | 5 | 5 | 3 | -60.3439 | 61.8439 | 2027Q1 | 2027Q1 | 0.0000 |
+| DLR | 2 | 3 | 3 | 4 | -12.7192 | 13.2192 | 2026Q4 | 2027Q1 | 0.0000 |
+| META | 4 | 2 | 2 | 5 | 53.5787 | 18.9203 | 2026Q4 | 2027Q2 | — |
+| ORCL | 26 | 6 | 6 | 6 | -238.5444 | 248.5444 | 2027Q2 | 2027Q3 | 0.0000 |
+| OPENAI | 25 | 10 | 10 | 7 | -122.3060 | 132.3060 | 2027Q2 | 2027Q3 | 0.0000 |
+| SPV_CRWV8 | 29 | 29 | 29 | 8 | 3.3567 | 0.3484 | 2027Q1 | 2027Q3 | — |
+| CORZ | 3 | 4 | 4 | 9 | -1.7901 | 1.9901 | 2027Q3 | 2027Q4 | 0.0000 |
+| APLD | 9 | 13 | 13 | 10 | -4.6511 | 4.9011 | 2027Q4 | 2028Q1 | 0.0000 |
+| SPCX_XAI | 28 | 9 | 9 | 11 | -19.3663 | 25.3663 | 2028Q1 | 2028Q3 | 0.0000 |
+| NVDA | 24 | 27 | 27 | 12 | -124.2112 | 139.2112 | 2028Q3 | 2028Q4 | 0.0000 |
+| SMCI | 5 | 7 | 7 | 13 | -2.9001 | 5.4001 | 2027Q4 | 2029Q1 | 0.0000 |
+| GOOGL | 19 | 8 | 8 | 14 | 68.9335 | 26.3530 | 2027Q1 | — | — |
+| EQIX | 18 | 22 | 22 | 15 | 0.0000 | 1.0000 | 2027Q2 | — | — |
+| AMD | 7 | 11 | 11 | 16 | 34.3603 | 0.0000 | — | — | — |
+| ANTHROPIC | 8 | 12 | 12 | 17 | 192.9367 | 0.0000 | — | — | 202.8779 |
+| APOLLO_FUNDS | 10 | 14 | 14 | 18 | 5.1861 | 0.0000 | — | — | — |
+| AVGO | 11 | 15 | 15 | 19 | 226.2868 | 0.0000 | — | — | — |
+| BLK_AIP | 12 | 16 | 16 | 20 | 4.9495 | 0.0000 | — | — | — |
+| BLUEOWL_FUNDS | 13 | 17 | 17 | 21 | 3.7112 | 0.0000 | — | — | — |
+| BX_FUNDS | 14 | 18 | 18 | 22 | 5.1861 | 0.0000 | — | — | — |
+| CEG | 15 | 19 | 19 | 23 | 39.8464 | 0.0000 | — | — | — |
+| DELL | 17 | 21 | 21 | 24 | 19.1226 | 0.0000 | — | — | — |
+| HPE | 20 | 23 | 23 | 25 | 11.2344 | 0.0000 | — | — | — |
+| IREN | 21 | 24 | 24 | 26 | 1.8129 | 0.0000 | — | — | 479.0792 |
+| MSFT | 22 | 25 | 25 | 27 | 100.8710 | 0.0000 | — | — | — |
+| MU | 23 | 26 | 26 | 28 | 459.0959 | 0.0000 | — | — | — |
+| PIMCO_FUNDS | 27 | 28 | 28 | 29 | 4.4812 | 0.0000 | — | — | — |
+| VERTIV | 30 | 30 | 30 | 30 | 16.9014 | 0.0000 | — | — | — |
+| VST | 31 | 31 | 31 | 31 | 20.9029 | 0.0000 | — | — | — |
+| AIRTRUNK | — | — | — | — | — | — | — | — | — |
+| ALIGNED | — | — | — | — | — | — | — | — | — |
+| COHERE | — | — | — | — | — | — | — | — | — |
+| CRUSOE | — | — | — | — | — | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — |
+| JPM | — | — | — | — | — | — | — | — | — |
+| LAMBDA | — | — | — | — | — | — | — | — | — |
+| MISTRAL | — | — | — | — | — | — | — | — | — |
+| MS | — | — | — | — | — | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — |
+| QTS | — | — | — | — | — | — | — | — | — |
+| SOFTBANK | — | — | — | — | — | — | — | — | — |
+| SPV_ABILENE | — | — | — | — | — | — | — | — | — |
+| SPV_BEIGNET | — | — | — | — | — | — | — | — | — |
+| SPV_JUPITER | — | — | — | — | — | — | — | — | — |
+| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — |
+| SPV_VALOR | — | — | — | — | — | — | — | — | — |
+| SPV_XPV | — | — | — | — | — | — | — | — | — |
+| VANTAGE | — | — | — | — | — | — | — | — | — |
+
+### CapEx and contractual evidence
+
+| Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AMZN | 72.0000 | — | 0.0000 | 0.0000 | 72.0000 | — | — | — | — |
+| META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | — | — | — | — |
+| DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | — | — | — | — |
+| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | — | — | — | — |
+| NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | — | — | — | — |
+| ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | — | — | — | 4.2354 |
+| SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | — | — | — | — |
+| GOOGL | 49.0000 | — | 0.0000 | 0.0000 | 49.0000 | — | — | — | — |
+| SPCX_XAI | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | — | — | — | — |
+| OPENAI | 1.5000 | — | 0.0000 | 0.0000 | 1.5000 | — | — | — | — |
+| AMD | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | — | — | — | — |
+| ANTHROPIC | 0.4000 | — | 0.0000 | 0.0000 | 0.4000 | — | — | TX13 110, TX15 121.3 | — |
+| APLD | 0.5000 | — | 0.0000 | 0.0000 | 0.5000 | — | — | — | — |
+| APOLLO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
+| AVGO | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | — | — | — | — |
+| BLK_AIP | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
+| BLUEOWL_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
+| BX_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
+| CEG | 0.8000 | — | 0.0000 | 0.0000 | 0.8000 | — | — | — | — |
+| CRWV | 5.2000 | — | 0.0000 | 0.0000 | 5.2000 | — | — | — | — |
+| DELL | 1.2000 | — | 0.0000 | 0.0000 | 1.2000 | — | — | — | — |
+| EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | — | — | — | — |
+| HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | — | — | — | — |
+| IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 18.9470 | — | — | — |
+| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | — | — | — | — |
+| MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | — | — | — | — |
+| NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | — | — | — | — |
+| PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
+| SPV_CRWV8 | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | — | — | — | — |
+| VERTIV | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | — | — | — | — |
+| VST | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | — | — | — | — |
+| AIRTRUNK | — | — | — | — | — | — | — | — | — |
+| ALIGNED | — | — | — | — | — | — | — | — | — |
+| COHERE | — | — | — | — | — | — | — | — | — |
+| CRUSOE | — | — | — | — | — | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — |
+| JPM | — | — | — | — | — | — | — | — | — |
+| LAMBDA | — | — | — | — | — | — | — | — | — |
+| MISTRAL | — | — | — | — | — | — | — | — | — |
+| MS | — | — | — | — | — | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — |
+| QTS | — | — | — | — | — | — | — | — | — |
+| SOFTBANK | — | — | — | — | — | — | — | — | — |
+| SPV_ABILENE | — | — | — | — | — | — | — | — | — |
+| SPV_BEIGNET | — | — | — | — | — | — | — | — | — |
+| SPV_JUPITER | — | — | — | — | — | — | — | — | — |
+| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — |
+| SPV_VALOR | — | — | — | — | — | — | — | — | — |
+| SPV_XPV | — | — | — | — | — | — | — | — | — |
+| VANTAGE | — | — | — | — | — | — | — | — | — |
+
+### Liquidity after the 25% discretionary CapEx sensitivity
+
+| Entity | Rigid peak funding gap | Flexible peak funding gap | Flexible first warning | Flexible first simulated default | Known scheduled contract cash, 12m | Modeled lease cash, 12m |
+| --- | --- | --- | --- | --- | --- | --- |
+| DLR | 4.5340 | 1.6742 | 2026Q4 | 2029Q1 | — | — |
+| SMCI | 3.8004 | 3.4663 | 2028Q1 | 2029Q3 | — | — |
+| CORZ | 0.7808 | 0.4013 | 2029Q1 | 2029Q3 | — | — |
+| AMZN | 253.0243 | 35.0000 | 2027Q1 | — | — | — |
+| META | 18.0283 | 4.2311 | 2026Q4 | — | — | — |
+
+### First systemic events by contagion layer
+
+| Layer | Quarter | Transaction | From | To | Channel | Modeled impact |
+| --- | --- | --- | --- | --- | --- | --- |
+| L1_FINANCIAL | 2026Q4 | TX22 | CRWV | NVDA | L1 Direct Financial: Non-Cash Equity Impairment | 1.6000 |
+| L1_FINANCIAL | 2026Q4 | TX24 | CRWV | NVDA | L1 Direct Financial: AR Bad-Debt Write-Off | 1.0939 |
+| L1_FINANCIAL | 2026Q4 | CRWV_RCF_DISCLOSED | CRWV | CRWV | L1 Direct Financial: Direct Loan Credit Loss (EAD $1.39B with 45% residual LGD) | 0.6248 |
+| L1_FINANCIAL | 2026Q4 | CRWV_DDTL10 | CRWV | CRWV | L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $1.14B with 45% residual LGD) | 0.5126 |
+| L2_COMMERCIAL | 2026Q4 | TX24 | CRWV | NVDA | L2 Commercial: GPU / Server Purchase Cut (-75%) | 1.2948 |
+| L2_COMMERCIAL | 2026Q4 | TX28 | CRWV | APLD | L2 Commercial: Data Center Lease Cut (-75%) | 0.0415 |
+| L2_COMMERCIAL | 2026Q4 | TX66 | CRWV | CORZ | L2 Commercial: Data Center Lease Cut (-75%) | 0.0413 |
+| L2_COMMERCIAL | 2027Q1 | TX59 | AMZN | NVDA | L2 Commercial: GPU / Server Purchase Cut (-75%) | 8.1885 |
+| L3_OPERATIONAL | 2026Q4 | TX23 | CRWV | NVDA | L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%) | 0.0337 |
+| L3_OPERATIONAL | 2026Q4 | TX23 | CRWV | NVDA | L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch) | 0.0273 |
+| L3_OPERATIONAL | 2026Q4 | TX25 | CRWV | MSFT | L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 55%) | 0.1485 |
+| L3_OPERATIONAL | 2026Q4 | TX25 | CRWV | MSFT | L3 Operational (Cloud Computing): Capacity/Service Disruption (10w switch) | 0.1199 |
+| L4_SECONDARY | 2026Q4 | L4_SPREAD | CRWV | GOOGL | L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps) | 0.1115 |
+| L4_SECONDARY | 2026Q4 | L4_SPREAD | CRWV | AMZN | L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps) | 0.4532 |
+| L4_SECONDARY | 2026Q4 | L4_SPREAD | CRWV | ORCL | L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps) | 0.1097 |
+| L4_SECONDARY | 2026Q4 | L4_SPREAD | CRWV | META | L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps) | 0.0735 |
+<!-- END GENERATED CONTRACT RISK TABLES -->

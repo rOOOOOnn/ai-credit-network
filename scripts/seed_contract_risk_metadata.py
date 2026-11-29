@@ -1,0 +1,146 @@
+import csv
+import json
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+OPERATING_TYPES = {"Cloud Computing Purchase", "Take-or-Pay Contract", "Power Purchase Agreement"}
+CAPITAL_TYPES = {"GPU / Server Purchase"}
+LEASE_TYPES = {"Data Center Lease"}
+ABILENE = "https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm"
+ANTHROPIC = "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+
+
+def update_table(stem, field, get_value):
+    json_path = DATA / f"{stem}.json"
+    csv_path = DATA / f"{stem}.csv"
+    original = json_path.read_text(encoding="utf-8")
+    rows = json.loads(original)
+    # Preserve the existing formatting of the underlying records.
+    lines = original.splitlines(keepends=True)
+    position = 0
+    for index, line in enumerate(lines):
+        if line.startswith('    "id": '):
+            row = rows[position]
+            position += 1
+            if json.loads(line.strip().rstrip(",").split(": ", 1)[1]) != row["id"]:
+                raise ValueError(f"Unexpected record ordering in {stem}")
+            value = get_value(row)
+            row[field] = value
+            metadata_line = f'    "{field}": {json.dumps(value, ensure_ascii=False)},\n'
+            if lines[index + 1].startswith(f'    "{field}": '):
+                lines[index + 1] = metadata_line
+            else:
+                lines[index] += metadata_line
+    if position != len(rows):
+        raise ValueError(f"Unexpected record count in {stem}")
+    json_path.write_text("".join(lines), encoding="utf-8", newline="\n")
+
+    with csv_path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fields = list(reader.fieldnames)
+        csv_rows = list(reader)
+    if field not in fields:
+        fields.append(field)
+    values = {row["id"]: row[field] for row in rows}
+    with csv_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fields, lineterminator="\n")
+        writer.writeheader()
+        for row in csv_rows:
+            row[field] = json.dumps(values[row["id"]], ensure_ascii=False, separators=(",", ":"))
+            writer.writerow(row)
+
+
+def contract_terms(tx):
+    kind = tx["type"]
+    if kind not in OPERATING_TYPES | CAPITAL_TYPES | LEASE_TYPES:
+        return None
+    cash_class = ("operating_expense" if kind in OPERATING_TYPES else
+                  "capital_expenditure" if kind in CAPITAL_TYPES else "lease")
+    result = {
+        "legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": cash_class,
+        "minimumPayment": None, "paymentSchedule": [], "remainingObligation": None,
+        "cancellationAllowed": None, "cancellationPenalty": None, "deferralAllowed": None,
+        "substitutionAllowed": None, "noticePeriodMonths": None, "forceMajeureTerms": "unknown",
+        "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": None,
+        "disclosedAt": None, "fieldEvidence": {},
+        "legacyQuarterlyPaymentEvidence": "Assumption" if tx.get("scheduleType") == "Assumption" else "Unavailable"
+    }
+    if tx["id"] == "TX29":
+        result.update(legalStatus="executed", obligationClass="fixed_lease", evidenceStatus="Disclosed",
+                      posting="existing_lease", sourceUrl=ABILENE, disclosedAt="2026-03-12",
+                      fieldEvidence={"legalStatus": "Phase-one audited lessor statements, Note 5",
+                                     "obligationClass": "Phase-one base rent escalates 3% annually"})
+    if tx["id"] in {"TX13", "TX15"}:
+        amazon = tx["id"] == "TX13"
+        provider = "Amazon" if amazon else "Google"
+        result.update(
+            legalStatus="executed", obligationClass="take_or_pay", minimumPayment=110 if amazon else 121.3,
+            minimumPaymentPeriod={"start": "2026-05" if amazon else "2026-04", "end": "2036-04" if amazon else "2033-07"},
+            cancellationAllowed=False, cancellationException=f"{provider} uncured material breach",
+            evidenceStatus="Disclosed", posting="reference_only", sourceUrl=ANTHROPIC,
+            disclosedAt="2026-11-19",
+            fieldEvidence={
+                "minimumPayment": "Contractual obligations section. Aggregate minimum spend, with a shortfall true-up subject to adjustments and exceptions.",
+                "remainingObligation": "Spend credited to the floor and quarter-by-quarter true-up timing are unavailable."
+            },
+        )
+    if tx["id"] == "TX05A":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", contractValueCeiling=11.9,
+            sourceUrl=tx["sourceUrl"], disclosedAt="2025-03-10",
+            fieldEvidence={"contractValueCeiling": "Issuer announcement gives an up-to value. Minimum spend and termination provisions are unavailable."},
+        )
+    if tx["id"] == "TX05C":
+        result.update(
+            legalStatus="executed", obligationClass="committed_purchase_order", contractValueCeiling=6.5,
+            cancellationAllowed=False, cancellationException="Termination for cause under master services agreement",
+            evidenceStatus="Disclosed", disclosedAt="2025-09-25",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm",
+            fieldEvidence={"contractValueCeiling": "September order form, subject to delivery and availability through May 31, 2031. No quarterly cash schedule."},
+        )
+    if tx["id"] == "TX23":
+        result.update(
+            legalStatus="executed", obligationClass="minimum_purchase", initialContractValue=6.3,
+            cancellationAllowed=False, cancellationException="Agreement termination rights for specified breach or insolvency",
+            evidenceStatus="Disclosed", disclosedAt="2025-09-15",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm",
+            fieldEvidence={"obligationClass": "Residual unsold capacity purchase through April 13, 2032, conditional on service delivery and availability.",
+                           "initialContractValue": "Initial order value. Not a fixed minimum, nor scheduled cash."},
+        )
+    if tx["id"] == "TX20":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", posting="existing_lease", disclosedAt="2026-06-09",
+            sourceUrl="https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b",
+            fieldEvidence={"legalStatus": "June 10-Q, Note 11 describes transfer of rack purchase and related five-year lease contracts.",
+                           "remainingObligation": "The project financing and the guarantee cap do not establish lease cash."},
+        )
+    if tx["id"] == "TX28":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", posting="existing_lease", disclosedAt="2026-04-09",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm",
+            fieldEvidence={"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.",
+                           "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."},
+        )
+    if tx["id"] == "TX67":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", sourceUrl=tx["sourceUrl"], disclosedAt="2024-09-20",
+            fieldEvidence={"legalStatus": "Issuer announced a signed 20-year power purchase agreement. Pricing and minimum cash due are unavailable."},
+        )
+    return result
+
+
+def capex_composition(entity):
+    result = {field: None for field in ("maintenance", "committed", "discretionary", "deferrable",
+                                       "cancellationCost", "disclosedCapitalCommitments", "sourceUrl")}
+    result["evidenceStatus"] = "Unavailable"
+    if entity["id"] == "IREN":
+        evidence = entity["audit4ContractAndDebtEvidence"]
+        result.update(disclosedCapitalCommitments=evidence["capitalExpenditureCommitments"],
+                      sourceUrl=evidence["sourceUrl"], evidenceStatus="Disclosed")
+    return result
+
+
+if __name__ == "__main__":
+    update_table("transactions", "contractTerms", contract_terms)
+    update_table("entities", "capexComposition", capex_composition)
+

@@ -1,6 +1,7 @@
 [
   {
     "id": "TX01",
+    "contractTerms": null,
     "counterpartyFinancialObservations": [{"asOf":"2026-06-30","commitment":13,"funded":11.9,"counterpartyReceivable":6,"commercialRevenue":24.1,"commercialRevenuePeriod":"FY2026","sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"},{"asOf":"2026-09-30","commitment":13,"funded":12,"counterpartyReceivable":7.2,"commercialRevenue":10,"commercialRevenuePeriod":"FY2027Q1","sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"}],
     "payer": "MSFT",
     "receiver": "OPENAI",
@@ -30,6 +31,7 @@
   },
   {
     "id": "TX02",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "MSFT",
     "type": "Cloud Computing Purchase",
@@ -63,6 +65,7 @@
   },
   {
     "id": "TX03",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "ORCL",
     "type": "Cloud Computing Purchase",
@@ -96,6 +99,7 @@
   },
   {
     "id": "TX07",
+    "contractTerms": null,
     "payer": "SOFTBANK",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -124,6 +128,7 @@
   },
   {
     "id": "TX08",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -152,6 +157,7 @@
   },
   {
     "id": "TX09",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -180,6 +186,7 @@
   },
   {
     "id": "TX11",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "OPENAI",
     "type": "Loan Guarantee",
@@ -222,6 +229,7 @@
   },
   {
     "id": "TX13",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "take_or_pay", "cashFlowClass": "operating_expense", "minimumPayment": 110, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm", "disclosedAt": "2026-11-19", "fieldEvidence": {"minimumPayment": "Contractual obligations section. Aggregate minimum spend, with a shortfall true-up subject to adjustments and exceptions.", "remainingObligation": "Spend credited to the floor and quarter-by-quarter true-up timing are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "minimumPaymentPeriod": {"start": "2026-05", "end": "2036-04"}, "cancellationException": "Amazon uncured material breach"},
     "payer": "ANTHROPIC",
     "receiver": "AMZN",
     "type": "Take-or-Pay Contract",
@@ -255,6 +263,7 @@
   },
   {
     "id": "TX15",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "take_or_pay", "cashFlowClass": "operating_expense", "minimumPayment": 121.3, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm", "disclosedAt": "2026-11-19", "fieldEvidence": {"minimumPayment": "Contractual obligations section. Aggregate minimum spend, with a shortfall true-up subject to adjustments and exceptions.", "remainingObligation": "Spend credited to the floor and quarter-by-quarter true-up timing are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "minimumPaymentPeriod": {"start": "2026-04", "end": "2033-07"}, "cancellationException": "Google uncured material breach"},
     "payer": "ANTHROPIC",
     "receiver": "GOOGL",
     "type": "Take-or-Pay Contract",
@@ -288,6 +297,7 @@
   },
   {
     "id": "TX16",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -316,6 +326,7 @@
   },
   {
     "id": "TX18",
+    "contractTerms": null,
     "reportedPlatformTranche": {"amount":35,"fundedPrincipal":null,"financierShare":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"},
     "payer": "APOLLO_FUNDS",
     "receiver": "SPV_XPV",
@@ -346,6 +357,7 @@
   },
   {
     "id": "TX19",
+    "contractTerms": null,
     "payer": "BX_FUNDS",
     "receiver": "SPV_XPV",
     "type": "Project Finance",
@@ -375,6 +387,7 @@
   },
   {
     "id": "TX20",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b", "disclosedAt": "2026-06-09", "fieldEvidence": {"legalStatus": "June 10-Q, Note 11 describes transfer of rack purchase and related five-year lease contracts.", "remainingObligation": "The project financing and the guarantee cap do not establish lease cash."}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ANTHROPIC",
     "receiver": "SPV_XPV",
     "type": "Data Center Lease",
@@ -408,6 +421,7 @@
   },
   {
     "id": "TX21",
+    "contractTerms": null,
     "residualSupportTerms": {"leaseCustomer":"ANTHROPIC","maximumUndiscounted":29,"asOf":"2026-08-02","leaseObligationShare":0.85,"leaseTermYears":5,"paidToDate":0,"trigger":"Customer lease default; net qualifying AI-rack sale value","effectiveExposure":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"},
     "payer": "AVGO",
     "receiver": "SPV_XPV",
@@ -437,6 +451,7 @@
   },
   {
     "id": "TX22",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "CRWV",
     "type": "Equity Investment",
@@ -465,6 +480,7 @@
   },
   {
     "id": "TX23",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "minimum_purchase", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm", "disclosedAt": "2025-09-15", "fieldEvidence": {"obligationClass": "Residual unsold capacity purchase through April 13, 2032, conditional on service delivery and availability.", "initialContractValue": "Initial order value. Not a fixed minimum, nor scheduled cash."}, "legacyQuarterlyPaymentEvidence": "Assumption", "initialContractValue": 6.3, "cancellationException": "Agreement termination rights for specified breach or insolvency"},
     "payer": "NVDA",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -498,6 +514,7 @@
   },
   {
     "id": "TX24",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "CRWV",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -532,6 +549,7 @@
   },
   {
     "id": "TX25",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "MSFT",
     "receiver": "CRWV",
     "type": "Cloud Computing Purchase",
@@ -565,6 +583,7 @@
   },
   {
     "id": "TX26",
+    "contractTerms": null,
     "conditionalReconciliationBounds": {
       "asOf": "2026-09-30",
       "basis": "Derived conditional bounds; not observed flows or drawable credit",
@@ -626,6 +645,7 @@
   },
   {
     "id": "TX27",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "CRWV",
     "type": "GPU-backed Financing",
@@ -654,6 +674,7 @@
   },
   {
     "id": "TX28",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm", "disclosedAt": "2026-04-09", "fieldEvidence": {"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.", "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "CRWV",
     "receiver": "APLD",
     "type": "Data Center Lease",
@@ -687,6 +708,7 @@
   },
   {
     "id": "TX29",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "fixed_lease", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "existing_lease", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm", "disclosedAt": "2026-03-12", "fieldEvidence": {"legalStatus": "Phase-one audited lessor statements, Note 5", "obligationClass": "Phase-one base rent escalates 3% annually"}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ORCL",
     "receiver": "SPV_ABILENE",
     "type": "Data Center Lease",
@@ -722,6 +744,7 @@
   },
   {
     "id": "TX30",
+    "contractTerms": null,
     "payer": "JPM",
     "receiver": "SPV_ABILENE",
     "type": "Project Finance",
@@ -753,6 +776,7 @@
   },
   {
     "id": "TX31",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_ABILENE",
     "type": "Equity Investment",
@@ -783,6 +807,7 @@
   },
   {
     "id": "TX32",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "ORCL",
     "receiver": "SPV_JUPITER",
     "type": "Data Center Lease",
@@ -816,6 +841,7 @@
   },
   {
     "id": "TX33",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_JUPITER",
@@ -847,6 +873,7 @@
   },
   {
     "id": "TX34",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_JUPITER",
     "type": "Equity Investment",
@@ -875,6 +902,7 @@
   },
   {
     "id": "TX36",
+    "contractTerms": null,
     "separateFinancingDisclosures": [{"announcementDate":"2026-02-10","facilityAmount":2.4,"sourceUrl":"https://ir.ares.com/news/ares-arranges-dollar24-billion-debt-facility-to-vantage-data-centers/c5a34084-ddb2-48c4-af66-db5c60c5c961"},{"announcementDate":"2026-09-14","facilityAmount":2,"sourceUrl":"https://vantage-dc.com/news/vantage-secures-2b-credit-facility-expanding-financing-to-support-growing-demand/"}],
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "VANTAGE",
@@ -905,6 +933,7 @@
   },
   {
     "id": "TX37",
+    "contractTerms": null,
     "issuerNotesEvidence": {"legalIssuer":"Beignet Investor LLC","issueDate":"2025-10-21","originalNotePrincipal":27.293849,"coupon":0.06581,"maturityDate":"2049-05-30","jvOwnershipShare":0.8,"currentPrincipal":null,"fundedLenderShares":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1944366/000194436625000126/R26.htm"},
     "payer": "PIMCO_FUNDS",
     "receiver": "SPV_BEIGNET",
@@ -935,6 +964,7 @@
   },
   {
     "id": "TX38",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_BEIGNET",
     "type": "Corporate Bond",
@@ -964,6 +994,7 @@
   },
   {
     "id": "TX39",
+    "contractTerms": null,
     "payer": "BLUEOWL_FUNDS",
     "receiver": "SPV_BEIGNET",
     "type": "Equity Investment",
@@ -992,6 +1023,7 @@
   },
   {
     "id": "TX41",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "reportedCapitalSolution": 3.5,
     "payer": "APOLLO_FUNDS",
@@ -1022,6 +1054,7 @@
   },
   {
     "id": "TX42",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "reportedInfrastructureTransactionValue": 5.4,
     "payer": "SPCX_XAI",
     "receiver": "SPV_VALOR",
@@ -1056,6 +1089,7 @@
   },
   {
     "id": "TX43",
+    "contractTerms": null,
     "payer": "APOLLO_FUNDS",
     "receiver": "SPCX_XAI",
     "type": "Equipment Financing",
@@ -1086,6 +1120,7 @@
   },
   {
     "id": "TX44",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPCX_XAI",
     "type": "Corporate Bond",
@@ -1114,6 +1149,7 @@
   },
   {
     "id": "TX45",
+    "contractTerms": null,
     "payer": "BLK_AIP",
     "receiver": "ALIGNED",
     "type": "Asset Acquisition",
@@ -1143,6 +1179,7 @@
   },
   {
     "id": "TX46",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "QTS",
     "type": "Corporate Bond",
@@ -1173,6 +1210,7 @@
   },
   {
     "id": "TX47",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "AIRTRUNK",
     "type": "Direct Loan",
@@ -1203,6 +1241,7 @@
   },
   {
     "id": "TX49",
+    "contractTerms": null,
     "payer": "NVDA",
     "receiver": "NBIS",
     "type": "Equity Investment",
@@ -1231,6 +1270,7 @@
   },
   {
     "id": "TX50",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "NVDA",
     "receiver": "IREN",
     "type": "Cloud Computing Purchase",
@@ -1264,6 +1304,7 @@
   },
   {
     "id": "TX51",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "NVDA",
     "type": "Corporate Bond",
@@ -1292,6 +1333,7 @@
   },
   {
     "id": "TX52",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "AMD",
     "type": "Corporate Bond",
@@ -1320,6 +1362,7 @@
   },
   {
     "id": "TX53",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "OPENAI",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -1353,6 +1396,7 @@
   },
   {
     "id": "TX54",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "AMD",
     "type": "GPU / Server Purchase",
@@ -1386,6 +1430,7 @@
   },
   {
     "id": "TX55",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "OPENAI",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",
@@ -1419,6 +1464,7 @@
   },
   {
     "id": "TX56",
+    "contractTerms": null,
     "payer": "CRUSOE",
     "receiver": "SPV_ABILENE",
     "type": "Equity Investment",
@@ -1449,6 +1495,7 @@
   },
   {
     "id": "TX57",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "EQIX",
     "type": "Corporate Bond",
@@ -1477,6 +1524,7 @@
   },
   {
     "id": "TX04A",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "AMZN",
     "type": "Cloud Computing Purchase",
@@ -1509,6 +1557,7 @@
   },
   {
     "id": "TX04B",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "AMZN",
     "type": "Cloud Computing Purchase",
@@ -1541,6 +1590,7 @@
   },
   {
     "id": "TX05A",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx", "disclosedAt": "2025-03-10", "fieldEvidence": {"contractValueCeiling": "Issuer announcement gives an up-to value. Minimum spend and termination provisions are unavailable."}, "legacyQuarterlyPaymentEvidence": "Assumption", "contractValueCeiling": 11.9},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -1573,6 +1623,7 @@
   },
   {
     "id": "TX05B",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -1605,6 +1656,7 @@
   },
   {
     "id": "TX05C",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "committed_purchase_order", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": false, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm", "disclosedAt": "2025-09-25", "fieldEvidence": {"contractValueCeiling": "September order form, subject to delivery and availability through May 31, 2031. No quarterly cash schedule."}, "legacyQuarterlyPaymentEvidence": "Assumption", "contractValueCeiling": 6.5, "cancellationException": "Termination for cause under master services agreement"},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",
@@ -1637,6 +1689,7 @@
   },
   {
     "id": "TX06A",
+    "contractTerms": null,
     "payer": "JPM",
     "receiver": "OPENAI",
     "type": "Direct Loan",
@@ -1667,6 +1720,7 @@
   },
   {
     "id": "TX06B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "OPENAI",
     "type": "Direct Loan",
@@ -1697,6 +1751,7 @@
   },
   {
     "id": "TX10",
+    "contractTerms": null,
     "payer": "EXTERNAL_EQUITY_POOL",
     "receiver": "OPENAI",
     "type": "Equity Investment",
@@ -1724,6 +1779,7 @@
   },
   {
     "id": "TX12A",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -1751,6 +1807,7 @@
   },
   {
     "id": "TX12B",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -1778,6 +1835,7 @@
   },
   {
     "id": "TX12C",
+    "contractTerms": null,
     "payer": "AMZN",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -1805,6 +1863,7 @@
   },
   {
     "id": "TX14A",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Convertible Debt",
@@ -1832,6 +1891,7 @@
   },
   {
     "id": "TX14B",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -1859,6 +1919,7 @@
   },
   {
     "id": "TX14C",
+    "contractTerms": null,
     "payer": "GOOGL",
     "receiver": "ANTHROPIC",
     "type": "Equity Investment",
@@ -1886,6 +1947,7 @@
   },
   {
     "id": "TX17A",
+    "contractTerms": null,
     "payer": "MS",
     "receiver": "ANTHROPIC",
     "type": "Direct Loan",
@@ -1916,6 +1978,7 @@
   },
   {
     "id": "TX17B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "ANTHROPIC",
     "type": "Direct Loan",
@@ -1946,6 +2009,7 @@
   },
   {
     "id": "TX35A",
+    "contractTerms": null,
     "projectInvestmentEvidence": {"announcementDate":"2025-08-19","investmentLowerBoundExclusive":25,"currency":"USD","sourceUrl":"https://vantage-dc.com/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/"},
     "payer": "JPM",
     "receiver": "VANTAGE",
@@ -1976,6 +2040,7 @@
   },
   {
     "id": "TX35B",
+    "contractTerms": null,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "VANTAGE",
     "type": "Project Finance",
@@ -2005,6 +2070,7 @@
   },
   {
     "id": "TX40A",
+    "contractTerms": null,
     "payer": "META",
     "receiver": "SPV_BEIGNET",
     "type": "Loan Guarantee",
@@ -2033,6 +2099,7 @@
   },
   {
     "id": "TX40B",
+    "contractTerms": null,
     "payer": "META",
     "receiver": "SPV_SOPAIPILLA",
     "type": "Loan Guarantee",
@@ -2061,6 +2128,7 @@
   },
   {
     "id": "TX40C",
+    "contractTerms": null,
     "lenderAllocationVerified": false,
     "payer": "PRIVATE_CREDIT_OCEAN",
     "receiver": "SPV_SOPAIPILLA",
@@ -2090,6 +2158,7 @@
   },
   {
     "id": "TX40D",
+    "contractTerms": null,
     "payer": "BLK_AIP",
     "receiver": "SPV_SOPAIPILLA",
     "type": "Equity Investment",
@@ -2117,6 +2186,7 @@
   },
   {
     "id": "TX48",
+    "contractTerms": null,
     "payer": "DLR",
     "receiver": "BX_FUNDS",
     "type": "Asset Acquisition",
@@ -2144,6 +2214,7 @@
   },
   {
     "id": "TX58",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "MSFT",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2177,6 +2248,7 @@
   },
   {
     "id": "TX59",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "AMZN",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2210,6 +2282,7 @@
   },
   {
     "id": "TX60",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "GOOGL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2243,6 +2316,7 @@
   },
   {
     "id": "TX61",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2276,6 +2350,7 @@
   },
   {
     "id": "TX62",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "ORCL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2309,6 +2384,7 @@
   },
   {
     "id": "TX63",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "GOOGL",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",
@@ -2342,6 +2418,7 @@
   },
   {
     "id": "TX64",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "DELL",
     "type": "GPU / Server Purchase",
@@ -2374,6 +2451,7 @@
   },
   {
     "id": "TX65",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "VERTIV",
     "type": "GPU / Server Purchase",
@@ -2406,6 +2484,7 @@
   },
   {
     "id": "TX66",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "CRWV",
     "receiver": "CORZ",
     "type": "Data Center Lease",
@@ -2439,6 +2518,7 @@
   },
   {
     "id": "TX67",
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html", "disclosedAt": "2024-09-20", "fieldEvidence": {"legalStatus": "Issuer announced a signed 20-year power purchase agreement. Pricing and minimum cash due are unavailable."}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "MSFT",
     "receiver": "CEG",
     "type": "Power Purchase Agreement",
@@ -2472,6 +2552,7 @@
   },
   {
     "id": "TX68",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "CEG",
     "type": "Power Purchase Agreement",
@@ -2505,6 +2586,7 @@
   },
   {
     "id": "TX69",
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
     "payer": "META",
     "receiver": "VST",
     "type": "Power Purchase Agreement",

@@ -1,0 +1,65 @@
+const { CONTRACT_RISK_SCENARIOS, runContractRiskScenario } = require("../engine/contagion_engine");
+const entities = require("../data/entities.json");
+const transactions = require("../data/transactions.json");
+const money = value => value == null ? "—" : value.toFixed(4);
+const table = (head, rows) => [
+  "| " + head.join(" | ") + " |",
+  "| " + head.map(() => "---").join(" | ") + " |",
+  ...rows.map(row => "| " + row.map(value => value ?? "—").join(" | ") + " |")
+].join("\n");
+
+const results = Object.fromEntries(Object.keys(CONTRACT_RISK_SCENARIOS).map(id =>
+  [id, runContractRiskScenario(entities, transactions, id)]
+));
+
+if (process.argv.includes("--json")) {
+  console.log(JSON.stringify(results, null, 2));
+} else {
+  console.log("### Scenario totals\n");
+  console.log(table(["Scenario", "Ranked", "Unranked", "Simulated default", "Liquidity warning", "Reported peak gaps above zero"],
+    Object.entries(results).map(([id, result]) => {
+      const ranked = result.riskRanking.filter(row => row.rank !== null);
+      return [id, ranked.length, entities.length - ranked.length,
+        ranked.filter(row => row.firstSimulatedDefault).length,
+        ranked.filter(row => row.firstLiquidityWarning).length,
+        ranked.filter(row => row.metrics.liquidityRisk > 0).length];
+    })));
+  console.log("\n### All-entity results\n");
+  const ids = ["baseline", "rigid", "flexible", "systemic"];
+  const indexed = ids.map(id => new Map(results[id].riskRanking.map(row => [row.id, row])));
+  console.log(table(["Entity", "Base rank", "Rigid rank", "Flexible rank", "Systemic rank", "Systemic closing cash",
+    "Systemic peak funding gap", "Systemic warning", "Systemic simulated default", "Closing runway (months)"],
+    results.systemic.riskRanking.map(row => [row.id, ...indexed.map(ranks => ranks.get(row.id).rank),
+      money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,
+      row.firstSimulatedDefault, money(row.runwayMonths)])));
+  console.log("\n### CapEx and contractual evidence\n");
+  console.log(table(["Entity", "Opening-quarter CapEx", "Modeled committed", "Modeled discretionary", "Modeled deferrable",
+    "Unallocated", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
+    results.flexible.riskRanking.map(row => {
+      const source = entities.find(entity => entity.id === row.id).capexComposition;
+      const floors = transactions.filter(tx => tx.payer === row.id && Number.isFinite(tx.contractTerms?.minimumPayment));
+      return [row.id, money(row.totalCapex), money(row.capex?.committed), money(row.capex?.discretionary),
+        money(row.capex?.deferrable), money(row.capex?.unknown), money(source?.disclosedCapitalCommitments),
+        money(source?.cancellationCost), floors.map(tx => `${tx.id} ${tx.contractTerms.minimumPayment}`).join(", ") || "—",
+        money(row.leaseCash12m)];
+    })));
+  console.log("\n### Liquidity after the 25% discretionary CapEx sensitivity\n");
+  const rigid = new Map(results.rigid.riskRanking.map(row => [row.id, row]));
+  console.log(table(["Entity", "Rigid peak funding gap", "Flexible peak funding gap", "Flexible first warning",
+    "Flexible first simulated default", "Known scheduled contract cash, 12m", "Modeled lease cash, 12m"],
+    results.flexible25.riskRanking.filter(row => row.metrics.liquidityRisk > 0).map(row =>
+      [row.id, money(rigid.get(row.id).metrics.liquidityRisk), money(row.metrics.liquidityRisk),
+        row.firstLiquidityWarning, row.firstSimulatedDefault, money(row.contractCash12m), money(row.leaseCash12m)])));
+  console.log("\n### First systemic events by contagion layer\n");
+  const systemic = results.systemic;
+  const byLayer = new Map();
+  for (const quarter of systemic.allQuarters) {
+    for (const event of systemic.timeline[quarter].contagionLog ?? []) {
+      const rows = byLayer.get(event.layer) ?? [];
+      if (rows.length < 4) rows.push([quarter, event.txId, event.from, event.to, event.channel, money(event.impactB)]);
+      byLayer.set(event.layer, rows);
+    }
+  }
+  console.log(table(["Layer", "Quarter", "Transaction", "From", "To", "Channel", "Modeled impact"],
+    [...byLayer.entries()].sort().flatMap(([layer, rows]) => rows.map(row => [layer, ...row]))));
+}

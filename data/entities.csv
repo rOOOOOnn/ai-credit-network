@@ -1,51 +1,51 @@
-id,name,type,ring,parentEntity,consolidatedInParent,q3_2026_rev_B,q3_2026_cash_B,q3_2026_debt_B,q3_2026_dataType
-NVDA,NVIDIA Corp.,,1,,,115.84,29.09,32.37,Actual
-MSFT,Microsoft Corp.,,1,,,92.3,60.5,35.5,Actual
-GOOGL,Alphabet Inc. (incl. DeepMind),,1,,,127.6,265.1,126.1,Actual
-AMZN,"Amazon.com, Inc. (AWS)",,1,,,201.9,114.2,180.3,Actual
-ORCL,Oracle Corp.,,1,,,17.16,36.37,125.3,Actual
-META,Meta Platforms (incl. Meta AI),,1,,,64.6,45.0,37.5,Actual
-OPENAI,OpenAI Group PBC,,1,,,9.5,42.0,0.0,Assumption
-ANTHROPIC,"Anthropic, PBC (S-1)",,1,,,17.0,35.0,0.0,Assumption
-CRWV,"CoreWeave, Inc.",,2,,,3.66,4.2,46.873,Actual
-SPCX_XAI,SpaceX / xAI (SI Segment),,2,,,7.56,28.0,38.0,Assumption
-AVGO,Broadcom Inc.,,2,,,29.591,23.975,59.419,Actual
-AMD,"AMD, Inc.",,2,,,13.38,7.404,7.079,Actual
-MU,Micron Technology,,2,,,54.229,38.364,5.179,Actual
-DELL,Dell Technologies,,2,,,46.971,11.569,34.466,Actual
-SMCI,Super Micro Computer,,2,,,19.945832,6.897497,8.646017,Actual
-HPE,Hewlett Packard Enterprise,,2,,,12.213,6.216,20.244,Actual
-DLR,Digital Realty Trust,,2,,,1.902418,0.802903,19.494615,Actual
-EQIX,"Equinix, Inc.",,2,,,2.571,2.362,22.647,Actual
-NBIS,Nebius Group,,2,,,0.9808,7.4256,14.1908,Actual
-APLD,Applied Digital Corp.,,3,,,0.341875,2.949909,6.376592,Actual
-IREN,IREN Limited,,3,,,0.228,3.522,9.897,Actual
-CRUSOE,Crusoe Energy Systems,,3,,,,,,Unavailable
-LAMBDA,"Lambda, Inc.",,3,,,,,,Unavailable
-COHERE,Cohere Inc.,,3,,,,,,Unavailable
-MISTRAL,Mistral AI SAS,,3,,,,,,Unavailable
-VANTAGE,Vantage Data Centers,,3,,,,,,Unavailable
-QTS,QTS Data Centers (BX),,3,,,,,,Unavailable
-ALIGNED,Aligned Data Centers (AIP),,3,,,,,,Unavailable
-AIRTRUNK,AirTrunk (BX / CPPIB),,3,,,,,,Unavailable
-SPV_BEIGNET,Beignet Investor LLC (Meta Hyperion SPV),,3,META,,0.65,2.0,27.3,Estimated
-SPV_JUPITER,Project Jupiter SPV (Stargate NM),,3,ORCL,,0.0,0.8,18.0,Estimated
-SPV_ABILENE,Abilene / Stargate JV SPV (TX),,3,ORCL,,0.35,1.1,9.4,Estimated
-SPV_CRWV8,CoreWeave Acq. Co. VIII SPV,,3,CRWV,CRWV,0.55,0.7,4.583,Estimated
-SPV_XPV,Broadcom AI XPV Compute SPV,,3,AVGO,,1.2,1.5,35.0,Estimated
-SPV_VALOR,Valor Compute Infra SPV (xAI),,3,SPCX_XAI,,0.3,0.4,3.5,Estimated
-BX_FUNDS,Blackstone Credit & Infra Funds,,3,,,,,,Unavailable
-APOLLO_FUNDS,Apollo Managed Credit & Athene,,3,,,,,,Unavailable
-BLUEOWL_FUNDS,Blue Owl Digital Infra Funds,,3,,,,,,Unavailable
-BLK_AIP,BlackRock GIP / AIP Consortium,,3,,,,,,Unavailable
-PIMCO_FUNDS,PIMCO Managed Accounts,,3,,,,,,Unavailable
-JPM,JPMorgan Chase (Arranger/Lender),,3,,,,,,Unavailable
-MS,Morgan Stanley (Arranger),,3,,,,,,Unavailable
-SOFTBANK,SoftBank Group / MGX,,3,,,,,,Unavailable
-PRIVATE_CREDIT_OCEAN,External Capital Market / Private Credit Ocean,,4,,,,,,Unavailable
-EXTERNAL_EQUITY_POOL,External Institutional Equity Pool,,4,,,,,,Unavailable
-SPV_SOPAIPILLA,Sopaipilla Investor LLC (Meta El Paso SPV),,3,META,,0.38,1.2,12.55,Estimated
-VERTIV,Vertiv Holdings Co.,,3,,,4.3128,3.5129,2.9285,Actual
-CEG,Constellation Energy Corp.,,3,,,9.55,0.603,23.387,Actual
-VST,Vistra Corp.,,3,,,6.347,2.743,21.146,Actual
-CORZ,Core Scientific (CRWV Hosting),,3,,,0.232866,0.803941,4.302175,Actual
+id,name,type,ring,parentEntity,consolidatedInParent,q3_2026_rev_B,q3_2026_cash_B,q3_2026_debt_B,q3_2026_dataType,capexComposition
+NVDA,NVIDIA Corp.,,1,,,115.84,29.09,32.37,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+MSFT,Microsoft Corp.,,1,,,92.3,60.5,35.5,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+GOOGL,Alphabet Inc. (incl. DeepMind),,1,,,127.6,265.1,126.1,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+AMZN,"Amazon.com, Inc. (AWS)",,1,,,201.9,114.2,180.3,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+ORCL,Oracle Corp.,,1,,,17.16,36.37,125.3,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+META,Meta Platforms (incl. Meta AI),,1,,,64.6,45.0,37.5,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+OPENAI,OpenAI Group PBC,,1,,,9.5,42.0,0.0,Assumption,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+ANTHROPIC,"Anthropic, PBC (S-1)",,1,,,17.0,35.0,0.0,Assumption,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+CRWV,"CoreWeave, Inc.",,2,,,3.66,4.2,46.873,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPCX_XAI,SpaceX / xAI (SI Segment),,2,,,7.56,28.0,38.0,Assumption,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+AVGO,Broadcom Inc.,,2,,,29.591,23.975,59.419,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+AMD,"AMD, Inc.",,2,,,13.38,7.404,7.079,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+MU,Micron Technology,,2,,,54.229,38.364,5.179,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+DELL,Dell Technologies,,2,,,46.971,11.569,34.466,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SMCI,Super Micro Computer,,2,,,19.945832,6.897497,8.646017,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+HPE,Hewlett Packard Enterprise,,2,,,12.213,6.216,20.244,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+DLR,Digital Realty Trust,,2,,,1.902418,0.802903,19.494615,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+EQIX,"Equinix, Inc.",,2,,,2.571,2.362,22.647,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+NBIS,Nebius Group,,2,,,0.9808,7.4256,14.1908,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+APLD,Applied Digital Corp.,,3,,,0.341875,2.949909,6.376592,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+IREN,IREN Limited,,3,,,0.228,3.522,9.897,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":18.947,""sourceUrl"":""https://irisenergy.gcs-web.com/node/12706/xbrl-viewer"",""evidenceStatus"":""Disclosed""}"
+CRUSOE,Crusoe Energy Systems,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+LAMBDA,"Lambda, Inc.",,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+COHERE,Cohere Inc.,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+MISTRAL,Mistral AI SAS,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+VANTAGE,Vantage Data Centers,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+QTS,QTS Data Centers (BX),,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+ALIGNED,Aligned Data Centers (AIP),,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+AIRTRUNK,AirTrunk (BX / CPPIB),,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_BEIGNET,Beignet Investor LLC (Meta Hyperion SPV),,3,META,,0.65,2.0,27.3,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_JUPITER,Project Jupiter SPV (Stargate NM),,3,ORCL,,0.0,0.8,18.0,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_ABILENE,Abilene / Stargate JV SPV (TX),,3,ORCL,,0.35,1.1,9.4,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_CRWV8,CoreWeave Acq. Co. VIII SPV,,3,CRWV,CRWV,0.55,0.7,4.583,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_XPV,Broadcom AI XPV Compute SPV,,3,AVGO,,1.2,1.5,35.0,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_VALOR,Valor Compute Infra SPV (xAI),,3,SPCX_XAI,,0.3,0.4,3.5,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+BX_FUNDS,Blackstone Credit & Infra Funds,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+APOLLO_FUNDS,Apollo Managed Credit & Athene,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+BLUEOWL_FUNDS,Blue Owl Digital Infra Funds,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+BLK_AIP,BlackRock GIP / AIP Consortium,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+PIMCO_FUNDS,PIMCO Managed Accounts,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+JPM,JPMorgan Chase (Arranger/Lender),,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+MS,Morgan Stanley (Arranger),,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SOFTBANK,SoftBank Group / MGX,,3,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+PRIVATE_CREDIT_OCEAN,External Capital Market / Private Credit Ocean,,4,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+EXTERNAL_EQUITY_POOL,External Institutional Equity Pool,,4,,,,,,Unavailable,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+SPV_SOPAIPILLA,Sopaipilla Investor LLC (Meta El Paso SPV),,3,META,,0.38,1.2,12.55,Estimated,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+VERTIV,Vertiv Holdings Co.,,3,,,4.3128,3.5129,2.9285,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+CEG,Constellation Energy Corp.,,3,,,9.55,0.603,23.387,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+VST,Vistra Corp.,,3,,,6.347,2.743,21.146,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"
+CORZ,Core Scientific (CRWV Hosting),,3,,,0.232866,0.803941,4.302175,Actual,"{""maintenance"":null,""committed"":null,""discretionary"":null,""deferrable"":null,""cancellationCost"":null,""disclosedCapitalCommitments"":null,""sourceUrl"":null,""evidenceStatus"":""Unavailable""}"

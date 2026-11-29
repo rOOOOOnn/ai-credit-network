@@ -122,3 +122,7 @@ Face values use reporting-date USD equivalents. The maturity ranges describe eac
 | AMZN | 2026-09-30 | September 2026 GBP notes | 5.637 | 2029–2045 | [Debt note](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) |
 | AMZN | 2026-09-30 | 2026 Term Loan | 17.5 | 2029 | [Debt note](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) |
 | AMZN | 2026-09-30 | Other long-term debt | 0.864 | — | [Debt note](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) |
+
+## Contract evidence
+
+The historical field matrix covers financial snapshots. Contract floors, cancellation rights and CapEx breakdowns are separately versioned in the JSON/CSV metadata and discussed in the [contract report](contractual_obligation_risk_report.md).

@@ -2,7 +2,7 @@ name: AI Credit Network v3.0 CI
 
 on:
   push:
-    branches: [ main, "fix/**", audit4-financing-gpu-remediation ]
+    branches: [ main, "fix/**", audit4-financing-gpu-remediation, contract-rigidity-systemic-risk ]
   pull_request:
     branches: [ main ]
 
@@ -44,6 +44,9 @@ jobs:
 
       - name: Reproduce Audit 4 report tables
         run: node tests/audit4_report.cjs
+
+      - name: Verify contract cash and CapEx rigidity
+        run: node tests/contract_risk.cjs
 
   browser:
     runs-on: ubuntu-latest

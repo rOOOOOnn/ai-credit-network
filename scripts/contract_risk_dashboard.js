@@ -1,0 +1,178 @@
+  function installContractRiskDashboard(labels) {
+    const anchor = document.getElementById("openDataModalBtn");
+    const button = document.createElement("button");
+    button.id = "openContractRisk";
+    button.className = anchor.className;
+    button.textContent = labels.title;
+    anchor.after(button);
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "contractRiskDialog";
+    dialog.className = "bg-[#111827] text-slate-100 border border-slate-600 rounded-lg p-5 w-[94vw] max-w-7xl max-h-[90vh] overflow-auto";
+    document.body.append(dialog);
+
+    const add = (parent, tag, value) => {
+      const element = document.createElement(tag);
+      if (value != null) element.textContent = value;
+      parent.append(element);
+      return element;
+    };
+    const heading = add(dialog, "h2", labels.title);
+    heading.className = "text-xl font-semibold mb-3";
+    const controls = add(dialog, "div");
+    controls.className = "flex flex-wrap gap-3 mb-4";
+    const select = (name, id) => {
+      const label = add(controls, "label", name + " ");
+      const input = add(label, "select");
+      input.id = id;
+      input.className = "bg-slate-800 border border-slate-600 rounded p-1";
+      return input;
+    };
+    const scenario = select(labels.scenario, "contractRiskScenario");
+    const comparison = select(labels.comparison, "contractRiskComparison");
+    const company = select(labels.company, "contractRiskCompany");
+    company.setAttribute("aria-label", labels.company);
+    const pickQuarter = select(labels.quarter, "contractRiskQuarter");
+    const contractInput = select(labels.assumptionContract, "contractRiskAssumptionContract");
+    const assumptionLabel = add(controls, "label", labels.assumptionAmount + " ");
+    const cashInput = add(assumptionLabel, "input");
+    cashInput.id = "contractRiskAssumptionCash";
+    cashInput.type = "number";
+    cashInput.min = "0";
+    cashInput.step = "any";
+    cashInput.className = "w-24 bg-slate-800 border border-slate-600 rounded p-1";
+    const option = (input, id, title) => { add(input, "option", title).value = id; };
+    for (const [id, title] of Object.entries(labels.scenarios)) {
+      option(scenario, id, title);
+      option(comparison, id, title);
+    }
+    comparison.value = "systemic";
+    const download = add(controls, "button", labels.download);
+    download.type = "button";
+    const close = add(controls, "button", labels.close);
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    const note = add(dialog, "p", labels.note);
+    note.className = "text-sm text-slate-300 mb-3";
+    const content = add(dialog, "div");
+    content.id = "contractRiskOutput";
+    const available = value => value == null ? labels.unavailable : String(value);
+    let report;
+
+    function table(title, columns, rows) {
+      const subtitle = add(content, "h3", title);
+      subtitle.className = "text-lg font-medium mt-4 mb-2";
+      const wrap = add(content, "div");
+      wrap.className = "overflow-auto max-h-80 mb-3 border border-slate-700 rounded";
+      const table = add(wrap, "table");
+      table.className = "w-full text-left text-sm";
+      const header = add(add(table, "thead"), "tr");
+      for (const name of columns) {
+        const th = add(header, "th", name);
+        th.className = "sticky top-0 bg-slate-800 px-2 py-1";
+      }
+      const body = add(table, "tbody");
+      for (const values of rows) {
+        const tr = add(body, "tr");
+        tr.className = "border-t border-slate-800";
+        for (const value of values) {
+          const td = add(tr, "td");
+          td.className = "px-2 py-1";
+          if (typeof value === "string" && /^https:\/\//.test(value)) {
+            const link = add(td, "a", labels.source);
+            link.href = value;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "text-blue-300 underline";
+          } else {
+            td.textContent = available(value);
+          }
+        }
+      }
+    }
+
+    function render() {
+      const { result, compared } = report;
+      const primary = result.riskRanking.find(row => row.id === company.value);
+      const other = compared.riskRanking.find(row => row.id === company.value);
+      if (!primary || !other) return;
+      const q = pickQuarter.value;
+      content.replaceChildren();
+      const c = labels.columns;
+      table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
+        [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
+          [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
+      const state = result.timeline[q].entities[primary.id];
+      const capex = state.capexComposition ?? {};
+      table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
+        c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, state.capex, capex.maintenance, capex.replacement,
+        capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
+      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr],
+        [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
+          primary.leaseCash12m, state.undrawnCredit, state.debtServiceCoverage]]);
+      const rows = Object.values(result.timeline[q].contractPaymentLedger)
+        .filter(row => row.payer === primary.id || row.receiver === primary.id);
+      table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
+        c.unpaid, c.remaining, c.evidence, c.source], rows.map(row => [row.txId, row.payer, row.receiver,
+        row.disclosedMinimum, row.mandatoryPaymentDue, row.actualCashPaid, row.actualCashReceived,
+        row.unpaidObligations, row.remainingCommitment, row.evidenceStatus, row.sourceUrl]));
+      table(labels.timeline, [c.quarter, c.id, c.due, c.paid, c.remaining], result.allQuarters.flatMap(quarter =>
+        Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
+          .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
+      table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
+        Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+      table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
+        result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
+          row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
+    }
+
+    function recalculate() {
+      const options = { ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
+        gpuCollateralHaircut: state.gpuCollateralHaircut };
+      const incrementalCash = cashInput.valueAsNumber;
+      const quarter = pickQuarter.value;
+      if (contractInput.value && Number.isFinite(incrementalCash) && incrementalCash > 0 && quarter) {
+        options.contractRisk = { incrementalSchedules: { [contractInput.value]: {
+          confirmedOutsideBaseCash: true,
+          remainingObligation: incrementalCash,
+          paymentSchedule: [{ quarter, mandatory: incrementalCash }]
+        } } };
+      }
+      const run = id => Engine.runContractRiskScenario(state.entities, state.transactions, id, options);
+      report = { result: run(scenario.value), compared: run(comparison.value) };
+      const old = pickQuarter.value;
+      pickQuarter.replaceChildren();
+      for (const q of report.result.allQuarters.filter(q => report.result.timeline[q].contractPaymentLedger)) option(pickQuarter, q, q);
+      if ([...pickQuarter.options].some(o => o.value === old)) pickQuarter.value = old;
+      render();
+    }
+    scenario.addEventListener("change", recalculate);
+    comparison.addEventListener("change", recalculate);
+    company.addEventListener("change", render);
+    pickQuarter.addEventListener("change", recalculate);
+    contractInput.addEventListener("change", recalculate);
+    cashInput.addEventListener("change", recalculate);
+    download.addEventListener("click", () => triggerDownload("contract_risk_ledger.json", JSON.stringify({
+      currency: "USD billions", scenario: scenario.value, comparison: comparison.value,
+      result: report.result, compared: report.compared
+    }, null, 2), "application/json"));
+    button.addEventListener("click", () => {
+      const old = company.value;
+      company.replaceChildren();
+      for (const row of state.entities) option(company, row.id, row.name ?? row.id);
+      company.value = [...company.options].some(o => o.value === old) ? old : "ANTHROPIC";
+      const oldContract = contractInput.value;
+      contractInput.replaceChildren();
+      option(contractInput, "", labels.unavailable);
+      for (const tx of state.transactions) {
+        const terms = tx.contractTerms;
+        if (terms?.legalStatus === "executed" && terms.posting === "reference_only" &&
+            ["operating_expense", "capital_expenditure"].includes(terms.cashFlowClass)) {
+          option(contractInput, tx.id, tx.id + " " + tx.payer + " → " + tx.receiver);
+        }
+      }
+      if ([...contractInput.options].some(o => o.value === oldContract)) contractInput.value = oldContract;
+      recalculate();
+      dialog.showModal();
+    });
+  }

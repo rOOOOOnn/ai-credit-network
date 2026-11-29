@@ -17,6 +17,9 @@ engine_js = open(os.path.join(ROOT, "engine/contagion_engine.js"), encoding="utf
 entities_raw = open(os.path.join(DATA, "entities.json"), encoding="utf-8").read().strip()
 txs_raw = open(os.path.join(DATA, "transactions.json"), encoding="utf-8").read().strip()
 schema_raw = open(os.path.join(DATA, "schema.json"), encoding="utf-8").read().strip()
+dashboard_js = open(os.path.join(ROOT, "scripts/contract_risk_dashboard.js"), encoding="utf-8-sig").read().strip()
+with open(os.path.join(ROOT, "scripts/contract_risk_labels.json"), encoding="utf-8-sig") as f:
+    dashboard_labels = json.load(f)
 
 ents = json.loads(entities_raw)
 txs = json.loads(txs_raw)
@@ -43,6 +46,16 @@ for fn in ["index.html", "index_zh.html", "index_en.html"]:
     html = e_pat.sub(lambda _: f"const INITIAL_ENTITIES = {entities_raw};", html, count=1)
     html = t_pat.sub(lambda _: f"const INITIAL_TRANSACTIONS = {txs_raw};", html, count=1)
     html = s_pat.sub(lambda _: f"const INITIAL_SCHEMA = {schema_raw};", html, count=1)
+    dashboard_pattern = re.compile(r"  // BEGIN CONTRACT RISK DASHBOARD\n.*?  // END CONTRACT RISK DASHBOARD\n", re.S)
+    html = dashboard_pattern.sub("", html, count=1)
+    anchor = '  window.addEventListener("DOMContentLoaded", () => {'
+    assert html.count(anchor) == 1, f"Dashboard entry point not unique in {fn}"
+    language = "en" if fn == "index_en.html" else "zh"
+    labels = json.dumps(dashboard_labels[language], ensure_ascii=True)
+    dashboard = f"  // BEGIN CONTRACT RISK DASHBOARD\n  {dashboard_js}\n"
+    dashboard += f'  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({labels}));\n'
+    dashboard += "  // END CONTRACT RISK DASHBOARD\n"
+    html = html.replace(anchor, dashboard + anchor, 1)
 
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
@@ -53,10 +66,11 @@ for fn in ["index.html", "index_zh.html", "index_en.html"]:
     print(f"Synced {fn} (len={len(html)})")
 
 # Copy index.html to Canvas output
-canvas_out = "/working_dir/c_b9b10954bdb84d9e/artifacts/file_generation/ttl=63d/output/ai_credit_network.html"
-os.makedirs(os.path.dirname(canvas_out), exist_ok=True)
-shutil.copy2(os.path.join(ROOT, "index.html"), canvas_out)
-print(f"Copied index.html -> {canvas_out}")
+canvas_out = os.environ.get("AI_CREDIT_CANVAS_OUTPUT")
+if canvas_out:
+    os.makedirs(os.path.dirname(os.path.abspath(canvas_out)), exist_ok=True)
+    shutil.copy2(os.path.join(ROOT, "index.html"), canvas_out)
+    print(f"Copied index.html -> {canvas_out}")
 
 # 2. Generate docs/entity_data_coverage_matrix.md (P1-4)
 QUARTERS = [

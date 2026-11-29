@@ -584,6 +584,27 @@ async function checkPage(browser, url) {
       await panel.locator("select").first().selectOption("manual");
       assert.equal(await receipts.innerText(), "8.00", id);
     }
+    await page.locator("#openContractRisk").click();
+    const dashboard = page.locator("#contractRiskDialog");
+    await dashboard.locator("#contractRiskCompany").selectOption("ANTHROPIC");
+    assert.match(await dashboard.locator("#contractRiskOutput").innerText(), /TX13.*110/s);
+    assert.equal(await dashboard.locator("table").last().locator("tbody tr").count(), 50);
+    const firstComparison = await dashboard.locator("table").first().locator("tbody tr").first().innerText();
+    await dashboard.locator("#contractRiskScenario").selectOption("demand75");
+    const stressed = await dashboard.locator("table").first().locator("tbody tr").first().innerText();
+    assert.notEqual(stressed.split("\t")[2], firstComparison.split("\t")[2]);
+    await dashboard.locator("#contractRiskQuarter").selectOption("2027Q4");
+    assert.match(await dashboard.locator("#contractRiskOutput").innerText(), /TX13/);
+    await dashboard.locator("#contractRiskAssumptionContract").selectOption("TX13");
+    const contractCash = dashboard.locator("#contractRiskAssumptionCash");
+    await contractCash.fill("2");
+    await contractCash.press("Tab");
+    const tx13 = dashboard.locator("table").nth(3).locator("tbody tr").filter({ hasText: "TX13" });
+    assert.equal(await tx13.locator("td").nth(5).innerText(), "2");
+    assert.equal(await tx13.locator("td").nth(6).innerText(), "2");
+    assert.equal(await tx13.locator("td").nth(9).innerText(), "Assumption");
+    await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
+    assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);
     console.log("Browser interaction passed:", url.split("/").at(-1));
   } finally {

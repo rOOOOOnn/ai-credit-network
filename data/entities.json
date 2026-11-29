@@ -1,6 +1,7 @@
 [
   {
     "id": "NVDA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4LeaseDisclosure": {"asOf":"2026-10-25","disclosedDate":"2026-11-17","uncommencedUndiscountedPayments":74,"fiscalBuckets":["FY2027 remaining","FY2028","FY2029","FY2030","FY2031","FY2032 and later"],"uncommencedLeasePayments":[0,1,2,4,4,63],"separateCloudServicePayments":[2,7,7,6,4,2],"expectedCommencementFiscalYears":[2027,2033],"maximumLeaseTermYears":20,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"},
     "audit4HardwareDisclosure": {"assetClass":"Depreciable property and equipment, excluding buildings","accountingUsefulLifeRangeYears":[2,7],"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"},
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q2","periodStart":"2026-04-27","periodEnd":"2026-07-26","calendarBucket":"2026Q3","revenue":96.221,"ocf":24.077,"capex":2.677,"currentBorrowings":1,"nonCurrentBorrowings":32.366,"accountsPayable":15.059,"nonCurrentOperatingLeaseLiability":4.985,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm","cashFlowSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"},
@@ -238,6 +239,7 @@
   },
   {
     "id": "MSFT",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "legacyForecastOpening": {"revenue":92.3,"cash":60.5,"debt":35.5,"ocf":48.98,"interestExp":0.45,"undrawnCredit":10,"dataType":"Assumption"},
     "audit4OpenAIRelatedPartyEvidence": {"asOf":"2026-09-30","quarterCommercialRevenue":10,"accountsReceivable":7.2,"totalInvestmentFundingCommitment":13,"fundedInvestment":12,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":364.6,"uncommencedFiscalStartYears":[2027,2034],"leaseTermYears":[1,20],"scenarioCalendarStartYears":[2027,2034],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"},
@@ -421,6 +423,7 @@
   },
   {
     "id": "GOOGL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
@@ -655,6 +658,7 @@
   },
   {
     "id": "AMZN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtSeries": {
       "asOf": "2026-09-30",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
@@ -866,6 +870,7 @@
   },
   {
     "id": "ORCL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtMaturityEvidence": {"asOf":"2026-05-31","dataType":"Actual","principalByFiscalYear":{"FY2027":7.21,"FY2028":10.145,"FY2029":5.5,"FY2030":7.25,"FY2031":9.75,"Thereafter":90.25},"totalPrincipal":130.105,"unamortizedDiscountAndIssuanceCosts":0.564,"carryingValue":129.541,"commercialPaperOutstanding":1.468,"termLoan2":{"originalCommitment":5.63,"principalOutstanding":5.137,"maturityDate":"2027-08-16","quarterlyPrincipalFraction":0.025,"firstQuarterlyPaymentDate":"2026-09-30","lastQuarterlyPaymentDate":"2027-06-30","borrowerExtensionOptionYears":2,"laterPrincipalOutstanding":null},"laterPeriodEnd":"2026-08-31","laterAggregateRepayments":4.202,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","laterSourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"},
     "audit4Facilities": [{"id":"ORCL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"ORCL","announcedDate":"2026-03-06","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-06","totalCommitment":10,"principalOutstanding":0,"principalAsOfQuarter":"2026Q2","amountDrawn":null,"amountRepaid":null,"remainingCommitment":10,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm","exposureBasis":"Reported May 31 zero draw carried into forecast as assumption; August revolver-only availability and lender shares unverified"}],
     "audit4RevolverEvidence": {"asOf":"2026-08-31","combinedRevolverAndCommercialPaperAvailable":19.7,"commercialPaperProgramLimit":10,"revolverOnlyAvailable":null,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm"},
@@ -1052,6 +1057,7 @@
   },
   {
     "id": "META",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "legacyForecastOpening": {"revenue":64.6,"cash":45,"debt":37.5,"ocf":32.8,"interestExp":0.48,"undrawnCredit":5,"dataType":"Assumption"},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":355.73,"uncommencedStartYears":[2026,2036],"leaseTermYears":[1,30],"termLowerBoundExclusive":true,"scenarioCalendarStartYears":[2027,2036],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","accountsPayable":19.097,"nonCurrentBorrowings":80.922,"currentPortionOfLongTermDebt":2.747,"borrowingsPrincipal":84,"unamortizedDiscountAndIssuanceCosts":0.331,"annualNotePrincipalMaturities":{"2026Remaining":0,"2027":2.75,"2028":1.5,"2029":1,"2030":5,"thereafter":73.75},"currentOperatingLeaseLiability":2.522,"nonCurrentOperatingLeaseLiability":28.651,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
@@ -1233,6 +1239,7 @@
   },
   {
     "id": "OPENAI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "reportedFinancingTranches": [{"quarter":"2025Q2","amount":7.5,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2025 round","sourceUrl":"https://group.softbank/en/news/press/20251231"},{"date":"2025-12-26","amount":22.5,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2025 round","sourceUrl":"https://group.softbank/en/news/press/20251231"},{"date":"2026-04-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"date":"2026-07-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"date":"2026-10-01","amount":10,"kind":"Executed strategic equity tranche","investor":"SoftBank Vision Fund 2","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"},{"quarter":"2026Q1","amount":15,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},{"quarter":"2026Q2","amount":13.7,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},{"quarter":"2026Q3","amount":21.3,"kind":"Executed strategic equity tranche","investor":"Amazon","roundCommitmentReference":"OpenAI March 2026 round","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"}],
     "audit4RoundReconciliation":{"announcementDate":"2026-03-31","committedCapital":122,"verifiedInvestorPaymentsBySeptemberEnd":{"AMZN":50,"SOFTBANK":20},"verifiedAdditionalOctoberPayment":{"SOFTBANK":10},"otherInvestorSettlementDates":null,"issuerUnrestrictedCashReconciliation":null},
     "financingAnnouncements": [
@@ -1358,6 +1365,7 @@
   },
   {
     "id": "ANTHROPIC",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"ANTHROPIC_RCF_RESTATED","type":"Direct Loan","payer":null,"receiver":"ANTHROPIC","announcedDate":"2026-11-18","startQ":"2026Q3","endQ":"2031Q3","maturityDate":"2031-09-04","totalCommitment":15,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":14.795,"lettersOfCredit":0.205,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","supersedesFacilityIds":["TX17A","TX17B"],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","exposureBasis":"Reported restated revolving commitment net of standby letters of credit; lender shares and earlier springing maturity inputs unavailable"}],
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":451.2,"uncommencedStartYears":[2026,2028],"uncommencedWeightedAverageTermYears":10,"postCutoffSeparateCommitments":105.7,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","fiscalBuckets":["2026 remaining","2027","2028","2029","2030","Thereafter"],"operatingPayments":[0.057,0.303,0.462,0.445,0.466,2.491],"financePayments":[0.121,0.438,0.422,0.406,0.39,0.173],"operatingImputedInterest":1.414,"financeImputedInterest":0.276,"operatingLeaseLiability":2.81,"financeLeaseLiability":1.674,"separatePurchaseCommitments":[5.053,28.424,43.473,46.901,44.214,145.754]},
     "verifiedFinancingHistory": {
@@ -1484,6 +1492,7 @@
   },
   {
     "id": "CRWV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4AdditionalDdtlDisclosure": {
       "asOf":"2026-09-30",
       "legacyRecourseDdtlPrincipal":{"DDTL 1.0":1.139,"DDTL 2.0":2.796,"DDTL 2.1":2.494,"DDTL 3.0":2.323},
@@ -1616,6 +1625,7 @@
   },
   {
     "id": "SPCX_XAI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ConsolidatedEvidence": {"asOf":"2026-09-30","dataType":"Actual","quarterRevenue":14.575,"cashAndEquivalents":51.294,"marketableSecurities":38.561,"currentDebtAndFinanceLeases":2.698,"noncurrentDebtAndFinanceLeases":36.146,"accountsPayable":13.259,"quarterInterestExpense":0.675,"nineMonthOCF":13.097,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"},
     "name": "SpaceX / xAI (SI Segment)",
     "ticker": "SPCX",
@@ -1684,6 +1694,7 @@
   },
   {
     "id": "AVGO",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"AVGO_RCF_2025","type":"Direct Loan","payer":null,"receiver":"AVGO","announcedDate":"2025-01-13","startQ":"2025Q1","endQ":"2030Q1","maturityDate":"2030-01-13","totalCommitment":7.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":7,"lettersOfCredit":0.5,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm","exposureBasis":"Reported commitment and zero funded balance. Scenario conservatively reserves the full letter-of-credit sublimit; actual usage and lender shares unavailable."}],
     "name": "Broadcom Inc.",
     "ticker": "AVGO",
@@ -1795,6 +1806,7 @@
   },
   {
     "id": "AMD",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"AMD_RCF_2026","type":"Direct Loan","payer":null,"receiver":"AMD","announcedDate":"2026-05-14","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-05-14","totalCommitment":5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":4.75,"lettersOfCredit":0.25,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm","exposureBasis":"Reported commitment and zero funded balance. Scenario conservatively reserves the full letter-of-credit sublimit; actual usage and lender shares unavailable."}],
     "name": "AMD, Inc.",
     "ticker": "AMD",
@@ -1906,6 +1918,7 @@
   },
   {
     "id": "MU",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"MU_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"MU","announcedDate":"2026-10-09","startQ":"2026Q2","endQ":"2030Q1","maturityDate":"2030-03-12","totalCommitment":2,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm","exposureBasis":"Reported available capacity and zero funded balance; subject to borrowing conditions and leverage covenant; lender allocations unavailable"}],
     "name": "Micron Technology",
     "ticker": "MU",
@@ -2017,6 +2030,7 @@
   },
   {
     "id": "DELL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"DELL_RCF_2026","type":"Direct Loan","payer":null,"receiver":"DELL","announcedDate":"2026-09-08","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-06-10","totalCommitment":6,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.884,"lettersOfCredit":0.116,"lettersOfCreditDataType":"Derived from disclosed capacity and availability","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm","exposureBasis":"Disclosed July net availability; commercial paper backstop is included; lender allocations unavailable"}],
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q2","periodStart":"2026-05-02","periodEnd":"2026-07-31","calendarBucket":"2026Q3","revenue":46.971,"ocf":2.225,"capex":1.239,"currentBorrowings":8.481,"nonCurrentBorrowings":25.985,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm","cashFlowSourceUrl":"https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000039/exhibit991earnings8kq2fy27.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":2.225,"capex":1.239,"sourceUrl":"https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000039/exhibit991earnings8kq2fy27.htm"}},
@@ -2128,6 +2142,7 @@
   },
   {
     "id": "SMCI",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"SMCI_JPM_RCF","type":"Direct Loan","payer":null,"receiver":"SMCI","announcedDate":"2025-12-29","startQ":"2025Q4","endQ":"2030Q4","maturityDate":"2030-12-29","totalCommitment":2,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":1.8,"lettersOfCredit":0.2,"lettersOfCreditDataType":"Assumption","facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm","exposureBasis":"Reported syndicate commitment and zero September principal. Scenario reserves full letter-of-credit sublimit; actual usage, covenant availability and lender shares unavailable."}],
     "name": "Super Micro Computer",
     "ticker": "SMCI",
@@ -2244,6 +2259,7 @@
   },
   {
     "id": "HPE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"HPE_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"HPE","announcedDate":"2026-09-03","startQ":"2024Q3","endQ":"2029Q3","totalCommitment":5.25,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.25,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm","exposureBasis":"Reported revolving commitment and zero funded principal; commercial paper and revolver share a $5.75B ceiling; lender allocations unavailable"}],
     "name": "Hewlett Packard Enterprise",
     "ticker": "HPE",
@@ -2325,6 +2341,7 @@
   },
   {
     "id": "DLR",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"DLR_GLOBAL_RCF","type":"Direct Loan","payer":null,"receiver":"DLR","announcedDate":"2026-10-30","startQ":"2026Q3","endQ":"2029Q1","maturityDate":"2029-01-24","totalCommitment":4.47,"principalOutstanding":1.65557,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2.7136,"lettersOfCredit":0.1008,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm","exposureBasis":"Combined USD-equivalent commitments, principal and letters of credit; FX-sensitive availability and individual lender allocations unverified"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":1.977486,"capex":3.166212,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm"},"sixMonths":{"ocf":1.595227,"capex":1.784229,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm"}},
     "name": "Digital Realty Trust",
@@ -2470,6 +2487,7 @@
   },
   {
     "id": "EQIX",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"EQIX_RCF_2026","type":"Direct Loan","payer":null,"receiver":"EQIX","announcedDate":"2026-10-28","startQ":"2026Q3","endQ":"2031Q3","maturityDate":"2031-07-25","totalCommitment":5.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5.494,"lettersOfCredit":0.006,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm","exposureBasis":"Reported commitments, zero principal and letters of credit; individual lender allocations unverified"}],
     "audit4FiscalCashFlow": {"fiscalPeriod":"2026Q3","periodStart":"2026-07-01","periodEnd":"2026-09-30","calendarBucket":"2026Q3","revenue":2.571,"ocf":1.243,"capex":1.558,"currentBorrowings":1.671,"nonCurrentBorrowings":20.976,"borrowingsPrincipal":22.839,"operatingLeaseLiability":1.386,"financeLeaseLiability":2.378,"uncommencedLeaseCommitment":0.694,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":3.027,"capex":4.392,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"},"sixMonths":{"ocf":1.784,"capex":2.834,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000147/eqix-20260630.htm"}},
@@ -2594,6 +2612,7 @@
   },
   {
     "id": "NBIS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4CustomerCashEvidence": {"asOf":"2026-09-30","rpo":38.7,"rpoRecognitionShares":[0.4,0.4,0.2],"deferredRevenueCurrent":1.4455,"deferredRevenueNoncurrent":7.9637,"quarterDeferredRevenueCashFlowContribution":3.434,"quarterReceivablesCashFlowContribution":-3.7618,"nineMonthDeferredRevenueBalanceIncrease":7.8317,"nineMonthDeferredRevenueCashFlowContribution":7.829,"quarterRevenueConcentration":{"C":0.15,"D":0.22,"E":0.33},"receivableConcentration":{"D":0.75,"E":0.1},"counterpartyIdentityVerified":false,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"},
     "verifiedFinancingHistory": {"2024":{"dataType":"Actual","fullYear":true,"amounts":{"equity":0.6675,"debt":0},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"},"2025":{"dataType":"Actual","fullYear":true,"amounts":{"equity":1.1262,"debt":4.0732},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"},"2026":{"dataType":"Actual","fullYear":false,"amounts":{"equity":5.8597,"debt":9.9718,"assetBacked":0.7528},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm","periodEnd":"2026-09-30"}},
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":13.2426,"uncommencedGrossPayments":13.8623,"uncommencedPrepayments":0.6197,"remainingNextTwelveMonths":0.5727,"scenarioCalendarStartYears":[2026,2029],"scenarioStartQuarterOfYear":4,"scenarioTermYears":[8,12],"operatingLeaseLiability":1.8815,"financeLeaseLiability":0,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"},
@@ -2688,6 +2707,7 @@
   },
   {
     "id": "APLD",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q1","periodStart":"2026-06-01","periodEnd":"2026-08-31","calendarBucket":"2026Q3","revenue":0.341875,"ocf":0.063921,"capex":2.074698,"currentBorrowings":0.112645,"nonCurrentBorrowings":6.263947,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":0.063921,"capex":2.074698,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm"}},
     "name": "Applied Digital Corp.",
@@ -2774,6 +2794,7 @@
   },
   {
     "id": "IREN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 18.947, "sourceUrl": "https://irisenergy.gcs-web.com/node/12706/xbrl-viewer", "evidenceStatus": "Disclosed"},
     "audit4ContractAndDebtEvidence": {"asOf":"2026-09-30","sourceUrl":"https://irisenergy.gcs-web.com/node/12706/xbrl-viewer","accountsPayable":2.117,"accruedExpenses":0.466,"combinedPayablesAndAccruals":2.583,"principalByFiscalYear":{"FY2027 remaining":0.723,"FY2028":1.059,"FY2029":0.821,"FY2030":0.733,"FY2031":0.274,"thereafter":6.431},"unamortizedDebtIssuanceCosts":0.144,"asc606Rpo":6.347,"asc606RecognitionBuckets":[1.529,1.652,3.166],"asc606RpoFinancingComponent":0.05,"asc842LessorMinimumPayments":1.841,"quarterRevenueConcentration":{"A":0.28,"B":0.24,"C":0.18},"capitalExpenditureCommitments":18.947},
     "audit4Facilities": [{"payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q4","principalAsOfQuarter":"2026Q3","maturityDate":"2031-12-31","networkLayer":"Financial","lenderAllocationVerified":false,"consolidatedBorrower":"IREN","legalBorrower":"IE US Hardware 3, LLC","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported facility-level non-recourse principal; lender shares unavailable","id":"IREN_GPU1_DDTL","type":"Direct Loan","totalCommitment":1.545,"principalOutstanding":0.409,"amountDrawn":0.413,"amountRepaid":0.004,"remainingCommitment":1.132,"isFloatingRate":true,"subsequentDraw":{"date":"2026-10-01","amount":0.388,"sourceUrl":"https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm"}},{"payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q4","principalAsOfQuarter":"2026Q3","maturityDate":"2031-12-31","networkLayer":"Financial","lenderAllocationVerified":false,"consolidatedBorrower":"IREN","legalBorrower":"IE US Hardware 3, LLC","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported facility-level non-recourse principal; lender shares unavailable","id":"IREN_GPU1_USPP","type":"Corporate Bond","totalCommitment":2.1,"principalOutstanding":1.571,"amountDrawn":1.575,"amountRepaid":0.004,"remainingCommitment":0.525,"isFloatingRate":false,"restrictedProceedsEscrow":1.05,"subsequentEscrowRelease":{"date":"2026-10-01","amount":0.525,"sourceUrl":"https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1878848%2F000187884826000066%2Firen-20260930.htm"}},{"id":"IREN_NOTE_2030","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2030Q2","maturityDate":"2030-06-15","principalAsOfQuarter":"2026Q3","principalOutstanding":0.212,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0387,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2029","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q4","maturityDate":"2029-12-15","principalAsOfQuarter":"2026Q3","principalOutstanding":0.233,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0422,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2031","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2031Q3","maturityDate":"2031-07-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0037,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2032","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2032Q2","maturityDate":"2032-06-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1.15,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0045,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2033_JUN","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2033Q2","maturityDate":"2033-06-01","principalAsOfQuarter":"2026Q3","principalOutstanding":1.15,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0118,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_NOTE_2033_DEC","type":"Corporate Bond","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2033Q4","maturityDate":"2033-12-01","principalAsOfQuarter":"2026Q3","principalOutstanding":3,"totalCommitment":null,"amountDrawn":null,"amountRepaid":null,"remainingCommitment":null,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.0118,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_GPU2","type":"Direct Loan","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q2","maturityDate":"2029-05-31","principalAsOfQuarter":"2026Q3","principalOutstanding":0.947,"totalCommitment":2.447,"amountDrawn":0.947,"amountRepaid":null,"remainingCommitment":1.5,"commitmentTerminationDate":"2026-12-31","drawEligibilityRequired":true,"reportedCashCoupon":0.09,"reportedAmortizationMonths":30,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.107,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"},{"id":"IREN_GPU3","type":"Direct Loan","payer":null,"receiver":"IREN","announcedDate":"2026-11-06","startQ":"2026Q4","endQ":"2029Q3","maturityDate":"2029-08-31","principalAsOfQuarter":"2026Q3","principalOutstanding":0.355,"totalCommitment":0.363,"amountDrawn":0.363,"amountRepaid":null,"remainingCommitment":0,"commitmentTerminationDate":"2026-09-30","reportedCashCoupon":0.0951,"reportedAmortizationMonths":36,"amortizationRemainingMonthsAtOpening":35,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","reportedEffectiveInterestRate":0.1038,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R25.htm","exposureBasis":"Reported instrument principal, included in consolidated recourse debt"}],
     "audit4HardwareDisclosure": {"assetClass":"GPU financing subsidiary pledged GPUs and related infrastructure","accountingUsefulLifeYears":5,"accountingLifeScope":"pledgedAssets","pledgedNetCarryingValue":1.4871,"pledgedCarryingValueAsOf":"2026-06-30","gpuHardwareGrossCarryingValue":5.819,"gpuHardwareBalanceAsOf":"2026-09-30","signedSupplyOrders":{"signedDate":"2026-09-28","supplier":"Dell Marketing L.P.","purchasers":["IE US Hardware 5 LLC","IE US Hardware 6 LLC"],"bundledOrderValue":6.7,"firstScheduledDeliveryHalfYear":"2027H2","paymentDaysAfterShipment":30,"parentGuaranteesPurchaserObligations":true,"gpuOnlyPurchaseCost":null,"deliveredUnitsByQuarter":null,"sourceUrl":"https://iren.gcs-web.com/static-files/67ed720a-021d-471a-8d9c-ea109edec817"},"procurementDisclosure": {"announcedDate":"2026-03-04","gpuModel":"NVIDIA B300","orderedUnitsLowerBoundExclusive":50000,"estimatedBundledCapex":3.5,"estimatedDeliveryWindow":"2026H2","includes":["GPUs","servers","storage","networking","labor","ancillary equipment"],"gpuOnlyPurchaseCost":null,"deliveredUnitsByQuarter":null,"sourceUrl":"https://iren.com/resources/news/iren-expands-ai-cloud-capacity-to-150000-gpus"},"fleetDisclosures":{"installedOrOrderedUnits":150000,"approximate":true,"asOf":"2026-03-31","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm","modelMixAsOf":"2026-06-30","installedOrOrderedModels":["AMD MI350X","NVIDIA H100","NVIDIA H200","NVIDIA B200","NVIDIA B300","NVIDIA GB300","NVIDIA VR200"],"mixSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm","installedOnlyUnits":null,"unitsByModel":null},"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm","assetSourceUrl":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm"},
@@ -2860,6 +2881,7 @@
   },
   {
     "id": "CRUSOE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Crusoe Energy Systems",
     "ticker": "PRIVATE",
     "cik": null,
@@ -2897,6 +2919,7 @@
   },
   {
     "id": "LAMBDA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Lambda, Inc.",
     "ticker": "PRIVATE",
     "cik": null,
@@ -2934,6 +2957,7 @@
   },
   {
     "id": "COHERE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Cohere Inc.",
     "ticker": "PRIVATE",
     "cik": null,
@@ -2971,6 +2995,7 @@
   },
   {
     "id": "MISTRAL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Mistral AI SAS",
     "ticker": "PRIVATE",
     "cik": null,
@@ -3008,6 +3033,7 @@
   },
   {
     "id": "VANTAGE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Vantage Data Centers",
     "ticker": "PRIVATE",
     "cik": null,
@@ -3072,6 +3098,7 @@
   },
   {
     "id": "QTS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4DebtEvidence": {"consolidatedAsOf":"2026-09-30","consolidatedPrincipal":null,"consolidatedCarryingValue":null,"issuerEvidenceTransaction":"TX46"},
     "name": "QTS Data Centers (BX)",
     "ticker": "PRIVATE",
@@ -3137,6 +3164,7 @@
   },
   {
     "id": "ALIGNED",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Aligned Data Centers (AIP)",
     "ticker": "PRIVATE",
     "cik": null,
@@ -3174,6 +3202,7 @@
   },
   {
     "id": "AIRTRUNK",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "AirTrunk (BX / CPPIB)",
     "ticker": "PRIVATE",
     "cik": null,
@@ -3238,6 +3267,7 @@
   },
   {
     "id": "SPV_BEIGNET",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Beignet Investor LLC (Meta Hyperion SPV)",
     "ticker": "SPV-144A",
@@ -3305,6 +3335,7 @@
   },
   {
     "id": "SPV_JUPITER",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Project Jupiter SPV (Stargate NM)",
     "ticker": "SPV-LOAN",
@@ -3372,6 +3403,7 @@
   },
   {
     "id": "SPV_ABILENE",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Abilene / Stargate JV SPV (TX)",
     "ticker": "SPV-LOAN",
@@ -3439,6 +3471,7 @@
   },
   {
     "id": "SPV_CRWV8",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "CoreWeave Acq. Co. VIII SPV",
     "ticker": "SPV-DDTL",
     "cik": null,
@@ -3513,6 +3546,7 @@
   },
   {
     "id": "SPV_XPV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Broadcom AI XPV Compute SPV",
     "ticker": "SPV-XPV",
@@ -3580,6 +3614,7 @@
   },
   {
     "id": "SPV_VALOR",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Valor Compute Infra SPV (xAI)",
     "ticker": "SPV-GPU",
@@ -3647,6 +3682,7 @@
   },
   {
     "id": "BX_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Blackstone Credit & Infra Funds",
     "ticker": "BX (Funds)",
     "cik": "0001393818",
@@ -3684,6 +3720,7 @@
   },
   {
     "id": "APOLLO_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Apollo Managed Credit & Athene",
     "ticker": "APO (Funds)",
     "cik": "0001858681",
@@ -3721,6 +3758,7 @@
   },
   {
     "id": "BLUEOWL_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Blue Owl Digital Infra Funds",
     "ticker": "OWL (Funds)",
     "cik": "0001823945",
@@ -3758,6 +3796,7 @@
   },
   {
     "id": "BLK_AIP",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "BlackRock GIP / AIP Consortium",
     "ticker": "BLK (AIP)",
     "cik": "0001364742",
@@ -3795,6 +3834,7 @@
   },
   {
     "id": "PIMCO_FUNDS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "PIMCO Managed Accounts",
     "ticker": "PRIVATE",
     "cik": null,
@@ -3832,6 +3872,7 @@
   },
   {
     "id": "JPM",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "JPMorgan Chase (Arranger/Lender)",
     "ticker": "JPM",
     "cik": "0000019617",
@@ -3869,6 +3910,7 @@
   },
   {
     "id": "MS",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "Morgan Stanley (Arranger)",
     "ticker": "MS",
     "cik": "0000895421",
@@ -3906,6 +3948,7 @@
   },
   {
     "id": "SOFTBANK",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "SoftBank Group / MGX",
     "ticker": "9984.T",
     "cik": null,
@@ -3943,6 +3986,7 @@
   },
   {
     "id": "PRIVATE_CREDIT_OCEAN",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "External Capital Market / Private Credit Ocean",
     "ticker": "OCEAN",
     "cik": null,
@@ -3981,6 +4025,7 @@
   },
   {
     "id": "EXTERNAL_EQUITY_POOL",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "name": "External Institutional Equity Pool",
     "ticker": "EQUITY-POOL",
     "cik": null,
@@ -4020,6 +4065,7 @@
   },
   {
     "id": "SPV_SOPAIPILLA",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4ForecastOpeningUnavailable": true,
     "name": "Sopaipilla Investor LLC (Meta El Paso SPV)",
     "ticker": "SPV-144A",
@@ -4087,6 +4133,7 @@
   },
   {
     "id": "VERTIV",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"VERTIV_RCF_2026","type":"Direct Loan","payer":null,"receiver":"VERTIV","announcedDate":"2026-10-28","startQ":"2026Q1","endQ":"2031Q1","maturityDate":"2031-03-03","totalCommitment":2.5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":2.484,"lettersOfCredit":0.016,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm","exposureBasis":"Reported replacement revolver net of standby letters of credit; lender allocations unavailable"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":0.794,"capex":0.1391,"capitalizedSoftware":0.0027,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm"}},
     "name": "Vertiv Holdings Co.",
@@ -4168,6 +4215,7 @@
   },
   {
     "id": "CEG",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4Facilities": [{"id":"CEG_RCF_DISCLOSED","type":"Direct Loan","payer":null,"receiver":"CEG","announcedDate":"2026-11-06","startQ":"2026Q1","endQ":"2030Q3","totalCommitment":7,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":4.787,"lettersOfCredit":0.121,"commercialPaperBackstop":2.092,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm","exposureBasis":"Reported corporate revolver net of letters of credit and commercial paper backstop; lender shares unavailable"}],
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":4.979,"capex":3.461,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm"},"sixMonths":{"ocf":1.553,"capex":2.521,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1868275/000186827526000104/ceg-20260630.htm"}},
     "name": "Constellation Energy Corp.",
@@ -4247,6 +4295,7 @@
   },
   {
     "id": "VST",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","nineMonths":{"ocf":4.33,"capex":2.319,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},"sixMonths":{"ocf":2.222,"capex":1.572,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000019/vistra-20260630.htm"}},
     "audit4FiscalCashFlow": {"fiscalPeriod":"Q3 2026","periodStart":"2026-07-01","periodEnd":"2026-09-30","calendarBucket":"2026Q3","revenue":6.347,"ocf":2.108,"capex":0.747,"currentBorrowings":2.877,"nonCurrentBorrowings":18.269,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},
     "audit4Liquidity": {"asOf":"2026-09-30","cashAndEquivalents":2.743,"currentInvestments":0,"knownRestrictedWithinCurrentInvestments":0,"restrictedCashSeparate":0.033,"commodityFacilityAvailability":1.466,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"},
@@ -4335,6 +4384,7 @@
   },
   {
     "id": "CORZ",
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
     "audit4LetterOfCreditFacility": {"commitment":0.5,"outstanding":0,"asOfQuarter":"2026Q3","maturityDate":"2029-08-25","optionalExtensionDate":"2030-08-25","conditionalRestrictedCashReleaseEstimate":0.3,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"},
     "audit4Facilities": [{"id":"CORZ_RCF_2026","type":"Direct Loan","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-08-27","startQ":"2026Q3","endQ":"2029Q3","maturityDate":"2029-08-25","optionalExtensionDate":"2030-08-25","totalCommitment":0.1,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":0.1,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"contractualSofrSpread":0.0175,"unusedCommitmentFee":0.0025,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"General-purpose funded revolver; administrative agent does not establish lender allocation"},{"id":"CORZ_SECURED_2031","principalSchedule":{"originalPrincipal":3.3,"annualRate":0.115,"paymentsPerYear":2,"paymentMonths":[5,11],"firstInstallmentDate":null,"firstInstallmentCondition":"First scheduled semiannual payment at least 15 days after both rent commencement and abatement of revenue credits","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435dex41.htm"},"principalRepaymentRequiresSchedule":true,"type":"Corporate Bond","payer":null,"receiver":"CORZ","issuer":"Core Scientific Finance I LLC","announcedDate":"2026-11-04","startQ":"2026Q2","endQ":"2031Q2","maturityDate":"2031-05-15","totalCommitment":3.3,"amountDrawn":3.3,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0.0775,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"},{"id":"CORZ_CONVERTIBLE_2029","principalRepaymentRequiresSchedule":true,"type":"Convertible Debt","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-11-04","startQ":"2024Q3","endQ":"2029Q3","maturityDate":"2029-09-01","totalCommitment":0.46,"amountDrawn":0.46,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0.03,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"},{"id":"CORZ_CONVERTIBLE_2031","principalRepaymentRequiresSchedule":true,"type":"Convertible Debt","payer":null,"receiver":"CORZ","issuer":"Core Scientific, Inc.","announcedDate":"2026-11-04","startQ":"2024Q4","endQ":"2031Q2","maturityDate":"2031-06-15","totalCommitment":0.625,"amountDrawn":0.625,"amountRepaid":0,"remainingCommitment":0,"reportedCashCoupon":0,"lenderAllocationVerified":false,"isFloatingRate":false,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm","exposureBasis":"Reported consolidated instrument principal; holders and settlement elections unavailable"}],
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","borrowingsPrincipal":4.385,"borrowingsCarryingValue":4.302175,"unamortizedDiscountAndIssuanceCosts":0.082825,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"},

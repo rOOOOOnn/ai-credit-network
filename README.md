@@ -105,3 +105,15 @@ node tests/run_16_tests.cjs
 node tests/audit_regression.cjs
 node tests/v3_independent_audit_tests.cjs
 ```
+
+## Contract and CapEx stress research
+
+Open **Contract and CapEx stress** in any simulator page to compare scenarios, inspect company liquidity, trace scheduled contract cash, and export quarterly ledgers. The full report gives all 50 entities and documents which contract and CapEx inputs still lack public schedules. Run `node scripts/replay_contract_risk.cjs` to reproduce the tables and `node tests/contract_risk.cjs` for the independent accounting fixtures.
+
+[Contractual obligations and credit risk report](docs/contractual_obligation_risk_report.md)
+
+## 合同与资本开支压力研究
+
+在任一模拟页面打开**合同与资本开支压力**，对比情景、查看企业流动性、追踪逐季付款并导出台账。专题报告列出 50 家实体，说明哪些合同与投资承诺缺少可核实的付款计划。可用 `node scripts/replay_contract_risk.cjs` 复算报告表格，用 `node tests/contract_risk.cjs` 运行专项核对。
+
+[合同义务与信用风险报告](docs/contractual_obligation_risk_report.md)

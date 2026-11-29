@@ -132,7 +132,10 @@ function renderFieldCoverage(rows) {
     row(bridgeHeaders), row(bridgeHeaders.map(() => "---")), ...bridgeRows, "",
     "## Debt by disclosed series", "",
     "Face values use reporting-date USD equivalents. The maturity ranges describe each series. Quarterly principal allocations require instrument-level schedules.", "",
-    row(debtHeaders), row(debtHeaders.map(() => "---")), ...debtRows, ""].join("\n");
+    row(debtHeaders), row(debtHeaders.map(() => "---")), ...debtRows, "",
+    "## Contract evidence", "",
+    "The historical field matrix covers financial snapshots. Contract floors, cancellation rights and CapEx breakdowns are separately versioned in the JSON/CSV metadata and discussed in the [contract report](contractual_obligation_risk_report.md).",
+    ""].join("\n");
 }
 
 if (require.main === module) {

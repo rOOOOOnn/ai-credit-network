@@ -1562,3 +1562,7 @@ Run `node scripts/replay_audit4_gpu.cjs --cohort-range`. The $5B and $15B endpoi
 | ORCL | 4 | 15 | 2030Q4 | 3.375 | 0.75 | 2.625 | 18.0752 | 0 | 18.9395 | 0 | — |
 | ORCL | 5 | 5 | 2031Q4 | 1.125 | 0.25 | 0.875 | 20.7002 | 0 | 25.9816 | 0 | — |
 | ORCL | 5 | 15 | 2031Q4 | 3.375 | 0.75 | 2.625 | 20.7002 | 0 | 20.6428 | 0 | — |
+
+## Follow-on contract rigidity research
+
+The [contract and CapEx report](contractual_obligation_risk_report.md) adds an independent scenario track on top of the Audit 4 baseline. Historical Audit 4 rows and their replay remain intact.
