@@ -202,6 +202,16 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "AMD":
+        result.update(
+            materialPurchaseCommitments=48.761,
+            materialCommitmentBuckets={"FY2026 remainder": 11.218, "FY2027": 22.206, "FY2028": 4.959,
+                                       "FY2029": 3.786, "FY2030": 4.231, "FY2031 and thereafter": 2.361},
+            separateCloudCapacityMaximum=6.175, separatePartnerUncommencedLeasePayments=13.3,
+            separateGuaranteeMaximum=8.5,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+            evidenceStatus="Disclosed",
+        )
     if entity["id"] == "MU":
         result.update(
             materialPurchaseCommitments=10.8,
