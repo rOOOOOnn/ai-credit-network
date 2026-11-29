@@ -16,6 +16,9 @@ const schema = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/schema.json')
 let errors = [];
 const entityIds = new Set();
 const txIds = new Set();
+const quarterPattern = /^\d{4}Q[1-4]$/;
+const nonnegativeAmount = value => Number.isFinite(value) && value >= 0;
+const evidenceSource = value => typeof value === 'string' && value.startsWith('https://');
 
 // 1. Validate entities
 assert.strictEqual(entities.length, schema.entityCount, `Entity count ${entities.length} != schema ${schema.entityCount}`);
@@ -23,6 +26,16 @@ entities.forEach((e, idx) => {
   if (!e.id || !e.name) errors.push(`Entity[${idx}] missing id/name`);
   if (entityIds.has(e.id)) errors.push(`Duplicate entity id: ${e.id}`);
   entityIds.add(e.id);
+  const capex = e.capexComposition;
+  if (capex) {
+    if (!schema.contractMetadata.evidenceStatuses.includes(capex.evidenceStatus)) errors.push(`${e.id} invalid CapEx evidence status`);
+    for (const [quarter, amount] of Object.entries(capex.committedByQuarter ?? {})) {
+      if (!quarterPattern.test(quarter) || !nonnegativeAmount(amount)) errors.push(`${e.id} invalid committed CapEx quarter ${quarter}`);
+      if (capex.evidenceStatus === 'Unavailable' || !evidenceSource(capex.sourceUrl)) {
+        errors.push(`${e.id} quarterly CapEx commitment missing evidence source`);
+      }
+    }
+  }
   if (e.financials) {
     Object.entries(e.financials).forEach(([q, f]) => {
       if (!/^\d{4}Q[1-4]$/.test(q)) errors.push(`${e.id} invalid quarter key: ${q}`);
@@ -48,6 +61,37 @@ transactions.forEach((t, idx) => {
   if (t.amountDrawn !== null && t.amountDrawn !== undefined && t.amountDrawn < 0) errors.push(`${t.id} negative amountDrawn`);
   if (t.amountRepaid !== null && t.amountRepaid !== undefined && t.amountRepaid < 0) errors.push(`${t.id} negative amountRepaid`);
   if (t.startQ && t.endQ && t.startQ > t.endQ) errors.push(`${t.id} startQ (${t.startQ}) > endQ (${t.endQ})`);
+  const terms = t.contractTerms;
+  if (!terms) return;
+  const metadata = schema.contractMetadata;
+  for (const [field, allowed] of [['legalStatus', metadata.legalStatuses], ['obligationClass', metadata.obligationClasses],
+    ['evidenceStatus', metadata.evidenceStatuses], ['posting', metadata.postingModes]]) {
+    if (!allowed.includes(terms[field])) errors.push(`${t.id} invalid contractTerms.${field}`);
+  }
+  if (['Actual', 'Disclosed'].includes(terms.evidenceStatus) && !evidenceSource(terms.sourceUrl)) {
+    errors.push(`${t.id} contract terms missing disclosure source`);
+  }
+  for (const key of ['minimumPayment', 'remainingObligation', 'noticePeriodMonths', 'cancellationPenalty']) {
+    if (terms[key] !== null && !nonnegativeAmount(terms[key])) errors.push(`${t.id} invalid contractTerms.${key}`);
+  }
+  if (!Array.isArray(terms.paymentSchedule)) {
+    errors.push(`${t.id} contract payment schedule is not an array`);
+    return;
+  }
+  if (terms.posting === 'incremental' && (terms.legalStatus !== 'executed' || terms.evidenceStatus === 'Unavailable' ||
+      !nonnegativeAmount(terms.remainingObligation) || !terms.paymentSchedule.length ||
+      !quarterPattern.test(t.startQ) || !quarterPattern.test(t.endQ) ||
+      !['capital_expenditure', 'operating_expense'].includes(terms.cashFlowClass) || t.type === 'Data Center Lease')) {
+    errors.push(`${t.id} cannot use incremental posting without dated commercial cash evidence and a remaining amount`);
+  }
+  const scheduledQuarters = new Set();
+  for (const row of terms.paymentSchedule) {
+    if (!quarterPattern.test(row.quarter) || row.quarter < t.startQ || row.quarter > t.endQ ||
+        scheduledQuarters.has(row.quarter) || !nonnegativeAmount(row.mandatory ?? 0) || !nonnegativeAmount(row.variable ?? 0)) {
+      errors.push(`${t.id} invalid or duplicate contract payment quarter ${row.quarter}`);
+    }
+    scheduledQuarters.add(row.quarter);
+  }
 });
 
 // 3. Validate CSV files exist and match row counts
