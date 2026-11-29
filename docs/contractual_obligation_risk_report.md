@@ -35,6 +35,7 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 - Anthropic disclosed minimum-period spending of $110B with Amazon and approximately $121.3B with Google, with shortfall true-ups and limited exceptions. These amounts are aggregate floors. The prospectus also estimates $70.7B of aggregate next-12-month contractual payments as of September 30, 2026, including $4.2B exposed to conditions or precommencement termination rights. This portfolio figure overlaps individual agreements and mixes obligation types, so it is not booked as incremental bilateral cash. The amount of spend already credited against each floor and the true-up dates are still needed. [Anthropic prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
 - CoreWeave disclosed an up-to-$11.9B initial OpenAI contract. Its payment calendar, enforceable minimum, and ordinary cancellation costs are unavailable. A collection interruption can affect CoreWeave, its equipment lenders and suppliers. A service interruption can propagate back to the customer through Layer 3. [CoreWeave announcement](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx)
 - The Abilene phase-one filing supports fixed rent with an annual escalation across the two buildings. The existing Oracle lease cash bridge remains the accounting owner. Full-campus payment and guarantee terms require separate evidence. [Abilene audited financial statements](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm)
+- The phase-one quarterly table applies the disclosed anniversary dates to the two buildings' monthly base rent. At inception each building's monthly base is four halls at $2.475M each plus $0.297M for the network core. One 3% increase yields about $63.0M for 2026Q4. Building 1's March 18 anniversary falls within a month, so each March uses the old and new monthly rates as bounds while the contractual proration is unavailable. Building 2's July 1 anniversary aligns with a month boundary. The calculation excludes additional rent and does not establish collection, amendment status, or full campus obligations. It stays outside incremental cash posting because overlap and counterparty allocation are unverified. [Abilene audited financial statements, Note 5](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm)
 - IREN disclosed capital commitments of $18.947B at September 30, up $5.137B from $13.810B at June 30. That is a change in the disclosed balance. The filing does not break it into new purchase orders, cash paid, and cancellations. Note 24 confirms that some orders can be cancelled, with supplier-specific charges or reimbursements possible. The eligible share, termination fees, and quarterly cash schedule remain unavailable, so the aggregate is displayed beside modeled CapEx. [IREN September 10-Q, Note 24](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer)
 - The cancellation sensitivity below applies illustrative cancellation shares of 0%, 10% and 25% of IREN's total commitments, and fees of up to 50% of the selected amount. It computes avoided lifetime spending after fees. The inputs are not estimates of exercisable rights or penalty rates. The table does not release cash in a simulated quarter because actual eligibility and settlement dates are unavailable.
 - Amazon disclosed $159.640B in unconditional PP&E commitments, including $13.955B in 2026Q4 and $63.900B in calendar 2027. The model protects the disclosed quarter inside base CapEx and limits any overlap with modeled GPU purchases. It leaves later annual buckets unallocated to quarters. Amazon separately disclosed $94.759B of other unconditional purchases covering energy, content and software. Those obligations and the separate lease schedule do not increase the CapEx reserve. [Amazon September 10-Q, Note 4](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)
@@ -450,6 +451,24 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0 | 0.5500 | 4.1978 | 4.1978 | 4.1978 |
 | 1 | 0.5500 | 4.2231 | 4.2231 | 4.1978 |
 | 2 | 0.5500 | 4.2484 | 4.2484 | 4.1978 |
+
+### Abilene phase-one quarterly contractual base rent
+
+| Quarter | Base rent lower bound | Base rent upper bound | Actual cash received |
+| --- | --- | --- | --- |
+| 2026Q4 | 0.0630 | 0.0630 | — |
+| 2027Q1 | 0.0630 | 0.0633 | — |
+| 2027Q2 | 0.0640 | 0.0640 | — |
+| 2027Q3 | 0.0649 | 0.0649 | — |
+| 2027Q4 | 0.0649 | 0.0649 | — |
+| 2028Q1 | 0.0649 | 0.0652 | — |
+| 2028Q2 | 0.0659 | 0.0659 | — |
+| 2028Q3 | 0.0669 | 0.0669 | — |
+| 2028Q4 | 0.0669 | 0.0669 | — |
+| 2029Q1 | 0.0669 | 0.0672 | — |
+| 2029Q2 | 0.0679 | 0.0679 | — |
+| 2029Q3 | 0.0689 | 0.0689 | — |
+| 2029Q4 | 0.0689 | 0.0689 | — |
 
 ### Amazon annual disclosed capital floor versus modeled budgets
 

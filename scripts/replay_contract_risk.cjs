@@ -148,6 +148,28 @@ if (process.argv.includes("--json")) {
   console.log("\n### Core Scientific construction reimbursement timing\n");
   console.log(table(["Collection lag in quarters", "Illustrative gross cash per quarter", "Net cash used at month 24",
     "Peak cumulative cash used", "Net cash used after full reimbursement"], constructionRows));
+  console.log("\n### Abilene phase-one quarterly contractual base rent\n");
+  const phaseOne = transactions.find(tx => tx.id === "TX29").phaseOneLeaseEvidence;
+  const initialMonthly = phaseOne.dataHallsPerBuilding * phaseOne.monthlyBaseRentPerHall +
+    phaseOne.monthlyNetworkCoreRentPerBuilding;
+  const calendar = results.baseline.allQuarters.filter(q => results.baseline.timeline[q].contractPaymentLedger);
+  console.log(table(["Quarter", "Base rent lower bound", "Base rent upper bound", "Actual cash received"],
+    calendar.map(quarter => {
+      const year = Number(quarter.slice(0, 4));
+      const openingMonth = 3 * (Number(quarter.at(-1)) - 1) + 1;
+      let lower = 0;
+      let upper = 0;
+      for (const start of phaseOne.buildingRentCommencement) {
+        const [startYear, startMonth, startDay] = start.split("-").map(Number);
+        for (let month = openingMonth; month < openingMonth + 3; month++) {
+          const anniversaries = year - startYear - Number(month < startMonth);
+          const current = initialMonthly * (1 + phaseOne.annualEscalator) ** anniversaries;
+          upper += current;
+          lower += month === startMonth && startDay > 1 ? current / (1 + phaseOne.annualEscalator) : current;
+        }
+      }
+      return [quarter, money(lower), money(upper), null];
+    })));
   console.log("\n### Amazon annual disclosed capital floor versus modeled budgets\n");
   const capitalBuckets = entities.find(entity => entity.id === "AMZN").capexComposition.capitalCommitmentBuckets;
   console.log(table(["Calendar year", "Unconditional PP&E commitments", "Baseline modeled CapEx",
