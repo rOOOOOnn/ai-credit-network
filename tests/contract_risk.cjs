@@ -206,6 +206,11 @@ assert.deepEqual(baseline.parentSpvReconciliation, debtControl.parentSpvReconcil
 assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capexComposition.committed, 13.955);
 assert.deepEqual(companyRisk("AMZN").capexRigidityRange, { lower: 0.1938, upper: 1 });
 assert.deepEqual(companyRisk("GOOGL").capexRigidityRange, { lower: 0, upper: 1 });
+assert.equal(entities.find(row => row.id === "DLR").capexComposition.disclosedCapitalCommitments, 4.1);
+assert.equal(entities.find(row => row.id === "EQIX").capexComposition.materialPurchaseCommitments, 8.759);
+for (const id of ["DLR", "EQIX"]) {
+  assert.equal(baseline.timeline["2026Q4"].entities[id].capexComposition.committed, null);
+}
 assert.equal(baseline.timeline["2027Q1"].entities.AMZN.capexComposition.committed, null);
 assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capex, debtControl.timeline["2026Q4"].entities.AMZN.capex);
 assert.equal(baseline.timeline["2026Q4"].entities.GOOGL.capexComposition.committed, null);

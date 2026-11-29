@@ -179,6 +179,22 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "DLR":
+        result.update(
+            disclosedCapitalCommitments=4.1, reimbursableConstructionCommitments=0.314,
+            historicalCashCapex={"months": 9, "asOf": "2026-09-30", "development": 2.631599,
+                                 "improvements": 0.016201, "recurring": 0.242128, "total": 2.889928},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm",
+            evidenceStatus="Disclosed",
+        )
+    if entity["id"] == "EQIX":
+        result.update(
+            materialPurchaseCommitments=8.759,
+            materialCommitmentBuckets={"2026Q4": 2.211, "2027": 3.409, "2028": 1.678,
+                                       "2029": 0.457, "2030": 0.191, "thereafter": 0.813},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/R15.htm",
+            evidenceStatus="Disclosed",
+        )
     return result
 
 

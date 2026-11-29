@@ -38,6 +38,8 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 - Oracle disclosed $34.150B of unconditional purchase and other obligations, mostly cloud components and data-center power, including $5.449B in the remaining nine months of fiscal 2027. The buckets mix capital and operating obligations and sit outside the separate $288B uncommenced lease disclosure. Management describes some CapEx timing flexibility without quantifying the adjustable amount. [Oracle August 10-Q, Note 6](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)
 - Meta disclosed $454.52B of noncancelable mixed commitments, including $45.85B due in the remainder of 2026 and $121.41B in 2027. These mix cloud capacity, servers, networking, energy, and consumer hardware. Its $14.72B contingent cloud capacity maximum and $10.80B restricted money-market balance have distinct treatments. The mixed commitments cannot all be reserved against CapEx. [Meta September 10-Q, Note 10](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)
 - CoreWeave disclosed $2.1B of contracted data-center construction and infrastructure and estimated $0.188B–$0.817B for lessee-owned equipment through 2028. The filing does not provide a quarter-by-quarter allocation or establish whether these scopes overlap. About $4B of other binding obligations mix equipment, software and services. The model shows the construction amount separately and leaves the quarterly reserve unallocated. [CoreWeave September 10-Q, Notes 5 and 8 and Contractual Obligations](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm)
+- Digital Realty reported about $4.1B of open construction commitments, including $0.314B reimbursable by customers. Its separate $0.8B–$1.2B estimate for the remainder of 2026 is total CapEx guidance on a different scope. The model retains the gross commitment and reimbursement separately and leaves the quarterly committed portion unknown. [Digital Realty September 10-Q](https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm)
+- Equinix reported $8.759B of future purchase commitments, including $2.211B in the remainder of 2026. The note discusses both unaccrued capital costs and noncapital purchases without identifying the capital share of each time bucket. The model retains the mixed total and leaves the quarter's capital floor unknown. [Equinix September 10-Q, commitments note](https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/R15.htm)
 - A separate CoreWeave order obliges NVIDIA to buy residual unsold capacity subject to service availability and termination terms. The $6.3B initial value is separate from any quarterly minimum. CoreWeave's September OpenAI order similarly discloses an up-to-$6.5B value conditional on delivery and availability. [CoreWeave Form 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm), [CoreWeave prospectus](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm)
 - Broadcom's filing confirms five-year lease-related support in the XPV structure. Its $29B maximum support is contingent and separate from scheduled rent and project debt. Applied Digital's amended Polaris Forge 1 leases confirm the need for a hall-level schedule before allocating quarterly cash. [Broadcom June 10-Q](https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b), [Applied Digital February 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm)
 
@@ -50,6 +52,8 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 The available evidence does not support a ranked list of ten companies by legally rigid CapEx or the dollar amount they would save by cancelling specific projects. The all-entity schedule below gives the recognized fields and shows the unallocated balance explicitly. Request project calendars, cancellable shares, sunk costs, notice periods, and dollar penalties before attributing a CapEx cut to a specific contract.
 
 The protected-share bounds use opening-quarter classified model CapEx. The lower bound counts identified maintenance, replacement, GPU purchases and committed CapEx, and the upper bound additionally protects the whole unallocated balance. They measure modeling constraints, including maintenance assumptions, and do not estimate legal enforceability or the probability a company can cut spending. For Amazon, $13.955B against $72B of modeled opening CapEx gives a 19.38% lower bound. The unallocated remainder widens the upper bound to 100%. Overlapping bounds do not support a pairwise ranking.
+
+The possible-rank column compares the 26 entities with usable forecasts and positive classified opening-quarter CapEx. An entity must rank behind every peer whose lower bound exceeds its upper bound, and ahead of every peer whose upper bound is below its lower bound. Overlap and ties remain unresolved. None of the 325 distinct pairs has strictly separated intervals in this case. Amazon can still occupy any position from 1 to 26 under these model bounds, so its disclosed procurement bucket alone does not establish a top-ten position.
 
 The payment coverage table shows which obligations enter the quarterly model. The totals combine modeled incremental lease cash, modeled payments from recognized finance leases, and mandatory amounts from incrementally scheduled commercial contracts. They exclude operating leases already embedded in baseline costs where no independent schedule is applied, and exclude debt service. Counts are distinct visible outgoing commercial edges over the first 12 forecast quarters. Entity-level lease schedules are listed separately because they need not map to a single edge. A blank total signals a coverage gap. Microsoft’s modeled finance lease total for the first 12 months is $8.0468B, from $6.006B for the remainder of fiscal 2027 plus a modeled quarter of its $8.163B fiscal 2028 bucket. The allocation of that fiscal-year bucket across quarters is a scenario convention. [Microsoft September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)
 
@@ -166,58 +170,58 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 
 ### CapEx and contractual evidence
 
-| Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected share range | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AMZN | 72.0000 | 13.9550 | 0.0000 | 0.0000 | 58.0450 | 0.1938–1.0000 | 159.6400 | — | — | — |
-| META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | 0.0000–1.0000 | — | — | — | — |
-| DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | 0.0000–1.0000 | — | — | — | — |
-| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | — | — | — | — |
-| NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | 0.0000–1.0000 | — | — | — | — |
-| ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | 0.0000–1.0000 | — | — | — | 4.2354 |
-| SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–1.0000 | — | — | — | — |
-| GOOGL | 49.0000 | — | 0.0000 | 0.0000 | 49.0000 | 0.0000–1.0000 | — | — | — | — |
-| SPCX_XAI | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–1.0000 | — | — | — | — |
-| OPENAI | 1.5000 | — | 0.0000 | 0.0000 | 1.5000 | 0.0000–1.0000 | — | — | — | — |
-| AMD | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–1.0000 | — | — | — | — |
-| ANTHROPIC | 0.4000 | — | 0.0000 | 0.0000 | 0.4000 | 0.0000–1.0000 | — | — | TX13 110, TX15 121.3 | — |
-| APLD | 0.5000 | — | 0.0000 | 0.0000 | 0.5000 | 0.0000–1.0000 | — | — | — | — |
-| APOLLO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — |
-| AVGO | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–1.0000 | — | — | — | — |
-| BLK_AIP | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — |
-| BLUEOWL_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — |
-| BX_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — |
-| CEG | 0.8000 | — | 0.0000 | 0.0000 | 0.8000 | 0.0000–1.0000 | — | — | — | — |
-| CRWV | 5.2000 | — | 0.0000 | 0.0000 | 5.2000 | 0.0000–1.0000 | 2.1000 | — | — | — |
-| DELL | 1.2000 | — | 0.0000 | 0.0000 | 1.2000 | 0.0000–1.0000 | — | — | — | — |
-| EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | 0.0000–1.0000 | — | — | — | — |
-| HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–1.0000 | — | — | — | — |
-| IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 0.0000–1.0000 | 18.9470 | — | — | — |
-| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–1.0000 | — | — | — | 8.0468 |
-| MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | 0.0000–1.0000 | — | — | — | — |
-| NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–1.0000 | — | — | — | — |
-| PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — |
-| SPV_CRWV8 | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | — | — | — | — |
-| VERTIV | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–1.0000 | — | — | — | — |
-| VST | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–1.0000 | — | — | — | — |
-| AIRTRUNK | — | — | — | — | — | — | — | — | — | — |
-| ALIGNED | — | — | — | — | — | — | — | — | — | — |
-| COHERE | — | — | — | — | — | — | — | — | — | — |
-| CRUSOE | — | — | — | — | — | — | — | — | — | — |
-| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — |
-| JPM | — | — | — | — | — | — | — | — | — | — |
-| LAMBDA | — | — | — | — | — | — | — | — | — | — |
-| MISTRAL | — | — | — | — | — | — | — | — | — | — |
-| MS | — | — | — | — | — | — | — | — | — | — |
-| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — |
-| QTS | — | — | — | — | — | — | — | — | — | — |
-| SOFTBANK | — | — | — | — | — | — | — | — | — | — |
-| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — |
-| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — |
-| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — |
-| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — |
-| SPV_VALOR | — | — | — | — | — | — | — | — | — | — |
-| SPV_XPV | — | — | — | — | — | — | — | — | — | — |
-| VANTAGE | — | — | — | — | — | — | — | — | — | — |
+| Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AMZN | 72.0000 | 13.9550 | 0.0000 | 0.0000 | 58.0450 | 0.1938–1.0000 | 1–26 | 159.6400 | — | — | — |
+| META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | 0.0000–1.0000 | 1–26 | 4.1000 | — | — | — |
+| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | 0.0000–1.0000 | 1–26 | — | — | — | 4.2354 |
+| SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| GOOGL | 49.0000 | — | 0.0000 | 0.0000 | 49.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| SPCX_XAI | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| OPENAI | 1.5000 | — | 0.0000 | 0.0000 | 1.5000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| AMD | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| ANTHROPIC | 0.4000 | — | 0.0000 | 0.0000 | 0.4000 | 0.0000–1.0000 | 1–26 | — | — | TX13 110, TX15 121.3 | — |
+| APLD | 0.5000 | — | 0.0000 | 0.0000 | 0.5000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| APOLLO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — |
+| AVGO | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| BLK_AIP | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — |
+| BLUEOWL_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — |
+| BX_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — |
+| CEG | 0.8000 | — | 0.0000 | 0.0000 | 0.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| CRWV | 5.2000 | — | 0.0000 | 0.0000 | 5.2000 | 0.0000–1.0000 | 1–26 | 2.1000 | — | — | — |
+| DELL | 1.2000 | — | 0.0000 | 0.0000 | 1.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 0.0000–1.0000 | 1–26 | 18.9470 | — | — | — |
+| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–1.0000 | 1–26 | — | — | — | 8.0468 |
+| MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — |
+| SPV_CRWV8 | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| VERTIV | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| VST | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| AIRTRUNK | — | — | — | — | — | — | — | — | — | — | — |
+| ALIGNED | — | — | — | — | — | — | — | — | — | — | — |
+| COHERE | — | — | — | — | — | — | — | — | — | — | — |
+| CRUSOE | — | — | — | — | — | — | — | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — | — |
+| JPM | — | — | — | — | — | — | — | — | — | — | — |
+| LAMBDA | — | — | — | — | — | — | — | — | — | — | — |
+| MISTRAL | — | — | — | — | — | — | — | — | — | — | — |
+| MS | — | — | — | — | — | — | — | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — | — |
+| QTS | — | — | — | — | — | — | — | — | — | — | — |
+| SOFTBANK | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_VALOR | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_XPV | — | — | — | — | — | — | — | — | — | — | — |
+| VANTAGE | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Liquidity after the 25% discretionary CapEx sensitivity
 

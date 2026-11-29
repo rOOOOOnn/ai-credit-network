@@ -48,14 +48,23 @@ if (process.argv.includes("--json")) {
       money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,
       row.firstSimulatedDefault, money(row.runwayMonths)])));
   console.log("\n### CapEx and contractual evidence\n");
+  const comparableCapex = results.flexible.riskRanking.filter(row => row.rank != null && row.capexRigidityRange);
+  const possibleRigidityRank = row => {
+    if (row.rank == null || !row.capexRigidityRange) return "—";
+    const { lower, upper } = row.capexRigidityRange;
+    const ahead = comparableCapex.filter(peer => peer.capexRigidityRange.lower > upper).length;
+    const behind = comparableCapex.filter(peer => peer.capexRigidityRange.upper < lower).length;
+    return [ahead + 1, comparableCapex.length - behind].join("–");
+  };
   console.log(table(["Entity", "Opening-quarter CapEx", "Modeled committed", "Modeled discretionary", "Modeled deferrable",
-    "Unallocated", "Protected share range", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
+    "Unallocated", "Protected share range", "Possible protected-share rank", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
     results.flexible.riskRanking.map(row => {
       const source = entities.find(entity => entity.id === row.id).capexComposition;
       const floors = transactions.filter(tx => tx.payer === row.id && Number.isFinite(tx.contractTerms?.minimumPayment));
       return [row.id, money(row.totalCapex), money(row.capex?.committed), money(row.capex?.discretionary),
         money(row.capex?.deferrable), money(row.capex?.unknown),
         row.capexRigidityRange ? [row.capexRigidityRange.lower, row.capexRigidityRange.upper].map(money).join("–") : "—",
+        possibleRigidityRank(row),
         money(source?.disclosedCapitalCommitments),
         money(source?.cancellationCost), floors.map(tx => `${tx.id} ${tx.contractTerms.minimumPayment}`).join(", ") || "—",
         money(row.leaseCash12m)];
