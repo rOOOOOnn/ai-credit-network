@@ -71,7 +71,8 @@
       "quarter": "Quarter",
       "metric": "Measure",
       "capitalCommitments": "Disclosed capital commitments",
-      "mixedCommitments": "Disclosed mixed purchase commitments"
+      "mixedCommitments": "Disclosed mixed purchase commitments",
+      "requiredRevenue": "Required revenue"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -159,7 +160,8 @@
       "quarter": "季度",
       "metric": "指标",
       "capitalCommitments": "披露的资本支出承诺",
-      "mixedCommitments": "披露的混合采购承诺"
+      "mixedCommitments": "披露的混合采购承诺",
+      "requiredRevenue": "所需收入"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {

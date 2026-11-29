@@ -1316,7 +1316,8 @@
     const terms = tx.contractTerms;
     if (!terms || terms.posting !== "incremental" || terms.legalStatus !== "executed" ||
         !Number.isFinite(terms.remainingObligation) || !tx.startQ || !tx.endQ) return null;
-    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0)) return null;
+    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0) ||
+        (tx.announcedDate && tx.announcedDate > quarterEndDate(quarter))) return null;
     const openingCommitment = previous?.remainingCommitment ?? 0;
     const newCommitment = previous ? 0 : money(nonnegative(terms.remainingObligation));
     const outstanding = previous?.unpaidObligations ?? 0;
@@ -1324,8 +1325,13 @@
     const scheduled = compareQuarter(quarter, tx.endQ) <= 0
       ? (terms.paymentSchedule ?? []).find(row => row.quarter === quarter) : null;
     const freeCommitment = money(Math.max(0, openingCommitment + newCommitment - outstanding - pending));
-    const cancelled = policy.cancel === true && terms.cancellationAllowed === true &&
-      Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
+    const notice = terms.noticePeriodMonths;
+    const noticeSatisfied = notice === 0 || (Number.isFinite(notice) && notice > 0 &&
+      typeof policy.noticeQuarter === "string" && /^\d{4}Q[1-4]$/.test(policy.noticeQuarter) &&
+      compareQuarter(policy.noticeQuarter, tx.startQ) >= 0 &&
+      parseQuarterNumber(quarter) - parseQuarterNumber(policy.noticeQuarter) >= Math.ceil(notice / 3));
+    const cancelled = policy.cancel === true && terms.cancellationAllowed === true && noticeSatisfied &&
+      compareQuarter(quarter, tx.endQ) <= 0 && Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
     const cancelledCommitment = cancelled ? freeCommitment : 0;
     const newPenalty = cancelled ? money(nonnegative(terms.cancellationPenalty)) : 0;
     const mandatory = cancelled ? 0 : money(Math.min(freeCommitment, nonnegative(scheduled?.mandatory)));
@@ -2357,6 +2363,10 @@
           mode: p.mode || "B",
           revenue: projRev,
           requiredRevenue: requiredRev === null ? null : Number(requiredRev.toFixed(2)),
+          ...(contractPolicy ? { contractRevenueBridge: {
+            openingCashNeed: marginOverride === null ? revenueCashNeed : marginCashNeed,
+            revenueCashRate: marginOverride ?? Math.max(0.1, grossMargin * cashConv)
+          } } : {}),
           fcfBreakEvenRevenue,
           minimumRequiredRevenueGrowth,
           priorQuarterRevenue,
@@ -2654,6 +2664,12 @@
           const penaltyPaid = money(Math.min(available - paid, row.penaltyDue));
           const settlement = money(paid + penaltyPaid);
           if (settleable) paymentCash[tx.payer] = money(available - settlement);
+          if (payer?.contractRevenueBridge) {
+            payer.contractCashDue = money((payer.contractCashDue ?? 0) + row.due + row.penaltyDue);
+          }
+          if (receiver?.contractRevenueBridge && settleable) {
+            receiver.contractCashCollected = money((receiver.contractCashCollected ?? 0) + settlement);
+          }
           if (settlement > 0) {
             const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";
             applyCashDelta(tx.payer, capital ? -penaltyPaid : -settlement, capital ? paid : 0);
@@ -2677,6 +2693,13 @@
             contagionLog.push({ hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
               channel: "Unpaid modeled contract cash", impactB: money(row.unpaidObligations + row.unpaidPenalty) });
           }
+        }
+        for (const state of Object.values(states)) {
+          const bridge = state.contractRevenueBridge;
+          if (!bridge || bridge.revenueCashRate <= 0 ||
+              !(state.contractCashDue > 0 || state.contractCashCollected > 0)) continue;
+          const cashNeeded = bridge.openingCashNeed + (state.contractCashDue ?? 0) - (state.contractCashCollected ?? 0);
+          state.requiredRevenue = Number(Math.max(0, cashNeeded / bridge.revenueCashRate).toFixed(2));
         }
       }
       entities.forEach(e => evaluateDistress(e.id));
@@ -12339,9 +12362,9 @@ const I18N = {
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
         c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
         capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
-      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr],
+      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr, c.requiredRevenue],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
-          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage]]);
+          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
@@ -12413,7 +12436,7 @@ const I18N = {
       dialog.showModal();
     });
   }
-  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "Contract and CapEx stress", "scenario": "Scenario", "comparison": "Compare with", "company": "Company", "quarter": "Quarter", "download": "Export ledgers", "close": "Close", "unavailable": "\u2014", "source": "Source", "assumptionContract": "Contract cash sensitivity", "assumptionAmount": "Additional cash outside base forecast (assumption)", "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.", "liquidity": "Liquidity and scenario comparison", "capex": "CapEx flexibility", "obligations": "Contractual obligations", "ledger": "Contract cash ledger", "timeline": "Payment timeline", "ranking": "Network risk ranking", "scenarios": {"baseline": "Baseline", "demand25": "AI demand \u221225%", "demand50": "AI demand \u221250%", "demand75": "AI demand \u221275%", "rigid": "Rigid commitments", "flexible": "Flexible CapEx (documented only)", "flexible10": "Flexible CapEx (10% of unknown assumed adjustable)", "flexible25": "Flexible CapEx (25% of unknown assumed adjustable)", "renegotiation": "Renegotiation", "funding100": "Funding +100 bps", "funding200": "Funding +200 bps", "funding300": "Funding +300 bps", "systemic": "Systemic stress"}, "columns": {"scenario": "Scenario", "rank": "Rank", "cash": "Closing cash", "gap": "Peak funding gap", "runway": "Runway months", "warning": "First warning", "default": "First simulated default", "paymentShortfall": "First modeled payment shortfall", "company": "Company", "total": "Total CapEx", "maintenance": "Maintenance", "replacement": "Replacement", "committed": "Committed", "gpu": "Protected GPU purchases", "discretionary": "Discretionary", "deferrable": "Deferrable", "cut": "Cut", "unknown": "Unallocated", "evidence": "Evidence", "mandatory": "Mandatory due, 4Q", "paid": "Modeled cash paid", "commitment": "Scheduled mandatory, 36m", "lease": "Modeled lease cash, 12m", "credit": "Undrawn credit", "dscr": "DSCR", "id": "Contract", "payer": "Payer", "receiver": "Receiver", "disclosed": "Disclosed minimum", "due": "Mandatory due", "received": "Modeled cash received", "unpaid": "Unpaid", "remaining": "Remaining", "source": "Source", "quarter": "Quarter", "metric": "Measure", "capitalCommitments": "Disclosed capital commitments", "mixedCommitments": "Disclosed mixed purchase commitments"}, "riskDrivers": "Risk measures", "riskMetrics": {"liquidityRisk": "Peak funding gap", "leverageRisk": "Debt / annualized revenue", "debtServiceRisk": "Opening-quarter debt service coverage", "contractualObligationRisk": "Scheduled mandatory cash / opening-quarter liquidity", "capexRigidity": "Known protected CapEx share", "customerConcentrationRisk": "Largest disclosed customer revenue share", "refinancingDependency": "Next four quarters\u2019 maturing principal / liquidity", "assetImpairmentRisk": "Peak modeled GPU margin call", "networkContagionRisk": "Incoming contagion events"}, "capexEvidence": "Issuer commitment disclosures"}));
+  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "Contract and CapEx stress", "scenario": "Scenario", "comparison": "Compare with", "company": "Company", "quarter": "Quarter", "download": "Export ledgers", "close": "Close", "unavailable": "\u2014", "source": "Source", "assumptionContract": "Contract cash sensitivity", "assumptionAmount": "Additional cash outside base forecast (assumption)", "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.", "liquidity": "Liquidity and scenario comparison", "capex": "CapEx flexibility", "obligations": "Contractual obligations", "ledger": "Contract cash ledger", "timeline": "Payment timeline", "ranking": "Network risk ranking", "scenarios": {"baseline": "Baseline", "demand25": "AI demand \u221225%", "demand50": "AI demand \u221250%", "demand75": "AI demand \u221275%", "rigid": "Rigid commitments", "flexible": "Flexible CapEx (documented only)", "flexible10": "Flexible CapEx (10% of unknown assumed adjustable)", "flexible25": "Flexible CapEx (25% of unknown assumed adjustable)", "renegotiation": "Renegotiation", "funding100": "Funding +100 bps", "funding200": "Funding +200 bps", "funding300": "Funding +300 bps", "systemic": "Systemic stress"}, "columns": {"scenario": "Scenario", "rank": "Rank", "cash": "Closing cash", "gap": "Peak funding gap", "runway": "Runway months", "warning": "First warning", "default": "First simulated default", "paymentShortfall": "First modeled payment shortfall", "company": "Company", "total": "Total CapEx", "maintenance": "Maintenance", "replacement": "Replacement", "committed": "Committed", "gpu": "Protected GPU purchases", "discretionary": "Discretionary", "deferrable": "Deferrable", "cut": "Cut", "unknown": "Unallocated", "evidence": "Evidence", "mandatory": "Mandatory due, 4Q", "paid": "Modeled cash paid", "commitment": "Scheduled mandatory, 36m", "lease": "Modeled lease cash, 12m", "credit": "Undrawn credit", "dscr": "DSCR", "id": "Contract", "payer": "Payer", "receiver": "Receiver", "disclosed": "Disclosed minimum", "due": "Mandatory due", "received": "Modeled cash received", "unpaid": "Unpaid", "remaining": "Remaining", "source": "Source", "quarter": "Quarter", "metric": "Measure", "capitalCommitments": "Disclosed capital commitments", "mixedCommitments": "Disclosed mixed purchase commitments", "requiredRevenue": "Required revenue"}, "riskDrivers": "Risk measures", "riskMetrics": {"liquidityRisk": "Peak funding gap", "leverageRisk": "Debt / annualized revenue", "debtServiceRisk": "Opening-quarter debt service coverage", "contractualObligationRisk": "Scheduled mandatory cash / opening-quarter liquidity", "capexRigidity": "Known protected CapEx share", "customerConcentrationRisk": "Largest disclosed customer revenue share", "refinancingDependency": "Next four quarters\u2019 maturing principal / liquidity", "assetImpairmentRisk": "Peak modeled GPU margin call", "networkContagionRisk": "Incoming contagion events"}, "capexEvidence": "Issuer commitment disclosures"}));
   // END CONTRACT RISK DASHBOARD
   window.addEventListener("DOMContentLoaded", () => {
     initSvg();

@@ -49,6 +49,21 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 The available evidence does not support a ranked list of ten companies by legally rigid CapEx or the dollar amount they would save by cancelling specific projects. The all-entity schedule below gives the recognized fields and shows the unallocated balance explicitly. Request project calendars, cancellable shares, sunk costs, notice periods, and dollar penalties before attributing a CapEx cut to a specific contract.
 
+### Ten issuers to investigate for limited investment flexibility
+
+| Issuer | Evidence of rigidity | Evidence needed for a comparable ranking |
+| --- | --- | --- |
+| Amazon | $159.640B unconditional PP&E obligations, with a separately identified 2026Q4 bucket | AWS and AI allocation, supplier-level rights and cancellation cost. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) |
+| Alphabet | $802.1B in multiyear commitments spanning technical infrastructure, inventory, energy and content | Capital share and supplier-level schedules. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) |
+| Meta | $454.52B noncancelable mixed commitments, plus separate unstarted leases | Split of cloud, hardware, energy and consumer costs. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm) |
+| Oracle | $34.150B unconditional mixed obligations and separate $288B unstarted leases | Equipment portion, lease site calendars, and discretionary spending eligible for delay. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm) |
+| Microsoft | $364.6B of unstarted lease payments and $26.5B of PP&E included in accounts payable | PP&E already acquired and payable must be separated from new orders. New lease payments require counterparties and commencement dates. [September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) |
+| IREN | $18.947B of capital commitments in AI hardware and infrastructure | Delivery dates, financing conditions, equipment share and exit costs. [September 10-Q](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer) |
+| CoreWeave | $2.1B of construction commitments and an estimated $0.188B–$0.817B of lessee equipment | Project installments and overlap with lease buildouts, other purchase orders and base CapEx. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm) |
+| Nebius | Lease-backed expansion and concentrated CapEx procurement from three suppliers at the reporting date | Signed GPU order ledger, cancellation rights and cash schedule by customer project. [September financial statements](https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm) |
+| Applied Digital | Executed Polaris Forge leases and project-financing debt on campus development | Remaining construction installments, guarantees and delay costs by building. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm) |
+| Anthropic | Contractual minimum compute spend persists as usage falls | Accepted-capacity and payment calendars, true-up timing, and classification between purchase, lease and compute service. [Final prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) |
+
 Cash, revolver terms, alternative customers, substitute capacity, and net asset realization determine company-specific recovery options. Differences between the documented-only and sensitivity cases show where assumption risk matters most. Credit follow-up should prioritize the companies that retain a modeled gap under flexibility assumptions and those with large disclosed commitments whose bilateral cash calendar is missing. A security-level short thesis needs separate work on pricing and market expectations.
 
 ## Reproduction
@@ -56,6 +71,8 @@ Cash, revolver terms, alternative customers, substitute capacity, and net asset 
 Run `node scripts/replay_contract_risk.cjs` for the tables, or append `--json` for all quarterly ledgers, risk metrics and contagion events. The browser panel uses the same scenario runner. The historical Audit 4 report and its replay remain separate.
 
 Use the panel's additional cash sensitivity to specify a hypothetical quarterly amount outside the base forecast for a disclosed executed contract. The model records the input as an assumption, caps total payment at the specified remaining scenario commitment, debits the customer, and credits the supplier only for modeled cash delivered. Leave this input blank when the baseline coverage is unknown. The reporting cutoffs for company-level contractual totals are the first four and first twelve forecast quarters.
+
+The required-revenue bridge includes the buyer's modeled invoice and penalty due, including unsettled balances, and subtracts only collected cash for the supplier. A recorded cancellation requires a known penalty and notice period, and cannot waive past-due balances. The quarterly calculation rounds a positive notice period up to whole quarters from the specified notice quarter.
 
 For negotiated procurement transfers, supply quarter-keyed `contractRisk.procurementTransfers` entries with `from`, `to`, and `amount` to the scenario runner. Both instruments must belong to the same buyer. The outgoing instrument must permit substitution, and the incoming instrument must have room in its scheduled variable capacity. The engine moves the matched variable amount between suppliers while preserving mandatory payments. The fixture moves $0.25B and reconciles $2.25B to the incumbent and $0.75B to the substitute. No public bilateral contract in the current inputs has sufficient transfer terms to enable this automatically.
 

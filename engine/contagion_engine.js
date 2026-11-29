@@ -999,7 +999,8 @@
     const terms = tx.contractTerms;
     if (!terms || terms.posting !== "incremental" || terms.legalStatus !== "executed" ||
         !Number.isFinite(terms.remainingObligation) || !tx.startQ || !tx.endQ) return null;
-    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0)) return null;
+    if (compareQuarter(quarter, tx.startQ) < 0 || (!previous && compareQuarter(quarter, tx.endQ) > 0) ||
+        (tx.announcedDate && tx.announcedDate > quarterEndDate(quarter))) return null;
     const openingCommitment = previous?.remainingCommitment ?? 0;
     const newCommitment = previous ? 0 : money(nonnegative(terms.remainingObligation));
     const outstanding = previous?.unpaidObligations ?? 0;
@@ -1007,8 +1008,13 @@
     const scheduled = compareQuarter(quarter, tx.endQ) <= 0
       ? (terms.paymentSchedule ?? []).find(row => row.quarter === quarter) : null;
     const freeCommitment = money(Math.max(0, openingCommitment + newCommitment - outstanding - pending));
-    const cancelled = policy.cancel === true && terms.cancellationAllowed === true &&
-      Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
+    const notice = terms.noticePeriodMonths;
+    const noticeSatisfied = notice === 0 || (Number.isFinite(notice) && notice > 0 &&
+      typeof policy.noticeQuarter === "string" && /^\d{4}Q[1-4]$/.test(policy.noticeQuarter) &&
+      compareQuarter(policy.noticeQuarter, tx.startQ) >= 0 &&
+      parseQuarterNumber(quarter) - parseQuarterNumber(policy.noticeQuarter) >= Math.ceil(notice / 3));
+    const cancelled = policy.cancel === true && terms.cancellationAllowed === true && noticeSatisfied &&
+      compareQuarter(quarter, tx.endQ) <= 0 && Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
     const cancelledCommitment = cancelled ? freeCommitment : 0;
     const newPenalty = cancelled ? money(nonnegative(terms.cancellationPenalty)) : 0;
     const mandatory = cancelled ? 0 : money(Math.min(freeCommitment, nonnegative(scheduled?.mandatory)));
@@ -2040,6 +2046,10 @@
           mode: p.mode || "B",
           revenue: projRev,
           requiredRevenue: requiredRev === null ? null : Number(requiredRev.toFixed(2)),
+          ...(contractPolicy ? { contractRevenueBridge: {
+            openingCashNeed: marginOverride === null ? revenueCashNeed : marginCashNeed,
+            revenueCashRate: marginOverride ?? Math.max(0.1, grossMargin * cashConv)
+          } } : {}),
           fcfBreakEvenRevenue,
           minimumRequiredRevenueGrowth,
           priorQuarterRevenue,
@@ -2337,6 +2347,12 @@
           const penaltyPaid = money(Math.min(available - paid, row.penaltyDue));
           const settlement = money(paid + penaltyPaid);
           if (settleable) paymentCash[tx.payer] = money(available - settlement);
+          if (payer?.contractRevenueBridge) {
+            payer.contractCashDue = money((payer.contractCashDue ?? 0) + row.due + row.penaltyDue);
+          }
+          if (receiver?.contractRevenueBridge && settleable) {
+            receiver.contractCashCollected = money((receiver.contractCashCollected ?? 0) + settlement);
+          }
           if (settlement > 0) {
             const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";
             applyCashDelta(tx.payer, capital ? -penaltyPaid : -settlement, capital ? paid : 0);
@@ -2360,6 +2376,13 @@
             contagionLog.push({ hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
               channel: "Unpaid modeled contract cash", impactB: money(row.unpaidObligations + row.unpaidPenalty) });
           }
+        }
+        for (const state of Object.values(states)) {
+          const bridge = state.contractRevenueBridge;
+          if (!bridge || bridge.revenueCashRate <= 0 ||
+              !(state.contractCashDue > 0 || state.contractCashCollected > 0)) continue;
+          const cashNeeded = bridge.openingCashNeed + (state.contractCashDue ?? 0) - (state.contractCashCollected ?? 0);
+          state.requiredRevenue = Number(Math.max(0, cashNeeded / bridge.revenueCashRate).toFixed(2));
         }
       }
       entities.forEach(e => evaluateDistress(e.id));

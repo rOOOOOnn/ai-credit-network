@@ -12,7 +12,7 @@ const tx = {
   contractTerms: {
     legalStatus: "executed", cashFlowClass: "operating_expense", obligationClass: "take_or_pay",
     posting: "incremental", evidenceStatus: "Assumption", remainingObligation: 3,
-    deferralAllowed: true, cancellationAllowed: true, cancellationPenalty: 0.5,
+    deferralAllowed: true, cancellationAllowed: true, cancellationPenalty: 0.5, noticePeriodMonths: 0,
     paymentSchedule: [{ quarter: "2027Q1", mandatory: 2, variable: 1 },
       { quarter: "2027Q2", mandatory: 2 }]
   }
@@ -37,6 +37,9 @@ for (const [id, delta] of [["MSFT", -2], ["AMZN", 2]]) {
   const control = baseline.timeline["2027Q1"].entities[id];
   close(observed.cash - control.cash, delta);
   close(observed.fcf - control.fcf, delta);
+  const bridge = control.contractRevenueBridge;
+  const expectedRevenue = Math.max(0, (bridge.openingCashNeed - delta) / bridge.revenueCashRate);
+  assert.equal(observed.requiredRevenue, Number(expectedRevenue.toFixed(2)));
 }
 const deferred = engine.contractPaymentDue(tx, "2027Q1", null, { usage: 0, deferUntil: "2027Q3" });
 assert.equal(deferred.due, 0);
@@ -44,6 +47,21 @@ assert.equal(deferred.deferredPayment, 2);
 const cancelled = engine.contractPaymentDue(tx, "2027Q1", null, { cancel: true });
 assert.equal(cancelled.cancelledCommitment, 3);
 assert.equal(cancelled.penaltyDue, 0.5);
+const noticeTx = { ...tx, contractTerms: { ...tx.contractTerms, noticePeriodMonths: 3 } };
+const notice = { cancel: true, noticeQuarter: "2027Q1", usage: 0 };
+const beforeNotice = engine.contractPaymentDue(noticeTx, "2027Q1", null, notice);
+assert.equal(beforeNotice.mandatoryPaymentDue, 2);
+assert.equal(beforeNotice.cancellationCost, 0);
+const afterNotice = engine.contractPaymentDue(noticeTx, "2027Q2",
+  { remainingCommitment: 1, unpaidObligations: 0 }, notice);
+assert.equal(afterNotice.mandatoryPaymentDue, 0);
+assert.equal(afterNotice.cancelledCommitment, 1);
+assert.equal(afterNotice.cancellationCost, 0.5);
+const expired = engine.contractPaymentDue(noticeTx, "2027Q3",
+  { remainingCommitment: 1, unpaidObligations: 1 }, notice);
+assert.equal(expired.due, 1);
+assert.equal(expired.cancellationCost, 0);
+assert.equal(engine.contractPaymentDue({ ...tx, announcedDate: "2027-04-01" }, "2027Q1", null), null);
 assert.equal(engine.contractPaymentDue({ ...tx, contractTerms: { ...tx.contractTerms, remainingObligation: null } },
   "2027Q1", null), null);
 
