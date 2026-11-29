@@ -11,6 +11,21 @@ const table = (head, rows) => [
 const results = Object.fromEntries(Object.keys(CONTRACT_RISK_SCENARIOS).map(id =>
   [id, runContractRiskScenario(entities, transactions, id)]
 ));
+const trueUpQuarter = "2027Q4";
+const trueUpRows = [0, 5.5, 11].map(amount => {
+  const result = amount === 0 ? results.systemic : runContractRiskScenario(entities, transactions, "systemic", {
+    contractRisk: { incrementalSchedules: { TX13: {
+      confirmedOutsideBaseCash: true, remainingObligation: amount,
+      paymentSchedule: [{ quarter: trueUpQuarter, mandatory: amount }]
+    } } }
+  });
+  const { entities: companies, contractPaymentLedger } = result.timeline[trueUpQuarter];
+  const ledger = contractPaymentLedger.TX13;
+  const borrower = result.riskRanking.find(row => row.id === "ANTHROPIC");
+  return [money(amount), money(ledger.actualCashPaid), money(ledger.actualCashReceived),
+    money(ledger.unpaidObligations), money(companies.ANTHROPIC.cash), money(companies.AMZN.cash),
+    money(borrower.metrics.liquidityRisk), borrower.firstSimulatedDefault];
+});
 
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(results, null, 2));
@@ -34,12 +49,14 @@ if (process.argv.includes("--json")) {
       row.firstSimulatedDefault, money(row.runwayMonths)])));
   console.log("\n### CapEx and contractual evidence\n");
   console.log(table(["Entity", "Opening-quarter CapEx", "Modeled committed", "Modeled discretionary", "Modeled deferrable",
-    "Unallocated", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
+    "Unallocated", "Protected share range", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
     results.flexible.riskRanking.map(row => {
       const source = entities.find(entity => entity.id === row.id).capexComposition;
       const floors = transactions.filter(tx => tx.payer === row.id && Number.isFinite(tx.contractTerms?.minimumPayment));
       return [row.id, money(row.totalCapex), money(row.capex?.committed), money(row.capex?.discretionary),
-        money(row.capex?.deferrable), money(row.capex?.unknown), money(source?.disclosedCapitalCommitments),
+        money(row.capex?.deferrable), money(row.capex?.unknown),
+        row.capexRigidityRange ? [row.capexRigidityRange.lower, row.capexRigidityRange.upper].map(money).join("–") : "—",
+        money(source?.disclosedCapitalCommitments),
         money(source?.cancellationCost), floors.map(tx => `${tx.id} ${tx.contractTerms.minimumPayment}`).join(", ") || "—",
         money(row.leaseCash12m)];
     })));
@@ -70,4 +87,8 @@ if (process.argv.includes("--json")) {
   }
   console.log(table(["Layer", "Quarter", "Transaction", "From", "To", "Channel", "Modeled impact"],
     [...byLayer.entries()].sort().flatMap(([layer, rows]) => rows.map(row => [layer, ...row]))));
+  console.log("\n### Conditional Anthropic Amazon cash true-up\n");
+  console.log(table(["Extra billed cash, 2027Q4", "Anthropic paid", "Amazon collected", "Unpaid",
+    "Anthropic 2027Q4 cash", "Amazon 2027Q4 cash", "Anthropic peak funding gap", "Anthropic first modeled default"],
+    trueUpRows));
 }

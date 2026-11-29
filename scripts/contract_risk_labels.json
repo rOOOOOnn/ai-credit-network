@@ -85,7 +85,8 @@
       "recognizedFinanceLease": "Recognized finance lease cash, 12m",
       "coveredRigid": "Covered mandatory and lease cash, 12m",
       "coveredRigid36m": "Covered mandatory and lease cash, 36m",
-      "contractCoverage": "Cash-scheduled / visible contracts, 36m"
+      "contractCoverage": "Cash-scheduled / visible contracts, 36m",
+      "openingRange": "Protected share range, opening quarter"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -187,7 +188,8 @@
       "recognizedFinanceLease": "已确认融资租赁现金（12个月）",
       "coveredRigid": "已纳入的刚性合同与租赁现金（12个月）",
       "coveredRigid36m": "已纳入的刚性合同与租赁现金（36个月）",
-      "contractCoverage": "有现金排期／可见合同数（36个月）"
+      "contractCoverage": "有现金排期／可见合同数（36个月）",
+      "openingRange": "首个预测季度受保护投资占比区间"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {

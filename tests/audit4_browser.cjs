@@ -607,6 +607,7 @@ async function checkPage(browser, url) {
     assert.match(await dashboard.locator("table").first().innerText(), /Debt rollover failure|债务无法展期/);
     await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
     assert.match(await dashboard.locator("table").nth(6).innerText(), /159\.64/);
+    assert.match(await dashboard.locator("table").nth(1).innerText(), /19\.38%–100%/);
     assert.match(await dashboard.locator("table").nth(6).locator("a").getAttribute("href"), /amzn-20260930/);
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
     await dashboard.locator("#contractRiskCompany").selectOption("MSFT");

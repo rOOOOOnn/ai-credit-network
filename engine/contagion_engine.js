@@ -2980,6 +2980,12 @@
       const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
         capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
         (capex.committed ?? 0)) : null;
+      const classifiedCapex = capex ? money((knownProtectedCapex ?? 0) + capex.discretionary +
+        capex.forecast + capex.deferrable + capex.unknown) : 0;
+      const capexRigidityRange = classifiedCapex > 0 ? {
+        lower: ratio(knownProtectedCapex ?? 0, classifiedCapex),
+        upper: ratio((knownProtectedCapex ?? 0) + capex.unknown, classifiedCapex)
+      } : null;
       const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
       const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;
       const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id));
@@ -3000,7 +3006,7 @@
           assetImpairmentRisk: usable && marginCalls.length ? money(Math.max(...marginCalls)) : null,
           networkContagionRisk: usable ? incoming.length : null
         },
-        capex, totalCapex: usable ? first.capex : null, mandatory4q,
+        capex, capexRigidityRange, totalCapex: usable ? first.capex : null, mandatory4q,
         contractCash12m: sumPayments(4, "actualCashPaid"),
         scheduledCommitments36m, modeledMandatoryAndLease36m,
         contractCoverage36m: { visibleContracts: visibleContractIds.size, scheduledContracts: scheduledContractIds.size },

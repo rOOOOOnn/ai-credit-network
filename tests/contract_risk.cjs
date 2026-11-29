@@ -186,12 +186,26 @@ for (const [quarter, difference] of [["2027Q1", -3], ["2027Q2", 3.5]]) {
   close(model.fcf - reference.fcf, -difference);
 }
 const systemic = engine.runContractRiskScenario(entities, transactions, "systemic");
+for (const amount of [5.5, 11]) {
+  const quarter = "2027Q4";
+  const trueUp = engine.runContractRiskScenario(entities, transactions, "systemic", { contractRisk: {
+    incrementalSchedules: { TX13: { confirmedOutsideBaseCash: true, remainingObligation: amount,
+      paymentSchedule: [{ quarter, mandatory: amount }] } }
+  } }).timeline[quarter];
+  const reference = systemic.timeline[quarter].entities;
+  assert.equal(trueUp.contractPaymentLedger.TX13.actualCashPaid, amount);
+  assert.equal(trueUp.contractPaymentLedger.TX13.actualCashReceived, amount);
+  close(reference.ANTHROPIC.cash - trueUp.entities.ANTHROPIC.cash, amount);
+  close(trueUp.entities.AMZN.cash - reference.AMZN.cash, amount);
+}
 assert.deepEqual(new Set(systemic.allQuarters.flatMap(q =>
   (systemic.timeline[q].contagionLog ?? []).map(event => event.layer))),
 new Set(["L1_FINANCIAL", "L2_COMMERCIAL", "L3_OPERATIONAL", "L4_SECONDARY"]));
 const debtControl = engine.runSimulation(entities, transactions, { audit4Contracts: true, forecastThrough: 2029 });
 assert.deepEqual(baseline.parentSpvReconciliation, debtControl.parentSpvReconciliation);
 assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capexComposition.committed, 13.955);
+assert.deepEqual(companyRisk("AMZN").capexRigidityRange, { lower: 0.1938, upper: 1 });
+assert.deepEqual(companyRisk("GOOGL").capexRigidityRange, { lower: 0, upper: 1 });
 assert.equal(baseline.timeline["2027Q1"].entities.AMZN.capexComposition.committed, null);
 assert.equal(baseline.timeline["2026Q4"].entities.AMZN.capex, debtControl.timeline["2026Q4"].entities.AMZN.capex);
 assert.equal(baseline.timeline["2026Q4"].entities.GOOGL.capexComposition.committed, null);
