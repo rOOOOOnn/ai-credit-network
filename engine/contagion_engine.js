@@ -2958,10 +2958,24 @@
         const rows = payments.slice(0, count).flat().filter(row => Number.isFinite(row[field]));
         return rows.length ? money(rows.reduce((sum, row) => sum + row[field], 0)) : null;
       };
-      const leasePayments = series.slice(0, 4).map(state => state.leaseSchedule?.payment);
-      const leaseCash12m = leasePayments.some(amount => amount > 0)
-        ? money(leasePayments.reduce((sum, amount) => sum + (amount ?? 0), 0)) : null;
+      const sumModeledLeaseCash = (count, field) => {
+        const amounts = series.slice(0, count).map(state => state[field]?.payment)
+          .filter(value => Number.isFinite(value) && value > 0);
+        return amounts.length ? money(amounts.reduce((sum, value) => sum + value, 0)) : null;
+      };
+      const knownSum = (...values) => values.some(Number.isFinite)
+        ? money(values.reduce((sum, value) => sum + (value ?? 0), 0)) : null;
+      const incrementalLeaseCash12m = sumModeledLeaseCash(4, "leaseSchedule");
+      const recognizedFinanceLeaseCash12m = sumModeledLeaseCash(4, "recognizedFinanceLease");
+      const leaseCash12m = knownSum(incrementalLeaseCash12m, recognizedFinanceLeaseCash12m);
       const mandatory4q = sumPayments(4, "mandatoryPaymentDue");
+      const modeledMandatoryAndLease12m = knownSum(mandatory4q, leaseCash12m);
+      const scheduledCommitments36m = sumPayments(12, "mandatoryPaymentDue");
+      const modeledMandatoryAndLease36m = knownSum(scheduledCommitments36m,
+        sumModeledLeaseCash(12, "leaseSchedule"), sumModeledLeaseCash(12, "recognizedFinanceLease"));
+      const visibleContractIds = new Set(payments.slice(0, 12).flat().map(row => row.txId));
+      const scheduledContractIds = new Set(payments.slice(0, 12).flat()
+        .filter(row => row.posting === "incremental").map(row => row.txId));
       const capex = first.capexComposition;
       const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
         capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
@@ -2979,7 +2993,7 @@
           liquidityRisk: peakFundingGap,
           leverageRisk: usable ? ratio(first.debt, first.revenue * 4) : null,
           debtServiceRisk: usable ? first.debtServiceCoverage : null,
-          contractualObligationRisk: usable ? ratio(mandatory4q, first.availableLiquidity) : null,
+          contractualObligationRisk: usable ? ratio(modeledMandatoryAndLease12m, first.availableLiquidity) : null,
           capexRigidity: ratio(knownProtectedCapex, first.capex + (capex?.cut ?? 0)),
           customerConcentrationRisk: concentration ? Math.max(...Object.values(concentration)) : null,
           refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
@@ -2988,8 +3002,10 @@
         },
         capex, totalCapex: usable ? first.capex : null, mandatory4q,
         contractCash12m: sumPayments(4, "actualCashPaid"),
-        scheduledCommitments36m: sumPayments(12, "mandatoryPaymentDue"),
-        leaseCash12m, openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
+        scheduledCommitments36m, modeledMandatoryAndLease36m,
+        contractCoverage36m: { visibleContracts: visibleContractIds.size, scheduledContracts: scheduledContractIds.size },
+        leaseCash12m, incrementalLeaseCash12m, recognizedFinanceLeaseCash12m, modeledMandatoryAndLease12m,
+        openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
         undrawnCredit: usable ? first.undrawnCredit : null,
         runwayMonths: usable ? last.cashRunwayMonths : null,
         firstLiquidityWarning: usable ? quarters.find(q => timeline[q].entities[id].cash < minCash) ?? null : null,

@@ -49,6 +49,8 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 The available evidence does not support a ranked list of ten companies by legally rigid CapEx or the dollar amount they would save by cancelling specific projects. The all-entity schedule below gives the recognized fields and shows the unallocated balance explicitly. Request project calendars, cancellable shares, sunk costs, notice periods, and dollar penalties before attributing a CapEx cut to a specific contract.
 
+The payment coverage table shows which obligations enter the quarterly model. The totals combine modeled incremental lease cash, modeled payments from recognized finance leases, and mandatory amounts from incrementally scheduled commercial contracts. They exclude operating leases already embedded in baseline costs where no independent schedule is applied, and exclude debt service. Counts are distinct visible outgoing commercial edges over the first 12 forecast quarters. Entity-level lease schedules are listed separately because they need not map to a single edge. A blank total signals a coverage gap. Microsoft’s modeled finance lease total for the first 12 months is $8.0468B, from $6.006B for the remainder of fiscal 2027 plus a modeled quarter of its $8.163B fiscal 2028 bucket. The allocation of that fiscal-year bucket across quarters is a scenario convention. [Microsoft September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)
+
 ### Ten issuers to investigate for limited investment flexibility
 
 | Issuer | Evidence of rigidity | Evidence needed for a comparable ranking |
@@ -186,7 +188,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | — | — | — | — |
 | HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | — | — | — | — |
 | IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 18.9470 | — | — | — |
-| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | — | — | — | — |
+| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | — | — | — | 8.0468 |
 | MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | — | — | — | — |
 | NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | — | — | — | — |
 | PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — |
@@ -222,6 +224,61 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | CORZ | 0.7808 | 0.4013 | 2029Q1 | 2029Q3 | — | — |
 | AMZN | 253.0243 | 35.0000 | 2027Q1 | — | — | — |
 | META | 18.0283 | 4.2311 | 2026Q4 | — | — | — |
+
+### Baseline payment model coverage
+
+| Entity | Visible purchase and lease edges | Edges with incremental cash schedules | Incremental modeled lease cash, 12m | Recognized modeled finance lease cash, 12m | Covered mandatory and lease cash, 12m | Covered mandatory and lease cash, 36m |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMZN | 1 | 0 | — | — | — | — |
+| DLR | 0 | 0 | — | — | — | — |
+| CORZ | 0 | 0 | — | — | — | — |
+| META | 4 | 0 | — | — | — | — |
+| SMCI | 0 | 0 | — | — | — | — |
+| NBIS | 0 | 0 | — | — | — | — |
+| AMD | 0 | 0 | — | — | — | — |
+| ANTHROPIC | 3 | 0 | — | — | — | — |
+| APLD | 0 | 0 | — | — | — | — |
+| APOLLO_FUNDS | 0 | 0 | — | — | — | — |
+| AVGO | 0 | 0 | — | — | — | — |
+| BLK_AIP | 0 | 0 | — | — | — | — |
+| BLUEOWL_FUNDS | 0 | 0 | — | — | — | — |
+| BX_FUNDS | 0 | 0 | — | — | — | — |
+| CEG | 0 | 0 | — | — | — | — |
+| CRWV | 5 | 0 | — | — | — | — |
+| DELL | 0 | 0 | — | — | — | — |
+| EQIX | 0 | 0 | — | — | — | — |
+| GOOGL | 2 | 0 | — | — | — | — |
+| HPE | 0 | 0 | — | — | — | — |
+| IREN | 0 | 0 | — | — | — | — |
+| MSFT | 3 | 0 | — | 8.0468 | 8.0468 | 23.4328 |
+| MU | 0 | 0 | — | — | — | — |
+| NVDA | 2 | 0 | — | — | — | — |
+| OPENAI | 9 | 0 | — | — | — | — |
+| ORCL | 3 | 0 | 4.2354 | — | 4.2354 | 29.6471 |
+| PIMCO_FUNDS | 0 | 0 | — | — | — | — |
+| SPCX_XAI | 1 | 0 | — | — | — | — |
+| SPV_CRWV8 | 0 | 0 | — | — | — | — |
+| VERTIV | 0 | 0 | — | — | — | — |
+| VST | 0 | 0 | — | — | — | — |
+| AIRTRUNK | 0 | 0 | — | — | — | — |
+| ALIGNED | 0 | 0 | — | — | — | — |
+| COHERE | 0 | 0 | — | — | — | — |
+| CRUSOE | 0 | 0 | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | 0 | 0 | — | — | — | — |
+| JPM | 0 | 0 | — | — | — | — |
+| LAMBDA | 0 | 0 | — | — | — | — |
+| MISTRAL | 0 | 0 | — | — | — | — |
+| MS | 0 | 0 | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | 0 | 0 | — | — | — | — |
+| QTS | 0 | 0 | — | — | — | — |
+| SOFTBANK | 0 | 0 | — | — | — | — |
+| SPV_ABILENE | 0 | 0 | — | — | — | — |
+| SPV_BEIGNET | 0 | 0 | — | — | — | — |
+| SPV_JUPITER | 0 | 0 | — | — | — | — |
+| SPV_SOPAIPILLA | 0 | 0 | — | — | — | — |
+| SPV_VALOR | 0 | 0 | — | — | — | — |
+| SPV_XPV | 0 | 0 | — | — | — | — |
+| VANTAGE | 0 | 0 | — | — | — | — |
 
 ### First systemic events by contagion layer
 

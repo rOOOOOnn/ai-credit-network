@@ -107,9 +107,13 @@
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
         c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
         capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
-      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr, c.requiredRevenue],
+      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.incrementalLease, c.recognizedFinanceLease,
+        c.lease, c.coveredRigid, c.coveredRigid36m, c.contractCoverage, c.credit, c.dscr, c.requiredRevenue],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
-          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue]]);
+          primary.incrementalLeaseCash12m, primary.recognizedFinanceLeaseCash12m, primary.leaseCash12m,
+          primary.modeledMandatoryAndLease12m, primary.modeledMandatoryAndLease36m,
+          primary.contractCoverage36m.scheduledContracts + " / " + primary.contractCoverage36m.visibleContracts,
+          quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,

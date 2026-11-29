@@ -50,6 +50,14 @@ if (process.argv.includes("--json")) {
     results.flexible25.riskRanking.filter(row => row.metrics.liquidityRisk > 0).map(row =>
       [row.id, money(rigid.get(row.id).metrics.liquidityRisk), money(row.metrics.liquidityRisk),
         row.firstLiquidityWarning, row.firstSimulatedDefault, money(row.contractCash12m), money(row.leaseCash12m)])));
+  console.log("\n### Baseline payment model coverage\n");
+  console.log(table(["Entity", "Visible purchase and lease edges", "Edges with incremental cash schedules",
+    "Incremental modeled lease cash, 12m", "Recognized modeled finance lease cash, 12m",
+    "Covered mandatory and lease cash, 12m", "Covered mandatory and lease cash, 36m"],
+    results.baseline.riskRanking.map(row => [row.id, row.contractCoverage36m.visibleContracts,
+      row.contractCoverage36m.scheduledContracts, money(row.incrementalLeaseCash12m),
+      money(row.recognizedFinanceLeaseCash12m), money(row.modeledMandatoryAndLease12m),
+      money(row.modeledMandatoryAndLease36m)])));
   console.log("\n### First systemic events by contagion layer\n");
   const systemic = results.systemic;
   const byLayer = new Map();

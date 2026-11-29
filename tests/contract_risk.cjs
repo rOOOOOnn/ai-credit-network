@@ -71,6 +71,16 @@ assert.deepEqual(composition, { maintenance: 4, replacement: 2, committed: 5, pr
   forecast: 0, discretionary: 4, assumedDiscretionary: 0, deferrable: 2, cut: 4, remainingDiscretionary: 0,
   unknown: 2, evidenceStatus: "Unavailable" });
 assert.equal(baseline.riskRanking.length, 50);
+const companyRisk = id => baseline.riskRanking.find(row => row.id === id);
+assert.equal(companyRisk("MSFT").recognizedFinanceLeaseCash12m, 8.0468);
+assert.equal(companyRisk("MSFT").incrementalLeaseCash12m, null);
+assert.equal(companyRisk("MSFT").modeledMandatoryAndLease12m, 8.0468);
+assert.equal(companyRisk("ORCL").incrementalLeaseCash12m, 4.2354);
+assert.equal(companyRisk("ORCL").modeledMandatoryAndLease12m, 4.2354);
+assert.equal(companyRisk("OPENAI").modeledMandatoryAndLease12m, null);
+assert.ok(companyRisk("OPENAI").contractCoverage36m.visibleContracts > 0);
+assert.equal(companyRisk("OPENAI").contractCoverage36m.scheduledContracts, 0);
+assert.equal(result.riskRanking.find(row => row.id === "MSFT").contractCoverage36m.scheduledContracts, 1);
 assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" || row.rank === null));
 const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
 assert.equal(identified.disclosedMinimum, 110);

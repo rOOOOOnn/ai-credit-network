@@ -80,14 +80,19 @@
       "metric": "Measure",
       "capitalCommitments": "Disclosed capital commitments",
       "mixedCommitments": "Disclosed mixed purchase commitments",
-      "requiredRevenue": "Required revenue"
+      "requiredRevenue": "Required revenue",
+      "incrementalLease": "Incremental lease cash, 12m",
+      "recognizedFinanceLease": "Recognized finance lease cash, 12m",
+      "coveredRigid": "Covered mandatory and lease cash, 12m",
+      "coveredRigid36m": "Covered mandatory and lease cash, 36m",
+      "contractCoverage": "Cash-scheduled / visible contracts, 36m"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
       "liquidityRisk": "Peak funding gap",
       "leverageRisk": "Debt / annualized revenue",
       "debtServiceRisk": "Opening-quarter debt service coverage",
-      "contractualObligationRisk": "Scheduled mandatory cash / opening-quarter liquidity",
+      "contractualObligationRisk": "Covered mandatory and lease cash / opening-quarter liquidity",
       "capexRigidity": "Known protected CapEx share",
       "customerConcentrationRisk": "Largest disclosed customer revenue share",
       "refinancingDependency": "Next four quarters’ maturing principal / liquidity",
@@ -177,14 +182,19 @@
       "metric": "指标",
       "capitalCommitments": "披露的资本支出承诺",
       "mixedCommitments": "披露的混合采购承诺",
-      "requiredRevenue": "所需收入"
+      "requiredRevenue": "所需收入",
+      "incrementalLease": "增量租赁现金（12个月）",
+      "recognizedFinanceLease": "已确认融资租赁现金（12个月）",
+      "coveredRigid": "已纳入的刚性合同与租赁现金（12个月）",
+      "coveredRigid36m": "已纳入的刚性合同与租赁现金（36个月）",
+      "contractCoverage": "有现金排期／可见合同数（36个月）"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
       "liquidityRisk": "最大资金缺口",
       "leverageRisk": "债务／年化收入",
       "debtServiceRisk": "期初预测季度偿债覆盖率",
-      "contractualObligationRisk": "合同刚性应付／期初预测季度流动性",
+      "contractualObligationRisk": "已纳入的刚性合同与租赁现金／期初预测季度流动性",
       "capexRigidity": "已识别受保护投资占比",
       "customerConcentrationRisk": "最大已披露客户收入占比",
       "refinancingDependency": "未来四季到期本金／流动性",

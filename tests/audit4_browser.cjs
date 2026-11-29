@@ -608,6 +608,9 @@ async function checkPage(browser, url) {
     await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
     assert.match(await dashboard.locator("table").nth(6).innerText(), /159\.64/);
     assert.match(await dashboard.locator("table").nth(6).locator("a").getAttribute("href"), /amzn-20260930/);
+    await dashboard.locator("#contractRiskScenario").selectOption("baseline");
+    await dashboard.locator("#contractRiskCompany").selectOption("MSFT");
+    assert.match(await dashboard.locator("table").nth(2).innerText(), /8\.0468/);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);

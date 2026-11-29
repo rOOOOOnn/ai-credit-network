@@ -3275,10 +3275,24 @@
         const rows = payments.slice(0, count).flat().filter(row => Number.isFinite(row[field]));
         return rows.length ? money(rows.reduce((sum, row) => sum + row[field], 0)) : null;
       };
-      const leasePayments = series.slice(0, 4).map(state => state.leaseSchedule?.payment);
-      const leaseCash12m = leasePayments.some(amount => amount > 0)
-        ? money(leasePayments.reduce((sum, amount) => sum + (amount ?? 0), 0)) : null;
+      const sumModeledLeaseCash = (count, field) => {
+        const amounts = series.slice(0, count).map(state => state[field]?.payment)
+          .filter(value => Number.isFinite(value) && value > 0);
+        return amounts.length ? money(amounts.reduce((sum, value) => sum + value, 0)) : null;
+      };
+      const knownSum = (...values) => values.some(Number.isFinite)
+        ? money(values.reduce((sum, value) => sum + (value ?? 0), 0)) : null;
+      const incrementalLeaseCash12m = sumModeledLeaseCash(4, "leaseSchedule");
+      const recognizedFinanceLeaseCash12m = sumModeledLeaseCash(4, "recognizedFinanceLease");
+      const leaseCash12m = knownSum(incrementalLeaseCash12m, recognizedFinanceLeaseCash12m);
       const mandatory4q = sumPayments(4, "mandatoryPaymentDue");
+      const modeledMandatoryAndLease12m = knownSum(mandatory4q, leaseCash12m);
+      const scheduledCommitments36m = sumPayments(12, "mandatoryPaymentDue");
+      const modeledMandatoryAndLease36m = knownSum(scheduledCommitments36m,
+        sumModeledLeaseCash(12, "leaseSchedule"), sumModeledLeaseCash(12, "recognizedFinanceLease"));
+      const visibleContractIds = new Set(payments.slice(0, 12).flat().map(row => row.txId));
+      const scheduledContractIds = new Set(payments.slice(0, 12).flat()
+        .filter(row => row.posting === "incremental").map(row => row.txId));
       const capex = first.capexComposition;
       const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
         capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
@@ -3296,7 +3310,7 @@
           liquidityRisk: peakFundingGap,
           leverageRisk: usable ? ratio(first.debt, first.revenue * 4) : null,
           debtServiceRisk: usable ? first.debtServiceCoverage : null,
-          contractualObligationRisk: usable ? ratio(mandatory4q, first.availableLiquidity) : null,
+          contractualObligationRisk: usable ? ratio(modeledMandatoryAndLease12m, first.availableLiquidity) : null,
           capexRigidity: ratio(knownProtectedCapex, first.capex + (capex?.cut ?? 0)),
           customerConcentrationRisk: concentration ? Math.max(...Object.values(concentration)) : null,
           refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
@@ -3305,8 +3319,10 @@
         },
         capex, totalCapex: usable ? first.capex : null, mandatory4q,
         contractCash12m: sumPayments(4, "actualCashPaid"),
-        scheduledCommitments36m: sumPayments(12, "mandatoryPaymentDue"),
-        leaseCash12m, openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
+        scheduledCommitments36m, modeledMandatoryAndLease36m,
+        contractCoverage36m: { visibleContracts: visibleContractIds.size, scheduledContracts: scheduledContractIds.size },
+        leaseCash12m, incrementalLeaseCash12m, recognizedFinanceLeaseCash12m, modeledMandatoryAndLease12m,
+        openingCash: usable ? first.begCash : null, closingCash: usable ? last.cash : null,
         undrawnCredit: usable ? first.undrawnCredit : null,
         runwayMonths: usable ? last.cashRunwayMonths : null,
         firstLiquidityWarning: usable ? quarters.find(q => timeline[q].entities[id].cash < minCash) ?? null : null,
@@ -12371,9 +12387,13 @@ const I18N = {
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
         c.deferrable, c.cut, c.unknown, c.evidence], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
         capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus]]);
-      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.lease, c.credit, c.dscr, c.requiredRevenue],
+      table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.incrementalLease, c.recognizedFinanceLease,
+        c.lease, c.coveredRigid, c.coveredRigid36m, c.contractCoverage, c.credit, c.dscr, c.requiredRevenue],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
-          primary.leaseCash12m, quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue]]);
+          primary.incrementalLeaseCash12m, primary.recognizedFinanceLeaseCash12m, primary.leaseCash12m,
+          primary.modeledMandatoryAndLease12m, primary.modeledMandatoryAndLease36m,
+          primary.contractCoverage36m.scheduledContracts + " / " + primary.contractCoverage36m.visibleContracts,
+          quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
@@ -12445,7 +12465,7 @@ const I18N = {
       dialog.showModal();
     });
   }
-  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "Contract and CapEx stress", "scenario": "Scenario", "comparison": "Compare with", "company": "Company", "quarter": "Quarter", "download": "Export ledgers", "close": "Close", "unavailable": "\u2014", "source": "Source", "assumptionContract": "Contract cash sensitivity", "assumptionAmount": "Additional cash outside base forecast (assumption)", "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.", "liquidity": "Liquidity and scenario comparison", "capex": "CapEx flexibility", "obligations": "Contractual obligations", "ledger": "Contract cash ledger", "timeline": "Payment timeline", "ranking": "Network risk ranking", "scenarios": {"baseline": "Baseline", "demand25": "AI demand \u221225%", "demand50": "AI demand \u221250%", "demand75": "AI demand \u221275%", "rigid": "Rigid commitments", "flexible": "Flexible CapEx (documented only)", "flexible10": "Flexible CapEx (10% of unknown assumed adjustable)", "flexible25": "Flexible CapEx (25% of unknown assumed adjustable)", "renegotiation": "Renegotiation", "funding100": "Funding +100 bps", "funding200": "Funding +200 bps", "funding300": "Funding +300 bps", "systemic": "Systemic stress", "bankTightening": "Bank lines \u221250%", "privateCreditStress": "Market funding availability \u221250%", "collateralStress": "GPU collateral \u221240%", "refinancingStress": "Refinancing market multiplier 40%", "rolloverFailure": "Debt rollover failure", "spread100": "Credit spread only +100 bps", "spread200": "Credit spread only +200 bps", "spread300": "Credit spread only +300 bps"}, "columns": {"scenario": "Scenario", "rank": "Rank", "cash": "Closing cash", "gap": "Peak funding gap", "runway": "Runway months", "warning": "First warning", "default": "First simulated default", "paymentShortfall": "First modeled payment shortfall", "company": "Company", "total": "Total CapEx", "maintenance": "Maintenance", "replacement": "Replacement", "committed": "Committed", "gpu": "Protected GPU purchases", "discretionary": "Discretionary", "deferrable": "Deferrable", "cut": "Cut", "unknown": "Unallocated", "evidence": "Evidence", "mandatory": "Mandatory due, 4Q", "paid": "Modeled cash paid", "commitment": "Scheduled mandatory, 36m", "lease": "Modeled lease cash, 12m", "credit": "Undrawn credit", "dscr": "DSCR", "id": "Contract", "payer": "Payer", "receiver": "Receiver", "disclosed": "Disclosed minimum", "due": "Mandatory due", "received": "Modeled cash received", "unpaid": "Unpaid", "remaining": "Remaining", "source": "Source", "quarter": "Quarter", "metric": "Measure", "capitalCommitments": "Disclosed capital commitments", "mixedCommitments": "Disclosed mixed purchase commitments", "requiredRevenue": "Required revenue"}, "riskDrivers": "Risk measures", "riskMetrics": {"liquidityRisk": "Peak funding gap", "leverageRisk": "Debt / annualized revenue", "debtServiceRisk": "Opening-quarter debt service coverage", "contractualObligationRisk": "Scheduled mandatory cash / opening-quarter liquidity", "capexRigidity": "Known protected CapEx share", "customerConcentrationRisk": "Largest disclosed customer revenue share", "refinancingDependency": "Next four quarters\u2019 maturing principal / liquidity", "assetImpairmentRisk": "Peak modeled GPU margin call", "networkContagionRisk": "Incoming contagion events"}, "capexEvidence": "Issuer commitment disclosures"}));
+  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "Contract and CapEx stress", "scenario": "Scenario", "comparison": "Compare with", "company": "Company", "quarter": "Quarter", "download": "Export ledgers", "close": "Close", "unavailable": "\u2014", "source": "Source", "assumptionContract": "Contract cash sensitivity", "assumptionAmount": "Additional cash outside base forecast (assumption)", "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.", "liquidity": "Liquidity and scenario comparison", "capex": "CapEx flexibility", "obligations": "Contractual obligations", "ledger": "Contract cash ledger", "timeline": "Payment timeline", "ranking": "Network risk ranking", "scenarios": {"baseline": "Baseline", "demand25": "AI demand \u221225%", "demand50": "AI demand \u221250%", "demand75": "AI demand \u221275%", "rigid": "Rigid commitments", "flexible": "Flexible CapEx (documented only)", "flexible10": "Flexible CapEx (10% of unknown assumed adjustable)", "flexible25": "Flexible CapEx (25% of unknown assumed adjustable)", "renegotiation": "Renegotiation", "funding100": "Funding +100 bps", "funding200": "Funding +200 bps", "funding300": "Funding +300 bps", "systemic": "Systemic stress", "bankTightening": "Bank lines \u221250%", "privateCreditStress": "Market funding availability \u221250%", "collateralStress": "GPU collateral \u221240%", "refinancingStress": "Refinancing market multiplier 40%", "rolloverFailure": "Debt rollover failure", "spread100": "Credit spread only +100 bps", "spread200": "Credit spread only +200 bps", "spread300": "Credit spread only +300 bps"}, "columns": {"scenario": "Scenario", "rank": "Rank", "cash": "Closing cash", "gap": "Peak funding gap", "runway": "Runway months", "warning": "First warning", "default": "First simulated default", "paymentShortfall": "First modeled payment shortfall", "company": "Company", "total": "Total CapEx", "maintenance": "Maintenance", "replacement": "Replacement", "committed": "Committed", "gpu": "Protected GPU purchases", "discretionary": "Discretionary", "deferrable": "Deferrable", "cut": "Cut", "unknown": "Unallocated", "evidence": "Evidence", "mandatory": "Mandatory due, 4Q", "paid": "Modeled cash paid", "commitment": "Scheduled mandatory, 36m", "lease": "Modeled lease cash, 12m", "credit": "Undrawn credit", "dscr": "DSCR", "id": "Contract", "payer": "Payer", "receiver": "Receiver", "disclosed": "Disclosed minimum", "due": "Mandatory due", "received": "Modeled cash received", "unpaid": "Unpaid", "remaining": "Remaining", "source": "Source", "quarter": "Quarter", "metric": "Measure", "capitalCommitments": "Disclosed capital commitments", "mixedCommitments": "Disclosed mixed purchase commitments", "requiredRevenue": "Required revenue", "incrementalLease": "Incremental lease cash, 12m", "recognizedFinanceLease": "Recognized finance lease cash, 12m", "coveredRigid": "Covered mandatory and lease cash, 12m", "coveredRigid36m": "Covered mandatory and lease cash, 36m", "contractCoverage": "Cash-scheduled / visible contracts, 36m"}, "riskDrivers": "Risk measures", "riskMetrics": {"liquidityRisk": "Peak funding gap", "leverageRisk": "Debt / annualized revenue", "debtServiceRisk": "Opening-quarter debt service coverage", "contractualObligationRisk": "Covered mandatory and lease cash / opening-quarter liquidity", "capexRigidity": "Known protected CapEx share", "customerConcentrationRisk": "Largest disclosed customer revenue share", "refinancingDependency": "Next four quarters\u2019 maturing principal / liquidity", "assetImpairmentRisk": "Peak modeled GPU margin call", "networkContagionRisk": "Incoming contagion events"}, "capexEvidence": "Issuer commitment disclosures"}));
   // END CONTRACT RISK DASHBOARD
   window.addEventListener("DOMContentLoaded", () => {
     initSvg();
