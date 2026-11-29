@@ -31,6 +31,7 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 
 ## Contract evidence and transmission
 
+- Microsoft disclosed an incremental $250B Azure purchase under the October 2025 agreement. The April 2026 amendment changed the partnership terms without publishing an updated purchase balance or quarterly cash calendar. The evidence table retains the $250B as a historical announcement and leaves the current amount due unavailable. Amazon and OpenAI separately disclosed an initial $38B agreement and an incremental $100B expansion. The amounts are contract values with no disclosed bilateral quarterly cash schedule. [Microsoft filing](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/R26.htm), [April amendment announcement](https://openai.com/index/next-phase-of-microsoft-partnership/), [AWS initial agreement](https://openai.com/index/aws-and-openai-partnership/), [AWS expansion](https://openai.com/index/amazon-partnership/)
 - Anthropic disclosed minimum-period spending of $110B with Amazon and approximately $121.3B with Google, with shortfall true-ups and limited exceptions. These amounts are aggregate floors. The prospectus also estimates $70.7B of aggregate next-12-month contractual payments as of September 30, 2026, including $4.2B exposed to conditions or precommencement termination rights. This portfolio figure overlaps individual agreements and mixes obligation types, so it is not booked as incremental bilateral cash. The amount of spend already credited against each floor and the true-up dates are still needed. [Anthropic prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
 - CoreWeave disclosed an up-to-$11.9B initial OpenAI contract. Its payment calendar, enforceable minimum, and ordinary cancellation costs are unavailable. A collection interruption can affect CoreWeave, its equipment lenders and suppliers. A service interruption can propagate back to the customer through Layer 3. [CoreWeave announcement](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx)
 - The Abilene phase-one filing supports fixed rent with an annual escalation across the two buildings. The existing Oracle lease cash bridge remains the accounting owner. Full-campus payment and guarantee terms require separate evidence. [Abilene audited financial statements](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm)
@@ -101,6 +102,8 @@ Cash, revolver terms, alternative customers, substitute capacity, and net asset 
 
 An issuer-wide top ten by actual investment rigidity still requires comparable contract or invoice data. For each candidate, record the same quarter's binding capital-only cash amount, dates and eligibility conditions, legal cancellation and deferral rights, associated fees, reimbursements, and amounts already embedded in CapEx, leases or debt service. Use the same denominator across issuers. A purchase cap, a forecast budget, and an enforceable minimum with an invoice date describe different quantities.
 
+The transaction table accounts for all 82 network edges. Of these, 33 are commercial edges with contract metadata. Twelve have a linked disclosure supporting at least one legal or monetary field, and 21 lack verified contract terms in the current data. None supplies an incremental bilateral cash schedule in the baseline. The other 49 edges use the existing financial or equity handling. Company-level lease schedules are reported separately. A zero bilateral schedule count is a data-coverage result, independent of whether a company has lease cash elsewhere in the model.
+
 ## Reproduction
 
 Run `node scripts/replay_contract_risk.cjs` for the tables, or append `--json` for all quarterly ledgers, risk metrics and contagion events. The browser panel uses the same scenario runner. The historical Audit 4 report and its replay remain separate.
@@ -141,6 +144,93 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | refinancingStress | 31 | 19 | 7 | 10 | 10 |
 | rolloverFailure | 31 | 19 | 7 | 10 | 10 |
 | systemic | 31 | 19 | 13 | 15 | 15 |
+
+### Transaction evidence and cash posting
+
+| ID | Payer | Receiver | Trade type | Legal status | Obligation class | Evidence | Reported contract amount and scope | Cash posting | Bilateral schedule periods | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TX01 | MSFT | OPENAI | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX02 | OPENAI | MSFT | Cloud Computing Purchase | executed | unknown | Disclosed | Historically disclosed purchase 250.0000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/R26.htm) |
+| TX03 | OPENAI | ORCL | Cloud Computing Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX07 | SOFTBANK | OPENAI | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX08 | NVDA | OPENAI | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX09 | AMZN | OPENAI | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX11 | NVDA | OPENAI | Loan Guarantee | — | — | — | — | Other ledger or equity | — | — |
+| TX13 | ANTHROPIC | AMZN | Take-or-Pay Contract | executed | take_or_pay | Disclosed | Minimum spend 110.0000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) |
+| TX15 | ANTHROPIC | GOOGL | Take-or-Pay Contract | executed | take_or_pay | Disclosed | Minimum spend 121.3000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) |
+| TX16 | NVDA | ANTHROPIC | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX18 | APOLLO_FUNDS | SPV_XPV | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX19 | BX_FUNDS | SPV_XPV | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX20 | ANTHROPIC | SPV_XPV | Data Center Lease | executed | unknown | Disclosed | — | existing_lease | 0 | [Disclosure](https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b) |
+| TX21 | AVGO | SPV_XPV | Loan Guarantee | — | — | — | — | Other ledger or equity | — | — |
+| TX22 | NVDA | CRWV | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX23 | NVDA | CRWV | Take-or-Pay Contract | executed | minimum_purchase | Disclosed | Initial value 6.3000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm) |
+| TX24 | CRWV | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX25 | MSFT | CRWV | Cloud Computing Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX26 | BX_FUNDS | SPV_CRWV8 | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
+| TX27 | PRIVATE_CREDIT_OCEAN | CRWV | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
+| TX28 | CRWV | APLD | Data Center Lease | executed | unknown | Disclosed | — | existing_lease | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm) |
+| TX29 | ORCL | SPV_ABILENE | Data Center Lease | executed | fixed_lease | Disclosed | — | existing_lease | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1944366/000194436626000020/exhibit993-2025abelinedc1l.htm) |
+| TX30 | JPM | SPV_ABILENE | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX31 | BLUEOWL_FUNDS | SPV_ABILENE | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX32 | ORCL | SPV_JUPITER | Data Center Lease | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX33 | PRIVATE_CREDIT_OCEAN | SPV_JUPITER | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX34 | BLUEOWL_FUNDS | SPV_JUPITER | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX36 | PRIVATE_CREDIT_OCEAN | VANTAGE | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX37 | PIMCO_FUNDS | SPV_BEIGNET | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX38 | PRIVATE_CREDIT_OCEAN | SPV_BEIGNET | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX39 | BLUEOWL_FUNDS | SPV_BEIGNET | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX41 | APOLLO_FUNDS | SPV_VALOR | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
+| TX42 | SPCX_XAI | SPV_VALOR | Data Center Lease | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX43 | APOLLO_FUNDS | SPCX_XAI | Equipment Financing | — | — | — | — | Other ledger or equity | — | — |
+| TX44 | PRIVATE_CREDIT_OCEAN | SPCX_XAI | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX45 | BLK_AIP | ALIGNED | Asset Acquisition | — | — | — | — | Other ledger or equity | — | — |
+| TX46 | PRIVATE_CREDIT_OCEAN | QTS | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX47 | PRIVATE_CREDIT_OCEAN | AIRTRUNK | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
+| TX49 | NVDA | NBIS | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX50 | NVDA | IREN | Cloud Computing Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX51 | PRIVATE_CREDIT_OCEAN | NVDA | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX52 | PRIVATE_CREDIT_OCEAN | AMD | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX53 | OPENAI | AMD | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX54 | META | AMD | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX55 | OPENAI | AVGO | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX56 | CRUSOE | SPV_ABILENE | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX57 | PRIVATE_CREDIT_OCEAN | EQIX | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX04A | OPENAI | AMZN | Cloud Computing Purchase | executed | unknown | Disclosed | Reported value 38.0000 | reference_only | 0 | [Disclosure](https://openai.com/index/aws-and-openai-partnership/) |
+| TX04B | OPENAI | AMZN | Cloud Computing Purchase | executed | unknown | Disclosed | Reported value 100.0000 | reference_only | 0 | [Disclosure](https://openai.com/index/amazon-partnership/) |
+| TX05A | OPENAI | CRWV | Take-or-Pay Contract | executed | unknown | Disclosed | Ceiling 11.9000 | reference_only | 0 | [Disclosure](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx) |
+| TX05B | OPENAI | CRWV | Take-or-Pay Contract | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX05C | OPENAI | CRWV | Take-or-Pay Contract | executed | committed_purchase_order | Disclosed | Ceiling 6.5000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm) |
+| TX06A | JPM | OPENAI | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
+| TX06B | PRIVATE_CREDIT_OCEAN | OPENAI | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
+| TX10 | EXTERNAL_EQUITY_POOL | OPENAI | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX12A | AMZN | ANTHROPIC | Convertible Debt | — | — | — | — | Other ledger or equity | — | — |
+| TX12B | AMZN | ANTHROPIC | Convertible Debt | — | — | — | — | Other ledger or equity | — | — |
+| TX12C | AMZN | ANTHROPIC | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX14A | GOOGL | ANTHROPIC | Convertible Debt | — | — | — | — | Other ledger or equity | — | — |
+| TX14B | GOOGL | ANTHROPIC | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX14C | GOOGL | ANTHROPIC | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX17A | MS | ANTHROPIC | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
+| TX17B | PRIVATE_CREDIT_OCEAN | ANTHROPIC | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
+| TX35A | JPM | VANTAGE | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX35B | PRIVATE_CREDIT_OCEAN | VANTAGE | Project Finance | — | — | — | — | Other ledger or equity | — | — |
+| TX40A | META | SPV_BEIGNET | Loan Guarantee | — | — | — | — | Other ledger or equity | — | — |
+| TX40B | META | SPV_SOPAIPILLA | Loan Guarantee | — | — | — | — | Other ledger or equity | — | — |
+| TX40C | PRIVATE_CREDIT_OCEAN | SPV_SOPAIPILLA | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
+| TX40D | BLK_AIP | SPV_SOPAIPILLA | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
+| TX48 | DLR | BX_FUNDS | Asset Acquisition | — | — | — | — | Other ledger or equity | — | — |
+| TX58 | MSFT | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX59 | AMZN | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX60 | GOOGL | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX61 | META | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX62 | ORCL | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX63 | GOOGL | AVGO | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX64 | CRWV | DELL | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX65 | CRWV | VERTIV | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX66 | CRWV | CORZ | Data Center Lease | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX67 | MSFT | CEG | Power Purchase Agreement | executed | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html) |
+| TX68 | META | CEG | Power Purchase Agreement | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX69 | META | VST | Power Purchase Agreement | unknown | unknown | Unavailable | — | reference_only | 0 | — |
 
 ### All-entity results
 

@@ -65,6 +65,25 @@ def contract_terms(tx):
         "disclosedAt": None, "fieldEvidence": {},
         "legacyQuarterlyPaymentEvidence": "Assumption" if tx.get("scheduleType") == "Assumption" else "Unavailable"
     }
+    if tx["id"] == "TX02":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2025-10-29",
+            historicalDisclosedPurchaseAmount=250,
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/R26.htm",
+            amendmentSourceUrl="https://openai.com/index/next-phase-of-microsoft-partnership/",
+            fieldEvidence={"historicalDisclosedPurchaseAmount": "Incremental Azure services disclosed in October 2025.",
+                           "remainingObligation": "The April 2026 amendment was announced without an updated purchase balance or cash schedule."},
+        )
+    if tx["id"] in {"TX04A", "TX04B"}:
+        initial = tx["id"] == "TX04A"
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed",
+            disclosedContractValue=38 if initial else 100,
+            disclosedAt="2025-11-03" if initial else "2026-02-27",
+            sourceUrl="https://openai.com/index/aws-and-openai-partnership/" if initial else "https://openai.com/index/amazon-partnership/",
+            fieldEvidence={"disclosedContractValue": "Initial seven-year agreement." if initial else "Incremental eight-year expansion of the initial $38B arrangement.",
+                           "remainingObligation": "Paid amounts, cancellation costs, and quarterly cash timing are unavailable."},
+        )
     if tx["id"] == "TX29":
         result.update(legalStatus="executed", obligationClass="fixed_lease", evidenceStatus="Disclosed",
                       posting="existing_lease", sourceUrl=ABILENE, disclosedAt="2026-03-12",

@@ -55,6 +55,19 @@ if (process.argv.includes("--json")) {
         ranked.filter(row => row.firstLiquidityWarning).length,
         ranked.filter(row => row.metrics.liquidityRisk > 0).length];
     })));
+  console.log("\n### Transaction evidence and cash posting\n");
+  console.log(table(["ID", "Payer", "Receiver", "Trade type", "Legal status", "Obligation class",
+    "Evidence", "Reported contract amount and scope", "Cash posting", "Bilateral schedule periods", "Source"], transactions.map(tx => {
+    const terms = tx.contractTerms;
+    const amount = [
+      ["Minimum spend", terms?.minimumPayment], ["Reported value", terms?.disclosedContractValue],
+      ["Historically disclosed purchase", terms?.historicalDisclosedPurchaseAmount],
+      ["Ceiling", terms?.contractValueCeiling], ["Initial value", terms?.initialContractValue]
+    ].filter(([, value]) => Number.isFinite(value)).map(([label, value]) => label + " " + money(value)).join("; ");
+    return [tx.id, tx.payer, tx.receiver, tx.type, terms?.legalStatus, terms?.obligationClass,
+      terms?.evidenceStatus, amount || null, terms?.posting ?? "Other ledger or equity",
+      terms ? terms.paymentSchedule.length : null, terms?.sourceUrl ? "[Disclosure](" + terms.sourceUrl + ")" : null];
+  })));
   console.log("\n### All-entity results\n");
   const ids = ["baseline", "rigid", "flexible", "flexible25", "systemic"];
   const indexed = ids.map(id => new Map(results[id].riskRanking.map(row => [row.id, row])));
