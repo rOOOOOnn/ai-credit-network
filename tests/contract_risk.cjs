@@ -149,6 +149,19 @@ close(unpaid.actualCashPaid + unpaid.unpaidObligations, 5000);
 assert.equal(unpaid.settlementStatus, "Unpaid");
 assert.equal(shortfall.timeline["2027Q1"].contagionLog.filter(event => event.txId === "TEST_CONTRACT" &&
   event.layer === "L2_COMMERCIAL").length, 1);
+for (const quarter of ["2027Q2", "2027Q3"]) {
+  const period = shortfall.timeline[quarter];
+  const row = period.contractPaymentLedger.TEST_CONTRACT;
+  assert.equal(row.mandatoryPaymentDue, 0);
+  assert.equal(row.due, row.openingCommitment);
+  assert.equal(row.openingArrears, row.due);
+  close(row.actualCashPaid + row.unpaidObligations, row.openingCommitment);
+  close(row.netArrearsChange, -row.actualCashPaid);
+  assert.equal(row.actualCashPaid, row.actualCashReceived);
+  assert.equal(row.remainingCommitment, row.unpaidObligations);
+  assert.equal(period.contagionLog.filter(event => event.txId === "TEST_CONTRACT" &&
+    event.layer === "L2_COMMERCIAL").length, 0);
+}
 
 const funded = engine.runContractRiskScenario(entities, transactions, "funding300");
 const fundedRow = funded.timeline["2026Q4"].entities.OPENAI;

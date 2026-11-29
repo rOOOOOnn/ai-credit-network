@@ -2322,8 +2322,8 @@
           const actions = contractPolicy.renegotiate ? contractPolicy.renegotiationActions?.[tx.id] : null;
           const substitution = substitutions.get(tx.id);
           const policy = { usage, ...actions, ...explicitAction, variableAdjustment: substitution?.delta ?? 0 };
-          const row = canPost ? contractPaymentDue({ ...tx, contractTerms: terms }, q,
-            contractBalances.get(tx.id), policy) : null;
+          const prior = contractBalances.get(tx.id);
+          const row = canPost ? contractPaymentDue({ ...tx, contractTerms: terms }, q, prior, policy) : null;
           if (!row) {
             if (getTransactionLifecycle(tx, q).isActive) {
               contractPaymentLedger[tx.id] = {
@@ -2382,9 +2382,16 @@
           if (row.settlementStatus === "Unpaid") {
             payer.contractPaymentShortfall = money((payer.contractPaymentShortfall ?? 0) + row.unpaidObligations + row.unpaidPenalty);
             receiver.contractReceivableAtRisk = money((receiver.contractReceivableAtRisk ?? 0) + row.unpaidObligations + row.unpaidPenalty);
-            contagionLog.push({ hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
-              channel: "Unpaid modeled contract cash", impactB: money(row.unpaidObligations + row.unpaidPenalty) });
+            const previouslyObserved = prior?.settlementStatus === "Unpaid"
+              ? prior.unpaidObligations + prior.unpaidPenalty : 0;
+            const newShortfall = money(row.unpaidObligations + row.unpaidPenalty - previouslyObserved);
+            if (newShortfall > 0) contagionLog.push({
+              hop: 0, layer: "L2_COMMERCIAL", from: tx.payer, to: tx.receiver, txId: tx.id,
+              channel: "New modeled contract arrears", impactB: newShortfall
+            });
           }
+          row.openingArrears = money((prior?.unpaidObligations ?? 0) + (prior?.unpaidPenalty ?? 0));
+          row.netArrearsChange = settleable ? money(row.unpaidObligations + row.unpaidPenalty - row.openingArrears) : null;
         }
         for (const state of Object.values(states)) {
           const bridge = state.contractRevenueBridge;
