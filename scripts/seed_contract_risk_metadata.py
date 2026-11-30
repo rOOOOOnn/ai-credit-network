@@ -137,6 +137,14 @@ def contract_terms(tx):
         result.update(
             legalStatus="executed", evidenceStatus="Disclosed", posting="existing_lease", disclosedAt="2026-04-09",
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm",
+            capacityMW=400, termYears=15, disclosedContractValue=10.71, valueIncludingOptionalRenewals=27.40,
+            leaseValueSourceUrl="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm",
+            disclosedCapacityMilestones=[
+                {"asOf": "2026-10-01", "operationalMW": 250, "incrementalMW": 75,
+                 "evidenceStatus": "Disclosed"},
+                {"targetYear": 2027, "incrementalMW": 150, "evidenceStatus": "Forecast"},
+            ],
+            capacityMilestoneSourceUrl="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm",
             fieldEvidence={"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.",
                            "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."},
         )

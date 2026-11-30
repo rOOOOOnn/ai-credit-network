@@ -83,6 +83,15 @@ assert.equal(companyRisk("OPENAI").contractCoverage36m.scheduledContracts, 0);
 assert.equal(result.riskRanking.find(row => row.id === "MSFT").contractCoverage36m.scheduledContracts, 1);
 assert.ok(baseline.riskRanking.every(row => row.inputStatus !== "Unavailable" || row.rank === null));
 const identified = baseline.timeline["2027Q1"].contractPaymentLedger.TX13;
+const polarisLease = transactions.find(tx => tx.id === "TX28").contractTerms;
+assert.equal(polarisLease.disclosedCapacityMilestones[0].operationalMW +
+  polarisLease.disclosedCapacityMilestones[1].incrementalMW, polarisLease.capacityMW);
+assert.equal(polarisLease.disclosedCapacityMilestones[1].evidenceStatus, "Forecast");
+assert.equal(polarisLease.disclosedContractValue, 10.71);
+assert.equal(polarisLease.valueIncludingOptionalRenewals, 27.4);
+assert.equal(polarisLease.minimumPayment, null);
+assert.deepEqual(polarisLease.paymentSchedule, []);
+assert.equal(baseline.timeline["2027Q1"].contractPaymentLedger.TX28.actualCashPaid, null);
 const irenGpuServices = transactions.find(tx => tx.id === "TX50").contractTerms;
 assert.equal(irenGpuServices.disclosedContractValue, 3.4);
 assert.equal(irenGpuServices.disclosedTranches, 3);
