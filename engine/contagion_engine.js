@@ -3012,9 +3012,13 @@
         (capex.committed ?? 0)) : null;
       const classifiedCapex = capex ? money((knownProtectedCapex ?? 0) + capex.discretionary +
         capex.forecast + capex.deferrable + capex.unknown) : 0;
+      const protectedCapexLower = knownProtectedCapex ?? 0;
+      const protectedCapexUpper = capex ? money(protectedCapexLower + capex.unknown) : null;
       const capexRigidityRange = classifiedCapex > 0 ? {
-        lower: ratio(knownProtectedCapex ?? 0, classifiedCapex),
-        upper: ratio((knownProtectedCapex ?? 0) + capex.unknown, classifiedCapex)
+        lower: ratio(protectedCapexLower, classifiedCapex),
+        upper: ratio(protectedCapexUpper, classifiedCapex),
+        lowerAmount: protectedCapexLower,
+        upperAmount: protectedCapexUpper
       } : null;
       const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
       const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;

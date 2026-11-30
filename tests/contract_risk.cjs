@@ -287,8 +287,10 @@ assert.equal(belowFloor.capexComposition.committedFloorTopUp, 3.955);
 assert.equal(belowFloor.capexComposition.cut, 0);
 assert.equal(belowFloor.capex, 13.955);
 close(belowFloor.ocf - belowFloor.fcf, 13.955);
-assert.deepEqual(companyRisk("AMZN").capexRigidityRange, { lower: 0.1938, upper: 1 });
-assert.deepEqual(companyRisk("GOOGL").capexRigidityRange, { lower: 0, upper: 1 });
+assert.deepEqual(companyRisk("AMZN").capexRigidityRange,
+  { lower: 0.1938, upper: 1, lowerAmount: 13.955, upperAmount: 72 });
+assert.deepEqual(companyRisk("GOOGL").capexRigidityRange,
+  { lower: 0, upper: 1, lowerAmount: 0, upperAmount: 49 });
 assert.equal(entities.find(row => row.id === "DLR").capexComposition.disclosedCapitalCommitments, 4.1);
 assert.equal(entities.find(row => row.id === "EQIX").capexComposition.materialPurchaseCommitments, 8.759);
 const irenCommitments = entities.find(row => row.id === "IREN").capexComposition;

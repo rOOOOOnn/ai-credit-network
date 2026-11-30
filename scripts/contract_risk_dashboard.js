@@ -108,9 +108,10 @@
       const range = openingRange && [openingRange.lower, openingRange.upper]
         .map(value => new Intl.NumberFormat(document.documentElement.lang, { style: "percent", maximumFractionDigits: 2 }).format(value))
         .join("–");
+      const amountRange = openingRange && [openingRange.lowerAmount, openingRange.upperAmount].join("–");
       table(labels.capex, [c.company, c.total, c.maintenance, c.replacement, c.committed, c.gpu, c.discretionary,
-        c.deferrable, c.cut, c.unknown, c.evidence, c.openingRange, c.floorTopUp], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
-        capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus, range,
+        c.deferrable, c.cut, c.unknown, c.evidence, c.openingAmountRange, c.openingRange, c.floorTopUp], [[primary.id, quarterState.capex, capex.maintenance, capex.replacement,
+        capex.committed, capex.protectedGpuPurchases, capex.discretionary, capex.deferrable, capex.cut, capex.unknown, capex.evidenceStatus, amountRange, range,
         capex.committedFloorTopUp]]);
       table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.incrementalLease, c.recognizedFinanceLease,
         c.lease, c.coveredRigid, c.coveredRigid36m, c.contractCoverage, c.credit, c.dscr, c.requiredRevenue],

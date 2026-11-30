@@ -108,12 +108,13 @@ if (process.argv.includes("--json")) {
     return [ahead + 1, comparableCapex.length - behind].join("–");
   };
   console.log(table(["Entity", "Opening-quarter CapEx", "Modeled committed", "Modeled discretionary", "Modeled deferrable",
-    "Unallocated", "Protected share range", "Possible protected-share rank", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
+    "Unallocated", "Protected amount range", "Protected share range", "Possible protected-share rank", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
     results.flexible.riskRanking.map(row => {
       const source = entities.find(entity => entity.id === row.id).capexComposition;
       const floors = transactions.filter(tx => tx.payer === row.id && Number.isFinite(tx.contractTerms?.minimumPayment));
       return [row.id, money(row.totalCapex), money(row.capex?.committed), money(row.capex?.discretionary),
         money(row.capex?.deferrable), money(row.capex?.unknown),
+        row.capexRigidityRange ? [row.capexRigidityRange.lowerAmount, row.capexRigidityRange.upperAmount].map(money).join("–") : "—",
         row.capexRigidityRange ? [row.capexRigidityRange.lower, row.capexRigidityRange.upper].map(money).join("–") : "—",
         possibleRigidityRank(row),
         money(source?.disclosedCapitalCommitments),

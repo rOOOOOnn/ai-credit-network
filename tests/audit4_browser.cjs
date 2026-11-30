@@ -609,6 +609,7 @@ async function checkPage(browser, url) {
     assert.match(await dashboard.locator("table").nth(6).innerText(), /159\.64/);
     assert.match(await dashboard.locator("table").nth(1).innerText(), /19\.38%–100%/);
     const floorColumn = dashboard.locator("table").nth(1);
+    assert.match(await floorColumn.innerText(), /13\.955–72/);
     assert.match(await floorColumn.locator("th").last().innerText(), /Top-up to committed spending floor|已承诺支出补足额/);
     assert.equal(await floorColumn.locator("td").last().innerText(), "0");
     assert.match(await dashboard.locator("table").nth(6).locator("a").getAttribute("href"), /amzn-20260930/);
