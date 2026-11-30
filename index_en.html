@@ -12481,7 +12481,7 @@ const I18N = {
         } } };
       }
       const run = id => Engine.runContractRiskScenario(state.entities, state.transactions, id, options);
-      report = { result: run(scenario.value), compared: run(comparison.value) };
+      report = { result: run(scenario.value), compared: run(comparison.value), options };
       const old = pickQuarter.value;
       pickQuarter.replaceChildren();
       for (const q of report.result.allQuarters.filter(q => report.result.timeline[q].contractPaymentLedger)) option(pickQuarter, q, q);
@@ -12496,6 +12496,7 @@ const I18N = {
     cashInput.addEventListener("change", recalculate);
     download.addEventListener("click", () => triggerDownload("contract_risk_ledger.json", JSON.stringify({
       currency: "USD billions", scenario: scenario.value, comparison: comparison.value,
+      inputs: { entities: state.entities, transactions: state.transactions, options: report.options },
       result: report.result, compared: report.compared
     }, null, 2), "application/json"));
     button.addEventListener("click", () => {

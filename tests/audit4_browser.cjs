@@ -4,7 +4,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
-const { runSimulation } = require("../engine/contagion_engine.js");
+const { runSimulation, runContractRiskScenario } = require("../engine/contagion_engine.js");
 
 const pages = ["index.html", "index_en.html", "index_zh.html"];
 const server = http.createServer(async (request, response) => {
@@ -627,6 +627,18 @@ async function checkPage(browser, url) {
     assert.equal(await broadcom.nth(13).innerText(), "—");
     assert.equal(await broadcom.nth(15).innerText(), "10000");
     assert.equal(await broadcom.nth(5).innerText(), "—");
+    const contractDownload = page.waitForEvent("download");
+    await dashboard.getByRole("button", { name: /^(Export ledgers|导出台账)$/ }).click();
+    const exported = await contractDownload;
+    assert.equal(exported.suggestedFilename(), "contract_risk_ledger.json");
+    const contractExport = JSON.parse(await fs.readFile(await exported.path(), "utf8"));
+    assert.equal(contractExport.inputs.entities.length, 50);
+    assert.equal(contractExport.inputs.transactions.length, 82);
+    assert.equal(contractExport.inputs.options.contractRisk.incrementalSchedules.TX13.remainingObligation, 2);
+    const replayed = runContractRiskScenario(contractExport.inputs.entities, contractExport.inputs.transactions,
+      contractExport.scenario, contractExport.inputs.options);
+    assert.deepEqual(replayed.timeline["2027Q4"].contractPaymentLedger, contractExport.result.timeline["2027Q4"].contractPaymentLedger);
+    assert.deepEqual(replayed.riskRanking, contractExport.result.riskRanking);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
     assert.deepEqual(errors, []);
