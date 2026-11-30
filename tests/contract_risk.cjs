@@ -181,6 +181,22 @@ assert.equal(afterDeferredSettlement.unpaidObligations, 0);
 const cancellation = runRenegotiation({ cancel: true });
 assert.equal(cancellation.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 0.5);
 assert.equal(cancellation.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 0);
+const partialOrder = { ...tx, contractTerms: { ...tx.contractTerms,
+  remainingObligation: 4, partialCancellationAllowed: true, partialCancellationPenaltyRate: 0.2,
+  paymentSchedule: [{ quarter: "2027Q1", mandatory: 2, variable: 1 }, { quarter: "2027Q2", mandatory: 1 }] } };
+const partialAction = { cancel: true, cancelQuarter: "2027Q1", cancelAmount: 1.5, usage: 0 };
+const partialCancellation = simulate([partialOrder], { contractRisk: { byTransaction: { TEST_CONTRACT: partialAction } } });
+const reducedOrder = partialCancellation.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT;
+assert.equal(reducedOrder.cancelledCommitment, 1);
+assert.equal(reducedOrder.cancellationCost, 0.2);
+assert.equal(reducedOrder.mandatoryPaymentDue, 2);
+assert.equal(reducedOrder.actualCashPaid, 2.2);
+assert.equal(reducedOrder.actualCashReceived, 2.2);
+assert.equal(reducedOrder.remainingCommitment, 1);
+assert.equal(partialCancellation.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 1);
+const noPartialConsent = engine.contractPaymentDue(tx, "2027Q1", null, partialAction);
+assert.equal(noPartialConsent.cancelledCommitment, 0);
+assert.equal(noPartialConsent.cancellationCost, 0);
 const originalSupplier = { ...tx, contractTerms: { ...tx.contractTerms, substitutionAllowed: true } };
 const alternateSupplier = { ...tx, id: "TEST_ALTERNATE", receiver: "GOOGL",
   contractTerms: { ...tx.contractTerms, paymentSchedule: [{ quarter: "2027Q1", variable: 1 }] } };
@@ -406,7 +422,7 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
-for (const run of [result, deferral, cancellation, shortfall, transferRun, withoutPermission]) {
+for (const run of [result, deferral, cancellation, partialCancellation, shortfall, transferRun, withoutPermission]) {
   for (const quarter of run.allQuarters) {
     const period = run.timeline[quarter];
     const accounts = Object.values(period.entities);

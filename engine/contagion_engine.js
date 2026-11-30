@@ -1013,13 +1013,25 @@
       typeof policy.noticeQuarter === "string" && /^\d{4}Q[1-4]$/.test(policy.noticeQuarter) &&
       compareQuarter(policy.noticeQuarter, tx.startQ) >= 0 &&
       parseQuarterNumber(quarter) - parseQuarterNumber(policy.noticeQuarter) >= Math.ceil(notice / 3));
-    const cancelled = policy.cancel === true && terms.cancellationAllowed === true && noticeSatisfied &&
-      compareQuarter(quarter, tx.endQ) <= 0 && Number.isFinite(terms.cancellationPenalty) && freeCommitment > 0;
-    const cancelledCommitment = cancelled ? freeCommitment : 0;
-    const newPenalty = cancelled ? money(nonnegative(terms.cancellationPenalty)) : 0;
-    const mandatory = cancelled ? 0 : money(Math.min(freeCommitment, nonnegative(scheduled?.mandatory)));
+    const canCancel = policy.cancel === true && terms.cancellationAllowed === true && noticeSatisfied &&
+      compareQuarter(quarter, tx.endQ) <= 0 && freeCommitment > 0;
+    const partial = policy.cancelAmount != null;
+    const feeRate = terms.partialCancellationPenaltyRate;
+    const canCancelPart = canCancel && partial && policy.cancelQuarter === quarter &&
+      terms.partialCancellationAllowed === true && Number.isFinite(policy.cancelAmount) &&
+      Number.isFinite(feeRate) && feeRate >= 0;
+    const scheduledMandatory = canCancelPart ? (terms.paymentSchedule ?? []).reduce((total, entry) =>
+      compareQuarter(entry.quarter, quarter) >= 0 && compareQuarter(entry.quarter, tx.endQ) <= 0
+        ? total + nonnegative(entry.mandatory) : total, 0) : 0;
+    const optionalCommitment = money(Math.max(0, freeCommitment - scheduledMandatory));
+    const cancelledCommitment = canCancelPart ? money(Math.min(optionalCommitment, nonnegative(policy.cancelAmount)))
+      : canCancel && !partial && Number.isFinite(terms.cancellationPenalty) ? freeCommitment : 0;
+    const newPenalty = cancelledCommitment > 0
+      ? money(partial ? cancelledCommitment * feeRate : nonnegative(terms.cancellationPenalty)) : 0;
+    const retainedCommitment = money(freeCommitment - cancelledCommitment);
+    const mandatory = money(Math.min(retainedCommitment, nonnegative(scheduled?.mandatory)));
     const usage = Math.min(1, nonnegative(policy.usage ?? 1));
-    const variable = cancelled ? 0 : money(Math.min(freeCommitment - mandatory,
+    const variable = money(Math.min(retainedCommitment - mandatory,
       nonnegative(nonnegative(scheduled?.variable) * usage + (policy.variableAdjustment ?? 0)),
       nonnegative(scheduled?.variable)));
     const release = previous?.deferredUntil && compareQuarter(quarter, previous.deferredUntil) >= 0;

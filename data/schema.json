@@ -43,7 +43,8 @@
     "legalStatuses": ["executed", "announced", "forecast", "unknown"],
     "obligationClasses": ["fixed_commitment", "take_or_pay", "minimum_purchase", "committed_purchase_order", "fixed_lease", "variable_usage", "cancellable", "deferrable", "forecast", "unknown"],
     "evidenceStatuses": ["Actual", "Disclosed", "Estimated", "Assumption", "Unavailable"],
-    "postingModes": ["incremental", "reference_only", "existing_lease", "included_in_capex", "included_in_ocf"]
+    "postingModes": ["incremental", "reference_only", "existing_lease", "included_in_capex", "included_in_ocf"],
+    "partialCancellation": "Optional contractTerms.partialCancellationAllowed and nonnegative partialCancellationPenaltyRate govern a dated cancelAmount scenario. Existing arrears, deferred amounts and scheduled minimum payments remain protected."
   },
   "antiDoubleCountingRules": [
     "Only an explicitly scheduled incremental commercial obligation may post new contract cash. Existing lease, OCF, base CapEx and financing ledgers retain their existing cash ownership.",

@@ -74,6 +74,14 @@ transactions.forEach((t, idx) => {
   for (const key of ['minimumPayment', 'remainingObligation', 'noticePeriodMonths', 'cancellationPenalty']) {
     if (terms[key] !== null && !nonnegativeAmount(terms[key])) errors.push(`${t.id} invalid contractTerms.${key}`);
   }
+  if (terms.partialCancellationAllowed != null && typeof terms.partialCancellationAllowed !== 'boolean') {
+    errors.push(`${t.id} invalid contractTerms.partialCancellationAllowed`);
+  }
+  if ((terms.partialCancellationPenaltyRate != null && !nonnegativeAmount(terms.partialCancellationPenaltyRate)) ||
+      (terms.partialCancellationAllowed === true && (terms.cancellationAllowed !== true ||
+        !nonnegativeAmount(terms.partialCancellationPenaltyRate)))) {
+    errors.push(`${t.id} partial cancellation requires permission and a valid fee rate`);
+  }
   if (!Array.isArray(terms.paymentSchedule)) {
     errors.push(`${t.id} contract payment schedule is not an array`);
     return;
