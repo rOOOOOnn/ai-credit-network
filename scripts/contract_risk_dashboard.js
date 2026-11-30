@@ -106,6 +106,7 @@
       const q = pickQuarter.value;
       content.replaceChildren();
       const c = labels.columns;
+      note.textContent = labels.note + (report.comparisonOptions !== report.options ? ` ${labels.cancelComparisonNote}` : "");
       table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
         [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
           [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
@@ -203,6 +204,7 @@
     function recalculate() {
       const options = { ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
         gpuCollateralHaircut: state.gpuCollateralHaircut };
+      let comparisonOptions = options;
       const incrementalCash = cashInput.valueAsNumber;
       const quarter = pickQuarter.value;
       if (contractInput.value && Number.isFinite(incrementalCash) && incrementalCash > 0 && quarter) {
@@ -216,13 +218,17 @@
         const percent = cancellationFee.valueAsNumber;
         if (Number.isFinite(optional) && optional > 0 && Number.isFinite(percent) && percent >= 0) {
           schedule.remainingObligation += optional;
+          schedule.paymentSchedule[0].variable = optional;
           schedule.assumedPartialCancellationConsent = true;
           schedule.partialCancellationPenaltyRate = percent / 100;
-          options.contractRisk.byTransaction = { [contractInput.value]: { cancel: true, cancelQuarter: quarter, cancelAmount: optional } };
+          const usage = { usage: 1 };
+          comparisonOptions = { ...options, contractRisk: { ...options.contractRisk,
+            byTransaction: { [contractInput.value]: { ...usage, cancel: false } } } };
+          options.contractRisk.byTransaction = { [contractInput.value]: { ...usage, cancel: true, cancelQuarter: quarter, cancelAmount: optional } };
         }
       }
-      const run = id => Engine.runContractRiskScenario(state.entities, state.transactions, id, options);
-      report = { result: run(scenario.value), compared: run(comparison.value), options };
+      const run = (id, inputs) => Engine.runContractRiskScenario(state.entities, state.transactions, id, inputs);
+      report = { result: run(scenario.value, options), compared: run(comparison.value, comparisonOptions), options, comparisonOptions };
       const old = pickQuarter.value;
       pickQuarter.replaceChildren();
       for (const q of report.result.allQuarters.filter(q => report.result.timeline[q].contractPaymentLedger)) option(pickQuarter, q, q);
@@ -239,7 +245,8 @@
     cancellationFee.addEventListener("change", recalculate);
     download.addEventListener("click", () => triggerDownload("contract_risk_ledger.json", JSON.stringify({
       currency: "USD billions", scenario: scenario.value, comparison: comparison.value,
-      inputs: { entities: state.entities, transactions: state.transactions, options: report.options },
+      inputs: { entities: state.entities, transactions: state.transactions, options: report.options,
+        comparisonOptions: report.comparisonOptions },
       result: report.result, compared: report.compared
     }, null, 2), "application/json"));
     button.addEventListener("click", () => {

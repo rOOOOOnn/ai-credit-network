@@ -714,6 +714,11 @@ async function checkPage(browser, url) {
       contractExport.scenario, contractExport.inputs.options);
     assert.deepEqual(replayed.timeline["2027Q4"].contractPaymentLedger, contractExport.result.timeline["2027Q4"].contractPaymentLedger);
     assert.equal(replayed.timeline["2027Q4"].contractPaymentLedger.TX13.actualCashPaid, 2.2);
+    const retainedReplay = runContractRiskScenario(contractExport.inputs.entities, contractExport.inputs.transactions,
+      contractExport.comparison, contractExport.inputs.comparisonOptions);
+    assert.deepEqual(retainedReplay.timeline["2027Q4"].contractPaymentLedger,
+      contractExport.compared.timeline["2027Q4"].contractPaymentLedger);
+    assert.equal(retainedReplay.timeline["2027Q4"].contractPaymentLedger.TX13.actualCashPaid, 3);
     assert.deepEqual(replayed.riskRanking, contractExport.result.riskRanking);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
