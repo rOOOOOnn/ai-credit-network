@@ -71,6 +71,10 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 ## Evidence limits and research priorities
 
+Meta's $14.72B contingent cloud capacity amount can decline if the provider resells capacity. An illustrative dollar-for-dollar reduction at 50% resale leaves a $7.36B contingent maximum over the five-year term. The contract's allocation and payment dates are unavailable. Separately, $10.80B of the $12.83B restricted cash-equivalent balance relates to infrastructure escrow and is expected to be released in 2028–2030 if purchase obligations are satisfied. Escrow is a restricted asset and does not reduce the gross commitment in this analysis. [Meta September 10-Q, Notes 4 and 10](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)
+
+The cash-flow statement reconciles $24.354B of cash and restricted cash to $11.222B of cash and equivalents plus $0.597B and $12.535B of restricted amounts in other balance-sheet lines. The baseline opens 2026Q4 at $11.222B. The escrow is already outside cash at that date, so deducting it from the opening balance would count the restriction twice. The filing also reports $21.109B of PP&E in payables and accrued current liabilities. Invoice timing and overlap with the $45.85B mixed commitment bucket remain unavailable. [Meta September 10-Q, cash-flow supplemental disclosures and Note 10](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)
+
 Alphabet's $802.1B multiyear total uses maximum contractual prices and volumes and includes $4.5B of standby letters of credit. Some supply agreements allow partial volume reductions. The $213.4B due within 12 months belongs to the broader $924.4B purchase total. The filing also reports separately $22.8B of financial guarantees. The amounts have different scopes and do not establish the quarterly capital-only minimum after reducing volumes. [Alphabet September 10-Q, Note 10 and Future Cash Commitments](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)
 
 Microsoft's September balance sheet disclosures identify $26.5B of PP&E in accounts payable, $35.7B of current receivables linked to server-component procurement, and $12.6B of supplier-restricted investments, split $4.0B short-term and $8.6B long-term. These are three different balance-sheet exposures. The filing does not show which payables settle the June construction commitments or when the procurement receivables and restricted investments become usable as cash. The balances are displayed as evidence and do not change the modeled capital floor or add new available liquidity. [Microsoft September 10-Q, Notes 1 and 6](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)
@@ -601,5 +605,14 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0.25 | 0 | 4.7367 | 0.0000 | 4.7367 |
 | 0.25 | 0.25 | 4.7367 | 1.1842 | 3.5526 |
 | 0.25 | 0.5 | 4.7367 | 2.3684 | 2.3684 |
+
+### Meta contingent cloud capacity resale sensitivity
+
+| Assumed share resold | Illustrative reduction | Remaining contingent maximum |
+| --- | --- | --- |
+| 0 | 0.0000 | 14.7200 |
+| 0.25 | 3.6800 | 11.0400 |
+| 0.5 | 7.3600 | 7.3600 |
+| 1 | 14.7200 | 0.0000 |
 
 <!-- END GENERATED CONTRACT RISK TABLES -->

@@ -285,4 +285,11 @@ if (process.argv.includes("--json")) {
       const cancelled = irenCapital * share;
       return [share, fee, money(cancelled), money(cancelled * fee), money(cancelled * (1 - fee))];
     }))));
+  const metaCommitments = entities.find(entity => entity.id === "META").capexComposition;
+  console.log("\n### Meta contingent cloud capacity resale sensitivity\n");
+  console.log(table(["Assumed share resold", "Illustrative reduction", "Remaining contingent maximum"],
+    [0, 0.25, 0.5, 1].map(share => {
+      const maximum = metaCommitments.separateContingentCloudCapacityMaximum;
+      return [share, money(maximum * share), money(maximum * (1 - share))];
+    })));
 }
