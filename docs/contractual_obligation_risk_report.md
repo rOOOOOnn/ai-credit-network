@@ -104,7 +104,9 @@ The payment coverage table shows which obligations enter the quarterly model. Th
 | Applied Digital | 250 MW of the 400 MW CoreWeave campus operational on October 1, 2026, with another 150 MW targeted for 2027 | Hall-level rent dates, abatements, construction installments and delay costs. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm) [Quarterly earnings release](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm) |
 | Anthropic | Contractual minimum compute spend persists as usage falls | Accepted-capacity and payment calendars, true-up timing, and classification between purchase, lease and compute service. [Final prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) |
 
-Applied Digital's November project disclosure reconciles six signed leases to 1,560 MW and $41.13B in expected base-term value. Polaris Forge 1 contributes 400 MW and $10.71B. The other five projects contribute 1,160 MW and $30.42B. Exercising all renewal options would increase the portfolio total to $98.36B. The additional 100 MW Polaris Forge 2 expansion is outside those signed amounts. The new 150 MW project depends on power supply and regulatory approvals. The portfolio totals represent expected contract revenue over 15–18 years. Hall-level billing dates and cash collections remain unavailable. [Applied Digital November presentation, slides 19–21](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm) [New 150 MW lease announcement](https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm)
+Applied Digital's November project disclosure reconciles signed leases across six projects to 1,560 MW and $41.13B in expected base-term value. Polaris Forge 1 contributes 400 MW and $10.71B. The other five projects contribute 1,160 MW and $30.42B. Exercising all renewal options would increase the portfolio total to $98.36B. The additional 100 MW Polaris Forge 2 expansion is outside those signed amounts. The new 150 MW project depends on power supply and regulatory approvals. The portfolio totals represent expected contract revenue over 15–18 years. Hall-level billing dates and cash collections remain unavailable. [Applied Digital November presentation, slides 19–21](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm) [New 150 MW lease announcement](https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm)
+
+The Polaris Forge timing sensitivity divides $10.71B by 60 quarters and assigns 150/400 of the resulting average rent to the final phase. Under this proportional assumption, a two-quarter delay shifts about $0.1339B of rent beyond its illustrative billing window. The sensitivity uses flat rent per MW, excludes pass-through power, and does not post cash to either company. The actual hall-level cash dates and overlap with the underlying lease forecast remain unavailable. [Applied Digital November presentation, slides 21 and 27](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm)
 
 Two issuer-level maturity schedules narrow the timing gaps. Values below are disclosed gross obligations in USD billions. The period labels follow each issuer’s filing.
 
@@ -544,6 +546,15 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Even | 15.9750 | 0.0000 | 80.0000 | 93.8559 |
 | Half in first quarter | 31.9500 | 11.9500 | 91.9500 | 81.9059 |
 | All in first quarter | 63.9000 | 43.9000 | 123.9000 | 49.9559 |
+
+### Polaris Forge 1 delivery delay sensitivity
+
+| Delay (quarters) | Full site quarterly average rent | Delayed phase quarterly rent proxy | Cumulative illustrative rent deferred |
+| --- | --- | --- | --- |
+| 0 | 0.1785 | 0.0669 | 0.0000 |
+| 1 | 0.1785 | 0.0669 | 0.0669 |
+| 2 | 0.1785 | 0.0669 | 0.1339 |
+| 4 | 0.1785 | 0.0669 | 0.2678 |
 
 ### IREN hypothetical cancellation economics
 

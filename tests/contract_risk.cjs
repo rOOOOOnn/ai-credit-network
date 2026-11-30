@@ -390,6 +390,15 @@ assert.equal(equinix.maintenance, null);
 const report = readFileSync(join(root, "docs", "contractual_obligation_risk_report.md"), "utf8").replaceAll("\r\n", "\n");
 const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
   .replaceAll("\r\n", "\n").trim();
+const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];
+const polarisDelayRows = polarisDelay.trim().split("\n").slice(2).map(line =>
+  line.split("|").slice(1, -1).map(value => Number(value.trim())));
+assert.deepEqual(polarisDelayRows, [
+  [0, 0.1785, 0.0669, 0],
+  [1, 0.1785, 0.0669, 0.0669],
+  [2, 0.1785, 0.0669, 0.1339],
+  [4, 0.1785, 0.0669, 0.2678]
+]);
 assert.equal(report.split("<!-- BEGIN GENERATED CONTRACT RISK TABLES -->")[1]
   .split("<!-- END GENERATED CONTRACT RISK TABLES -->")[0].trim(), replay);
 console.log("Contract cash reconciliation, CapEx classification and coverage checks passed.");

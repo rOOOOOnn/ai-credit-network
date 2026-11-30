@@ -91,3 +91,5 @@ A disclosed aggregate can anchor a range or cap. It does not establish a counter
 ## Follow-on contract sources
 
 The [contract report](contractual_obligation_risk_report.md) records field-level sources for the Anthropic Amazon and Google floors, Abilene lease terms, CoreWeave contract ceiling and IREN capital commitments. Missing quarterly timing, qualifying spend, and cancellation costs remain distinct from disclosed aggregate amounts.
+
+Applied Digital's Polaris Forge 1 evidence records the executed lease and hall amendment, the October 2026 operational milestone, and the November 2026 base-term and optional renewal values. The final phase's delivery window is a forecast. Rent by hall, abatements, collections and the share already reflected in the modeled lease remain unavailable. [February 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm) · [Quarterly earnings release](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm) · [November presentation](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm)

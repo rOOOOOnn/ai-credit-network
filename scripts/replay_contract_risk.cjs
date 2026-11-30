@@ -248,6 +248,14 @@ if (process.argv.includes("--json")) {
       money(rows.reduce((sum, row) => sum + row.capex, 0)), money(Math.min(...rows.map(row => row.cash)))];
   })));
   const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
+  const polaris = transactions.find(tx => tx.id === "TX28").contractTerms;
+  const plannedPolarisCapacity = polaris.disclosedCapacityMilestones.find(phase => phase.evidenceStatus === "Forecast").incrementalMW;
+  const polarisQuarterlyRent = polaris.disclosedContractValue / (polaris.termYears * 4);
+  const polarisPhaseRent = polarisQuarterlyRent * plannedPolarisCapacity / polaris.capacityMW;
+  console.log("\n### Polaris Forge 1 delivery delay sensitivity\n");
+  console.log(table(["Delay (quarters)", "Full site quarterly average rent", "Delayed phase quarterly rent proxy",
+    "Cumulative illustrative rent deferred"], [0, 1, 2, 4].map(delay =>
+      [delay, money(polarisQuarterlyRent), money(polarisPhaseRent), money(delay * polarisPhaseRent)])));
   console.log("\n### IREN hypothetical cancellation economics\n");
   console.log(table(["Illustrative share cancelled", "Fee share of cancelled face amount", "Gross cancelled",
     "Cancellation fee or supplier reimbursement", "Net avoided outlay"], [0, 0.1, 0.25].flatMap(share =>
