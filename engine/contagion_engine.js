@@ -3005,7 +3005,7 @@
       const visibleContractIds = new Set(payments.slice(0, 12).flat().map(row => row.txId));
       const scheduledContractIds = new Set(payments.slice(0, 12).flat()
         .filter(row => row.posting === "incremental").map(row => row.txId));
-      const capex = first.capexComposition;
+      const capex = first.capexComposition ?? null;
       const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
         capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
         (capex.committed ?? 0)) : null;

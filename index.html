@@ -3325,7 +3325,7 @@
       const visibleContractIds = new Set(payments.slice(0, 12).flat().map(row => row.txId));
       const scheduledContractIds = new Set(payments.slice(0, 12).flat()
         .filter(row => row.posting === "incremental").map(row => row.txId));
-      const capex = first.capexComposition;
+      const capex = first.capexComposition ?? null;
       const knownProtectedCapex = capex && (capex.committed != null || capex.maintenance > 0 || capex.replacement > 0 ||
         capex.protectedGpuPurchases > 0) ? money(capex.maintenance + capex.replacement + capex.protectedGpuPurchases +
         (capex.committed ?? 0)) : null;
@@ -12202,6 +12202,13 @@ const I18N = {
     renderDrawer();
   }
 
+  function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
   function bindEvents() {
     bindFinancingScenario();
     document.getElementById("langZhBtn").addEventListener("click", () => { state.lang = "zh"; renderAll(); });
@@ -12342,12 +12349,6 @@ const I18N = {
     document.getElementById("openDataModalBtn").addEventListener("click", () => dataModal.classList.remove("hidden"));
     document.getElementById("closeDataModalBtn").addEventListener("click", () => dataModal.classList.add("hidden"));
 
-    function triggerDownload(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 500);
-    }
     document.getElementById("dlEntitiesCsv").addEventListener("click", () => {
       const qData = state.simResult.timeline[state.currentQuarter];
       const rows = [["id","name","ticker","sector","ring","quarter","revenue_B","cash_B","debt_B","fcf_B","fragilityScore","distressLabel","sourceUrl"]];
