@@ -363,6 +363,10 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const microsoftCapex = entities.find(entity => entity.id === "MSFT").capexComposition;
+close(microsoftCapex.capitalCommitmentBuckets.FY2027 + microsoftCapex.capitalCommitmentBuckets.thereafter, 34.566);
+close(microsoftCapex.materialCommitmentBuckets.FY2027 + microsoftCapex.materialCommitmentBuckets.thereafter, 194.06);
+assert.equal(microsoftCapex.committedByQuarter, undefined);
 const coreWeaveCapex = entities.find(entity => entity.id === "CRWV").capexComposition;
 const developmentFunding = coreWeaveCapex.separateDevelopmentFunding;
 close(developmentFunding.unconsolidatedVieCommitmentMaximum - developmentFunding.funded, 1.041);

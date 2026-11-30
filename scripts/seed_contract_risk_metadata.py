@@ -238,6 +238,15 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "MSFT":
+        result.update(
+            disclosedCapitalCommitments=34.566, commitmentAsOf="2026-06-30",
+            capitalCommitmentBuckets={"FY2027": 29.848, "thereafter": 4.718},
+            materialPurchaseCommitments=194.060,
+            materialCommitmentBuckets={"FY2027": 169.008, "thereafter": 25.052},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+            evidenceStatus="Disclosed",
+        )
     if entity["id"] == "META":
         result.update(
             materialPurchaseCommitments=454.52,

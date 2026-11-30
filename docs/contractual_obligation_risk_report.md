@@ -89,6 +89,15 @@ The possible-rank column compares the 26 entities with usable forecasts and posi
 
 Those results refer to the protected **share** of spending. Ranking protected **dollars** yields different bounds. Amazon's $13.955B opening-quarter floor exceeds the entire modeled opening-quarter CapEx of 21 of the 25 comparable peers, so it ranks between first and fifth on this dollar measure. The comparison does not establish a ranking by legal ability to cut spending. The model budgets and classified sums define the dollar bounds, and 24 entities have no comparable denominator.
 
+Four peers can still exceed Amazon's disclosed floor within the model. In each case, the open question is whether more than $13.955B of the opening-quarter budget is protected. The table records the specific evidence needed to compare these companies on the same basis.
+
+| Peer | Modeled opening-quarter upper bound, USD B | Evidence needed |
+| --- | ---: | --- |
+| Alphabet | 49 | Split the $213.4B of purchases due over 12 months into calendar 2026Q4 capital-only payments, after any volume reduction rights. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) |
+| Microsoft | 44 | Allocate the $29.848B of fiscal 2027 construction commitments to quarters and reconcile payments already made. Keep those commitments separate from $169.008B of other fiscal 2027 purchases, leases, and PP&E included in accounts payable. [June 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm) · [September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) |
+| Meta | 34 | Isolate capital items from the $45.85B due in the remainder of 2026 across cloud capacity, equipment, energy and consumer hardware. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm) |
+| Oracle | 19.5 | Identify the calendar-quarter capital portion across both the disclosed long-term purchase schedule and short-term orders. The $5.449B fiscal-year remainder covers multiple months and mixed spending. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm) |
+
 Digital Realty's $1.15B modeled opening-quarter CapEx falls within management's $0.8B–$1.2B forecast. The forecast includes Digital Realty's share of joint venture contributions and is net of partners' development contributions. Its separate $4.1B gross open construction commitment includes $0.314B reimbursable by customers. The resulting $3.786B after full reimbursement is an amount across the commitment's life. Quarterly installments and collection dates are unavailable, so the issuer forecast helps check magnitude while the protected-share bound remains 0%–100%. [Digital Realty September 10-Q, commitments and Future Uses of Cash](https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm)
 
 Equinix forecasts $0.141B–$0.161B of recurring CapEx for 2026Q4 to support existing revenue. Relative to $1.45B of modeled opening-quarter CapEx, the guidance represents 9.72%–11.10% if the recurring spending is contained in the modeled budget. This comparison measures a possible operating requirement. The contractual protected share still requires the overlap and flexibility of individual commitments. [Equinix October 28 earnings release, Exhibit 99.1](https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm)
@@ -329,9 +338,9 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Opening-quarter CapEx evidence | Count | Entities |
 | --- | --- | --- |
 | Capital-only quarter disclosed | 1 | AMZN |
-| Capital-only aggregate or estimated scope | 4 | CRWV, DLR, IREN, CORZ |
+| Capital-only aggregate or estimated scope | 5 | MSFT, CRWV, DLR, IREN, CORZ |
 | Mixed or operating purchase disclosure | 10 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, SMCI, EQIX, NBIS |
-| No comparable commitment figure in current inputs | 35 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
+| No comparable commitment figure in current inputs | 34 | OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
 
 | Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected amount range | Possible protected-amount rank | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -359,7 +368,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | 0.0000–1.4500 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–0.7000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 0.0000–0.3500 | 2–26 | 0.0000–1.0000 | 1–26 | 18.9470 | — | — | — |
-| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–44.0000 | 1–26 | 0.0000–1.0000 | 1–26 | — | — | — | 8.0468 |
+| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–44.0000 | 1–26 | 0.0000–1.0000 | 1–26 | 34.5660 | — | — | 8.0468 |
 | MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | 0.0000–11.0000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–4.8000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
 | PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
