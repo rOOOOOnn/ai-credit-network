@@ -549,7 +549,7 @@
   },
   {
     "id": "TX25",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "The master agreement provides relief for unperformed services after two consecutive business days of qualifying force majeure, subject to its recovery-plan conditions.", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm", "disclosedAt": "2025-03-03", "fieldEvidence": {"legalStatus": "Signed master services agreement; order forms control the scoped amounts.", "remainingObligation": "No usable order-level minimum, cash calendar or fee allocation."}, "legacyQuarterlyPaymentEvidence": "Assumption", "masterAgreementDate": "2023-02-22", "invoicePaymentOptionsDays": [10, 60], "serviceOutageReliefThresholdBusinessDays": 2},
     "payer": "MSFT",
     "receiver": "CRWV",
     "type": "Cloud Computing Purchase",
@@ -1054,7 +1054,7 @@
   },
   {
     "id": "TX42",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
+    "contractTerms": {"legalStatus": "announced", "obligationClass": "unknown", "cashFlowClass": "lease", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://ir.apollo.com/_assets/_a02f093a9b29fcd2623e09250f4f4dbe/apollo/news/2026-01-07_Apollo_Backs_5_4_Billion_Valor_and_xAI_Data_599.pdf", "disclosedAt": "2026-01-07", "fieldEvidence": {"legalStatus": "Apollo disclosed a triple-net lease structure.", "remainingObligation": "Asset acquisition and financing values do not establish the lease payment schedule."}, "legacyQuarterlyPaymentEvidence": "Assumption", "disclosedAssetTransactionValue": 5.4, "disclosedFinancingValue": 3.5},
     "reportedInfrastructureTransactionValue": 5.4,
     "payer": "SPCX_XAI",
     "receiver": "SPV_VALOR",
@@ -1623,7 +1623,7 @@
   },
   {
     "id": "TX05B",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Assumption"},
+    "contractTerms": {"legalStatus": "executed", "obligationClass": "unknown", "cashFlowClass": "operating_expense", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Disclosed", "posting": "reference_only", "sourceUrl": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx", "disclosedAt": "2025-09-25", "fieldEvidence": {"contractValueCeiling": "The September release separately identifies the May expansion as up to $4B.", "remainingObligation": "The ceiling does not establish a minimum or quarterly payments."}, "legacyQuarterlyPaymentEvidence": "Assumption", "contractValueCeiling": 4},
     "payer": "OPENAI",
     "receiver": "CRWV",
     "type": "Take-or-Pay Contract",

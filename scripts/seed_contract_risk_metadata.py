@@ -74,6 +74,31 @@ def contract_terms(tx):
             fieldEvidence={"historicalDisclosedPurchaseAmount": "Incremental Azure services disclosed in October 2025.",
                            "remainingObligation": "The April 2026 amendment was announced without an updated purchase balance or cash schedule."},
         )
+    if tx["id"] == "TX05B":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2025-09-25",
+            contractValueCeiling=4,
+            sourceUrl="https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx",
+            fieldEvidence={"contractValueCeiling": "The September release separately identifies the May expansion as up to $4B.",
+                           "remainingObligation": "The ceiling does not establish a minimum or quarterly payments."},
+        )
+    if tx["id"] == "TX42":
+        result.update(
+            legalStatus="announced", evidenceStatus="Disclosed", disclosedAt="2026-01-07",
+            disclosedAssetTransactionValue=5.4, disclosedFinancingValue=3.5,
+            sourceUrl="https://ir.apollo.com/_assets/_a02f093a9b29fcd2623e09250f4f4dbe/apollo/news/2026-01-07_Apollo_Backs_5_4_Billion_Valor_and_xAI_Data_599.pdf",
+            fieldEvidence={"legalStatus": "Apollo disclosed a triple-net lease structure.",
+                           "remainingObligation": "Asset acquisition and financing values do not establish the lease payment schedule."},
+        )
+    if tx["id"] == "TX25":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2025-03-03", masterAgreementDate="2023-02-22",
+            invoicePaymentOptionsDays=[10, 60], serviceOutageReliefThresholdBusinessDays=2,
+            forceMajeureTerms="The master agreement provides relief for unperformed services after two consecutive business days of qualifying force majeure, subject to its recovery-plan conditions.",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm",
+            fieldEvidence={"legalStatus": "Signed master services agreement; order forms control the scoped amounts.",
+                           "remainingObligation": "No usable order-level minimum, cash calendar or fee allocation."},
+        )
     if tx["id"] in {"TX04A", "TX04B"}:
         initial = tx["id"] == "TX04A"
         result.update(

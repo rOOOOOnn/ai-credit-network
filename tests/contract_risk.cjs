@@ -23,6 +23,17 @@ const simulate = (extra = [], options = scenarios) => engine.runContractRiskScen
 );
 const result = simulate([tx]);
 const baseline = simulate();
+const openaiOrder = transactions.find(row => row.id === "TX05B").contractTerms;
+assert.equal(openaiOrder.contractValueCeiling, 4);
+assert.equal(openaiOrder.minimumPayment, null);
+const valorLease = transactions.find(row => row.id === "TX42").contractTerms;
+assert.equal(valorLease.disclosedAssetTransactionValue, 5.4);
+assert.equal(valorLease.disclosedFinancingValue, 3.5);
+assert.equal(valorLease.remainingObligation, null);
+const microsoftCoreweaveMsa = transactions.find(row => row.id === "TX25").contractTerms;
+assert.equal(microsoftCoreweaveMsa.serviceOutageReliefThresholdBusinessDays, 2);
+assert.deepEqual(microsoftCoreweaveMsa.invoicePaymentOptionsDays, [10, 60]);
+assert.equal(microsoftCoreweaveMsa.minimumPayment, null);
 const ledger = quarter => result.timeline[quarter].contractPaymentLedger.TEST_CONTRACT;
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.00011, `${actual} != ${expected}`);
 assert.equal(ledger("2026Q4"), undefined);

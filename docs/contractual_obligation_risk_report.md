@@ -37,6 +37,8 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 
 ## Contract evidence and transmission
 
+The filed Microsoft–CoreWeave master services agreement identifies order-level reserved fees and acceptance-dependent billing. It provides payment relief for unperformed services after two consecutive business days of qualifying hardware outage or force majeure, subject to the applicable conditions and order-form priority. This differs from delayed revenue that can later be recovered. Order-level dollars and event dates are unavailable, so the modeled edge carries the clause as evidence without assuming a payment waiver in the baseline. [Signed MSA, sections 11–13](https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm)
+
 A dated partial cancellation requires explicit contract permission and a disclosed or scenario-supplied fee rate. The engine caps the reduction at unbilled, nondeferred commitments above the scheduled minimum payments through expiry. It posts the proportional fee separately and retains the rest of the schedule. The current baseline lacks verified partial cancellation amounts and fees, so this branch is tested with a labeled fixture.
 
 The contract panel also supports a supplemental hypothetical bill. The amount entered as mandatory stays due in the selected quarter. An optional amount and fee allow a separate cancellation scenario under assumed supplier consent. The export preserves those inputs and their assumption status for replay. The disclosed terms remain available for reference.
@@ -181,7 +183,7 @@ Cash, revolver terms, alternative customers, substitute capacity, and net asset 
 
 An issuer-wide top ten by actual investment rigidity still requires comparable contract or invoice data. For each candidate, record the same quarter's binding capital-only cash amount, dates and eligibility conditions, legal cancellation and deferral rights, associated fees, reimbursements, and amounts already embedded in CapEx, leases or debt service. Use the same denominator across issuers. A purchase cap, a forecast budget, and an enforceable minimum with an invoice date describe different quantities.
 
-The transaction table accounts for all 82 network edges. Of these, 33 are commercial edges with contract metadata. Nineteen have a linked disclosure supporting at least one legal or monetary field, and 14 lack verified contract terms in the current data. None supplies an incremental bilateral cash schedule in the baseline. The other 49 edges use the existing financial or equity handling. Company-level lease schedules are reported separately. A zero bilateral schedule count is a data-coverage result, independent of whether a company has lease cash elsewhere in the model.
+The transaction table accounts for all 82 network edges. Of these, 33 are commercial edges with contract metadata. Twenty-two have a linked disclosure supporting at least one legal or monetary field, and 11 lack verified contract terms in the current data. None supplies an incremental bilateral cash schedule in the baseline. The other 49 edges use the existing financial or equity handling. Company-level lease schedules are reported separately. A zero bilateral schedule count is a data-coverage result, independent of whether a company has lease cash elsewhere in the model.
 
 ## Reproduction
 
@@ -247,7 +249,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | TX22 | NVDA | CRWV | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
 | TX23 | NVDA | CRWV | Take-or-Pay Contract | executed | minimum_purchase | Disclosed | Initial value 6.3000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm) |
 | TX24 | CRWV | NVDA | GPU / Server Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
-| TX25 | MSFT | CRWV | Cloud Computing Purchase | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX25 | MSFT | CRWV | Cloud Computing Purchase | executed | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm) |
 | TX26 | BX_FUNDS | SPV_CRWV8 | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
 | TX27 | PRIVATE_CREDIT_OCEAN | CRWV | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
 | TX28 | CRWV | APLD | Data Center Lease | executed | unknown | Disclosed | Reported value 10.7100 | existing_lease | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm) |
@@ -262,7 +264,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | TX38 | PRIVATE_CREDIT_OCEAN | SPV_BEIGNET | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
 | TX39 | BLUEOWL_FUNDS | SPV_BEIGNET | Equity Investment | — | — | — | — | Other ledger or equity | — | — |
 | TX41 | APOLLO_FUNDS | SPV_VALOR | GPU-backed Financing | — | — | — | — | Other ledger or equity | — | — |
-| TX42 | SPCX_XAI | SPV_VALOR | Data Center Lease | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX42 | SPCX_XAI | SPV_VALOR | Data Center Lease | announced | unknown | Disclosed | — | reference_only | 0 | [Disclosure](https://ir.apollo.com/_assets/_a02f093a9b29fcd2623e09250f4f4dbe/apollo/news/2026-01-07_Apollo_Backs_5_4_Billion_Valor_and_xAI_Data_599.pdf) |
 | TX43 | APOLLO_FUNDS | SPCX_XAI | Equipment Financing | — | — | — | — | Other ledger or equity | — | — |
 | TX44 | PRIVATE_CREDIT_OCEAN | SPCX_XAI | Corporate Bond | — | — | — | — | Other ledger or equity | — | — |
 | TX45 | BLK_AIP | ALIGNED | Asset Acquisition | — | — | — | — | Other ledger or equity | — | — |
@@ -280,7 +282,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | TX04A | OPENAI | AMZN | Cloud Computing Purchase | executed | unknown | Disclosed | Reported value 38.0000 | reference_only | 0 | [Disclosure](https://openai.com/index/aws-and-openai-partnership/) |
 | TX04B | OPENAI | AMZN | Cloud Computing Purchase | executed | unknown | Disclosed | Reported value 100.0000 | reference_only | 0 | [Disclosure](https://openai.com/index/amazon-partnership/) |
 | TX05A | OPENAI | CRWV | Take-or-Pay Contract | executed | unknown | Disclosed | Ceiling 11.9000 | reference_only | 0 | [Disclosure](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx) |
-| TX05B | OPENAI | CRWV | Take-or-Pay Contract | unknown | unknown | Unavailable | — | reference_only | 0 | — |
+| TX05B | OPENAI | CRWV | Take-or-Pay Contract | executed | unknown | Disclosed | Ceiling 4.0000 | reference_only | 0 | [Disclosure](https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx) |
 | TX05C | OPENAI | CRWV | Take-or-Pay Contract | executed | committed_purchase_order | Disclosed | Ceiling 6.5000 | reference_only | 0 | [Disclosure](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm) |
 | TX06A | JPM | OPENAI | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
 | TX06B | PRIVATE_CREDIT_OCEAN | OPENAI | Direct Loan | — | — | — | — | Other ledger or equity | — | — |
