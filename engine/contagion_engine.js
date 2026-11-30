@@ -2390,6 +2390,12 @@
           }
           if (receiver?.contractRevenueBridge && settleable) {
             receiver.contractCashCollected = money((receiver.contractCashCollected ?? 0) + settlement);
+            receiver.contractNewBillings = money((receiver.contractNewBillings ?? 0) +
+              row.newBilledPrincipal + row.cancellationCost);
+            receiver.contractOpeningReceivables = money((receiver.contractOpeningReceivables ?? 0) +
+              (prior?.unpaidObligations ?? 0) + (prior?.unpaidPenalty ?? 0));
+            receiver.contractClosingReceivables = money((receiver.contractClosingReceivables ?? 0) +
+              row.due + row.penaltyDue - settlement);
           }
           if (settlement > 0) {
             const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";

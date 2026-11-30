@@ -218,11 +218,18 @@ const unpaid = shortfall.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT;
 assert.equal(unpaid.actualCashPaid, unpaid.actualCashReceived);
 close(unpaid.actualCashPaid + unpaid.unpaidObligations, 5000);
 assert.equal(unpaid.settlementStatus, "Unpaid");
+const receivablesAtIssue = shortfall.timeline["2027Q1"].entities.AMZN;
+assert.equal(receivablesAtIssue.contractOpeningReceivables, 0);
+assert.equal(receivablesAtIssue.contractNewBillings, 5000);
+close(receivablesAtIssue.contractClosingReceivables, 5000 - receivablesAtIssue.contractCashCollected);
 assert.equal(shortfall.timeline["2027Q1"].contagionLog.filter(event => event.txId === "TEST_CONTRACT" &&
   event.layer === "L2_COMMERCIAL").length, 1);
 for (const quarter of ["2027Q2", "2027Q3"]) {
   const period = shortfall.timeline[quarter];
   const row = period.contractPaymentLedger.TEST_CONTRACT;
+  const receivables = period.entities.AMZN;
+  assert.equal(receivables.contractNewBillings, 0);
+  close(receivables.contractOpeningReceivables - receivables.contractCashCollected, receivables.contractClosingReceivables);
   assert.equal(row.mandatoryPaymentDue, 0);
   assert.equal(row.due, row.openingCommitment);
   assert.equal(row.openingArrears, row.due);
