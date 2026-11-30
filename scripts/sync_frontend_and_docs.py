@@ -18,6 +18,8 @@ entities_raw = open(os.path.join(DATA, "entities.json"), encoding="utf-8").read(
 txs_raw = open(os.path.join(DATA, "transactions.json"), encoding="utf-8").read().strip()
 schema_raw = open(os.path.join(DATA, "schema.json"), encoding="utf-8").read().strip()
 dashboard_js = open(os.path.join(ROOT, "scripts/contract_risk_dashboard.js"), encoding="utf-8-sig").read().strip()
+network_ui_js = open(os.path.join(ROOT, "scripts/network_ui.js"), encoding="utf-8").read().strip()
+network_ui_css = open(os.path.join(ROOT, "scripts/network_ui.css"), encoding="utf-8").read().strip()
 with open(os.path.join(ROOT, "scripts/contract_risk_labels.json"), encoding="utf-8-sig") as f:
     dashboard_labels = json.load(f)
 
@@ -56,6 +58,15 @@ for fn in ["index.html", "index_zh.html", "index_en.html"]:
     dashboard += f'  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({labels}));\n'
     dashboard += "  // END CONTRACT RISK DASHBOARD\n"
     html = html.replace(anchor, dashboard + anchor, 1)
+
+    for begin, end, content, marker in [
+        ("/* BEGIN NETWORK UI */", "/* END NETWORK UI */", network_ui_css, "</style>"),
+        ("// BEGIN NETWORK UI", "// END NETWORK UI", network_ui_js, "  function bindEvents() {"),
+    ]:
+        pattern = re.escape(begin) + r".*?" + re.escape(end) + r"\n"
+        html = re.sub(pattern, "", html, count=1, flags=re.S)
+        assert marker in html, f"Network UI anchor not found in {fn}"
+        html = html.replace(marker, f"{begin}\n{content}\n{end}\n{marker}", 1)
 
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)

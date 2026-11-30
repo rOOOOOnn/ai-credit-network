@@ -1,0 +1,17 @@
+    body { height: 100dvh; width: 100%; }
+    #networkContainer, #timelineSlider, #timelineTrack { min-width: 0; }
+    #presetSummary { overflow-wrap: anywhere; }
+    @media (max-width: 1000px) {
+      #workspace { display: flex; flex-direction: column; overflow-y: auto; }
+      #networkContainer { order: -1; flex: none; height: clamp(260px, 58dvh, 580px); }
+      #leftPanel, #rightDrawer { width: 100%; flex: none; overflow: visible; border-left: 0; border-right: 0; }
+      #rightDrawer:not(.hidden) { order: 0; }
+      #leftPanel { order: 1; }
+    }
+    @media (max-width: 640px) {
+      header { height: auto !important; padding-block: .5rem; flex-wrap: wrap; }
+      #headerControls { flex-wrap: wrap; max-width: 100%; }
+      #headerControls select { max-width: 100%; }
+      footer { padding-inline: .5rem !important; gap: .5rem !important; }
+      #timelineTrack { gap: .35rem !important; }
+    }

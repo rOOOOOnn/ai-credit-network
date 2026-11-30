@@ -27,6 +27,52 @@ async function checkPage(browser, url) {
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+    const quarter = page.locator("#quarterHeaderBadge");
+    const timeline = page.locator("#timelineSlider");
+    assert.equal(await page.locator("#timelineStart").textContent(), "2022Q1");
+    assert.equal(await page.locator("#timelineEnd").textContent(), "2033Q4");
+    await timeline.press("End");
+    assert.match(await quarter.textContent(), /^2033Q4/);
+    await page.locator("#jumpActualBtn").click();
+    const presets = page.locator("#scenarioSelect");
+    await presets.selectOption("funding_freeze");
+    assert.match(await quarter.textContent(), /^2027Q4/);
+    assert.match(await page.locator("#presetSummary").textContent(), /OpenAI.*Anthropic/);
+    await presets.selectOption("credit_tightening");
+    assert.equal(await page.locator("#oceanAvail").inputValue(), "30");
+    await presets.selectOption("gpu_haircut");
+    assert.equal(await page.locator("#oceanAvail").inputValue(), "70");
+    await presets.selectOption("baseline");
+    assert.equal(await page.locator("#oceanAvail").inputValue(), "100");
+    await page.locator("#jumpActualBtn").click();
+
+    const network = page.locator("#networkSvg");
+    const networkFits = () => page.waitForFunction(() => {
+      const container = document.getElementById("networkContainer");
+      const box = document.getElementById("networkSvg").viewBox.baseVal;
+      const node = document.querySelector('[data-network-entity="AMZN"]');
+      const rect = node?.getBoundingClientRect();
+      const bounds = container.getBoundingClientRect();
+      return box.width === container.clientWidth && box.height === container.clientHeight &&
+        box.width > 0 && rect && rect.left >= bounds.left && rect.right <= bounds.right &&
+        rect.top >= bounds.top && rect.bottom <= bounds.bottom &&
+        document.documentElement.scrollWidth === window.innerWidth;
+    });
+    await networkFits();
+    await network.hover();
+    await page.mouse.wheel(0, -140);
+    await page.waitForFunction(() => d3.zoomTransform(document.getElementById("networkSvg")).k > 1);
+    const zoom = await network.evaluate(svg => d3.zoomTransform(svg).k);
+    for (const viewport of [{ width: 390, height: 740 }, { width: 1920, height: 1080 }, { width: 1440, height: 950 }]) {
+      await page.setViewportSize(viewport);
+      await networkFits();
+      assert.equal(await network.evaluate(svg => d3.zoomTransform(svg).k), zoom);
+    }
+    await page.locator("#toggleLeftBtn").click();
+    await networkFits();
+    await page.locator("#toggleLeftBtn").click();
+    await networkFits();
+
     await page.locator('[data-network-entity="AMZN"]').dispatchEvent("click");
     await page.locator("#tabBtnFinancials").click();
     const historicalRpo = page.locator('[data-financial-field="rpo"]');
