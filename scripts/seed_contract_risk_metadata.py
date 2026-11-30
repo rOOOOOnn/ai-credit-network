@@ -140,6 +140,14 @@ def contract_terms(tx):
             fieldEvidence={"legalStatus": "Polaris Forge 1 executed leases and subsequent hall-level amendment.",
                            "remainingObligation": "Current facility-level receipt dates and lease cancellation costs are unavailable."},
         )
+    if tx["id"] == "TX50":
+        result.update(
+            legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2026-05-08",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm",
+            disclosedContractValue=3.4, termYears=5, disclosedTranches=3, targetedDeploymentYear=2027,
+            fieldEvidence={"legalStatus": "Executed May 7 GPU services agreement. Obligations commence subject to delivery acceptance.",
+                           "remainingObligation": "The approximate term value does not identify actual acceptance or payment dates."},
+        )
     if tx["id"] in {"TX53", "TX54"}:
         openai = tx["id"] == "TX53"
         result.update(
