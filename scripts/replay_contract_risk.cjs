@@ -130,6 +130,12 @@ if (process.argv.includes("--json")) {
       const outside = [...ranks].filter(([, bounds]) => bounds[0] > 10).map(([id]) => id);
       return [label, ranks.size, top.join(", ") || "—", outside.join(", ") || "—", ranks.size - top.length - outside.length];
     })));
+  const oraclePurchases = entities.find(entity => entity.id === "ORCL").capexComposition.materialCommitmentBuckets["FY2027 remainder"];
+  const amazonFloor = comparableCapex.find(row => row.id === "AMZN").capexRigidityRange.lowerAmount;
+  console.log("\n### Oracle purchase scope and Amazon modeled floor\n");
+  console.log(table(["Oracle mixed purchases, fiscal-year remainder", "Amazon opening-quarter capital floor",
+    "Additional Oracle protected CapEx needed to match"],
+  [[money(oraclePurchases), money(amazonFloor), money(amazonFloor - oraclePurchases)]]));
   console.log("\n### Liquidity after the 25% discretionary CapEx sensitivity\n");
   const rigid = new Map(results.rigid.riskRanking.map(row => [row.id, row]));
   console.log(table(["Entity", "Rigid peak funding gap", "Flexible peak funding gap", "Flexible first warning",

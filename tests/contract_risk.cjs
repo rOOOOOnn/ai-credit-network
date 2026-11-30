@@ -76,6 +76,12 @@ assert.equal(companyRisk("MSFT").recognizedFinanceLeaseCash12m, 8.0468);
 assert.equal(companyRisk("MSFT").incrementalLeaseCash12m, null);
 assert.equal(companyRisk("MSFT").modeledMandatoryAndLease12m, 8.0468);
 assert.equal(companyRisk("ORCL").incrementalLeaseCash12m, 4.2354);
+assert.equal(companyRisk("ORCL").recognizedFinanceLeaseCash12m, null);
+const oracleLeaseMaturities = entities.find(entity => entity.id === "ORCL").capexComposition.recognizedLeaseMaturities;
+for (const lease of [oracleLeaseMaturities.operating, oracleLeaseMaturities.finance]) {
+  close(lease.undiscounted - lease.imputedInterest, lease.liability);
+}
+close(oracleLeaseMaturities.operating.remainingFY2027 + oracleLeaseMaturities.finance.remainingFY2027, 3.839);
 assert.equal(companyRisk("ORCL").modeledMandatoryAndLease12m, 4.2354);
 assert.equal(companyRisk("OPENAI").modeledMandatoryAndLease12m, null);
 assert.ok(companyRisk("OPENAI").contractCoverage36m.visibleContracts > 0);
@@ -416,6 +422,7 @@ assert.match(replay, /^\| 1 \| 1\.0410 \| 5\.8911 \| 4\.8501 \| 0\.0000 \|$/m);
 assert.match(replay, /^\| AMZN \| 72\.0000 \| .*13\.9550–72\.0000 \| 1–5 \| 0\.1938–1\.0000 \| 1–26 \|/m);
 assert.match(replay, /^\| Protected amount \| 26 \| AMZN \| — \| 25 \|$/m);
 assert.match(replay, /^\| Protected share \| 26 \| — \| — \| 26 \|$/m);
+assert.match(replay, /^\| 5\.4490 \| 13\.9550 \| 8\.5060 \|$/m);
 assert.match(replay, /^\| 0\.5 \| 7\.3600 \| 7\.3600 \|$/m);
 close(24.354 - 0.597 - 12.535, baseline.timeline["2026Q4"].entities.META.begCash);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];

@@ -280,6 +280,11 @@ def capex_composition(entity):
     if entity["id"] == "ORCL":
         result.update(
             materialPurchaseCommitments=34.150,
+            recognizedLeaseMaturities={"asOf": "2026-08-31",
+                                       "operating": {"remainingFY2027": 3.219, "undiscounted": 48.050,
+                                                     "imputedInterest": 13.429, "liability": 34.621},
+                                       "finance": {"remainingFY2027": 0.620, "undiscounted": 15.195,
+                                                   "imputedInterest": 6.010, "liability": 9.185}},
             materialCommitmentBuckets={"FY2027 remainder": 5.449, "FY2028": 6.176, "FY2029": 3.863,
                                        "FY2030": 4.318, "FY2031": 6.768, "FY2032": 0.954, "thereafter": 6.622},
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",

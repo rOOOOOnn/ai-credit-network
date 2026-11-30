@@ -71,6 +71,8 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 ## Evidence limits and research priorities
 
+Oracle's recognized lease schedule shows $48.050B in future operating payments and $15.195B in future finance payments. Subtracting imputed interest reconciles those totals to liabilities of $34.621B and $9.185B. The remainder of fiscal 2027 includes $3.219B of operating payments and $0.620B of finance payments. These fiscal buckets are separate from the $288B of unstarted leases. The baseline's $4.2354B first-year incremental lease cash is a calendar-quarter scenario for unstarted leases. Recognized quarterly finance lease cash is unavailable in this baseline. A fiscal bucket cannot fill that gap without quarterly allocation and reconciliation to existing financing cash flows. [Oracle August 10-Q, Note 6](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)
+
 Meta's $14.72B contingent cloud capacity amount can decline if the provider resells capacity. An illustrative dollar-for-dollar reduction at 50% resale leaves a $7.36B contingent maximum over the five-year term. The contract's allocation and payment dates are unavailable. Separately, $10.80B of the $12.83B restricted cash-equivalent balance relates to infrastructure escrow and is expected to be released in 2028–2030 if purchase obligations are satisfied. Escrow is a restricted asset and does not reduce the gross commitment in this analysis. [Meta September 10-Q, Notes 4 and 10](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)
 
 The cash-flow statement reconciles $24.354B of cash and restricted cash to $11.222B of cash and equivalents plus $0.597B and $12.535B of restricted amounts in other balance-sheet lines. The baseline opens 2026Q4 at $11.222B. The escrow is already outside cash at that date, so deducting it from the opening balance would count the restriction twice. The filing also reports $21.109B of PP&E in payables and accrued current liabilities. Invoice timing and overlap with the $45.85B mixed commitment bucket remain unavailable. [Meta September 10-Q, cash-flow supplemental disclosures and Note 10](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm)
@@ -105,6 +107,8 @@ Four peers can still exceed Amazon's disclosed floor within the model. In each c
 | Microsoft | 44 | Allocate the $29.848B of fiscal 2027 construction commitments to quarters and reconcile payments already made. Keep those commitments separate from $169.008B of other fiscal 2027 purchases, leases, and PP&E included in accounts payable. [June 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm) · [September 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) |
 | Meta | 34 | Isolate capital items from the $45.85B due in the remainder of 2026 across cloud capacity, equipment, energy and consumer hardware. [September 10-Q](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm) |
 | Oracle | 19.5 | Identify the calendar-quarter capital portion across both the disclosed long-term purchase schedule and short-term orders. The $5.449B fiscal-year remainder covers multiple months and mixed spending. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm) |
+
+Even allocating Oracle's entire $5.449B fiscal-year remainder of unconditional purchases to the opening quarter and to CapEx would leave it $8.506B short of Amazon's documented quarterly floor. The $5.449B is a ceiling for that disclosed subset under those assumptions. Shorter-term orders and other protected spending outside the disclosure remain unknown. The separate lease obligations are excluded from this capital-spending comparison. The result therefore does not remove Oracle from the group with overlapping modeled bounds. [Oracle August 10-Q, Note 6](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)
 
 Digital Realty's $1.15B modeled opening-quarter CapEx falls within management's $0.8B–$1.2B forecast. The forecast includes Digital Realty's share of joint venture contributions and is net of partners' development contributions. Its separate $4.1B gross open construction commitment includes $0.314B reimbursable by customers. The resulting $3.786B after full reimbursement is an amount across the commitment's life. Quarterly installments and collection dates are unavailable, so the issuer forecast helps check magnitude while the protected-share bound remains 0%–100%. [Digital Realty September 10-Q, commitments and Future Uses of Cash](https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm)
 
@@ -409,6 +413,12 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | --- | --- | --- | --- | --- |
 | Protected amount | 26 | AMZN | — | 25 |
 | Protected share | 26 | — | — | 26 |
+
+### Oracle purchase scope and Amazon modeled floor
+
+| Oracle mixed purchases, fiscal-year remainder | Amazon opening-quarter capital floor | Additional Oracle protected CapEx needed to match |
+| --- | --- | --- |
+| 5.4490 | 13.9550 | 8.5060 |
 
 ### Liquidity after the 25% discretionary CapEx sensitivity
 
