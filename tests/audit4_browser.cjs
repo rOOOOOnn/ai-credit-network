@@ -609,8 +609,10 @@ async function checkPage(browser, url) {
     assert.equal(await tx13.locator("td").nth(6).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(9).innerText(), "Assumption");
     assert.deepEqual((await tx13.locator("td").allTextContents()).slice(20), ["2", "0", "0", "2"]);
-    await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
     assert.deepEqual((await dashboard.locator("table").nth(2).locator("tbody td").allTextContents()).slice(-4),
+      ["0", "2", "2", "0"]);
+    await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
+    assert.deepEqual((await dashboard.locator("table").nth(2).locator("tbody td").allTextContents()).slice(-8, -4),
       ["0", "2", "2", "0"]);
     await dashboard.locator("#contractRiskComparison").selectOption("rolloverFailure");
     assert.match(await dashboard.locator("table").first().innerText(), /Debt rollover failure|债务无法展期/);

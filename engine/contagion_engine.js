@@ -2388,14 +2388,18 @@
           if (payer?.contractRevenueBridge) {
             payer.contractCashDue = money((payer.contractCashDue ?? 0) + row.due + row.penaltyDue);
           }
-          if (receiver?.contractRevenueBridge && settleable) {
+          if (settleable) {
+            const billed = money(row.newBilledPrincipal + row.cancellationCost);
+            const openingArrears = money((prior?.unpaidObligations ?? 0) + (prior?.unpaidPenalty ?? 0));
+            const closingArrears = money(row.due + row.penaltyDue - settlement);
+            payer.contractNewInvoices = money((payer.contractNewInvoices ?? 0) + billed);
+            payer.contractOpeningPayables = money((payer.contractOpeningPayables ?? 0) + openingArrears);
+            payer.contractClosingPayables = money((payer.contractClosingPayables ?? 0) + closingArrears);
+            payer.contractCashSettled = money((payer.contractCashSettled ?? 0) + settlement);
             receiver.contractCashCollected = money((receiver.contractCashCollected ?? 0) + settlement);
-            receiver.contractNewBillings = money((receiver.contractNewBillings ?? 0) +
-              row.newBilledPrincipal + row.cancellationCost);
-            receiver.contractOpeningReceivables = money((receiver.contractOpeningReceivables ?? 0) +
-              (prior?.unpaidObligations ?? 0) + (prior?.unpaidPenalty ?? 0));
-            receiver.contractClosingReceivables = money((receiver.contractClosingReceivables ?? 0) +
-              row.due + row.penaltyDue - settlement);
+            receiver.contractNewBillings = money((receiver.contractNewBillings ?? 0) + billed);
+            receiver.contractOpeningReceivables = money((receiver.contractOpeningReceivables ?? 0) + openingArrears);
+            receiver.contractClosingReceivables = money((receiver.contractClosingReceivables ?? 0) + closingArrears);
           }
           if (settlement > 0) {
             const capital = tx.contractTerms.cashFlowClass === "capital_expenditure";

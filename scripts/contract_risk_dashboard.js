@@ -115,14 +115,17 @@
         capex.committedFloorTopUp]]);
       table(labels.obligations, [c.company, c.mandatory, c.paid, c.commitment, c.incrementalLease, c.recognizedFinanceLease,
         c.lease, c.coveredRigid, c.coveredRigid36m, c.contractCoverage, c.credit, c.dscr, c.requiredRevenue,
-        c.openingReceivables, c.newBillings, c.cashCollected, c.closingReceivables],
+        c.openingReceivables, c.newBillings, c.cashCollected, c.closingReceivables,
+        c.openingPayables, c.newInvoices, c.cashSettled, c.closingPayables],
         [[primary.id, primary.mandatory4q, primary.contractCash12m, primary.scheduledCommitments36m,
           primary.incrementalLeaseCash12m, primary.recognizedFinanceLeaseCash12m, primary.leaseCash12m,
           primary.modeledMandatoryAndLease12m, primary.modeledMandatoryAndLease36m,
           primary.contractCoverage36m.scheduledContracts + " / " + primary.contractCoverage36m.visibleContracts,
           quarterState.undrawnCredit, quarterState.debtServiceCoverage, quarterState.requiredRevenue,
           quarterState.contractOpeningReceivables, quarterState.contractNewBillings,
-          quarterState.contractCashCollected, quarterState.contractClosingReceivables]]);
+          quarterState.contractCashCollected, quarterState.contractClosingReceivables,
+          quarterState.contractOpeningPayables, quarterState.contractNewInvoices,
+          quarterState.contractCashSettled, quarterState.contractClosingPayables]]);
       const rows = Object.values(result.timeline[q].contractPaymentLedger)
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       const termsById = new Map(state.transactions.map(tx => [tx.id, tx.contractTerms]));
