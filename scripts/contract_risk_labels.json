@@ -79,6 +79,11 @@
       "source": "Source",
       "quarter": "Quarter",
       "metric": "Measure",
+      "period": "Period",
+      "low": "Low",
+      "high": "High",
+      "capexGuidance": "CapEx guidance",
+      "recurringCapexGuidance": "Recurring CapEx guidance",
       "capitalCommitments": "Disclosed capital commitments",
       "mixedCommitments": "Disclosed mixed purchase commitments",
       "requiredRevenue": "Required revenue",
@@ -111,6 +116,7 @@
       "networkContagionRisk": "Incoming contagion events"
     },
     "capexEvidence": "Issuer commitment disclosures",
+    "periodDisclosures": "Disclosed amounts by period",
     "creditFacilities": "Revolving credit by lender"
   },
   "zh": {
@@ -193,6 +199,11 @@
       "source": "来源",
       "quarter": "季度",
       "metric": "指标",
+      "period": "期间",
+      "low": "下限",
+      "high": "上限",
+      "capexGuidance": "资本支出指引",
+      "recurringCapexGuidance": "经常性资本支出指引",
       "capitalCommitments": "披露的资本支出承诺",
       "mixedCommitments": "披露的混合采购承诺",
       "requiredRevenue": "所需收入",
@@ -225,6 +236,7 @@
       "networkContagionRisk": "收到的传染事件数"
     },
     "capexEvidence": "公司披露的承诺",
+    "periodDisclosures": "按期间列示的披露金额",
     "creditFacilities": "按贷款人列示的循环授信"
   }
 }

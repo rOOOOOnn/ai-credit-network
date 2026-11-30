@@ -138,6 +138,18 @@
       if (source?.sourceUrl) {
         table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
           [[source.disclosedCapitalCommitments, source.materialPurchaseCommitments, source.sourceUrl]]);
+        const disclosures = [
+          [source.capitalCommitmentBuckets, c.capitalCommitments],
+          [source.materialCommitmentBuckets, c.mixedCommitments]
+        ].flatMap(([buckets, category]) => Object.entries(buckets ?? {}).map(([period, amount]) =>
+          [period, category, amount, amount, source.evidenceStatus, source.sourceUrl]));
+        for (const [guidance, category] of [[source.capexGuidance, c.capexGuidance],
+          [source.recurringCapexGuidance, c.recurringCapexGuidance]]) {
+          if (guidance) disclosures.push([guidance.period, category, guidance.low, guidance.high,
+            guidance.evidenceStatus, guidance.sourceUrl ?? source.sourceUrl]);
+        }
+        if (disclosures.length) table(labels.periodDisclosures,
+          [c.period, c.metric, c.low, c.high, c.evidence, c.source], disclosures);
       }
       const facilities = Object.values(result.timeline[q].financingLedger ?? {})
         .filter(row => row.isRevolver && row.borrower === primary.id);
