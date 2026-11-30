@@ -434,6 +434,9 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const dellPurchaseHistory = entities.find(entity => entity.id === "DELL").capexComposition.purchaseCommitmentObservations;
+close(dellPurchaseHistory["2026-07-31"].total - dellPurchaseHistory["2026-05-01"].total, 14);
+close(dellPurchaseHistory["2026-07-31"].dueWithin12m - dellPurchaseHistory["2026-05-01"].dueWithin12m, 7.3);
 for (const run of [result, deferral, cancellation, partialCancellation, shortfall, transferRun, withoutPermission]) {
   for (const quarter of run.allQuarters) {
     const period = run.timeline[quarter];

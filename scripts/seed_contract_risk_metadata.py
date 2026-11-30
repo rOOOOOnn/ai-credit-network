@@ -365,6 +365,12 @@ def capex_composition(entity):
     if entity["id"] == "DELL":
         result.update(
             materialPurchaseCommitments=34.8,
+            purchaseCommitmentBasis="Noncancelable amounts or minimum cancellation fees. Excludes penalty-free cancellations, ordinary open orders and unpriced portions of strategic agreements.",
+            separateContractManufacturerGuaranteeMaximum=8.6,
+            contractManufacturerGuaranteesDisclosedFullRecourse=True,
+            purchaseCommitmentObservations={"2026-05-01": {"total": 20.8, "dueWithin12m": 17.3},
+                                            "2026-07-31": {"total": 34.8, "dueWithin12m": 24.6}},
+            priorPurchaseCommitmentSourceUrl="https://www.sec.gov/Archives/edgar/data/1571996/000157199626000030/dell-20260501.htm",
             materialCommitmentBuckets={"FY2027 remainder": 22.4, "FY2028": 4.9, "FY2029": 6.1,
                                        "FY2030": 0.8, "FY2031 and thereafter": 0.6},
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
