@@ -423,6 +423,7 @@ assert.match(replay, /^\| AMZN \| 72\.0000 \| .*13\.9550–72\.0000 \| 1–5 \| 
 assert.match(replay, /^\| Protected amount \| 26 \| AMZN \| — \| 25 \|$/m);
 assert.match(replay, /^\| Protected share \| 26 \| — \| — \| 26 \|$/m);
 assert.match(replay, /^\| 5\.4490 \| 13\.9550 \| 8\.5060 \|$/m);
+assert.match(replay, /^\| 4 \| 0\.0000 \| 14\.1177 \| -221\.6032 \| 231\.6032 \| 2027Q3 \|$/m);
 assert.match(replay, /^\| 0\.5 \| 7\.3600 \| 7\.3600 \|$/m);
 close(24.354 - 0.597 - 12.535, baseline.timeline["2026Q4"].entities.META.begCash);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];

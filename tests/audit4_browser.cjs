@@ -396,6 +396,10 @@ async function checkPage(browser, url) {
       if (id === "ORCL") {
         await panel.locator("[data-oracle-commenced-finance]").selectOption("enabled");
         assert.equal(JSON.parse(await scenario.inputValue()).includeOracleCommencedFinanceLease, true);
+        const leaseDelay = panel.locator("label").filter({ hasText: /Lease delay|起租延迟/ }).locator("input");
+        await leaseDelay.fill("4");
+        await leaseDelay.press("Tab");
+        assert.equal(JSON.parse(await scenario.inputValue()).leaseDelayQuarters, 4);
       }
     }
     await page.locator('[data-network-entity="OPENAI"]').dispatchEvent("click");
@@ -528,6 +532,7 @@ async function checkPage(browser, url) {
     assert.equal(oracleCommenced.principalCashPaid, 0.0798);
     assert.equal(oracleCommenced.incremental.uncommencedCommitment, 288);
     const equipmentQuarter = equipmentExport.quarters.find(entry => entry.quarter === "2027Q1");
+    assert.equal(equipmentQuarter.leaseCashSchedules.ORCL.incremental.payment, 0);
     const sweepLoan = equipmentQuarter.financingLedger.CRWV_DDTL55;
     assert.equal(sweepLoan.assumedEventSweep.paid, 0.04);
     assert.equal(sweepLoan.assumedEventSweep.targetMet, false);
@@ -680,6 +685,7 @@ async function checkPage(browser, url) {
     const contractExport = JSON.parse(await fs.readFile(await exported.path(), "utf8"));
     assert.equal(contractExport.inputs.entities.length, 50);
     assert.equal(contractExport.inputs.transactions.length, 82);
+    assert.equal(contractExport.inputs.options.overrides.ORCL.leaseDelayQuarters, 4);
     assert.equal(contractExport.inputs.options.contractRisk.incrementalSchedules.TX13.remainingObligation, 2);
     const replayed = runContractRiskScenario(contractExport.inputs.entities, contractExport.inputs.transactions,
       contractExport.scenario, contractExport.inputs.options);

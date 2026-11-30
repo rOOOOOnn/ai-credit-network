@@ -275,6 +275,18 @@ if (process.argv.includes("--json")) {
       return [share, money(cashUse), money(coreWeaveOpening.cash), money(closingCash),
         money(Math.max(0, coreWeaveOpening.minCash - closingCash))];
     })));
+  console.log("\n### Oracle unstarted lease timing under systemic stress\n");
+  console.log(table(["Additional delay (quarters)", "Incremental lease cash, 12m", "Incremental lease cash, 36m",
+    "Closing cash", "Peak funding gap", "First simulated default"], [0, 2, 4].map(leaseDelayQuarters => {
+      const result = leaseDelayQuarters === 0 ? results.systemic : runContractRiskScenario(entities, transactions,
+        "systemic", { overrides: { ORCL: { leaseDelayQuarters } } });
+      const row = result.riskRanking.find(company => company.id === "ORCL");
+      const quarterlyPayments = result.allQuarters.filter(q => result.timeline[q].contractPaymentLedger)
+        .map(q => result.timeline[q].entities.ORCL.leaseSchedule.payment);
+      const leaseCash = quarters => quarterlyPayments.slice(0, quarters).reduce((sum, payment) => sum + payment, 0);
+      return [leaseDelayQuarters, money(leaseCash(4)), money(leaseCash(12)),
+        money(row.closingCash), money(row.metrics.liquidityRisk), row.firstSimulatedDefault];
+    })));
   const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
   const polaris = transactions.find(tx => tx.id === "TX28").contractTerms;
   const plannedPolarisCapacity = polaris.disclosedCapacityMilestones.find(phase => phase.evidenceStatus === "Forecast").incrementalMW;
