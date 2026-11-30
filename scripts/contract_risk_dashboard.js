@@ -123,12 +123,18 @@
         .filter(row => row.payer === primary.id || row.receiver === primary.id);
       const termsById = new Map(state.transactions.map(tx => [tx.id, tx.contractTerms]));
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
-        c.unpaid, c.remaining, c.evidence, c.source, c.openingArrears, c.netArrearsChange, c.capacity, c.term, c.announcedCapacity],
-        rows.map(row => [row.txId, row.payer, row.receiver,
+        c.unpaid, c.remaining, c.evidence, c.source, c.openingArrears, c.netArrearsChange, c.capacity, c.term, c.announcedCapacity,
+        c.baseLeaseValue, c.leaseValueWithOptions, c.leaseValueSource, c.capacityMilestoneSource],
+        rows.map(row => {
+          const terms = termsById.get(row.txId);
+          const leaseValueSource = terms?.leaseValueSourceUrl;
+          return [row.txId, row.payer, row.receiver,
           row.disclosedMinimum, row.mandatoryPaymentDue, row.actualCashPaid, row.actualCashReceived,
           row.unpaidObligations, row.remainingCommitment, row.evidenceStatus, row.sourceUrl, row.openingArrears,
-          row.netArrearsChange, termsById.get(row.txId)?.capacityMW, termsById.get(row.txId)?.termYears,
-          termsById.get(row.txId)?.announcedDeploymentMW]));
+          row.netArrearsChange, terms?.capacityMW, terms?.termYears, terms?.announcedDeploymentMW,
+          leaseValueSource ? terms.disclosedContractValue : null, terms?.valueIncludingOptionalRenewals,
+          leaseValueSource, terms?.capacityMilestoneSourceUrl];
+        }));
       table(labels.timeline, [c.quarter, c.id, c.due, c.paid, c.remaining], result.allQuarters.flatMap(quarter =>
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));

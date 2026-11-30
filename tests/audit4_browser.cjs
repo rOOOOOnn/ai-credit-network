@@ -647,6 +647,13 @@ async function checkPage(browser, url) {
     assert.equal(await broadcom.nth(13).innerText(), "—");
     assert.equal(await broadcom.nth(15).innerText(), "10000");
     assert.equal(await broadcom.nth(5).innerText(), "—");
+    await dashboard.locator("#contractRiskCompany").selectOption("APLD");
+    const polaris = contractRows.filter({ hasText: "TX28" }).locator("td");
+    assert.equal(await polaris.nth(16).innerText(), "10.71");
+    assert.equal(await polaris.nth(17).innerText(), "27.4");
+    assert.match(await polaris.nth(18).locator("a").getAttribute("href"), /apldpresentation11232026/);
+    assert.match(await polaris.nth(19).locator("a").getAttribute("href"), /apldq127earningsrelease/);
+    assert.equal(await polaris.nth(5).innerText(), "—");
     const contractDownload = page.waitForEvent("download");
     await dashboard.getByRole("button", { name: /^(Export ledgers|导出台账)$/ }).click();
     const exported = await contractDownload;

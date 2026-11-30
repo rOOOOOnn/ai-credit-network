@@ -101,7 +101,11 @@
       "drawn": "Drawn in quarter",
       "capacity": "Disclosed capacity (MW)",
       "term": "Contract term (years)",
-      "announcedCapacity": "Announced deployment (MW)"
+      "announcedCapacity": "Announced deployment (MW)",
+      "baseLeaseValue": "Base-term lease value",
+      "leaseValueWithOptions": "Lease value with all renewal options",
+      "leaseValueSource": "Lease value source",
+      "capacityMilestoneSource": "Capacity milestones source"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -221,7 +225,11 @@
       "drawn": "本季已提",
       "capacity": "披露容量（MW）",
       "term": "合同期限（年）",
-      "announcedCapacity": "公告部署规模（MW）"
+      "announcedCapacity": "公告部署规模（MW）",
+      "baseLeaseValue": "基础租期金额",
+      "leaseValueWithOptions": "全部续租后金额",
+      "leaseValueSource": "租期金额来源",
+      "capacityMilestoneSource": "容量里程碑来源"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
