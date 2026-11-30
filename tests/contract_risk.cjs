@@ -489,6 +489,9 @@ assert.match(replay, /^\| 0\.5 \| 7\.3600 \| 7\.3600 \|$/m);
 assert.match(replay, /^\| 2026-12-01 \| 2026-12-01 \| 2026-12-31 \| 2026Q4 \|$/m);
 assert.match(replay, /^\| 2026-12-01 \| 2026-12-02 \| 2027-01-01 \| 2027Q1 \|$/m);
 assert.match(replay, /^\| 2026-12-02 \| 2026-12-01 \| 2027-01-01 \| 2027Q1 \|$/m);
+assert.match(replay, /^\| 1 \| 0\.5 \| 9\.0000 \| 3\.0000 \| 3\.0000 \|$/m);
+assert.match(replay, /^\| 0\.75 \| 0\.5 \| 6\.7500 \| 3\.0000 \| 5\.2500 \|$/m);
+assert.match(replay, /^\| 0\.5 \| 0 \| 4\.5000 \| 0\.0000 \| 10\.5000 \|$/m);
 close(24.354 - 0.597 - 12.535, baseline.timeline["2026Q4"].entities.META.begCash);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];
 const polarisDelayRows = polarisDelay.trim().split("\n").slice(2).map(line =>

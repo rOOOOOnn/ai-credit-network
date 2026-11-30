@@ -75,6 +75,10 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 ## Evidence limits and research priorities
 
+The IREN funding matrix also tests partial availability of the $9B blended cash and conditional funding bucket. With 75% available and half of the target financing raised, the gap is $5.25B. With half available and no target financing raised, it is $10.5B. These are liquidity assumptions on the blended bucket. The issuer has not supplied a common quarterly availability calendar for its unrestricted cash, escrow releases, facilities and customer prepayments.
+
+IREN's November financing plan pairs $15B of remaining fiscal 2027 CapEx with $9B of cash and conditional committed sources plus $6B of targeted sources. The $9B includes restricted cash, committed GPU financing subject to draw conditions, and customer prepayments not yet received. If all $9B becomes available and half the targeted sources materialize, the remaining plan gap is $3B. The plan is forward-looking and has a different scope from the September $18.947B commitment stock, which excludes contracts signed after period end. The sensitivity does not add either figure to modeled quarterly CapEx. [IREN November earnings release, notes 5 and 11](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm) · [September 10-Q](https://irisenergy.gcs-web.com/node/12706/xbrl-viewer)
+
 IREN disclosed approximately $1.6B for a May 2026 Dell GPU order. The signed supplement requires Dell's written consent for cancellation or rescheduling. Invoices are issued per shipment and payment is due 30 days after the later of shipment or invoice. The delivery goals for three buildings and the order breakdown are redacted. The order supports a finding of limited flexibility for this procurement, while the remaining amount at the opening quarter and overlap with IREN's $18.947B portfolio disclosure are unavailable. It is not added to the portfolio or posted as quarterly cash. [IREN May 8-K](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/iren-20260519.htm) · [Signed order supplement](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1015ie4ncnrandsupplemen.htm)
 
 For this order, the calendar-day rule can shift a payment across quarter-end. If the later of shipment and invoice falls on December 1, the calculated due date is December 31. If it falls on December 2, the calculated due date moves to January 1. The replay uses illustrative dates and does not assign tranche amounts or assume how holidays affect actual settlement. [Signed order supplement, Exhibit 1](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1015ie4ncnrandsupplemen.htm)
@@ -612,6 +616,20 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0 | 4.2354 | 29.6471 | -238.5444 | 248.5444 | 2027Q3 |
 | 2 | 1.4118 | 21.1765 | -230.0738 | 240.0738 | 2027Q3 |
 | 4 | 0.0000 | 14.1177 | -221.6032 | 231.6032 | 2027Q3 |
+
+### IREN fiscal-year CapEx financing sensitivity
+
+| Share of cash and conditional committed sources available | Share of targeted sources obtained | Cash and conditional committed sources available | Targeted sources received | Plan funding gap |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 9.0000 | 0.0000 | 6.0000 |
+| 1 | 0.5 | 9.0000 | 3.0000 | 3.0000 |
+| 1 | 1 | 9.0000 | 6.0000 | 0.0000 |
+| 0.75 | 0 | 6.7500 | 0.0000 | 8.2500 |
+| 0.75 | 0.5 | 6.7500 | 3.0000 | 5.2500 |
+| 0.75 | 1 | 6.7500 | 6.0000 | 2.2500 |
+| 0.5 | 0 | 4.5000 | 0.0000 | 10.5000 |
+| 0.5 | 0.5 | 4.5000 | 3.0000 | 7.5000 |
+| 0.5 | 1 | 4.5000 | 6.0000 | 4.5000 |
 
 ### IREN Dell order payment timing
 

@@ -289,6 +289,15 @@ if (process.argv.includes("--json")) {
     })));
   const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
   const dellOrder = entities.find(entity => entity.id === "IREN").capexComposition.dellMay2026Order;
+  const irenPlan = entities.find(entity => entity.id === "IREN").capexComposition.annualCapexFundingPlan;
+  console.log("\n### IREN fiscal-year CapEx financing sensitivity\n");
+  console.log(table(["Share of cash and conditional committed sources available", "Share of targeted sources obtained",
+    "Cash and conditional committed sources available", "Targeted sources received", "Plan funding gap"],
+    [1, 0.75, 0.5].flatMap(availableShare => [0, 0.5, 1].map(share => {
+      const available = irenPlan.cashAndConditionalCommittedSources * availableShare;
+      const received = irenPlan.targetedSources * share;
+      return [availableShare, share, money(available), money(received), money(irenPlan.remainingCapex - available - received)];
+    }))));
   console.log("\n### IREN Dell order payment timing\n");
   console.log(table(["Assumed shipment date", "Assumed invoice date", "Calculated due date", "Calendar payment quarter"], [
     ["2026-12-01", "2026-12-01"], ["2026-12-01", "2026-12-02"], ["2026-12-02", "2026-12-01"]
