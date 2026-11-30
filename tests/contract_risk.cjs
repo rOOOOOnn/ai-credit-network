@@ -402,6 +402,30 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+for (const run of [result, deferral, cancellation, shortfall, transferRun, withoutPermission]) {
+  for (const quarter of run.allQuarters) {
+    const period = run.timeline[quarter];
+    const accounts = Object.values(period.entities);
+    const sum = field => accounts.reduce((total, account) => total + (account[field] ?? 0), 0);
+    for (const row of Object.values(period.contractPaymentLedger ?? {})) {
+      if (row.posting !== "incremental" || row.actualCashPaid == null) continue;
+      close(row.openingCommitment + row.newCommitment - row.cancelledCommitment - row.principalPayment,
+        row.remainingCommitment);
+      close(row.openingArrears + row.newBilledPrincipal + row.cancellationCost - row.actualCashPaid,
+        row.unpaidObligations + row.unpaidPenalty);
+      close(row.cashAppliedToOpeningArrears + row.cashAppliedToCurrentBill, row.actualCashPaid);
+      close(row.actualCashPaid, row.actualCashReceived);
+    }
+    for (const [payable, receivable] of [
+      ["contractOpeningPayables", "contractOpeningReceivables"],
+      ["contractNewInvoices", "contractNewBillings"],
+      ["contractCashSettled", "contractCashCollected"],
+      ["contractClosingPayables", "contractClosingReceivables"]
+    ]) close(sum(payable), sum(receivable));
+    close(sum("contractOpeningPayables") + sum("contractNewInvoices") - sum("contractCashSettled"),
+      sum("contractClosingPayables"));
+  }
+}
 const alphabetCapex = entities.find(entity => entity.id === "GOOGL").capexComposition;
 assert.equal(alphabetCapex.standbyLettersOfCreditIncludedInMultiYear, 4.5);
 assert.equal(alphabetCapex.separatelyDisclosedFinancialGuaranteesMaximum, 22.8);
