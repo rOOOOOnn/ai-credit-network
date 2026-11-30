@@ -2214,7 +2214,7 @@
   },
   {
     "id": "TX58",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "MSFT",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2248,7 +2248,7 @@
   },
   {
     "id": "TX59",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "AMZN",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2282,7 +2282,7 @@
   },
   {
     "id": "TX60",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "GOOGL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2316,7 +2316,7 @@
   },
   {
     "id": "TX61",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "META",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2350,7 +2350,7 @@
   },
   {
     "id": "TX62",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "ORCL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -2384,7 +2384,7 @@
   },
   {
     "id": "TX63",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "GOOGL",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",

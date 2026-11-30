@@ -428,7 +428,7 @@ body { height: 100dvh; width: 100%; }
    * P0-2: Transaction lifecycle classifier separating announcedDate, startQ, and endQ.
    * Returns { phase, isVisible, isActive }.
    */
-  function getTransactionLifecycle(tx, quarter) {
+  function getTransactionLifecycle(tx, quarter, options = {}) {
     const endDate = quarterEndDate(quarter);
     const isForecast = quarterStatus(quarter) === "FORECAST";
 
@@ -446,6 +446,16 @@ body { height: 100dvh; width: 100%; }
     }
 
     if (tx.endQ && compareQuarter(quarter, tx.endQ) > 0) {
+      if (options.contractualMaturity && OPERATIONAL_TX_TYPES.includes(tx.type)) {
+        return { phase: "EXPIRED", isVisible: false, isActive: false };
+      }
+      if (options.contractualMaturity && DEBT_TX_TYPES.includes(tx.type)) {
+        const funded = tx.principalOutstanding != null ? reportedPrincipalAt(tx, quarter)
+          : nonnegative(tx.amountDrawn) - nonnegative(tx.amountRepaid);
+        const hasExposure = funded == null || funded > 0 || tx.amountDrawn == null && tx.principalOutstanding == null;
+        return { phase: hasExposure ? "MATURED_OUTSTANDING" : "EXPIRED",
+          isVisible: hasExposure, isActive: hasExposure };
+      }
       const rem = tx.remainingCommitment ?? 0;
       const unpaid = (tx.amountDrawn ?? 0) - (tx.amountRepaid ?? 0);
       if (rem <= 0 && unpaid <= 0) {
@@ -460,8 +470,8 @@ body { height: 100dvh; width: 100%; }
     return { phase: "ACTIVE", isVisible: true, isActive: true };
   }
 
-  function isTransactionActive(tx, quarter) {
-    return getTransactionLifecycle(tx, quarter).isActive;
+  function isTransactionActive(tx, quarter, options) {
+    return getTransactionLifecycle(tx, quarter, options).isActive;
   }
 
   function getVisibleTransactions(transactions, quarter, layerFilter = null, opts = {}) {
@@ -470,7 +480,7 @@ body { height: 100dvh; width: 100%; }
       if (layerFilter && layerFilter !== "ALL" && tx.networkLayer && tx.networkLayer !== layerFilter) {
         return false;
       }
-      const lc = getTransactionLifecycle(tx, quarter);
+      const lc = getTransactionLifecycle(tx, quarter, opts);
       if (!lc.isVisible) return false;
       if (activeOnly && !lc.isActive) return false;
       return true;
@@ -542,12 +552,12 @@ body { height: 100dvh; width: 100%; }
     const txLgd = tx.lgd !== undefined && tx.lgd !== null ? Number(tx.lgd) : defaultLgd;
     const txPd = tx.pd !== undefined && tx.pd !== null ? Number(tx.pd) : defaultPd;
 
-    if (!isTransactionActive(tx, quarter)) {
+    if (!isTransactionActive(tx, quarter, options)) {
       return {
         txId: tx.id, quarter, isActive: false,
         fundedEAD: 0, undrawnCommitment: 0, ccf: 0, undrawnEAD: 0, guaranteeEAD: 0,
         totalEAD: 0, lgd: txLgd, pd: txPd, expectedLoss: 0, creditLossAtDefault: 0,
-        eadBasis: "Not Yet Active"
+        eadBasis: getTransactionLifecycle(tx, quarter, options).phase === "EXPIRED" ? "Expired" : "Not Yet Active"
       };
     }
 
@@ -1504,6 +1514,41 @@ body { height: 100dvh; width: 100%; }
     });
   }
 
+  // Illustrative stress inputs. Dollar amounts are USD billions and growth rates are quarterly.
+  const ROUND5_PATHS = {
+    base: { amazonCapex: [72, 65, 62, 60], nvidiaGrowth: [0.08, 0.04, 0.025, 0.02] },
+    downside: { amazonCapex: [72, 72, 70, 65], amazonCashConversionMultiplier: 0.95, nvidiaGrowth: [0.08, 0.005, 0, 0.01] },
+    severe: { amazonCapex: [75, 75, 75, 75], amazonCashConversionMultiplier: 0.9, nvidiaGrowth: [0.08, -0.05, -0.06, -0.02] }
+  };
+
+  function round5DefaultFinancing(entityId, includeEquity = true) {
+    if (entityId !== "CRWV") return null;
+    const equity = includeEquity ? 6 : 0;
+    return {
+      mode: "manual", capacity: 24.8 + equity, quarterlyLimit: 6.2 + equity / 4,
+      annual: { 2027: { debt: 24.8, equity } }
+    };
+  }
+
+  function round5PathValue(annualAnchors, quarterIndex) {
+    const yearIndex = Math.floor(quarterIndex / 4);
+    if (yearIndex >= annualAnchors.length - 1) return annualAnchors.at(-1);
+    return annualAnchors[yearIndex] +
+      (annualAnchors[yearIndex + 1] - annualAnchors[yearIndex]) * (quarterIndex % 4) / 4;
+  }
+
+  function isEstimatedGpuProxy(tx) {
+    return tx.contractTerms?.round5CommercialProxy?.evidenceStatus === "Assumption";
+  }
+
+  function commercialQuarterlyProxy(tx, inferredDivisor, corrected) {
+    if (corrected && isEstimatedGpuProxy(tx) && tx.startQ && tx.endQ) {
+      const quarters = parseQuarterNumber(tx.endQ) - parseQuarterNumber(tx.startQ) + 1;
+      if (quarters > 0) return Math.min(nonnegative(tx.quarterlyPayment), nonnegative(tx.totalCommitment) / quarters);
+    }
+    return tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / inferredDivisor : 0);
+  }
+
   function runSimulation(entities, transactions, options = {}) {
     const ocean = Object.assign({
       fundingAvailability: 100,
@@ -1514,7 +1559,12 @@ body { height: 100dvh; width: 100%; }
     }, options.ocean || {});
 
     const overrides = options.overrides || {};
+    const round5 = options.round5 === true ? { lifecycle: true, financing: true, forecasts: true } : options.round5 ?? {};
+    const lifecycle = { contractualMaturity: round5.lifecycle === true };
+    const forecastPath = ROUND5_PATHS[round5.path ?? "base"];
+    if (!forecastPath) throw new RangeError("Unknown Round 5 forecast path: " + round5.path);
     const financingRemaining = {};
+    const cumulativeScenarioEquity = {};
     const equityOwnershipRetention = {};
     const fleets = {};
     const scenarioSummary = {};
@@ -1526,7 +1576,7 @@ body { height: 100dvh; width: 100%; }
     const sbEnergySettlementQueue = new Map();
     const sbEnergySettlementLag = Math.max(0, Math.trunc(nonnegative(options.sbEnergySettlementLagQuarters)));
     let deferredRevenue = [];
-    const useAudit4Contracts = options.audit4Contracts === true;
+    const useAudit4Contracts = options.audit4Contracts === true || Boolean(options.round5);
     if (useAudit4Contracts) {
       const disclosedFacilities = entities.flatMap(entity => entity.audit4Facilities ?? []);
       const supersededFacilities = new Set(disclosedFacilities.flatMap(facility => facility.supersedesFacilityIds ?? []));
@@ -1671,8 +1721,15 @@ body { height: 100dvh; width: 100%; }
 
     forwardQs.forEach((q, stepIdx) => {
       const status = q === QUARTER_PARTIAL ? "PARTIAL" : "FORECAST";
-      const visibleTxs = getVisibleTransactions(transactions, q);
-      const activeTxs = visibleTxs.filter(tx => isTransactionActive(tx, q));
+      const visibleTxs = getVisibleTransactions(transactions, q, null, lifecycle);
+      const activeTxs = lifecycle.contractualMaturity
+        ? transactions.filter(tx => {
+          if (!DEBT_TX_TYPES.includes(tx.type)) return isTransactionActive(tx, q, lifecycle);
+          const dynamic = facilityBalances[tx.id];
+          return tx.endQ && compareQuarter(q, tx.endQ) > 0 && dynamic
+            ? dynamic.endingOutstanding > 0 && !dynamic.defaulted : isTransactionActive(tx, q, lifecycle);
+        })
+        : visibleTxs.filter(tx => isTransactionActive(tx, q));
       const states = {};
       let oceanUsedThisQ = 0;
       const financingLedger = {};
@@ -1705,10 +1762,10 @@ body { height: 100dvh; width: 100%; }
           };
           continue;
         }
-        const active = isTransactionActive(tx, q);
+        const active = isTransactionActive(tx, q, lifecycle);
         if (!active && !facilityBalances[tx.id] && !tx.exposureBasis) continue;
         const previous = facilityBalances[tx.id];
-        const observed = computeTransactionEAD(tx, q, options);
+        const observed = computeTransactionEAD(tx, q, { ...options, ...lifecycle });
         const beginning = previous?.endingOutstanding ?? observed.fundedEAD;
         const nonCashConversion = money(Math.min(beginning, nonnegative(tx.nonCashConversionByQuarter?.[q])));
         const cumulativeDrawdown = previous ? previous.cumulativeDrawdown : tx.amountDrawn ?? null;
@@ -1726,6 +1783,7 @@ body { height: 100dvh; width: 100%; }
           newDrawdown: 0, principalRepayment: 0, nonCashConversion, endingOutstanding: money(beginning - nonCashConversion),
           remainingCommitment, cumulativeDrawdown, lettersOfCredit: tx.lettersOfCredit ?? null,
           canDraw,
+          ...(round5.lifecycle ? { contractuallyMaturesThisQuarter: tx.endQ === q } : {}),
           undrawnCommitment: canDraw
             ? isRevolver ? money(Math.max(0, nonnegative(tx.totalCommitment) - beginning - nonnegative(tx.lettersOfCredit) - nonnegative(tx.commercialPaperBackstop))) : remainingCommitment
             : 0,
@@ -1826,6 +1884,9 @@ body { height: 100dvh; width: 100%; }
         }
 
         const p = Object.assign({}, e.defaults || {}, ov || {});
+        if (round5.forecasts && e.id === "AMZN" && ov?.cashConv == null && forecastPath.amazonCashConversionMultiplier != null) {
+          p.cashConv = (p.cashConv ?? 0.85) * forecastPath.amazonCashConversionMultiplier;
+        }
         const disclosedOpening = e.id === "ANTHROPIC" && q === QUARTER_PARTIAL ? reportedAnthropic : null;
         const liquidityOpening = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4Liquidity : null;
         const eligibleInvestments = liquidityOpening ? Math.max(0,
@@ -1841,7 +1902,7 @@ body { height: 100dvh; width: 100%; }
         const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
         const prevRev = Math.max(0, priorQuarterRevenue - (prev.gpuUtilizationRevenueAdjustment ?? 0) +
-          (prev.contractDemandRevenueLoss ?? 0));
+          (prev.contractDemandRevenueLoss ?? 0) + (round5.lifecycle ? prev.estimatedGpuRevenueLoss ?? 0 : 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
         const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
@@ -2109,12 +2170,14 @@ body { height: 100dvh; width: 100%; }
           }
           contractualTermDraw = money(contractualTermDraw + draw);
         }
-        const configuredForecast = ov?.financing;
+        const coreWeavePlan = round5.financing ? round5DefaultFinancing(e.id, round5.coreWeaveEquity !== false) : null;
+        const configuredForecast = ov?.financing ?? coreWeavePlan;
+        const defaultPlanBlocked = coreWeavePlan != null && configuredForecast === coreWeavePlan && scenarioSummary[e.id]?.defaultQuarter != null;
         const forecastConfig = configuredForecast?.curve === "historical" && configuredForecast.history == null
           ? { ...configuredForecast, history: e.verifiedFinancingHistory } : configuredForecast;
         const remaining = forecastConfig && !forecastConfig.frozen
           ? financingRemaining[e.id] ?? nonnegative(forecastConfig.capacity) : 0;
-        const funding = forecastConfig ? scenarioFunding(forecastConfig, q, remaining, availFactor, refiFactor) : null;
+        const funding = forecastConfig ? scenarioFunding(forecastConfig, q, remaining, defaultPlanBlocked ? 0 : availFactor, refiFactor) : null;
         const assumedDebt = funding ? funding.amounts.debt + funding.amounts.assetBacked : (p.newDebt ?? 0) * availFactor * refiFactor;
         const requestedDebt = assumedDebt + refiRollover;
         const sharedDebtRoom = Math.max(0, ocean.maxCapacity - oceanUsedThisQ);
@@ -2178,6 +2241,8 @@ body { height: 100dvh; width: 100%; }
           : (p.equityInflow ?? 0) * availFactor;
         const equityInflow = money(scheduledEq + assumedNonDebt);
         const scenarioEquityIssued = funding?.amounts.equity ?? 0;
+        if (round5.financing) cumulativeScenarioEquity[e.id] = money(
+          (cumulativeScenarioEquity[e.id] ?? 0) + scenarioEquityIssued);
         const equityValuation = nonnegative(p.equityPreMoneyValuation);
         const scenarioEquityDilution = scenarioEquityIssued === 0 ? 0
           : equityValuation > 0 ? scenarioEquityIssued / (equityValuation + scenarioEquityIssued) : null;
@@ -2193,7 +2258,9 @@ body { height: 100dvh; width: 100%; }
               ...fleetConfig, disposalHaircut: contractPolicy?.disposalHaircut ?? fleetConfig.disposalHaircut
             })
           : { replacementCapex: 0, disposalProceeds: 0 };
-        const baseCapex = money(nonnegative(p.capex) * (1 + Math.max(-1, p.capexGrowth ?? 0)) ** stepIdx);
+        const baseCapex = money(round5.forecasts && e.id === "AMZN" && ov?.capex == null && ov?.capexGrowth == null
+          ? round5PathValue(forecastPath.amazonCapex, stepIdx)
+          : nonnegative(p.capex) * (1 + Math.max(-1, p.capexGrowth ?? 0)) ** stepIdx);
         const purchase = fleetConfig?.gpuPurchasesByQuarter?.[q];
         const countedPurchase = purchase && hasGpuUnitBasis(purchase) && purchase.unitCostUsd > 0;
         const purchaseUnits = countedPurchase
@@ -2350,14 +2417,17 @@ body { height: 100dvh; width: 100%; }
 
         // Revenue Forecast: Mode A (strictly ACTIVE contracts!) vs Mode B
         const growthPen = nextQGrowthPenalty[e.id] || 0;
-        const rawG = (p.revGrowth ?? 0.05) - (p.revDecel ?? 0.005) * stepIdx + growthPen;
+        const standaloneGrowth = round5.forecasts && e.id === "NVDA" && ov?.revGrowth == null && ov?.revDecel == null
+          ? round5PathValue(forecastPath.nvidiaGrowth, stepIdx)
+          : (p.revGrowth ?? 0.05) - (p.revDecel ?? 0.005) * stepIdx;
+        const rawG = standaloneGrowth + growthPen;
         const boundedG = Math.max(-0.85, rawG);
 
         let projRev;
         if (p.mode === "A") {
           const incomingContractQ = activeTxs
             .filter(tx => tx.receiver === e.id && ["Cloud Computing Purchase","Take-or-Pay Contract","Data Center Lease","GPU / Server Purchase"].includes(tx.type))
-            .reduce((s, tx) => s + (tx.quarterlyPayment || 0), 0);
+            .reduce((s, tx) => s + (round5.lifecycle ? commercialQuarterlyProxy(tx, Infinity, true) : (tx.quarterlyPayment || 0)), 0);
           const rpoConversion = (prev.rpo || 0) * 0.02;
           const contractAnchor = incomingContractQ > 0 ? Math.max(incomingContractQ, rpoConversion) : prevRev * (1 + boundedG);
           projRev = Number(Math.max(0, 0.55 * contractAnchor + 0.45 * prevRev * (1 + boundedG)).toFixed(4));
@@ -2478,6 +2548,19 @@ body { height: 100dvh; width: 100%; }
             contractualTermDraw
           },
           assumedNewDebt: funding ? fundedScenarioDebt : null,
+          ...(round5.forecasts ? { standaloneRevenueGrowthAssumption: standaloneGrowth, baseCapexAssumption: baseCapex } : {}),
+          ...(round5.financing && funding ? { scenarioCapitalAccounting: {
+            cumulativeEquityIssued: cumulativeScenarioEquity[e.id],
+            unallocatedNewDebt: fundedScenarioDebt, lender: null, evidenceStatus: "Assumption"
+          } } : {}),
+          ...((round5.lifecycle || round5.financing || round5.forecasts) && disclosedOpening ? {
+            ipoLiquidityBridge: {
+              openingCashBeforeOffering: begCash, currentInvestments: eligibleInvestments,
+              issuerNetProceedsEstimate: disclosedOpening.estimatedNetProceeds,
+              issuerFinalNetProceeds: disclosedOpening.equityOfferingClose?.finalIssuerNetCashProceedsUsd ?? null,
+              offeringCashIncluded: scheduledEq, cashAfterOfferingBeforeOtherFlows: money(begCash + scheduledEq)
+            }
+          } : {}),
           financingForecast: funding ? { ...funding, fundedDebt: fundedScenarioDebt, remainingCapacity: financingRemaining[e.id], scheduledEquity: scheduledEq, scheduledEquityStatus, fundedRollover, rcfDraw } : null,
           replacementCapex: refresh.replacementCapex,
           ...(capexComposition ? { capexComposition, contractDemandRevenueLoss } : {}),
@@ -2583,8 +2666,22 @@ body { height: 100dvh; width: 100%; }
           st.isSimulatedEvent = false;
           return;
         }
+        if (round5.lifecycle && st.cash < 0) {
+          for (const row of facilityByBorrower[entityId] ?? []) {
+            if (!row.contractuallyMaturesThisQuarter || row.trancheBalances || row.principalRepayment <= 0) continue;
+            const unpaid = money(Math.min(-st.cash, row.principalRepayment));
+            if (unpaid <= 0) break;
+            row.unpaidMaturityPrincipal = money((row.unpaidMaturityPrincipal ?? 0) + unpaid);
+            row.principalRepayment = money(row.principalRepayment - unpaid);
+            row.endingOutstanding = money(row.endingOutstanding + unpaid);
+            st.principalRepay = money(st.principalRepay - unpaid);
+            st.debt = money(st.debt + unpaid);
+            st.cash = money(st.cash + unpaid);
+            st.unpaidMaturityPrincipal = money((st.unpaidMaturityPrincipal ?? 0) + unpaid);
+          }
+        }
         const mandatoryNextQ = (st.interestExp || 0) + (st.principalRepay || 0) + (st.leasePrincipal ?? 0) + (st.recognizedFinanceLease?.interest ?? 0) + (st.leaseSchedule?.financeInterest ?? 0);
-        const totalLiq = (st.cash || 0) + (st.undrawnCredit || 0);
+        const totalLiq = (st.cash || 0) + (st.undrawnCredit || 0) - (st.unpaidMaturityPrincipal ?? 0);
 
         if (forcedDefaults.has(entityId)) {
           st.distressLevel = 3;
@@ -2594,7 +2691,9 @@ body { height: 100dvh; width: 100%; }
         } else if (totalLiq < 0) {
           st.distressLevel = 3;
           st.distressLabel = "Level 3: Simulated Default";
-          st.defaultCause = `Liquidity Exhausted (Cash+RCF=${totalLiq.toFixed(2)}B < 0)`;
+          st.defaultCause = st.unpaidMaturityPrincipal > 0
+            ? `Modeled Maturity Payment Shortfall (${st.unpaidMaturityPrincipal.toFixed(2)}B unpaid)`
+            : `Liquidity Exhausted (Cash+RCF=${totalLiq.toFixed(2)}B < 0)`;
           st.isSimulatedEvent = true;
         } else if (totalLiq < mandatoryNextQ && mandatoryNextQ > 0) {
           st.distressLevel = 2;
@@ -2816,6 +2915,7 @@ body { height: 100dvh; width: 100%; }
       const secondaryHitPeersThisQ = new Set();
       const cloudRevLossThisQ = {};
       const directHwCutByCloudThisQ = {};
+      const crisisCutByTransaction = {};
 
       for (let hop = 1; hop <= 5; hop++) {
         const newDefaulters = entities
@@ -2836,10 +2936,14 @@ body { height: 100dvh; width: 100%; }
                 tx.contractTerms?.cancellationAllowed === true && contractPaymentLedger[tx.id]?.posting !== "incremental")) {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
-              const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 16 : 0);
-              const cut = Number((qPay * crisisCapExCut).toFixed(4));
+              const qPay = commercialQuarterlyProxy(tx, 16, round5.lifecycle);
+              const sup = states[supId];
+              const cut = money(round5.lifecycle ? Math.min(sup.revenue, qPay * crisisCapExCut) : qPay * crisisCapExCut);
               if (cut > 0) {
-                const sup = states[supId];
+                crisisCutByTransaction[tx.id] = cut;
+                if (round5.lifecycle && isEstimatedGpuProxy(tx)) {
+                  sup.estimatedGpuRevenueLoss = money((sup.estimatedGpuRevenueLoss ?? 0) + cut);
+                }
                 sup.lostReceipts = Number((sup.lostReceipts + cut).toFixed(4));
                 sup.revenue = Number(Math.max(0, sup.revenue - cut).toFixed(4));
                 applyCashDelta(supId, -(cut * sup.grossMargin * sup.cashConv), 0);
@@ -2861,12 +2965,16 @@ body { height: 100dvh; width: 100%; }
                 contractPaymentLedger[tx.id]?.posting !== "incremental") {
               const supId = tx.receiver;
               if (isPoolId(supId) || !states[supId] || states[supId].insufficientData) return;
-              const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 20 : 0);
+              const qPay = commercialQuarterlyProxy(tx, 20, round5.lifecycle);
               const sup = states[supId];
               const supBaseRev = (entityById[supId]?.financials?.["2026Q3"]?.revenue) || (sup.revenue + 1);
               const macroScale = Math.min(1.0, Math.max(0.25, sup.revenue / Math.max(1, supBaseRev)));
-              const loss = Number(Math.min(sup.revenue * 0.45, qPay * defaultHaircut * macroScale).toFixed(4));
+              const grossLoss = Math.min(sup.revenue * 0.45, qPay * defaultHaircut * macroScale);
+              const loss = money(Math.max(0, grossLoss - (round5.lifecycle ? crisisCutByTransaction[tx.id] ?? 0 : 0)));
               if (loss > 0) {
+                if (round5.lifecycle && isEstimatedGpuProxy(tx)) {
+                  sup.estimatedGpuRevenueLoss = money((sup.estimatedGpuRevenueLoss ?? 0) + loss);
+                }
                 sup.lostReceipts = Number((sup.lostReceipts + loss).toFixed(4));
                 sup.revenue = Number(Math.max(0, sup.revenue - loss).toFixed(4));
                 applyCashDelta(supId, -(loss * sup.grossMargin * sup.cashConv), 0);
@@ -2878,7 +2986,8 @@ body { height: 100dvh; width: 100%; }
                 }
                 // Layer 1 (Direct Financial): One-Time AR Bad-Debt Write-Off with AR balance decrement
                 const arKey = `${defId}->${supId}`;
-                if (entityById[supId]?.isHardwareSupplier && !arWrittenOffPairs.has(arKey)) {
+                if (entityById[supId]?.isHardwareSupplier && !arWrittenOffPairs.has(arKey) &&
+                    !(round5.lifecycle && isEstimatedGpuProxy(tx))) {
                   arWrittenOffPairs.add(arKey);
                   const baseAr = sup.ar || (sup.revenue * 0.45);
                   const share = Math.min(0.25, Math.max(0.03, qPay / Math.max(1, sup.revenue + loss)));
@@ -2913,7 +3022,7 @@ body { height: 100dvh; width: 100%; }
                 ? 1 - subAvail : Math.max(0.05, 1 - subAvail);
 
               // Anchor operational exposure: disclosed quarterlyPayment if > 0; else operationalExposureShare * customer CapEx/Rev
-              const qPay = tx.quarterlyPayment || (tx.totalCommitment ? tx.totalCommitment / 20 : 0);
+              const qPay = commercialQuarterlyProxy(tx, 20, round5.lifecycle);
               const opBase = qPay > 0
                 ? qPay
                 : Number(Math.max(0.05, ((cust.capex > 0 ? cust.capex : cust.revenue * 0.25) || 0.5) * (tx.operationalExposureShare || 0.04)).toFixed(4));
@@ -3302,14 +3411,14 @@ body { height: 100dvh; width: 100%; }
           state.quarterlyCashBurn = burn;
           state.monthlyCashBurn = money(burn / 3);
           state.availableLiquidity = money(Math.max(0, state.cash + (state.undrawnCredit ?? 0)));
-          state.requiredFinancing = money(Math.max(0, minimumCash - state.cash - (state.undrawnCredit ?? 0)));
+          state.requiredFinancing = money(Math.max(0, minimumCash - state.cash - (state.undrawnCredit ?? 0) + (state.unpaidMaturityPrincipal ?? 0)));
           const newFinancing = (state.newDebt ?? 0) + (state.rcfDraw ?? 0) + (state.equityInflow ?? 0);
           if (state.financingCashSources) {
             state.financingCashSources.rcfDraw = state.rcfDraw ?? 0;
             state.totalFinancingCashInflow = money(newFinancing);
           }
           const leaseInterest = (state.recognizedFinanceLease?.interest ?? 0) + (state.leaseSchedule?.financeInterest ?? 0);
-          const obligations = (state.principalRepay ?? 0) + (state.interestExp ?? 0) + (state.leasePrincipal ?? 0) + leaseInterest;
+          const obligations = (state.principalRepay ?? 0) + (state.unpaidMaturityPrincipal ?? 0) + (state.interestExp ?? 0) + (state.leasePrincipal ?? 0) + leaseInterest;
           if (useAudit4Contracts) state.auditedFixedCashObligations = money(obligations +
             (state.computePay ?? 0) + (state.leaseSchedule?.ocfCashPayment ?? 0) -
             (state.leaseSchedule?.financeInterest ?? 0));
@@ -3319,7 +3428,7 @@ body { height: 100dvh; width: 100%; }
           state.financingDependency = cashUses > 0 ? money(newFinancing / cashUses) : null;
           state.revenueGrowth = state.priorQuarterRevenue > 0 ? money(state.revenue / state.priorQuarterRevenue - 1) : null;
           state.cashRunwayMonths = burn > 0 ? money(3 * Math.max(0, state.cash - minimumCash) / burn) : null;
-          state.fundingGap = money(Math.max(0, minimumCash - state.cash));
+          state.fundingGap = money(Math.max(0, minimumCash - state.cash + (state.unpaidMaturityPrincipal ?? 0)));
           const summary = scenarioSummary[e.id] ??= { defaultQuarter: null, breakEvenQuarter: null };
           if (state.distressLevel === 3) summary.defaultQuarter ??= q;
           if (state.fcf >= 0) summary.breakEvenQuarter ??= q;
@@ -3484,6 +3593,7 @@ body { height: 100dvh; width: 100%; }
     capexFlexibility,
     CONTRACT_RISK_SCENARIOS,
     runContractRiskScenario,
+    round5DefaultFinancing,
     runSimulation
   };
 });
@@ -10183,7 +10293,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX58",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "MSFT",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -10217,7 +10327,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX59",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "AMZN",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -10251,7 +10361,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX60",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "GOOGL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -10285,7 +10395,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX61",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "META",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -10319,7 +10429,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX62",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "ORCL",
     "receiver": "NVDA",
     "type": "GPU / Server Purchase",
@@ -10353,7 +10463,7 @@ const INITIAL_TRANSACTIONS = [
   },
   {
     "id": "TX63",
-    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable"},
+    "contractTerms": {"legalStatus": "unknown", "obligationClass": "unknown", "cashFlowClass": "capital_expenditure", "minimumPayment": null, "paymentSchedule": [], "remainingObligation": null, "cancellationAllowed": null, "cancellationPenalty": null, "deferralAllowed": null, "substitutionAllowed": null, "noticePeriodMonths": null, "forceMajeureTerms": "unknown", "evidenceStatus": "Unavailable", "posting": "reference_only", "sourceUrl": null, "disclosedAt": null, "fieldEvidence": {}, "legacyQuarterlyPaymentEvidence": "Unavailable", "round5CommercialProxy": {"evidenceStatus": "Assumption", "basis": "Legacy aggregate exposure proxy capped across the modeled service window", "verifiedContractValue": null, "verifiedQuarterlyPayment": null, "verifiedRemainingObligation": null}},
     "payer": "GOOGL",
     "receiver": "AVGO",
     "type": "GPU / Server Purchase",
@@ -11035,6 +11145,8 @@ const I18N = {
     scenSel.innerHTML = t.scenarioOptions.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
     const freeze = new Option(state.lang === "zh" ? "\u60c5\u666f\uff1a\u65b0\u589e\u878d\u8d44\u51bb\u7ed3" : "Scenario: Funding freeze", "funding_freeze");
     scenSel.add(freeze);
+    scenSel.add(new Option(state.lang === "zh" ? "\u7b2c\u4e94\u8f6e\uff1a\u4e0b\u884c" : "Round 5: Downside", "round5_downside"));
+    scenSel.add(new Option(state.lang === "zh" ? "\u7b2c\u4e94\u8f6e\uff1a\u4e25\u91cd\u538b\u529b" : "Round 5: Severe stress", "round5_severe"));
     scenSel.value = curScen;
     const preset = scenarioPresets[curScen];
     const summary = document.getElementById("presetSummary");
@@ -11136,6 +11248,7 @@ const I18N = {
       })),
       includeFirstGpuRefresh: true,
       audit4Contracts: true,
+      round5: round5Options(),
       forcedDefaults: Array.from(state.forcedDefaults),
       gpuCollateralHaircut: state.gpuCollateralHaircut
     });
@@ -11149,7 +11262,7 @@ const I18N = {
     const cx = w / 2, cy = h / 2;
     const minDim = Math.min(w, h);
     const radii = { 1: minDim * 0.135, 2: minDim * 0.255, 3: minDim * 0.358 };
-    const activeTxs = Engine.getVisibleTransactions(state.transactions, state.currentQuarter);
+    const activeTxs = Engine.getVisibleTransactions(state.transactions, state.currentQuarter, null, { contractualMaturity: true });
     const conn = Engine.analyzeConnectivity(state.entities, activeTxs);
 
     const placedAngles = {};
@@ -11252,7 +11365,7 @@ const I18N = {
 
     const q = state.currentQuarter;
     const qData = state.simResult.timeline[q];
-    let allVisibleTxs = Engine.getVisibleTransactions(state.transactions, q);
+    let allVisibleTxs = Engine.getVisibleTransactions(state.transactions, q, null, { contractualMaturity: true });
     if (state.txTypeFilter !== "ALL") allVisibleTxs = allVisibleTxs.filter(x => x.type === state.txTypeFilter);
     if (state.minAmount > 0) allVisibleTxs = allVisibleTxs.filter(x => (Number(x.totalCommitment) || 0) >= state.minAmount);
 
@@ -11458,7 +11571,7 @@ const I18N = {
     wl.querySelectorAll(".wl-row").forEach(btn => btn.addEventListener("click", () => { state.selectedNodeId = btn.getAttribute("data-entity"); renderAll(); }));
 
     // Populate Unconnected Entities (0 active verified edges in current quarter)
-    const activeQtxs = Engine.getVisibleTransactions(state.transactions, q);
+    const activeQtxs = Engine.getVisibleTransactions(state.transactions, q, null, { contractualMaturity: true });
     const connQ = Engine.analyzeConnectivity(state.entities, activeQtxs);
     document.getElementById("unconnCountBadge").textContent = connQ.unconnectedIds.length;
     const uList = document.getElementById("unconnList");
@@ -11649,7 +11762,7 @@ const I18N = {
     panel.querySelector("[data-closing-cash-heading]").textContent = t("Closing cash", "\u671f\u672b\u73b0\u91d1");
     const forecast = panel.querySelector("[data-financing-years]");
     forecast.replaceChildren();
-    const selectedConfig = config ?? example;
+    const selectedConfig = config ?? Engine.round5DefaultFinancing(entity.id) ?? example;
     const projectionConfig = selectedConfig.curve === "historical" && selectedConfig.history == null
       ? { ...selectedConfig, history: entity.verifiedFinancingHistory } : selectedConfig;
     const mode = panel.querySelector("select");
@@ -12143,7 +12256,7 @@ const I18N = {
     const activeId = state.selectedNodeId || (ranked[0] ? ranked[0].entity.id : "NVDA");
     const entity = state.entities.find(e => e.id === activeId) || state.entities[0];
     const st = qData.entities[entity.id] || {};
-    const visibleTxs = Engine.getVisibleTransactions(state.transactions, q).filter(x => x.payer === entity.id || x.receiver === entity.id);
+    const visibleTxs = Engine.getVisibleTransactions(state.transactions, q, null, { contractualMaturity: true }).filter(x => x.payer === entity.id || x.receiver === entity.id);
     const outTotal = visibleTxs.filter(x => x.payer === entity.id).reduce((s, x) => s + (Number(x.totalCommitment) || 0), 0);
     const inTotal = visibleTxs.filter(x => x.receiver === entity.id).reduce((s, x) => s + (Number(x.totalCommitment) || 0), 0);
 
@@ -12233,6 +12346,7 @@ const I18N = {
               <div class="flex justify-between items-center">
                 <span class="font-medium ${isOut ? 'text-[#E5737D]' : 'text-[#48C78E]'}">${isOut ? t.outflowArrow : t.inflowArrow} ${cpLabel}</span>
                 <span class="mono text-slate-100 font-medium">${fmtB(tx.totalCommitment)}</span>
+                ${tx.contractTerms?.round5CommercialProxy ? `<span class="text-slate-400">${state.lang === "zh" ? "\u60c5\u666f\u4ee3\u7406\u503c" : "Scenario proxy"}</span>` : ""}
               </div>
               <div class="flex justify-between text-[11px] text-slate-400">
                 <span>${t.txTypes[tx.type] || tx.type}</span>
@@ -12332,6 +12446,18 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
       en: "Revenue growth assumption: NVIDIA and CoreWeave -50%, Oracle -35%.",
       zh: "\u8425\u6536\u589e\u901f\u5047\u8bbe\uff1aNVIDIA \u548c CoreWeave -50%\uff0cOracle -35%\u3002"
     },
+    round5_downside: {
+      quarter: "2029Q4", round5Path: "downside",
+      ocean: { fundingAvailability: 70, refiSuccessRate: 65, interestRate: 9, creditTighteningBps: 150 },
+      en: "Round 5 downside: higher Amazon investment, slower NVIDIA growth, and tighter funding.",
+      zh: "\u7b2c\u4e94\u8f6e\u4e0b\u884c\u60c5\u666f\uff1a\u4e9a\u9a6c\u900a\u6295\u8d44\u504f\u9ad8\uff0c\u82f1\u4f1f\u8fbe\u589e\u957f\u653e\u7f13\uff0c\u878d\u8d44\u6536\u7d27\u3002"
+    },
+    round5_severe: {
+      quarter: "2029Q4", round5Path: "severe", haircut: 0.4,
+      ocean: { fundingAvailability: 30, refiSuccessRate: 40, interestRate: 12, maxCapacity: 50, creditTighteningBps: 325 },
+      en: "Round 5 severe stress: persistent investment, NVIDIA revenue contraction, restricted funding and a 40% GPU haircut.",
+      zh: "\u7b2c\u4e94\u8f6e\u4e25\u91cd\u538b\u529b\uff1a\u6301\u7eed\u9ad8\u6295\u8d44\uff0c\u82f1\u4f1f\u8fbe\u8425\u6536\u6536\u7f29\uff0c\u878d\u8d44\u53d7\u9650\uff0cGPU \u62b5\u62bc\u54c1\u8d2c\u503c 40%\u3002"
+    },
     funding_freeze: {
       quarter: "2027Q4",
       overrides: Object.fromEntries(["OPENAI", "ANTHROPIC"].map(id => [id, {
@@ -12342,6 +12468,10 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
     }
   };
 
+  function round5Options() {
+    return { lifecycle: true, financing: true, forecasts: true, path: state.round5Path ?? "base" };
+  }
+
   function presetInputs() {
     return JSON.stringify([state.ocean, state.overrides, state.gpuCollateralHaircut, [...state.forcedDefaults]]);
   }
@@ -12351,6 +12481,7 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
     state.ocean = { ...baselineCredit, ...preset.ocean };
     state.overrides = structuredClone(preset.overrides ?? {});
     state.gpuCollateralHaircut = preset.haircut ?? 0;
+    state.round5Path = preset.round5Path ?? "base";
     state.forcedDefaults.clear();
     if (preset.forceHighest) {
       const top = getFragilityRanking("2026Q3")[0];
@@ -12600,7 +12731,7 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
         currency: "USD billions",
         scenarioSummary: state.simResult.scenarioSummary,
         simulationOptions: {
-          audit4Contracts: true, includeFirstGpuRefresh: true, forecastThrough: Number(quarters.at(-1).quarter.slice(0, 4)),
+          audit4Contracts: true, round5: round5Options(), includeFirstGpuRefresh: true, forecastThrough: Number(quarters.at(-1).quarter.slice(0, 4)),
           ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
           gpuCollateralHaircut: state.gpuCollateralHaircut
         },

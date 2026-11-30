@@ -85,7 +85,7 @@ async function checkPage(browser, url) {
       /(?:Reported Interest Expense|财报利息费用).*\$0\.09B/s);
     await page.locator("#stepFwdBtn").click();
     await page.locator("#stepFwdBtn").click();
-    await page.locator(".wl-row").first().click();
+    await page.locator('.wl-row[data-entity="DLR"]').click();
     await page.locator("#tabBtnForecast").click();
     const panel = page.locator("#financingScenario");
     await panel.locator("summary").click();

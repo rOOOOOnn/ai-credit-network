@@ -28,6 +28,18 @@
       en: "Revenue growth assumption: NVIDIA and CoreWeave -50%, Oracle -35%.",
       zh: "\u8425\u6536\u589e\u901f\u5047\u8bbe\uff1aNVIDIA \u548c CoreWeave -50%\uff0cOracle -35%\u3002"
     },
+    round5_downside: {
+      quarter: "2029Q4", round5Path: "downside",
+      ocean: { fundingAvailability: 70, refiSuccessRate: 65, interestRate: 9, creditTighteningBps: 150 },
+      en: "Round 5 downside: higher Amazon investment, slower NVIDIA growth, and tighter funding.",
+      zh: "\u7b2c\u4e94\u8f6e\u4e0b\u884c\u60c5\u666f\uff1a\u4e9a\u9a6c\u900a\u6295\u8d44\u504f\u9ad8\uff0c\u82f1\u4f1f\u8fbe\u589e\u957f\u653e\u7f13\uff0c\u878d\u8d44\u6536\u7d27\u3002"
+    },
+    round5_severe: {
+      quarter: "2029Q4", round5Path: "severe", haircut: 0.4,
+      ocean: { fundingAvailability: 30, refiSuccessRate: 40, interestRate: 12, maxCapacity: 50, creditTighteningBps: 325 },
+      en: "Round 5 severe stress: persistent investment, NVIDIA revenue contraction, restricted funding and a 40% GPU haircut.",
+      zh: "\u7b2c\u4e94\u8f6e\u4e25\u91cd\u538b\u529b\uff1a\u6301\u7eed\u9ad8\u6295\u8d44\uff0c\u82f1\u4f1f\u8fbe\u8425\u6536\u6536\u7f29\uff0c\u878d\u8d44\u53d7\u9650\uff0cGPU \u62b5\u62bc\u54c1\u8d2c\u503c 40%\u3002"
+    },
     funding_freeze: {
       quarter: "2027Q4",
       overrides: Object.fromEntries(["OPENAI", "ANTHROPIC"].map(id => [id, {
@@ -38,6 +50,10 @@
     }
   };
 
+  function round5Options() {
+    return { lifecycle: true, financing: true, forecasts: true, path: state.round5Path ?? "base" };
+  }
+
   function presetInputs() {
     return JSON.stringify([state.ocean, state.overrides, state.gpuCollateralHaircut, [...state.forcedDefaults]]);
   }
@@ -47,6 +63,7 @@
     state.ocean = { ...baselineCredit, ...preset.ocean };
     state.overrides = structuredClone(preset.overrides ?? {});
     state.gpuCollateralHaircut = preset.haircut ?? 0;
+    state.round5Path = preset.round5Path ?? "base";
     state.forcedDefaults.clear();
     if (preset.forceHighest) {
       const top = getFragilityRanking("2026Q3")[0];

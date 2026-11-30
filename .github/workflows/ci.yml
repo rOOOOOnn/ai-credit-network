@@ -48,6 +48,9 @@ jobs:
       - name: Verify contract cash and CapEx rigidity
         run: node tests/contract_risk.cjs
 
+      - name: Verify Round 5 model integrity
+        run: node tests/round5_integrity.cjs
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

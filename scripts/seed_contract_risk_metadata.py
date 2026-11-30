@@ -65,6 +65,14 @@ def contract_terms(tx):
         "disclosedAt": None, "fieldEvidence": {},
         "legacyQuarterlyPaymentEvidence": "Assumption" if tx.get("scheduleType") == "Assumption" else "Unavailable"
     }
+    if tx["id"] in {"TX58", "TX59", "TX60", "TX61", "TX62", "TX63"}:
+        result["round5CommercialProxy"] = {
+            "evidenceStatus": "Assumption",
+            "basis": "Legacy aggregate exposure proxy capped across the modeled service window",
+            "verifiedContractValue": None,
+            "verifiedQuarterlyPayment": None,
+            "verifiedRemainingObligation": None
+        }
     if tx["id"] == "TX02":
         result.update(
             legalStatus="executed", evidenceStatus="Disclosed", disclosedAt="2025-10-29",

@@ -117,3 +117,9 @@ Open **Contract and CapEx stress** in any simulator page to compare scenarios, i
 在任一模拟页面打开**合同与资本开支压力**，对比情景、查看企业流动性、追踪逐季付款并导出台账。专题报告列出 50 家实体，说明哪些合同与投资承诺缺少可核实的付款计划。可用 `node scripts/replay_contract_risk.cjs` 复算报告表格，用 `node tests/contract_risk.cjs` 运行专项核对。
 
 [合同义务与信用风险报告](docs/contractual_obligation_risk_report.md)
+
+## Round 5 model integrity
+
+The main network uses the Round 5 model profile. Earlier audit replays and the Contract and CapEx stress dashboard retain their published calibration. See the [Round 5 findings and sensitivities](docs/round5_model_integrity.md). Run `node scripts/replay_round5.cjs` to reproduce the scenario tables.
+
+主网络使用第五轮模型口径。历史审计复算及合同与资本开支压力面板保留原有口径。参见[第五轮整改报告](docs/round5_model_integrity.md)。
