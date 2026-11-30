@@ -357,6 +357,15 @@ close(["2026Q4", "2027", "2028", "2029"].reduce((total, period) =>
   total + nebiusCommitments.materialCommitmentBuckets[period], 0), 0.8874);
 assert.equal(nebiusCommitments.disclosedCapitalCommitments, null);
 assert.equal(nebiusCommitments.committedByQuarter, undefined);
+const digitalRealty = entities.find(entity => entity.id === "DLR").capexComposition;
+close(digitalRealty.disclosedCapitalCommitments - digitalRealty.reimbursableConstructionCommitments, 3.786);
+assert.deepEqual([digitalRealty.capexGuidance.low, digitalRealty.capexGuidance.high], [0.8, 1.2]);
+assert.equal(digitalRealty.capexGuidance.evidenceStatus, "Forecast");
+assert.equal(digitalRealty.committedByQuarter, undefined);
+const equinix = entities.find(entity => entity.id === "EQIX").capexComposition;
+assert.deepEqual([equinix.recurringCapexGuidance.low, equinix.recurringCapexGuidance.high], [0.141, 0.161]);
+assert.equal(equinix.recurringCapexGuidance.evidenceStatus, "Forecast");
+assert.equal(equinix.maintenance, null);
 const report = readFileSync(join(root, "docs", "contractual_obligation_risk_report.md"), "utf8").replaceAll("\r\n", "\n");
 const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
   .replaceAll("\r\n", "\n").trim();
