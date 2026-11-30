@@ -220,6 +220,11 @@ def capex_composition(entity):
         result.update(disclosedCapitalCommitments=evidence["capitalExpenditureCommitments"],
                       capitalCommitmentObservations={"2026-06-30": 13.810, "2026-09-30": 18.947},
                       somePurchaseCommitmentsCancellable=True,
+                      dellMay2026Order={"disclosedOrderValue": 1.6, "paymentDaysAfterLaterOfInvoiceOrShipment": 30,
+                                        "deliveryBuildings": 3, "cancellationRequiresSupplierConsent": True,
+                                        "reschedulingRequiresSupplierConsent": True, "quarterlySchedule": None,
+                                        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1015ie4ncnrandsupplemen.htm",
+                                        "amountSourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/iren-20260519.htm"},
                       cancellationTermsBasis="Supplier-specific rights can include cancellation charges or reimbursement of supplier costs. Eligible amount and charges are unavailable.",
                       sourceUrl=evidence["sourceUrl"], evidenceStatus="Disclosed")
     if entity["id"] == "AMZN":

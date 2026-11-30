@@ -288,6 +288,16 @@ if (process.argv.includes("--json")) {
         money(row.closingCash), money(row.metrics.liquidityRisk), row.firstSimulatedDefault];
     })));
   const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
+  const dellOrder = entities.find(entity => entity.id === "IREN").capexComposition.dellMay2026Order;
+  console.log("\n### IREN Dell order payment timing\n");
+  console.log(table(["Assumed shipment date", "Assumed invoice date", "Calculated due date", "Calendar payment quarter"], [
+    ["2026-12-01", "2026-12-01"], ["2026-12-01", "2026-12-02"], ["2026-12-02", "2026-12-01"]
+  ].map(([shipment, invoice]) => {
+    const due = new Date(Math.max(Date.parse(shipment), Date.parse(invoice)));
+    due.setUTCDate(due.getUTCDate() + dellOrder.paymentDaysAfterLaterOfInvoiceOrShipment);
+    const quarter = `${due.getUTCFullYear()}Q${Math.floor(due.getUTCMonth() / 3) + 1}`;
+    return [shipment, invoice, due.toISOString().slice(0, 10), quarter];
+  })));
   const polaris = transactions.find(tx => tx.id === "TX28").contractTerms;
   const plannedPolarisCapacity = polaris.disclosedCapacityMilestones.find(phase => phase.evidenceStatus === "Forecast").incrementalMW;
   const polarisQuarterlyRent = polaris.disclosedContractValue / (polaris.termYears * 4);

@@ -333,6 +333,10 @@ assert.deepEqual(companyRisk("GOOGL").capexRigidityRange,
 assert.equal(entities.find(row => row.id === "DLR").capexComposition.disclosedCapitalCommitments, 4.1);
 assert.equal(entities.find(row => row.id === "EQIX").capexComposition.materialPurchaseCommitments, 8.759);
 const irenCommitments = entities.find(row => row.id === "IREN").capexComposition;
+assert.equal(irenCommitments.dellMay2026Order.cancellationRequiresSupplierConsent, true);
+assert.equal(irenCommitments.dellMay2026Order.paymentDaysAfterLaterOfInvoiceOrShipment, 30);
+assert.equal(irenCommitments.dellMay2026Order.quarterlySchedule, null);
+assert.equal(irenCommitments.disclosedCapitalCommitments, 18.947);
 close(irenCommitments.capitalCommitmentObservations["2026-09-30"] -
   irenCommitments.capitalCommitmentObservations["2026-06-30"], 5.137);
 assert.equal(irenCommitments.somePurchaseCommitmentsCancellable, true);
@@ -482,6 +486,9 @@ assert.match(replay, /^\| Protected share \| 26 \| — \| — \| 26 \|$/m);
 assert.match(replay, /^\| 5\.4490 \| 13\.9550 \| 8\.5060 \|$/m);
 assert.match(replay, /^\| 4 \| 0\.0000 \| 14\.1177 \| -221\.6032 \| 231\.6032 \| 2027Q3 \|$/m);
 assert.match(replay, /^\| 0\.5 \| 7\.3600 \| 7\.3600 \|$/m);
+assert.match(replay, /^\| 2026-12-01 \| 2026-12-01 \| 2026-12-31 \| 2026Q4 \|$/m);
+assert.match(replay, /^\| 2026-12-01 \| 2026-12-02 \| 2027-01-01 \| 2027Q1 \|$/m);
+assert.match(replay, /^\| 2026-12-02 \| 2026-12-01 \| 2027-01-01 \| 2027Q1 \|$/m);
 close(24.354 - 0.597 - 12.535, baseline.timeline["2026Q4"].entities.META.begCash);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];
 const polarisDelayRows = polarisDelay.trim().split("\n").slice(2).map(line =>

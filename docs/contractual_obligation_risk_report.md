@@ -75,6 +75,10 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 ## Evidence limits and research priorities
 
+IREN disclosed approximately $1.6B for a May 2026 Dell GPU order. The signed supplement requires Dell's written consent for cancellation or rescheduling. Invoices are issued per shipment and payment is due 30 days after the later of shipment or invoice. The delivery goals for three buildings and the order breakdown are redacted. The order supports a finding of limited flexibility for this procurement, while the remaining amount at the opening quarter and overlap with IREN's $18.947B portfolio disclosure are unavailable. It is not added to the portfolio or posted as quarterly cash. [IREN May 8-K](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/iren-20260519.htm) · [Signed order supplement](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1015ie4ncnrandsupplemen.htm)
+
+For this order, the calendar-day rule can shift a payment across quarter-end. If the later of shipment and invoice falls on December 1, the calculated due date is December 31. If it falls on December 2, the calculated due date moves to January 1. The replay uses illustrative dates and does not assign tranche amounts or assume how holidays affect actual settlement. [Signed order supplement, Exhibit 1](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1015ie4ncnrandsupplemen.htm)
+
 Oracle's recognized lease schedule shows $48.050B in future operating payments and $15.195B in future finance payments. Subtracting imputed interest reconciles those totals to liabilities of $34.621B and $9.185B. The remainder of fiscal 2027 includes $3.219B of operating payments and $0.620B of finance payments. These fiscal buckets are separate from the $288B of unstarted leases. The baseline's $4.2354B first-year incremental lease cash is a calendar-quarter scenario for unstarted leases. Recognized quarterly finance lease cash is unavailable in this baseline. A fiscal bucket cannot fill that gap without quarterly allocation and reconciliation to existing financing cash flows. [Oracle August 10-Q, Note 6](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)
 
 Under the systemic scenario, delaying the unstarted lease tranches by four quarters reduces modeled incremental lease cash from $29.6471B to $14.1177B over 36 months. The peak funding gap falls from $248.5444B to $231.6032B, and the first simulated default stays at 2027Q3. This sensitivity shifts only the lease clock. It assumes Oracle's modeled operating and financing settings continue without a corresponding delay to customer capacity or a contractual delay fee.
@@ -608,6 +612,14 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0 | 4.2354 | 29.6471 | -238.5444 | 248.5444 | 2027Q3 |
 | 2 | 1.4118 | 21.1765 | -230.0738 | 240.0738 | 2027Q3 |
 | 4 | 0.0000 | 14.1177 | -221.6032 | 231.6032 | 2027Q3 |
+
+### IREN Dell order payment timing
+
+| Assumed shipment date | Assumed invoice date | Calculated due date | Calendar payment quarter |
+| --- | --- | --- | --- |
+| 2026-12-01 | 2026-12-01 | 2026-12-31 | 2026Q4 |
+| 2026-12-01 | 2026-12-02 | 2027-01-01 | 2027Q1 |
+| 2026-12-02 | 2026-12-01 | 2027-01-01 | 2027Q1 |
 
 ### Polaris Forge 1 delivery delay sensitivity
 
