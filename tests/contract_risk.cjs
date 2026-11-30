@@ -401,6 +401,9 @@ const report = readFileSync(join(root, "docs", "contractual_obligation_risk_repo
 const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
   .replaceAll("\r\n", "\n").trim();
 assert.match(replay, /^\| 1 \| 1\.0410 \| 5\.8911 \| 4\.8501 \| 0\.0000 \|$/m);
+assert.match(replay, /^\| AMZN \| 72\.0000 \| .*13\.9550–72\.0000 \| 1–5 \| 0\.1938–1\.0000 \| 1–26 \|/m);
+assert.match(replay, /^\| Protected amount \| 26 \| AMZN \| — \| 25 \|$/m);
+assert.match(replay, /^\| Protected share \| 26 \| — \| — \| 26 \|$/m);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];
 const polarisDelayRows = polarisDelay.trim().split("\n").slice(2).map(line =>
   line.split("|").slice(1, -1).map(value => Number(value.trim())));

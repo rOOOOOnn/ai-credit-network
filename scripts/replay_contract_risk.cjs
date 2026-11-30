@@ -100,26 +100,35 @@ if (process.argv.includes("--json")) {
     [...coverage].map(([status, ids]) => [status, ids.length, ids.join(", ")])));
   console.log("");
   const comparableCapex = results.flexible.riskRanking.filter(row => row.rank != null && row.capexRigidityRange);
-  const possibleRigidityRank = row => {
-    if (row.rank == null || !row.capexRigidityRange) return "—";
-    const { lower, upper } = row.capexRigidityRange;
-    const ahead = comparableCapex.filter(peer => peer.capexRigidityRange.lower > upper).length;
-    const behind = comparableCapex.filter(peer => peer.capexRigidityRange.upper < lower).length;
-    return [ahead + 1, comparableCapex.length - behind].join("–");
+  const possibleRigidityRank = (row, low, high) => {
+    const ahead = comparableCapex.filter(peer => peer.capexRigidityRange[low] > row.capexRigidityRange[high]).length;
+    const behind = comparableCapex.filter(peer => peer.capexRigidityRange[high] < row.capexRigidityRange[low]).length;
+    return [ahead + 1, comparableCapex.length - behind];
   };
+  const amountRanks = new Map(comparableCapex.map(row =>
+    [row.id, possibleRigidityRank(row, "lowerAmount", "upperAmount")]));
+  const shareRanks = new Map(comparableCapex.map(row => [row.id, possibleRigidityRank(row, "lower", "upper")]));
   console.log(table(["Entity", "Opening-quarter CapEx", "Modeled committed", "Modeled discretionary", "Modeled deferrable",
-    "Unallocated", "Protected amount range", "Protected share range", "Possible protected-share rank", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
+    "Unallocated", "Protected amount range", "Possible protected-amount rank", "Protected share range", "Possible protected-share rank", "Disclosed capital commitments", "Cancellation cost", "Disclosed contract floor(s)", "Modeled lease cash, 12m"],
     results.flexible.riskRanking.map(row => {
       const source = entities.find(entity => entity.id === row.id).capexComposition;
       const floors = transactions.filter(tx => tx.payer === row.id && Number.isFinite(tx.contractTerms?.minimumPayment));
       return [row.id, money(row.totalCapex), money(row.capex?.committed), money(row.capex?.discretionary),
         money(row.capex?.deferrable), money(row.capex?.unknown),
         row.capexRigidityRange ? [row.capexRigidityRange.lowerAmount, row.capexRigidityRange.upperAmount].map(money).join("–") : "—",
+        amountRanks.get(row.id)?.join("–"),
         row.capexRigidityRange ? [row.capexRigidityRange.lower, row.capexRigidityRange.upper].map(money).join("–") : "—",
-        possibleRigidityRank(row),
+        shareRanks.get(row.id)?.join("–"),
         money(source?.disclosedCapitalCommitments),
         money(source?.cancellationCost), floors.map(tx => `${tx.id} ${tx.contractTerms.minimumPayment}`).join(", ") || "—",
         money(row.leaseCash12m)];
+    })));
+  console.log("\n### Top-ten positions established by the model bounds\n");
+  console.log(table(["Measure", "Comparable entities", "Within top ten throughout range", "Outside top ten throughout range", "Unresolved among comparable entities"],
+    [["Protected amount", amountRanks], ["Protected share", shareRanks]].map(([label, ranks]) => {
+      const top = [...ranks].filter(([, bounds]) => bounds[1] <= 10).map(([id]) => id);
+      const outside = [...ranks].filter(([, bounds]) => bounds[0] > 10).map(([id]) => id);
+      return [label, ranks.size, top.join(", ") || "—", outside.join(", ") || "—", ranks.size - top.length - outside.length];
     })));
   console.log("\n### Liquidity after the 25% discretionary CapEx sensitivity\n");
   const rigid = new Map(results.rigid.riskRanking.map(row => [row.id, row]));

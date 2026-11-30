@@ -87,6 +87,8 @@ A separate timing stress uses three hypothetical allocations of the same $63.9B 
 
 The possible-rank column compares the 26 entities with usable forecasts and positive classified opening-quarter CapEx. An entity must rank behind every peer whose lower bound exceeds its upper bound, and ahead of every peer whose upper bound is below its lower bound. Overlap and ties remain unresolved. None of the 325 distinct pairs has strictly separated intervals in this case. Amazon can still occupy any position from 1 to 26 under these model bounds, so its disclosed procurement bucket alone does not establish a top-ten position.
 
+Those results refer to the protected **share** of spending. Ranking protected **dollars** yields different bounds. Amazon's $13.955B opening-quarter floor exceeds the entire modeled opening-quarter CapEx of 21 of the 25 comparable peers, so it ranks between first and fifth on this dollar measure. The comparison does not establish a ranking by legal ability to cut spending. The model budgets and classified sums define the dollar bounds, and 24 entities have no comparable denominator.
+
 Digital Realty's $1.15B modeled opening-quarter CapEx falls within management's $0.8B–$1.2B forecast. The forecast includes Digital Realty's share of joint venture contributions and is net of partners' development contributions. Its separate $4.1B gross open construction commitment includes $0.314B reimbursable by customers. The resulting $3.786B after full reimbursement is an amount across the commitment's life. Quarterly installments and collection dates are unavailable, so the issuer forecast helps check magnitude while the protected-share bound remains 0%–100%. [Digital Realty September 10-Q, commitments and Future Uses of Cash](https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm)
 
 Equinix forecasts $0.141B–$0.161B of recurring CapEx for 2026Q4 to support existing revenue. Relative to $1.45B of modeled opening-quarter CapEx, the guidance represents 9.72%–11.10% if the recurring spending is contained in the modeled budget. This comparison measures a possible operating requirement. The contractual protected share still requires the overlap and flexibility of individual commitments. [Equinix October 28 earnings release, Exhibit 99.1](https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm)
@@ -331,58 +333,65 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Mixed or operating purchase disclosure | 10 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, SMCI, EQIX, NBIS |
 | No comparable commitment figure in current inputs | 35 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
 
-| Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected amount range | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AMZN | 72.0000 | 13.9550 | 0.0000 | 0.0000 | 58.0450 | 13.9550–72.0000 | 0.1938–1.0000 | 1–26 | 159.6400 | — | — | — |
-| META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | 0.0000–34.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | 0.0000–1.1500 | 0.0000–1.0000 | 1–26 | 4.1000 | — | — | — |
-| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–0.2000 | 0.0000–1.0000 | 1–26 | 4.4000 | — | — | — |
-| NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | 0.0000–5.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | 0.0000–19.5000 | 0.0000–1.0000 | 1–26 | — | — | — | 4.2354 |
-| SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–0.1000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| GOOGL | 49.0000 | — | 0.0000 | 0.0000 | 49.0000 | 0.0000–49.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| SPCX_XAI | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–4.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| OPENAI | 1.5000 | — | 0.0000 | 0.0000 | 1.5000 | 0.0000–1.5000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| AMD | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–0.7000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| ANTHROPIC | 0.4000 | — | 0.0000 | 0.0000 | 0.4000 | 0.0000–0.4000 | 0.0000–1.0000 | 1–26 | — | — | TX13 110, TX15 121.3 | — |
-| APLD | 0.5000 | — | 0.0000 | 0.0000 | 0.5000 | 0.0000–0.5000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| APOLLO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — |
-| AVGO | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–0.6000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| BLK_AIP | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — |
-| BLUEOWL_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — |
-| BX_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — |
-| CEG | 0.8000 | — | 0.0000 | 0.0000 | 0.8000 | 0.0000–0.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| CRWV | 5.2000 | — | 0.0000 | 0.0000 | 5.2000 | 0.0000–5.2000 | 0.0000–1.0000 | 1–26 | 2.1000 | — | — | — |
-| DELL | 1.2000 | — | 0.0000 | 0.0000 | 1.2000 | 0.0000–1.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | 0.0000–1.4500 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–0.7000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 0.0000–0.3500 | 0.0000–1.0000 | 1–26 | 18.9470 | — | — | — |
-| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–44.0000 | 0.0000–1.0000 | 1–26 | — | — | — | 8.0468 |
-| MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | 0.0000–11.0000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–4.8000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — |
-| SPV_CRWV8 | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–0.2000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| VERTIV | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–0.1000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| VST | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–0.6000 | 0.0000–1.0000 | 1–26 | — | — | — | — |
-| AIRTRUNK | — | — | — | — | — | — | — | — | — | — | — | — |
-| ALIGNED | — | — | — | — | — | — | — | — | — | — | — | — |
-| COHERE | — | — | — | — | — | — | — | — | — | — | — | — |
-| CRUSOE | — | — | — | — | — | — | — | — | — | — | — | — |
-| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — | — | — |
-| JPM | — | — | — | — | — | — | — | — | — | — | — | — |
-| LAMBDA | — | — | — | — | — | — | — | — | — | — | — | — |
-| MISTRAL | — | — | — | — | — | — | — | — | — | — | — | — |
-| MS | — | — | — | — | — | — | — | — | — | — | — | — |
-| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — | — | — |
-| QTS | — | — | — | — | — | — | — | — | — | — | — | — |
-| SOFTBANK | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_VALOR | — | — | — | — | — | — | — | — | — | — | — | — |
-| SPV_XPV | — | — | — | — | — | — | — | — | — | — | — | — |
-| VANTAGE | — | — | — | — | — | — | — | — | — | — | — | — |
+| Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected amount range | Possible protected-amount rank | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AMZN | 72.0000 | 13.9550 | 0.0000 | 0.0000 | 58.0450 | 13.9550–72.0000 | 1–5 | 0.1938–1.0000 | 1–26 | 159.6400 | — | — | — |
+| META | 34.0000 | — | 0.0000 | 0.0000 | 34.0000 | 0.0000–34.0000 | 1–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| DLR | 1.1500 | — | 0.0000 | 0.0000 | 1.1500 | 0.0000–1.1500 | 2–26 | 0.0000–1.0000 | 1–26 | 4.1000 | — | — | — |
+| CORZ | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–0.2000 | 2–26 | 0.0000–1.0000 | 1–26 | 4.4000 | — | — | — |
+| NBIS | 5.8000 | — | 0.0000 | 0.0000 | 5.8000 | 0.0000–5.8000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| ORCL | 19.5000 | — | 0.0000 | 0.0000 | 19.5000 | 0.0000–19.5000 | 1–26 | 0.0000–1.0000 | 1–26 | — | — | — | 4.2354 |
+| SMCI | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–0.1000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| GOOGL | 49.0000 | — | 0.0000 | 0.0000 | 49.0000 | 0.0000–49.0000 | 1–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| SPCX_XAI | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–4.8000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| OPENAI | 1.5000 | — | 0.0000 | 0.0000 | 1.5000 | 0.0000–1.5000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| AMD | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–0.7000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| ANTHROPIC | 0.4000 | — | 0.0000 | 0.0000 | 0.4000 | 0.0000–0.4000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | TX13 110, TX15 121.3 | — |
+| APLD | 0.5000 | — | 0.0000 | 0.0000 | 0.5000 | 0.0000–0.5000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| APOLLO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
+| AVGO | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–0.6000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| BLK_AIP | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
+| BLUEOWL_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
+| BX_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
+| CEG | 0.8000 | — | 0.0000 | 0.0000 | 0.8000 | 0.0000–0.8000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| CRWV | 5.2000 | — | 0.0000 | 0.0000 | 5.2000 | 0.0000–5.2000 | 2–26 | 0.0000–1.0000 | 1–26 | 2.1000 | — | — | — |
+| DELL | 1.2000 | — | 0.0000 | 0.0000 | 1.2000 | 0.0000–1.2000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| EQIX | 1.4500 | — | 0.0000 | 0.0000 | 1.4500 | 0.0000–1.4500 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| HPE | 0.7000 | — | 0.0000 | 0.0000 | 0.7000 | 0.0000–0.7000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| IREN | 0.3500 | — | 0.0000 | 0.0000 | 0.3500 | 0.0000–0.3500 | 2–26 | 0.0000–1.0000 | 1–26 | 18.9470 | — | — | — |
+| MSFT | 44.0000 | — | 0.0000 | 0.0000 | 44.0000 | 0.0000–44.0000 | 1–26 | 0.0000–1.0000 | 1–26 | — | — | — | 8.0468 |
+| MU | 11.0000 | — | 0.0000 | 0.0000 | 11.0000 | 0.0000–11.0000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| NVDA | 4.8000 | — | 0.0000 | 0.0000 | 4.8000 | 0.0000–4.8000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| PIMCO_FUNDS | 0.0000 | — | 0.0000 | 0.0000 | 0.0000 | — | — | — | — | — | — | — | — |
+| SPV_CRWV8 | 0.2000 | — | 0.0000 | 0.0000 | 0.2000 | 0.0000–0.2000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| VERTIV | 0.1000 | — | 0.0000 | 0.0000 | 0.1000 | 0.0000–0.1000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| VST | 0.6000 | — | 0.0000 | 0.0000 | 0.6000 | 0.0000–0.6000 | 2–26 | 0.0000–1.0000 | 1–26 | — | — | — | — |
+| AIRTRUNK | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ALIGNED | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| COHERE | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| CRUSOE | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| JPM | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| LAMBDA | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MISTRAL | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MS | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| QTS | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SOFTBANK | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_VALOR | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_XPV | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| VANTAGE | — | — | — | — | — | — | — | — | — | — | — | — | — |
+
+### Top-ten positions established by the model bounds
+
+| Measure | Comparable entities | Within top ten throughout range | Outside top ten throughout range | Unresolved among comparable entities |
+| --- | --- | --- | --- | --- |
+| Protected amount | 26 | AMZN | — | 25 |
+| Protected share | 26 | — | — | 26 |
 
 ### Liquidity after the 25% discretionary CapEx sensitivity
 
