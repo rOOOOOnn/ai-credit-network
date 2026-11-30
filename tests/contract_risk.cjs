@@ -206,6 +206,20 @@ assert.equal(reducedOrder.actualCashReceived, 2.2);
 assert.equal(reducedOrder.remainingCommitment, 1);
 assert.equal(partialCancellation.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT.actualCashPaid, 1);
 const noPartialConsent = engine.contractPaymentDue(tx, "2027Q1", null, partialAction);
+const outageOrder = { ...tx, contractTerms: { ...tx.contractTerms, serviceOutageReliefThresholdBusinessDays: 2 } };
+const outage = { eligibilityConfirmed: true, consecutiveBusinessDays: 2, unperformedFees: 0.75 };
+const outagePolicy = { usage: 0, serviceOutageRelief: { "2027Q1": outage } };
+const outageRun = simulate([outageOrder], { contractRisk: { byTransaction: { TEST_CONTRACT: outagePolicy } } });
+const outageLedger = outageRun.timeline["2027Q1"].contractPaymentLedger.TEST_CONTRACT;
+assert.equal(outageLedger.serviceFeeWaiver, 0.75);
+assert.equal(outageLedger.actualCashPaid, 1.25);
+assert.equal(outageLedger.actualCashReceived, 1.25);
+assert.equal(outageLedger.remainingCommitment, 1);
+const arrearsWithOutage = engine.contractPaymentDue(outageOrder, "2027Q1",
+  { remainingCommitment: 3, unpaidObligations: 1 }, outagePolicy);
+assert.equal(arrearsWithOutage.due, 2.25);
+assert.equal(engine.contractPaymentDue(outageOrder, "2027Q1", null,
+  { ...outagePolicy, serviceOutageRelief: { "2027Q1": { ...outage, consecutiveBusinessDays: 1 } } }).serviceFeeWaiver, 0);
 assert.equal(noPartialConsent.cancelledCommitment, 0);
 assert.equal(noPartialConsent.cancellationCost, 0);
 const noVerifiedFee = { ...partialOrder, contractTerms: { ...partialOrder.contractTerms,
@@ -448,14 +462,14 @@ const root = join(__dirname, "..");
 const dellPurchaseHistory = entities.find(entity => entity.id === "DELL").capexComposition.purchaseCommitmentObservations;
 close(dellPurchaseHistory["2026-07-31"].total - dellPurchaseHistory["2026-05-01"].total, 14);
 close(dellPurchaseHistory["2026-07-31"].dueWithin12m - dellPurchaseHistory["2026-05-01"].dueWithin12m, 7.3);
-for (const run of [result, deferral, cancellation, partialCancellation, shortfall, transferRun, withoutPermission]) {
+for (const run of [result, deferral, cancellation, partialCancellation, outageRun, shortfall, transferRun, withoutPermission]) {
   for (const quarter of run.allQuarters) {
     const period = run.timeline[quarter];
     const accounts = Object.values(period.entities);
     const sum = field => accounts.reduce((total, account) => total + (account[field] ?? 0), 0);
     for (const row of Object.values(period.contractPaymentLedger ?? {})) {
       if (row.posting !== "incremental" || row.actualCashPaid == null) continue;
-      close(row.openingCommitment + row.newCommitment - row.cancelledCommitment - row.principalPayment,
+      close(row.openingCommitment + row.newCommitment - row.cancelledCommitment - row.serviceFeeWaiver - row.principalPayment,
         row.remainingCommitment);
       close(row.openingArrears + row.newBilledPrincipal + row.cancellationCost - row.actualCashPaid,
         row.unpaidObligations + row.unpaidPenalty);

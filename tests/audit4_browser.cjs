@@ -617,9 +617,12 @@ async function checkPage(browser, url) {
     assert.equal(await tx13.locator("td").nth(4).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(5).innerText(), "2.2");
     assert.deepEqual((await tx13.locator("td").allTextContents()).slice(24, 26), ["1", "0.2"]);
-    assert.match(await tx13.locator("td").nth(26).innerText(), /Executed|已签署/);
-    assert.match(await tx13.locator("td").nth(27).innerText(), /Take-or-pay|照付不议/);
-    assert.match(await tx13.locator("td").nth(28).innerText(), /Incremental cash|计入增量现金/);
+    assert.match(await dashboard.locator("table").nth(3).locator("thead th").nth(26).innerText(),
+      /Service fee waiver|服务费减免/);
+    assert.equal(await tx13.locator("td").nth(26).innerText(), "0");
+    assert.match(await tx13.locator("td").nth(27).innerText(), /Executed|已签署/);
+    assert.match(await tx13.locator("td").nth(28).innerText(), /Take-or-pay|照付不议/);
+    assert.match(await tx13.locator("td").nth(29).innerText(), /Incremental cash|计入增量现金/);
     await cancelAmount.fill("");
     await cancelAmount.press("Tab");
     assert.deepEqual((await dashboard.locator("table").nth(2).locator("tbody td").allTextContents()).slice(-4),

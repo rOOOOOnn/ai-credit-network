@@ -44,6 +44,7 @@
     "obligationClasses": ["fixed_commitment", "take_or_pay", "minimum_purchase", "committed_purchase_order", "fixed_lease", "variable_usage", "cancellable", "deferrable", "forecast", "unknown"],
     "evidenceStatuses": ["Actual", "Disclosed", "Estimated", "Assumption", "Unavailable"],
     "postingModes": ["incremental", "reference_only", "existing_lease", "included_in_capex", "included_in_ocf"],
+    "serviceFeeWaiver": "Requires affirmative quarterly scenario eligibility, a disclosed consecutive-business-day threshold and quantified unperformed fees. The waiver reduces only current scheduled charges and remaining commitment, with no cash entry or reduction of opening arrears.",
     "partialCancellation": "Optional contractTerms.partialCancellationAllowed and nonnegative partialCancellationPenaltyRate govern a dated cancelAmount scenario. Existing arrears, deferred amounts and scheduled minimum payments remain protected."
   },
   "antiDoubleCountingRules": [

@@ -133,6 +133,7 @@
       "cashAppliedToCurrentBill": "Cash settling current bill",
       "cancelledCommitment": "Cancelled commitment",
       "cancellationCost": "Cancellation cost",
+      "serviceFeeWaiver": "Service fee waiver",
       "legalStatus": "Legal status",
       "obligationClass": "Obligation class",
       "cashPosting": "Cash posting"
@@ -308,6 +309,7 @@
       "cashAppliedToCurrentBill": "用于支付本期账单的现金",
       "cancelledCommitment": "取消的承诺金额",
       "cancellationCost": "解约费用",
+      "serviceFeeWaiver": "服务费减免",
       "legalStatus": "签署状态",
       "obligationClass": "约束类别",
       "cashPosting": "现金入账口径"

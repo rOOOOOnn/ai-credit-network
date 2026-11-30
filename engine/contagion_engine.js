@@ -1029,11 +1029,20 @@
     const newPenalty = cancelledCommitment > 0
       ? money(partial ? cancelledCommitment * feeRate : nonnegative(terms.cancellationPenalty)) : 0;
     const retainedCommitment = money(freeCommitment - cancelledCommitment);
-    const mandatory = money(Math.min(retainedCommitment, nonnegative(scheduled?.mandatory)));
+    const scheduledMinimum = money(Math.min(retainedCommitment, nonnegative(scheduled?.mandatory)));
     const usage = Math.min(1, nonnegative(policy.usage ?? 1));
-    const variable = money(Math.min(retainedCommitment - mandatory,
+    const scheduledVariable = money(Math.min(retainedCommitment - scheduledMinimum,
       nonnegative(nonnegative(scheduled?.variable) * usage + (policy.variableAdjustment ?? 0)),
       nonnegative(scheduled?.variable)));
+    const outage = policy.serviceOutageRelief?.[quarter];
+    const reliefThreshold = terms.serviceOutageReliefThresholdBusinessDays;
+    const serviceFeeWaiver = outage?.eligibilityConfirmed === true && Number.isFinite(reliefThreshold) &&
+      reliefThreshold > 0 && Number.isFinite(outage.consecutiveBusinessDays) &&
+      outage.consecutiveBusinessDays >= reliefThreshold && Number.isFinite(outage.unperformedFees)
+      ? money(Math.min(scheduledMinimum + scheduledVariable, nonnegative(outage.unperformedFees))) : 0;
+    const minimumWaived = Math.min(serviceFeeWaiver, scheduledMinimum);
+    const mandatory = money(scheduledMinimum - minimumWaived);
+    const variable = money(scheduledVariable - (serviceFeeWaiver - minimumWaived));
     const release = previous?.deferredUntil && compareQuarter(quarter, previous.deferredUntil) >= 0;
     const canDefer = !pending && mandatory + variable > 0 && terms.deferralAllowed === true &&
       typeof policy.deferUntil === "string" && /^\d{4}Q[1-4]$/.test(policy.deferUntil) &&
@@ -1042,7 +1051,7 @@
     const due = money(outstanding + mandatory + variable - deferredPayment + (release ? pending : 0));
     return {
       txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter, openingCommitment,
-      newCommitment, mandatoryPaymentDue: mandatory, variablePaymentDue: variable,
+      newCommitment, mandatoryPaymentDue: mandatory, variablePaymentDue: variable, serviceFeeWaiver,
       newBilledPrincipal: money(mandatory + variable - deferredPayment + (release ? pending : 0)),
       releasedDeferredPrincipal: release ? pending : 0,
       due, deferredPayment, deferredUntil: canDefer ? policy.deferUntil : release ? null : previous?.deferredUntil ?? null,
@@ -2373,7 +2382,7 @@
                 evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl,
                 disclosedMinimum: terms.minimumPayment, openingCommitment: null, newCommitment: null,
                 mandatoryPaymentDue: null, variablePaymentDue: null, actualCashPaid: null,
-                newBilledPrincipal: null, releasedDeferredPrincipal: null,
+                newBilledPrincipal: null, releasedDeferredPrincipal: null, serviceFeeWaiver: null,
                 cashAppliedToOpeningArrears: null, cashAppliedToCurrentBill: null,
                 actualCashReceived: null, unpaidObligations: null, remainingCommitment: null,
                 deferredPayment: null, cancelledCommitment: null, cancellationCost: null,
@@ -2431,7 +2440,7 @@
             cashAppliedToOpeningArrears: settleable ? cashAppliedToOpeningArrears : null,
             cashAppliedToCurrentBill: settleable ? money(settlement - cashAppliedToOpeningArrears) : null,
             unpaidObligations: money(row.due - paid), unpaidPenalty: money(row.penaltyDue - penaltyPaid),
-            remainingCommitment: money(row.openingCommitment + row.newCommitment - row.cancelledCommitment - paid),
+            remainingCommitment: money(row.openingCommitment + row.newCommitment - row.cancelledCommitment - row.serviceFeeWaiver - paid),
             settlementStatus: !settleable ? "Unavailable" : paid < row.due || penaltyPaid < row.penaltyDue ? "Unpaid" : "Settled"
           });
           contractBalances.set(tx.id, row);

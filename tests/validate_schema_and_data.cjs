@@ -74,6 +74,10 @@ transactions.forEach((t, idx) => {
   for (const key of ['minimumPayment', 'remainingObligation', 'noticePeriodMonths', 'cancellationPenalty']) {
     if (terms[key] !== null && !nonnegativeAmount(terms[key])) errors.push(`${t.id} invalid contractTerms.${key}`);
   }
+  const outageThreshold = terms.serviceOutageReliefThresholdBusinessDays;
+  if (outageThreshold != null && (!Number.isInteger(outageThreshold) || outageThreshold <= 0)) {
+    errors.push(`${t.id} invalid contractTerms.serviceOutageReliefThresholdBusinessDays`);
+  }
   if (terms.partialCancellationAllowed != null && typeof terms.partialCancellationAllowed !== 'boolean') {
     errors.push(`${t.id} invalid contractTerms.partialCancellationAllowed`);
   }
