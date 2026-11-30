@@ -39,6 +39,8 @@ These are model diagnostics. A modeled liquidity warning means cash fell below t
 
 A dated partial cancellation requires explicit contract permission and a disclosed or scenario-supplied fee rate. The engine caps the reduction at unbilled, nondeferred commitments above the scheduled minimum payments through expiry. It posts the proportional fee separately and retains the rest of the schedule. The current baseline lacks verified partial cancellation amounts and fees, so this branch is tested with a labeled fixture.
 
+The contract panel also supports a supplemental hypothetical bill. The amount entered as mandatory stays due in the selected quarter. An optional amount and fee allow a separate cancellation scenario under assumed supplier consent. The export preserves those inputs and their assumption status for replay. The disclosed terms remain available for reference.
+
 For each scheduled settlement, the contract export identifies newly billed principal, deferred principal released, and how much cash settles opening arrears or the current bill. The attribution applies principal settlements to older principal first and does the same within penalties. It does not change cash paid or revenue recognition. For contracts without a modeled schedule, the attribution fields are unavailable.
 
 Quarterly entity states reconcile the receiver's modeled receivables as opening receivables plus new billings less cash collected. The payer's corresponding payables reconcile as opening payables plus new invoices less cash paid. New bills include cancellation fees when applicable. Both views cover scheduled bilateral settlements with usable financial inputs at both ends. Billings and receivables are reported independently of accounting revenue.

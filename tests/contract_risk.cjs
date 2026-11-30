@@ -197,6 +197,18 @@ assert.equal(partialCancellation.timeline["2027Q2"].contractPaymentLedger.TEST_C
 const noPartialConsent = engine.contractPaymentDue(tx, "2027Q1", null, partialAction);
 assert.equal(noPartialConsent.cancelledCommitment, 0);
 assert.equal(noPartialConsent.cancellationCost, 0);
+const noVerifiedFee = { ...partialOrder, contractTerms: { ...partialOrder.contractTerms,
+  partialCancellationPenaltyRate: null } };
+assert.equal(engine.contractPaymentDue(noVerifiedFee, "2027Q1", null, partialAction).cancelledCommitment, 0);
+assert.equal(engine.contractPaymentDue(partialOrder, "2027Q1", null,
+  { ...partialAction, cancelQuarter: "2027Q2" }).cancelledCommitment, 0);
+const smallerCancellation = simulate([partialOrder], { contractRisk: { byTransaction: {
+  TEST_CONTRACT: { ...partialAction, cancelAmount: 0.5 }
+} } });
+const nextInvoice = smallerCancellation.timeline["2027Q2"].contractPaymentLedger.TEST_CONTRACT;
+assert.equal(nextInvoice.cancelledCommitment, 0);
+assert.equal(nextInvoice.cancellationCost, 0);
+assert.equal(nextInvoice.remainingCommitment, 0.5);
 const originalSupplier = { ...tx, contractTerms: { ...tx.contractTerms, substitutionAllowed: true } };
 const alternateSupplier = { ...tx, id: "TEST_ALTERNATE", receiver: "GOOGL",
   contractTerms: { ...tx.contractTerms, paymentSchedule: [{ quarter: "2027Q1", variable: 1 }] } };

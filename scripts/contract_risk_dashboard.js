@@ -41,6 +41,13 @@
     cashInput.min = "0";
     cashInput.step = "any";
     cashInput.className = "w-24 bg-slate-800 border border-slate-600 rounded p-1";
+    const scenarioNumber = (name, id) => {
+      const input = add(add(controls, "label", name + " "), "input");
+      Object.assign(input, { id, type: "number", min: "0", step: "any", className: cashInput.className });
+      return input;
+    };
+    const cancelAmount = scenarioNumber(labels.assumedCancelAmount, "contractRiskCancelAmount");
+    const cancellationFee = scenarioNumber(labels.assumedCancellationFee, "contractRiskCancellationFee");
     const option = (input, id, title) => { add(input, "option", title).value = id; };
     for (const [id, title] of Object.entries(labels.scenarios)) {
       option(scenario, id, title);
@@ -132,7 +139,8 @@
       table(labels.ledger, [c.id, c.payer, c.receiver, c.disclosed, c.due, c.paid, c.received,
         c.unpaid, c.remaining, c.evidence, c.source, c.openingArrears, c.netArrearsChange, c.capacity, c.term, c.announcedCapacity,
         c.baseLeaseValue, c.leaseValueWithOptions, c.leaseValueSource, c.capacityMilestoneSource,
-        c.newBilledPrincipal, c.releasedDeferredPrincipal, c.cashAppliedToOpeningArrears, c.cashAppliedToCurrentBill],
+        c.newBilledPrincipal, c.releasedDeferredPrincipal, c.cashAppliedToOpeningArrears, c.cashAppliedToCurrentBill,
+        c.cancelledCommitment, c.cancellationCost],
         rows.map(row => {
           const terms = termsById.get(row.txId);
           const leaseValueSource = terms?.leaseValueSourceUrl;
@@ -142,7 +150,7 @@
           row.netArrearsChange, terms?.capacityMW, terms?.termYears, terms?.announcedDeploymentMW,
           leaseValueSource ? terms.disclosedContractValue : null, terms?.valueIncludingOptionalRenewals,
           leaseValueSource, terms?.capacityMilestoneSourceUrl, row.newBilledPrincipal, row.releasedDeferredPrincipal,
-          row.cashAppliedToOpeningArrears, row.cashAppliedToCurrentBill];
+          row.cashAppliedToOpeningArrears, row.cashAppliedToCurrentBill, row.cancelledCommitment, row.cancellationCost];
         }));
       table(labels.timeline, [c.quarter, c.id, c.due, c.paid, c.remaining], result.allQuarters.flatMap(quarter =>
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
@@ -198,11 +206,20 @@
       const incrementalCash = cashInput.valueAsNumber;
       const quarter = pickQuarter.value;
       if (contractInput.value && Number.isFinite(incrementalCash) && incrementalCash > 0 && quarter) {
-        options.contractRisk = { incrementalSchedules: { [contractInput.value]: {
+        const schedule = {
           confirmedOutsideBaseCash: true,
           remainingObligation: incrementalCash,
           paymentSchedule: [{ quarter, mandatory: incrementalCash }]
-        } } };
+        };
+        options.contractRisk = { incrementalSchedules: { [contractInput.value]: schedule } };
+        const optional = cancelAmount.valueAsNumber;
+        const percent = cancellationFee.valueAsNumber;
+        if (Number.isFinite(optional) && optional > 0 && Number.isFinite(percent) && percent >= 0) {
+          schedule.remainingObligation += optional;
+          schedule.assumedPartialCancellationConsent = true;
+          schedule.partialCancellationPenaltyRate = percent / 100;
+          options.contractRisk.byTransaction = { [contractInput.value]: { cancel: true, cancelQuarter: quarter, cancelAmount: optional } };
+        }
       }
       const run = id => Engine.runContractRiskScenario(state.entities, state.transactions, id, options);
       report = { result: run(scenario.value), compared: run(comparison.value), options };
@@ -218,6 +235,8 @@
     pickQuarter.addEventListener("change", recalculate);
     contractInput.addEventListener("change", recalculate);
     cashInput.addEventListener("change", recalculate);
+    cancelAmount.addEventListener("change", recalculate);
+    cancellationFee.addEventListener("change", recalculate);
     download.addEventListener("click", () => triggerDownload("contract_risk_ledger.json", JSON.stringify({
       currency: "USD billions", scenario: scenario.value, comparison: comparison.value,
       inputs: { entities: state.entities, transactions: state.transactions, options: report.options },

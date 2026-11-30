@@ -608,7 +608,17 @@ async function checkPage(browser, url) {
     assert.equal(await tx13.locator("td").nth(5).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(6).innerText(), "2");
     assert.equal(await tx13.locator("td").nth(9).innerText(), "Assumption");
-    assert.deepEqual((await tx13.locator("td").allTextContents()).slice(20), ["2", "0", "0", "2"]);
+    assert.deepEqual((await tx13.locator("td").allTextContents()).slice(20, 24), ["2", "0", "0", "2"]);
+    const cancelAmount = dashboard.locator("#contractRiskCancelAmount");
+    const cancelFee = dashboard.locator("#contractRiskCancellationFee");
+    await cancelAmount.fill("1");
+    await cancelFee.fill("20");
+    await cancelFee.press("Tab");
+    assert.equal(await tx13.locator("td").nth(4).innerText(), "2");
+    assert.equal(await tx13.locator("td").nth(5).innerText(), "2.2");
+    assert.deepEqual((await tx13.locator("td").allTextContents()).slice(24), ["1", "0.2"]);
+    await cancelAmount.fill("");
+    await cancelAmount.press("Tab");
     assert.deepEqual((await dashboard.locator("table").nth(2).locator("tbody td").allTextContents()).slice(-4),
       ["0", "2", "2", "0"]);
     await dashboard.locator("#contractRiskCompany").selectOption("AMZN");
@@ -684,6 +694,9 @@ async function checkPage(browser, url) {
     assert.match(await polaris.nth(18).locator("a").getAttribute("href"), /apldpresentation11232026/);
     assert.match(await polaris.nth(19).locator("a").getAttribute("href"), /apldq127earningsrelease/);
     assert.equal(await polaris.nth(5).innerText(), "—");
+    await cancelAmount.fill("1");
+    await cancelFee.fill("20");
+    await cancelFee.press("Tab");
     const contractDownload = page.waitForEvent("download");
     await dashboard.getByRole("button", { name: /^(Export ledgers|导出台账)$/ }).click();
     const exported = await contractDownload;
@@ -692,10 +705,15 @@ async function checkPage(browser, url) {
     assert.equal(contractExport.inputs.entities.length, 50);
     assert.equal(contractExport.inputs.transactions.length, 82);
     assert.equal(contractExport.inputs.options.overrides.ORCL.leaseDelayQuarters, 4);
-    assert.equal(contractExport.inputs.options.contractRisk.incrementalSchedules.TX13.remainingObligation, 2);
+    const exportedSchedule = contractExport.inputs.options.contractRisk.incrementalSchedules.TX13;
+    assert.equal(exportedSchedule.remainingObligation, 3);
+    assert.equal(exportedSchedule.assumedPartialCancellationConsent, true);
+    assert.equal(exportedSchedule.partialCancellationPenaltyRate, 0.2);
+    assert.equal(contractExport.inputs.options.contractRisk.byTransaction.TX13.cancelAmount, 1);
     const replayed = runContractRiskScenario(contractExport.inputs.entities, contractExport.inputs.transactions,
       contractExport.scenario, contractExport.inputs.options);
     assert.deepEqual(replayed.timeline["2027Q4"].contractPaymentLedger, contractExport.result.timeline["2027Q4"].contractPaymentLedger);
+    assert.equal(replayed.timeline["2027Q4"].contractPaymentLedger.TX13.actualCashPaid, 2.2);
     assert.deepEqual(replayed.riskRanking, contractExport.result.riskRanking);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);

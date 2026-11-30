@@ -2350,7 +2350,11 @@
             scenarioSchedule?.confirmedOutsideBaseCash === true &&
             Number.isFinite(scenarioSchedule.remainingObligation) && Array.isArray(scenarioSchedule.paymentSchedule);
           const terms = supplemental ? { ...baseTerms, posting: "incremental", evidenceStatus: "Assumption",
-            remainingObligation: scenarioSchedule.remainingObligation, paymentSchedule: scenarioSchedule.paymentSchedule } : baseTerms;
+            remainingObligation: scenarioSchedule.remainingObligation, paymentSchedule: scenarioSchedule.paymentSchedule,
+            ...(scenarioSchedule.assumedPartialCancellationConsent === true ? {
+              cancellationAllowed: true, partialCancellationAllowed: true, noticePeriodMonths: 0,
+              partialCancellationPenaltyRate: scenarioSchedule.partialCancellationPenaltyRate
+            } : {}) } : baseTerms;
           const canPost = tx.type !== "Data Center Lease" &&
             ["operating_expense", "capital_expenditure"].includes(terms.cashFlowClass);
           const explicitAction = contractPolicy.byTransaction?.[tx.id];
