@@ -273,6 +273,14 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "SMCI":
+        result.update(
+            materialPurchaseCommitments=33.3, relatedPartyPurchaseCommitmentsIncluded=0.2,
+            purchaseCommitmentWindow="Primarily within 12 months of 2026-09-30",
+            purchaseCommitmentScope="Noncancelable inventory and non-inventory purchases",
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+            evidenceStatus="Disclosed",
+        )
     if entity["id"] == "EQIX":
         result.update(
             materialPurchaseCommitments=8.759,

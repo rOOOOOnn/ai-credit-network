@@ -11,6 +11,9 @@ const table = (head, rows) => [
 const results = Object.fromEntries(Object.keys(CONTRACT_RISK_SCENARIOS).map(id =>
   [id, runContractRiskScenario(entities, transactions, id)]
 ));
+results.fullUnallocatedCut = runContractRiskScenario(entities, transactions, "flexible", {
+  contractRisk: { assumedFlexShare: 1 }
+});
 const trueUpQuarter = "2027Q4";
 const trueUpRows = [0, 5.5, 11].map(amount => {
   const result = amount === 0 ? results.systemic : runContractRiskScenario(entities, transactions, "systemic", {
@@ -121,6 +124,11 @@ if (process.argv.includes("--json")) {
     results.flexible25.riskRanking.filter(row => row.metrics.liquidityRisk > 0).map(row =>
       [row.id, money(rigid.get(row.id).metrics.liquidityRisk), money(row.metrics.liquidityRisk),
         row.firstLiquidityWarning, row.firstSimulatedDefault, money(row.contractCash12m), money(row.leaseCash12m)])));
+  console.log("\n### Liquidity if all unallocated CapEx can be cut\n");
+  console.log(table(["Entity", "Rigid peak funding gap", "Peak funding gap after cuts", "First warning", "First simulated default"],
+    results.fullUnallocatedCut.riskRanking.filter(row => row.metrics.liquidityRisk > 0 || row.firstSimulatedDefault).map(row =>
+      [row.id, money(rigid.get(row.id).metrics.liquidityRisk), money(row.metrics.liquidityRisk),
+        row.firstLiquidityWarning, row.firstSimulatedDefault])));
   console.log("\n### Baseline payment model coverage\n");
   console.log(table(["Entity", "Visible purchase and lease edges", "Edges with incremental cash schedules",
     "Incremental modeled lease cash, 12m", "Recognized modeled finance lease cash, 12m",

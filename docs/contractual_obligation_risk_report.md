@@ -12,7 +12,11 @@ The system scenario combines a half-sized AI-demand segment, funding stress of +
 
 The separate bank and private-credit line cases apply draw caps only where the modeled lender channel is identified. For OpenAI in 2026Q4, the $0.6B bank line and $4.1B private-credit line give $4.7B modeled availability before stress. Halving the bank line gives $4.4B combined availability. Halving the private-credit line gives $2.65B. The caps do not change contractual commitments and are assumptions about usable credit. The private-credit case leaves unidentified market borrowing and the separate bank line under their original rules.
 
+Allowing all unallocated CapEx to be cut gives an upper bound on modeled management flexibility under the same 50% AI demand shock. The scenario preserves classified maintenance, replacement, GPU purchases and committed CapEx. Super Micro still falls below its minimum operating cash requirement in 2028Q2, with a peak shortfall of $2.5B, and no issuer reaches the model default trigger in this sensitivity. This result depends on assumed cancellation of all unallocated spending. Supplier payment schedules, cancellation costs and the unallocated share of legally committed CapEx remain unverified.
+
 ## Interpreting the ten highest systemic ranks
+
+In Super Micro's warning quarter in the full-cut sensitivity, opening cash of $2.5362B falls to $2.0027B after $0.1335B of operating cash use and $0.4B of principal repayment. CapEx is zero and no new financing enters that quarter. The $2.5B operating cash floor therefore yields a $0.4973B initial shortfall, with the $2.5B peak occurring later. Separately, the September 2026 filing discloses $33.3B in noncancelable inventory and other purchases, including $0.2B with related parties, mostly due within 12 months of that filing's reporting period. This issuer-wide amount can overlap ordinary operating purchases. Supplier-by-supplier timing and forecast overlap are needed to attribute any shortfall to those contracts. [Super Micro September 10-Q, Note 15](https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm)
 
 | Entity | Main model channels to review |
 | --- | --- |
@@ -164,6 +168,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | refinancingStress | 31 | 19 | 7 | 10 | 10 |
 | rolloverFailure | 31 | 19 | 7 | 10 | 10 |
 | systemic | 31 | 19 | 13 | 15 | 15 |
+| fullUnallocatedCut | 31 | 19 | 0 | 1 | 1 |
 
 ### Transaction evidence and cash posting
 
@@ -313,8 +318,8 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | --- | --- | --- |
 | Capital-only quarter disclosed | 1 | AMZN |
 | Capital-only aggregate or estimated scope | 4 | CRWV, DLR, IREN, CORZ |
-| Mixed or operating purchase disclosure | 8 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, EQIX |
-| No comparable commitment figure in current inputs | 37 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, SMCI, HPE, NBIS, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
+| Mixed or operating purchase disclosure | 9 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, SMCI, EQIX |
+| No comparable commitment figure in current inputs | 36 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, NBIS, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
 
 | Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -378,6 +383,12 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | CORZ | 0.7808 | 0.4013 | 2029Q1 | 2029Q3 | — | — |
 | AMZN | 253.0243 | 35.0000 | 2027Q1 | — | — | — |
 | META | 18.0283 | 4.2311 | 2026Q4 | — | — | — |
+
+### Liquidity if all unallocated CapEx can be cut
+
+| Entity | Rigid peak funding gap | Peak funding gap after cuts | First warning | First simulated default |
+| --- | --- | --- | --- | --- |
+| SMCI | 3.8004 | 2.5000 | 2028Q2 | — |
 
 ### Baseline payment model coverage
 

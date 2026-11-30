@@ -352,6 +352,20 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const fullCut = engine.runContractRiskScenario(entities, transactions, "flexible", {
+  contractRisk: { assumedFlexShare: 1 }
+});
+const maximumFlexibility = fullCut.riskRanking;
+assert.deepEqual(maximumFlexibility.filter(row => row.metrics.liquidityRisk > 0).map(row =>
+  [row.id, row.metrics.liquidityRisk, row.firstLiquidityWarning]), [["SMCI", 2.5, "2028Q2"]]);
+assert.equal(maximumFlexibility.filter(row => row.firstSimulatedDefault).length, 0);
+const superMicro = fullCut.timeline["2028Q2"].entities.SMCI;
+assert.equal(superMicro.capex, 0);
+close(superMicro.begCash + superMicro.ocf - superMicro.principalRepay, 2.0027);
+close(superMicro.minCash - superMicro.cash, 0.4973);
+const superMicroCommitments = entities.find(entity => entity.id === "SMCI").capexComposition;
+assert.equal(superMicroCommitments.materialPurchaseCommitments, 33.3);
+assert.equal(superMicroCommitments.disclosedCapitalCommitments, null);
 const nebiusCommitments = entities.find(entity => entity.id === "NBIS").capexComposition;
 close(["2026Q4", "2027", "2028", "2029"].reduce((total, period) =>
   total + nebiusCommitments.materialCommitmentBuckets[period], 0), 0.8874);
