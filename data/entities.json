@@ -1492,7 +1492,7 @@
   },
   {
     "id": "CRWV",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 2.1, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm", "evidenceStatus": "Disclosed", "separateOrdinaryCourseMixedCommitments": 4, "lesseeEquipmentCommitmentEstimate": {"low": 0.188, "high": 0.817, "throughYear": 2028, "evidenceStatus": "Estimated"}},
+    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": 2.1, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm", "evidenceStatus": "Disclosed", "separateOrdinaryCourseMixedCommitments": 4, "separateDevelopmentFunding": {"asOf": "2026-09-30", "unconsolidatedVieCommitmentMaximum": 1.9, "funded": 0.859, "quarterlyFundingSchedule": null, "separateNjJointVentureConditionalDevelopmentMaximum": 0.12, "separateNjJointVentureMilestoneGuaranteeMaximum": 0.095}, "lesseeEquipmentCommitmentEstimate": {"low": 0.188, "high": 0.817, "throughYear": 2028, "evidenceStatus": "Estimated"}},
     "audit4AdditionalDdtlDisclosure": {
       "asOf":"2026-09-30",
       "legacyRecourseDdtlPrincipal":{"DDTL 1.0":1.139,"DDTL 2.0":2.796,"DDTL 2.1":2.494,"DDTL 3.0":2.323},

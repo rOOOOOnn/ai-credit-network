@@ -361,6 +361,12 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const coreWeaveCapex = entities.find(entity => entity.id === "CRWV").capexComposition;
+const developmentFunding = coreWeaveCapex.separateDevelopmentFunding;
+close(developmentFunding.unconsolidatedVieCommitmentMaximum - developmentFunding.funded, 1.041);
+assert.equal(developmentFunding.quarterlyFundingSchedule, null);
+assert.equal(coreWeaveCapex.disclosedCapitalCommitments, 2.1);
+assert.equal(coreWeaveCapex.committedByQuarter, undefined);
 const fullCut = engine.runContractRiskScenario(entities, transactions, "fullUnallocatedCut");
 const maximumFlexibility = fullCut.riskRanking;
 assert.deepEqual(maximumFlexibility.filter(row => row.metrics.liquidityRisk > 0).map(row =>
@@ -392,6 +398,7 @@ assert.equal(equinix.maintenance, null);
 const report = readFileSync(join(root, "docs", "contractual_obligation_risk_report.md"), "utf8").replaceAll("\r\n", "\n");
 const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
   .replaceAll("\r\n", "\n").trim();
+assert.match(replay, /^\| 1 \| 1\.0410 \| 5\.8911 \| 4\.8501 \| 0\.0000 \|$/m);
 const polarisDelay = replay.split("### Polaris Forge 1 delivery delay sensitivity")[1].split("\n### ")[0];
 const polarisDelayRows = polarisDelay.trim().split("\n").slice(2).map(line =>
   line.split("|").slice(1, -1).map(value => Number(value.trim())));

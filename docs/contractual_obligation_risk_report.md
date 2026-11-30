@@ -71,6 +71,10 @@ The systemic replay illustrates one path through CoreWeave. Its opening modeled 
 
 ## Evidence limits and research priorities
 
+CoreWeave's unconsolidated data-center development VIEs have up to $1.9B of disclosed funding commitments, with $0.859B funded as of September 30, 2026. The approximate $1.041B difference is remaining room under the disclosed cap. Draw timing is unavailable. The separate New Jersey joint venture has up to $0.120B of estimated conditional development funding and a $0.095B milestone guarantee. These investment and contingent exposures stay separate from corporate CapEx, lease payments and debt service. [CoreWeave September 10-Q, Note 3](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm)
+
+The timing sensitivity subtracts 0%, 50% or 100% of the remaining VIE commitment from baseline 2026Q4 closing cash, assuming the amount is incremental. Paying the full amount in that quarter would lower closing cash from $5.8911B to $4.8501B and leave it above the modeled cash floor. This single-quarter calculation holds financing and operations fixed. Dates, forecast overlap and eligibility to draw remain unknown. The New Jersey exposures are outside this sensitivity.
+
 The available evidence does not support a ranked list of ten companies by legally rigid CapEx or the dollar amount they would save by cancelling specific projects. The all-entity schedule below gives the recognized fields and shows the unallocated balance explicitly. Request project calendars, cancellable shares, sunk costs, notice periods, and dollar penalties before attributing a CapEx cut to a specific contract.
 
 The protected-share bounds use opening-quarter classified model CapEx. The lower bound counts identified maintenance, replacement, GPU purchases and committed CapEx, and the upper bound additionally protects the whole unallocated balance. They measure modeling constraints, including maintenance assumptions, and do not estimate legal enforceability or the probability a company can cut spending. For Amazon, $13.955B against $72B of modeled opening CapEx gives a 19.38% lower bound. The unallocated remainder widens the upper bound to 100%. Overlapping bounds do not support a pairwise ranking.
@@ -546,6 +550,14 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Even | 15.9750 | 0.0000 | 80.0000 | 93.8559 |
 | Half in first quarter | 31.9500 | 11.9500 | 91.9500 | 81.9059 |
 | All in first quarter | 63.9000 | 43.9000 | 123.9000 | 49.9559 |
+
+### CoreWeave development funding timing sensitivity
+
+| Share funded in opening quarter | Incremental investment cash use | Baseline closing cash | Closing cash after overlay | Cash floor gap after overlay |
+| --- | --- | --- | --- | --- |
+| 0 | 0.0000 | 5.8911 | 5.8911 | 0.0000 |
+| 0.5 | 0.5205 | 5.8911 | 5.3706 | 0.0000 |
+| 1 | 1.0410 | 5.8911 | 4.8501 | 0.0000 |
 
 ### Polaris Forge 1 delivery delay sensitivity
 

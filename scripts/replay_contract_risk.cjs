@@ -247,6 +247,18 @@ if (process.argv.includes("--json")) {
     return [name, money(allocation[0]), money(rows.reduce((sum, row) => sum + row.capexComposition.committedFloorTopUp, 0)),
       money(rows.reduce((sum, row) => sum + row.capex, 0)), money(Math.min(...rows.map(row => row.cash)))];
   })));
+  console.log("\n### CoreWeave development funding timing sensitivity\n");
+  const development = entities.find(entity => entity.id === "CRWV").capexComposition.separateDevelopmentFunding;
+  const unfunded = development.unconsolidatedVieCommitmentMaximum - development.funded;
+  const coreWeaveOpening = results.baseline.timeline["2026Q4"].entities.CRWV;
+  console.log(table(["Share funded in opening quarter", "Incremental investment cash use",
+    "Baseline closing cash", "Closing cash after overlay", "Cash floor gap after overlay"],
+    [0, 0.5, 1].map(share => {
+      const cashUse = share * unfunded;
+      const closingCash = coreWeaveOpening.cash - cashUse;
+      return [share, money(cashUse), money(coreWeaveOpening.cash), money(closingCash),
+        money(Math.max(0, coreWeaveOpening.minCash - closingCash))];
+    })));
   const irenCapital = entities.find(entity => entity.id === "IREN").capexComposition.disclosedCapitalCommitments;
   const polaris = transactions.find(tx => tx.id === "TX28").contractTerms;
   const plannedPolarisCapacity = polaris.disclosedCapacityMilestones.find(phase => phase.evidenceStatus === "Forecast").incrementalMW;

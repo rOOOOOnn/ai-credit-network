@@ -251,6 +251,10 @@ def capex_composition(entity):
         result.update(
             disclosedCapitalCommitments=2.1,
             separateOrdinaryCourseMixedCommitments=4,
+            separateDevelopmentFunding={"asOf": "2026-09-30", "unconsolidatedVieCommitmentMaximum": 1.9,
+                                        "funded": 0.859, "quarterlyFundingSchedule": None,
+                                        "separateNjJointVentureConditionalDevelopmentMaximum": 0.120,
+                                        "separateNjJointVentureMilestoneGuaranteeMaximum": 0.095},
             lesseeEquipmentCommitmentEstimate={"low": 0.188, "high": 0.817, "throughYear": 2028,
                                                "evidenceStatus": "Estimated"},
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
