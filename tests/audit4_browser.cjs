@@ -612,6 +612,13 @@ async function checkPage(browser, url) {
     assert.match(await floorColumn.locator("th").last().innerText(), /Top-up to committed spending floor|已承诺支出补足额/);
     assert.equal(await floorColumn.locator("td").last().innerText(), "0");
     assert.match(await dashboard.locator("table").nth(6).locator("a").getAttribute("href"), /amzn-20260930/);
+    await dashboard.locator("#contractRiskAssumptionCash").fill("0");
+    await dashboard.locator("#contractRiskCompany").selectOption("SMCI");
+    await dashboard.locator("#contractRiskScenario").selectOption("fullUnallocatedCut");
+    const fullCutCells = dashboard.locator("table").first().locator("tbody tr").first().locator("td");
+    assert.equal(await fullCutCells.nth(3).innerText(), "2.5");
+    assert.equal(await fullCutCells.nth(5).innerText(), "2028Q2");
+    await dashboard.locator("#contractRiskAssumptionCash").fill("2");
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
     await dashboard.locator("#contractRiskCompany").selectOption("MSFT");
     assert.match(await dashboard.locator("table").nth(2).innerText(), /8\.0468/);

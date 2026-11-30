@@ -1095,6 +1095,7 @@
     flexible: { demandShock: 0.5, discretionaryCut: 1 },
     flexible10: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.10 },
     flexible25: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 0.25 },
+    fullUnallocatedCut: { demandShock: 0.5, discretionaryCut: 1, assumedFlexShare: 1 },
     renegotiation: { demandShock: 0.5, discretionaryCut: 1, renegotiate: true },
     funding100: { spread: 100, availability: 75, refi: 65, bankCredit: 0.75, collateral: 0.1 },
     funding200: { spread: 200, availability: 50, refi: 40, bankCredit: 0.5, collateral: 0.25 },

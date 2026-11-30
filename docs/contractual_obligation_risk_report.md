@@ -155,6 +155,7 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | flexible | 31 | 19 | 7 | 10 | 10 |
 | flexible10 | 31 | 19 | 4 | 6 | 6 |
 | flexible25 | 31 | 19 | 3 | 5 | 5 |
+| fullUnallocatedCut | 31 | 19 | 0 | 1 | 1 |
 | renegotiation | 31 | 19 | 7 | 10 | 10 |
 | funding100 | 31 | 19 | 7 | 9 | 9 |
 | funding200 | 31 | 19 | 8 | 11 | 11 |
@@ -168,7 +169,6 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | refinancingStress | 31 | 19 | 7 | 10 | 10 |
 | rolloverFailure | 31 | 19 | 7 | 10 | 10 |
 | systemic | 31 | 19 | 13 | 15 | 15 |
-| fullUnallocatedCut | 31 | 19 | 0 | 1 | 1 |
 
 ### Transaction evidence and cash posting
 

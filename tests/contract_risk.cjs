@@ -352,9 +352,7 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
-const fullCut = engine.runContractRiskScenario(entities, transactions, "flexible", {
-  contractRisk: { assumedFlexShare: 1 }
-});
+const fullCut = engine.runContractRiskScenario(entities, transactions, "fullUnallocatedCut");
 const maximumFlexibility = fullCut.riskRanking;
 assert.deepEqual(maximumFlexibility.filter(row => row.metrics.liquidityRisk > 0).map(row =>
   [row.id, row.metrics.liquidityRisk, row.firstLiquidityWarning]), [["SMCI", 2.5, "2028Q2"]]);

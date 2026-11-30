@@ -11,9 +11,6 @@ const table = (head, rows) => [
 const results = Object.fromEntries(Object.keys(CONTRACT_RISK_SCENARIOS).map(id =>
   [id, runContractRiskScenario(entities, transactions, id)]
 ));
-results.fullUnallocatedCut = runContractRiskScenario(entities, transactions, "flexible", {
-  contractRisk: { assumedFlexShare: 1 }
-});
 const trueUpQuarter = "2027Q4";
 const trueUpRows = [0, 5.5, 11].map(amount => {
   const result = amount === 0 ? results.systemic : runContractRiskScenario(entities, transactions, "systemic", {
