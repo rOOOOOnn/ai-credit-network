@@ -352,6 +352,11 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const nebiusCommitments = entities.find(entity => entity.id === "NBIS").capexComposition;
+close(["2026Q4", "2027", "2028", "2029"].reduce((total, period) =>
+  total + nebiusCommitments.materialCommitmentBuckets[period], 0), 0.8874);
+assert.equal(nebiusCommitments.disclosedCapitalCommitments, null);
+assert.equal(nebiusCommitments.committedByQuarter, undefined);
 const report = readFileSync(join(root, "docs", "contractual_obligation_risk_report.md"), "utf8").replaceAll("\r\n", "\n");
 const replay = execFileSync(process.execPath, [join(root, "scripts", "replay_contract_risk.cjs")], { encoding: "utf8" })
   .replaceAll("\r\n", "\n").trim();

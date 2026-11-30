@@ -134,6 +134,7 @@ The TX13 true-up sensitivity compares zero additional billing with $5.5B and $11
 For negotiated procurement transfers, supply quarter-keyed `contractRisk.procurementTransfers` entries with `from`, `to`, and `amount` to the scenario runner. Both instruments must belong to the same buyer. The outgoing instrument must permit substitution, and the incoming instrument must have room in its scheduled variable capacity. The engine moves the matched variable amount between suppliers while preserving mandatory payments. The fixture moves $0.25B and reconciles $2.25B to the incumbent and $0.75B to the substitute. No public bilateral contract in the current inputs has sufficient transfer terms to enable this automatically.
 
 <!-- BEGIN GENERATED CONTRACT RISK TABLES -->
+
 ### Scenario totals
 
 | Scenario | Ranked | Unranked | Simulated default | Liquidity warning | Reported peak gaps above zero |
@@ -522,4 +523,5 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0.25 | 0 | 4.7367 | 0.0000 | 4.7367 |
 | 0.25 | 0.25 | 4.7367 | 1.1842 | 3.5526 |
 | 0.25 | 0.5 | 4.7367 | 2.3684 | 2.3684 |
+
 <!-- END GENERATED CONTRACT RISK TABLES -->

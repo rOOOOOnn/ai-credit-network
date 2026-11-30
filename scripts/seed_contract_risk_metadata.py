@@ -256,6 +256,13 @@ def capex_composition(entity):
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
             evidenceStatus="Disclosed",
         )
+    if entity["id"] == "NBIS":
+        result.update(
+            materialCommitmentBuckets={"2026Q4": 0.0272, "2027": 0.2871, "2028": 0.2874,
+                                       "2029": 0.2857, "2030": 0.2803, "thereafter": 1.5638},
+            sourceUrl="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+            evidenceStatus="Disclosed",
+        )
     if entity["id"] == "DLR":
         result.update(
             disclosedCapitalCommitments=4.1, reimbursableConstructionCommitments=0.314,
