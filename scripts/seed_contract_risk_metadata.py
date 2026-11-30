@@ -244,6 +244,11 @@ def capex_composition(entity):
             capitalCommitmentBuckets={"FY2027": 29.848, "thereafter": 4.718},
             materialPurchaseCommitments=194.060,
             materialCommitmentBuckets={"FY2027": 169.008, "thereafter": 25.052},
+            procurementBalanceSheet={"asOf": "2026-09-30", "ppeInAccountsPayable": 26.5,
+                                     "currentServerComponentReceivables": 35.7,
+                                     "supplierRestrictedShortTermInvestments": 4.0,
+                                     "supplierRestrictedLongTermInvestments": 8.6,
+                                     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"},
             sourceUrl="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
             evidenceStatus="Disclosed",
         )

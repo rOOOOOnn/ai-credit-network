@@ -647,6 +647,9 @@ async function checkPage(browser, url) {
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
     await dashboard.locator("#contractRiskCompany").selectOption("MSFT");
     assert.match(await dashboard.locator("table").nth(2).innerText(), /8\.0468/);
+    const procurement = dashboard.locator("table").nth(8);
+    assert.deepEqual(await procurement.locator("tbody tr td:nth-child(3)").allTextContents(), ["26.5", "35.7", "4", "8.6"]);
+    assert.match(await procurement.locator("a").first().getAttribute("href"), /msft-20260930/);
     await dashboard.locator("#contractRiskCompany").selectOption("META");
     const vistra = dashboard.locator("table").nth(3).locator("tbody tr").filter({ hasText: "TX69" });
     assert.equal(await vistra.locator("td").nth(13).innerText(), "2609");

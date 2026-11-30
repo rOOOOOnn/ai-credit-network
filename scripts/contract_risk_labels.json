@@ -79,6 +79,11 @@
       "source": "Source",
       "quarter": "Quarter",
       "metric": "Measure",
+      "balance": "Balance",
+      "ppePayable": "PP&E in accounts payable",
+      "serverReceivables": "Current server component receivables",
+      "restrictedShortTerm": "Restricted short-term investments",
+      "restrictedLongTerm": "Restricted long-term investments",
       "period": "Period",
       "low": "Low",
       "high": "High",
@@ -122,6 +127,7 @@
     },
     "capexEvidence": "Issuer commitment disclosures",
     "periodDisclosures": "Disclosed amounts by period",
+    "procurementBalances": "Procurement-related balance sheet amounts",
     "creditFacilities": "Revolving credit by lender"
   },
   "zh": {
@@ -204,6 +210,11 @@
       "source": "来源",
       "quarter": "季度",
       "metric": "指标",
+      "balance": "余额",
+      "ppePayable": "应付款中的固定资产",
+      "serverReceivables": "服务器部件相关流动应收款",
+      "restrictedShortTerm": "受限短期投资",
+      "restrictedLongTerm": "受限长期投资",
       "period": "期间",
       "low": "下限",
       "high": "上限",
@@ -247,6 +258,7 @@
     },
     "capexEvidence": "公司披露的承诺",
     "periodDisclosures": "按期间列示的披露金额",
+    "procurementBalances": "采购相关资产负债表余额",
     "creditFacilities": "按贷款人列示的循环授信"
   }
 }

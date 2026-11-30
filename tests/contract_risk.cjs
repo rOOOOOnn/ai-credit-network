@@ -367,6 +367,10 @@ const microsoftCapex = entities.find(entity => entity.id === "MSFT").capexCompos
 close(microsoftCapex.capitalCommitmentBuckets.FY2027 + microsoftCapex.capitalCommitmentBuckets.thereafter, 34.566);
 close(microsoftCapex.materialCommitmentBuckets.FY2027 + microsoftCapex.materialCommitmentBuckets.thereafter, 194.06);
 assert.equal(microsoftCapex.committedByQuarter, undefined);
+const microsoftProcurement = microsoftCapex.procurementBalanceSheet;
+assert.equal(microsoftProcurement.ppeInAccountsPayable, 26.5);
+close(microsoftProcurement.supplierRestrictedShortTermInvestments +
+  microsoftProcurement.supplierRestrictedLongTermInvestments, 12.6);
 const coreWeaveCapex = entities.find(entity => entity.id === "CRWV").capexComposition;
 const developmentFunding = coreWeaveCapex.separateDevelopmentFunding;
 close(developmentFunding.unconsolidatedVieCommitmentMaximum - developmentFunding.funded, 1.041);

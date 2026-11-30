@@ -157,6 +157,13 @@
         }
         if (disclosures.length) table(labels.periodDisclosures,
           [c.period, c.metric, c.low, c.high, c.evidence, c.source], disclosures);
+        const procurement = source.procurementBalanceSheet;
+        if (procurement) table(labels.procurementBalances, [c.period, c.metric, c.balance, c.source], [
+          [c.ppePayable, procurement.ppeInAccountsPayable],
+          [c.serverReceivables, procurement.currentServerComponentReceivables],
+          [c.restrictedShortTerm, procurement.supplierRestrictedShortTermInvestments],
+          [c.restrictedLongTerm, procurement.supplierRestrictedLongTermInvestments]
+        ].map(([name, amount]) => [procurement.asOf, name, amount, procurement.sourceUrl]));
       }
       const facilities = Object.values(result.timeline[q].financingLedger ?? {})
         .filter(row => row.isRevolver && row.borrower === primary.id);
