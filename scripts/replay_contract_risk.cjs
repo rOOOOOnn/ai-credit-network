@@ -69,13 +69,18 @@ if (process.argv.includes("--json")) {
       terms ? terms.paymentSchedule.length : null, terms?.sourceUrl ? "[Disclosure](" + terms.sourceUrl + ")" : null];
   })));
   console.log("\n### All-entity results\n");
-  const ids = ["baseline", "rigid", "flexible", "flexible25", "systemic"];
+  const ids = ["baseline", "rigid", "flexible", "flexible25", "fullUnallocatedCut"];
   const indexed = ids.map(id => new Map(results[id].riskRanking.map(row => [row.id, row])));
-  console.log(table(["Entity", "Base rank", "Rigid rank", "Documented flexibility rank", "25% flexibility rank", "Systemic rank", "Systemic closing cash",
+  const fullCut = indexed.at(-1);
+  console.log(table(["Entity", "Base rank", "Rigid rank", "Documented flexibility rank", "25% flexibility rank", "Full unallocated cut rank", "Full cut peak funding gap", "Systemic rank", "Systemic closing cash",
     "Systemic peak funding gap", "Systemic warning", "Systemic simulated default", "Closing runway (months)"],
-    results.systemic.riskRanking.map(row => [row.id, ...indexed.map(ranks => ranks.get(row.id).rank),
-      money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,
-      row.firstSimulatedDefault, money(row.runwayMonths)])));
+    results.systemic.riskRanking.map(row => {
+      const ranks = indexed.map(scenario => scenario.get(row.id).rank);
+      const fullCutGap = fullCut.get(row.id).metrics.liquidityRisk;
+      return [row.id, ...ranks, money(fullCutGap), row.rank,
+        money(row.closingCash), money(row.metrics.liquidityRisk), row.firstLiquidityWarning,
+        row.firstSimulatedDefault, money(row.runwayMonths)];
+    })));
   console.log("\n### CapEx and contractual evidence\n");
   const coverage = new Map([
     ["Capital-only quarter disclosed", []],
@@ -86,7 +91,8 @@ if (process.argv.includes("--json")) {
   for (const { id, capexComposition: capex } of entities) {
     const status = Number.isFinite(capex.committedByQuarter?.["2026Q4"]) ? "Capital-only quarter disclosed"
       : Number.isFinite(capex.disclosedCapitalCommitments) ? "Capital-only aggregate or estimated scope"
-      : Number.isFinite(capex.materialPurchaseCommitments) ? "Mixed or operating purchase disclosure"
+      : Number.isFinite(capex.materialPurchaseCommitments) || Object.keys(capex.materialCommitmentBuckets ?? {}).length > 0
+        ? "Mixed or operating purchase disclosure"
       : "No comparable commitment figure in current inputs";
     coverage.get(status).push(id);
   }
@@ -126,6 +132,21 @@ if (process.argv.includes("--json")) {
     results.fullUnallocatedCut.riskRanking.filter(row => row.metrics.liquidityRisk > 0 || row.firstSimulatedDefault).map(row =>
       [row.id, money(rigid.get(row.id).metrics.liquidityRisk), money(row.metrics.liquidityRisk),
         row.firstLiquidityWarning, row.firstSimulatedDefault])));
+  console.log("\n### Demand and CapEx flexibility sensitivity\n");
+  console.log(table(["AI demand decline", "Unallocated CapEx assumed adjustable", "Liquidity warnings",
+    "Simulated defaults", "Companies with positive peak funding gaps"],
+    [0.25, 0.5, 0.75].flatMap(demandShock => [0, 0.25, 1].map(assumedFlexShare => {
+      const result = runContractRiskScenario(entities, transactions, "flexible", {
+        contractRisk: { demandShock, assumedFlexShare }
+      });
+      const rows = result.riskRanking;
+      const gaps = rows.filter(row => row.metrics.liquidityRisk > 0);
+      const defaults = rows.filter(row => row.firstSimulatedDefault);
+      return [demandShock * 100 + "%", assumedFlexShare * 100 + "%",
+        rows.filter(row => row.firstLiquidityWarning).length,
+        defaults.map(row => `${row.id} ${row.firstSimulatedDefault}`).join(", ") || "—",
+        gaps.map(row => `${row.id} ${money(row.metrics.liquidityRisk)}`).join(", ") || "—"];
+    }))));
   console.log("\n### Baseline payment model coverage\n");
   console.log(table(["Entity", "Visible purchase and lease edges", "Edges with incremental cash schedules",
     "Incremental modeled lease cash, 12m", "Recognized modeled finance lease cash, 12m",

@@ -16,6 +16,8 @@ Allowing all unallocated CapEx to be cut gives an upper bound on modeled managem
 
 ## Interpreting the ten highest systemic ranks
 
+The demand and flexibility matrix also tests 25% and 75% demand declines at the same spending assumptions. At a 75% decline with all unallocated spending assumed adjustable, Super Micro reaches simulated default in 2029Q3 and has a $4.2964B peak funding gap. OpenAI reaches a $3.1756B peak gap. The same flexibility assumption under 25% and 50% demand declines produces no simulated defaults. These paths use the inherited exposure mapping and financing assumptions.
+
 In Super Micro's warning quarter in the full-cut sensitivity, opening cash of $2.5362B falls to $2.0027B after $0.1335B of operating cash use and $0.4B of principal repayment. CapEx is zero and no new financing enters that quarter. The $2.5B operating cash floor therefore yields a $0.4973B initial shortfall, with the $2.5B peak occurring later. Separately, the September 2026 filing discloses $33.3B in noncancelable inventory and other purchases, including $0.2B with related parties, mostly due within 12 months of that filing's reporting period. This issuer-wide amount can overlap ordinary operating purchases. Supplier-by-supplier timing and forecast overlap are needed to attribute any shortfall to those contracts. [Super Micro September 10-Q, Note 15](https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm)
 
 | Entity | Main model channels to review |
@@ -259,58 +261,58 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 
 ### All-entity results
 
-| Entity | Base rank | Rigid rank | Documented flexibility rank | 25% flexibility rank | Systemic rank | Systemic closing cash | Systemic peak funding gap | Systemic warning | Systemic simulated default | Closing runway (months) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CRWV | 16 | 20 | 20 | 15 | 1 | -65.9877 | 67.9877 | 2026Q4 | 2026Q4 | 0.0000 |
-| AMZN | 1 | 1 | 1 | 4 | 2 | -406.8370 | 441.8370 | 2026Q4 | 2027Q1 | 0.0000 |
-| NBIS | 6 | 5 | 5 | 23 | 3 | -60.3439 | 61.8439 | 2027Q1 | 2027Q1 | 0.0000 |
-| DLR | 2 | 3 | 3 | 1 | 4 | -12.7192 | 13.2192 | 2026Q4 | 2027Q1 | 0.0000 |
-| META | 4 | 2 | 2 | 5 | 5 | 53.5787 | 18.9203 | 2026Q4 | 2027Q2 | — |
-| ORCL | 26 | 6 | 6 | 26 | 6 | -238.5444 | 248.5444 | 2027Q2 | 2027Q3 | 0.0000 |
-| OPENAI | 25 | 10 | 10 | 25 | 7 | -122.3060 | 132.3060 | 2027Q2 | 2027Q3 | 0.0000 |
-| SPV_CRWV8 | 29 | 29 | 29 | 29 | 8 | 3.3567 | 0.3484 | 2027Q1 | 2027Q3 | — |
-| CORZ | 3 | 4 | 4 | 3 | 9 | -1.7901 | 1.9901 | 2027Q3 | 2027Q4 | 0.0000 |
-| APLD | 9 | 13 | 13 | 8 | 10 | -4.6511 | 4.9011 | 2027Q4 | 2028Q1 | 0.0000 |
-| SPCX_XAI | 28 | 9 | 9 | 28 | 11 | -19.3663 | 25.3663 | 2028Q1 | 2028Q3 | 0.0000 |
-| NVDA | 24 | 27 | 27 | 24 | 12 | -124.2112 | 139.2112 | 2028Q3 | 2028Q4 | 0.0000 |
-| SMCI | 5 | 7 | 7 | 2 | 13 | -2.9001 | 5.4001 | 2027Q4 | 2029Q1 | 0.0000 |
-| GOOGL | 19 | 8 | 8 | 18 | 14 | 68.9335 | 26.3530 | 2027Q1 | — | — |
-| EQIX | 18 | 22 | 22 | 17 | 15 | 0.0000 | 1.0000 | 2027Q2 | — | — |
-| AMD | 7 | 11 | 11 | 6 | 16 | 34.3603 | 0.0000 | — | — | — |
-| ANTHROPIC | 8 | 12 | 12 | 7 | 17 | 192.9367 | 0.0000 | — | — | 202.8779 |
-| APOLLO_FUNDS | 10 | 14 | 14 | 9 | 18 | 5.1861 | 0.0000 | — | — | — |
-| AVGO | 11 | 15 | 15 | 10 | 19 | 226.2868 | 0.0000 | — | — | — |
-| BLK_AIP | 12 | 16 | 16 | 11 | 20 | 4.9495 | 0.0000 | — | — | — |
-| BLUEOWL_FUNDS | 13 | 17 | 17 | 12 | 21 | 3.7112 | 0.0000 | — | — | — |
-| BX_FUNDS | 14 | 18 | 18 | 13 | 22 | 5.1861 | 0.0000 | — | — | — |
-| CEG | 15 | 19 | 19 | 14 | 23 | 39.8464 | 0.0000 | — | — | — |
-| DELL | 17 | 21 | 21 | 16 | 24 | 19.1226 | 0.0000 | — | — | — |
-| HPE | 20 | 23 | 23 | 19 | 25 | 11.2344 | 0.0000 | — | — | — |
-| IREN | 21 | 24 | 24 | 20 | 26 | 1.8129 | 0.0000 | — | — | 479.0792 |
-| MSFT | 22 | 25 | 25 | 21 | 27 | 100.8710 | 0.0000 | — | — | — |
-| MU | 23 | 26 | 26 | 22 | 28 | 459.0959 | 0.0000 | — | — | — |
-| PIMCO_FUNDS | 27 | 28 | 28 | 27 | 29 | 4.4812 | 0.0000 | — | — | — |
-| VERTIV | 30 | 30 | 30 | 30 | 30 | 16.9014 | 0.0000 | — | — | — |
-| VST | 31 | 31 | 31 | 31 | 31 | 20.9029 | 0.0000 | — | — | — |
-| AIRTRUNK | — | — | — | — | — | — | — | — | — | — |
-| ALIGNED | — | — | — | — | — | — | — | — | — | — |
-| COHERE | — | — | — | — | — | — | — | — | — | — |
-| CRUSOE | — | — | — | — | — | — | — | — | — | — |
-| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — |
-| JPM | — | — | — | — | — | — | — | — | — | — |
-| LAMBDA | — | — | — | — | — | — | — | — | — | — |
-| MISTRAL | — | — | — | — | — | — | — | — | — | — |
-| MS | — | — | — | — | — | — | — | — | — | — |
-| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — |
-| QTS | — | — | — | — | — | — | — | — | — | — |
-| SOFTBANK | — | — | — | — | — | — | — | — | — | — |
-| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — |
-| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — |
-| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — |
-| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — |
-| SPV_VALOR | — | — | — | — | — | — | — | — | — | — |
-| SPV_XPV | — | — | — | — | — | — | — | — | — | — |
-| VANTAGE | — | — | — | — | — | — | — | — | — | — |
+| Entity | Base rank | Rigid rank | Documented flexibility rank | 25% flexibility rank | Full unallocated cut rank | Full cut peak funding gap | Systemic rank | Systemic closing cash | Systemic peak funding gap | Systemic warning | Systemic simulated default | Closing runway (months) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CRWV | 16 | 20 | 20 | 15 | 13 | 0.0000 | 1 | -65.9877 | 67.9877 | 2026Q4 | 2026Q4 | 0.0000 |
+| AMZN | 1 | 1 | 1 | 4 | 3 | 0.0000 | 2 | -406.8370 | 441.8370 | 2026Q4 | 2027Q1 | 0.0000 |
+| NBIS | 6 | 5 | 5 | 23 | 23 | 0.0000 | 3 | -60.3439 | 61.8439 | 2027Q1 | 2027Q1 | 0.0000 |
+| DLR | 2 | 3 | 3 | 1 | 15 | 0.0000 | 4 | -12.7192 | 13.2192 | 2026Q4 | 2027Q1 | 0.0000 |
+| META | 4 | 2 | 2 | 5 | 20 | 0.0000 | 5 | 53.5787 | 18.9203 | 2026Q4 | 2027Q2 | — |
+| ORCL | 26 | 6 | 6 | 26 | 26 | 0.0000 | 6 | -238.5444 | 248.5444 | 2027Q2 | 2027Q3 | 0.0000 |
+| OPENAI | 25 | 10 | 10 | 25 | 25 | 0.0000 | 7 | -122.3060 | 132.3060 | 2027Q2 | 2027Q3 | 0.0000 |
+| SPV_CRWV8 | 29 | 29 | 29 | 29 | 29 | 0.0000 | 8 | 3.3567 | 0.3484 | 2027Q1 | 2027Q3 | — |
+| CORZ | 3 | 4 | 4 | 3 | 12 | 0.0000 | 9 | -1.7901 | 1.9901 | 2027Q3 | 2027Q4 | 0.0000 |
+| APLD | 9 | 13 | 13 | 8 | 5 | 0.0000 | 10 | -4.6511 | 4.9011 | 2027Q4 | 2028Q1 | 0.0000 |
+| SPCX_XAI | 28 | 9 | 9 | 28 | 28 | 0.0000 | 11 | -19.3663 | 25.3663 | 2028Q1 | 2028Q3 | 0.0000 |
+| NVDA | 24 | 27 | 27 | 24 | 24 | 0.0000 | 12 | -124.2112 | 139.2112 | 2028Q3 | 2028Q4 | 0.0000 |
+| SMCI | 5 | 7 | 7 | 2 | 1 | 2.5000 | 13 | -2.9001 | 5.4001 | 2027Q4 | 2029Q1 | 0.0000 |
+| GOOGL | 19 | 8 | 8 | 18 | 17 | 0.0000 | 14 | 68.9335 | 26.3530 | 2027Q1 | — | — |
+| EQIX | 18 | 22 | 22 | 17 | 16 | 0.0000 | 15 | 0.0000 | 1.0000 | 2027Q2 | — | — |
+| AMD | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 34.3603 | 0.0000 | — | — | — |
+| ANTHROPIC | 8 | 12 | 12 | 7 | 4 | 0.0000 | 17 | 192.9367 | 0.0000 | — | — | 202.8779 |
+| APOLLO_FUNDS | 10 | 14 | 14 | 9 | 6 | 0.0000 | 18 | 5.1861 | 0.0000 | — | — | — |
+| AVGO | 11 | 15 | 15 | 10 | 7 | 0.0000 | 19 | 226.2868 | 0.0000 | — | — | — |
+| BLK_AIP | 12 | 16 | 16 | 11 | 8 | 0.0000 | 20 | 4.9495 | 0.0000 | — | — | — |
+| BLUEOWL_FUNDS | 13 | 17 | 17 | 12 | 9 | 0.0000 | 21 | 3.7112 | 0.0000 | — | — | — |
+| BX_FUNDS | 14 | 18 | 18 | 13 | 10 | 0.0000 | 22 | 5.1861 | 0.0000 | — | — | — |
+| CEG | 15 | 19 | 19 | 14 | 11 | 0.0000 | 23 | 39.8464 | 0.0000 | — | — | — |
+| DELL | 17 | 21 | 21 | 16 | 14 | 0.0000 | 24 | 19.1226 | 0.0000 | — | — | — |
+| HPE | 20 | 23 | 23 | 19 | 18 | 0.0000 | 25 | 11.2344 | 0.0000 | — | — | — |
+| IREN | 21 | 24 | 24 | 20 | 19 | 0.0000 | 26 | 1.8129 | 0.0000 | — | — | 479.0792 |
+| MSFT | 22 | 25 | 25 | 21 | 21 | 0.0000 | 27 | 100.8710 | 0.0000 | — | — | — |
+| MU | 23 | 26 | 26 | 22 | 22 | 0.0000 | 28 | 459.0959 | 0.0000 | — | — | — |
+| PIMCO_FUNDS | 27 | 28 | 28 | 27 | 27 | 0.0000 | 29 | 4.4812 | 0.0000 | — | — | — |
+| VERTIV | 30 | 30 | 30 | 30 | 30 | 0.0000 | 30 | 16.9014 | 0.0000 | — | — | — |
+| VST | 31 | 31 | 31 | 31 | 31 | 0.0000 | 31 | 20.9029 | 0.0000 | — | — | — |
+| AIRTRUNK | — | — | — | — | — | — | — | — | — | — | — | — |
+| ALIGNED | — | — | — | — | — | — | — | — | — | — | — | — |
+| COHERE | — | — | — | — | — | — | — | — | — | — | — | — |
+| CRUSOE | — | — | — | — | — | — | — | — | — | — | — | — |
+| EXTERNAL_EQUITY_POOL | — | — | — | — | — | — | — | — | — | — | — | — |
+| JPM | — | — | — | — | — | — | — | — | — | — | — | — |
+| LAMBDA | — | — | — | — | — | — | — | — | — | — | — | — |
+| MISTRAL | — | — | — | — | — | — | — | — | — | — | — | — |
+| MS | — | — | — | — | — | — | — | — | — | — | — | — |
+| PRIVATE_CREDIT_OCEAN | — | — | — | — | — | — | — | — | — | — | — | — |
+| QTS | — | — | — | — | — | — | — | — | — | — | — | — |
+| SOFTBANK | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_ABILENE | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_BEIGNET | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_JUPITER | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_SOPAIPILLA | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_VALOR | — | — | — | — | — | — | — | — | — | — | — | — |
+| SPV_XPV | — | — | — | — | — | — | — | — | — | — | — | — |
+| VANTAGE | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### CapEx and contractual evidence
 
@@ -318,8 +320,8 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | --- | --- | --- |
 | Capital-only quarter disclosed | 1 | AMZN |
 | Capital-only aggregate or estimated scope | 4 | CRWV, DLR, IREN, CORZ |
-| Mixed or operating purchase disclosure | 9 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, SMCI, EQIX |
-| No comparable commitment figure in current inputs | 36 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, NBIS, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
+| Mixed or operating purchase disclosure | 10 | NVDA, GOOGL, ORCL, META, AMD, MU, DELL, SMCI, EQIX, NBIS |
+| No comparable commitment figure in current inputs | 35 | MSFT, OPENAI, ANTHROPIC, SPCX_XAI, AVGO, HPE, APLD, CRUSOE, LAMBDA, COHERE, MISTRAL, VANTAGE, QTS, ALIGNED, AIRTRUNK, SPV_BEIGNET, SPV_JUPITER, SPV_ABILENE, SPV_CRWV8, SPV_XPV, SPV_VALOR, BX_FUNDS, APOLLO_FUNDS, BLUEOWL_FUNDS, BLK_AIP, PIMCO_FUNDS, JPM, MS, SOFTBANK, PRIVATE_CREDIT_OCEAN, EXTERNAL_EQUITY_POOL, SPV_SOPAIPILLA, VERTIV, CEG, VST |
 
 | Entity | Opening-quarter CapEx | Modeled committed | Modeled discretionary | Modeled deferrable | Unallocated | Protected share range | Possible protected-share rank | Disclosed capital commitments | Cancellation cost | Disclosed contract floor(s) | Modeled lease cash, 12m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -389,6 +391,20 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | Entity | Rigid peak funding gap | Peak funding gap after cuts | First warning | First simulated default |
 | --- | --- | --- | --- | --- |
 | SMCI | 3.8004 | 2.5000 | 2028Q2 | — |
+
+### Demand and CapEx flexibility sensitivity
+
+| AI demand decline | Unallocated CapEx assumed adjustable | Liquidity warnings | Simulated defaults | Companies with positive peak funding gaps |
+| --- | --- | --- | --- | --- |
+| 25% | 0% | 8 | AMZN 2027Q2, DLR 2028Q1, CORZ 2028Q3, NBIS 2029Q2 | AMZN 167.7685, DLR 4.5340, CORZ 0.7808, NBIS 3.9287, META 10.0981, ORCL 10.0000, GOOGL 4.2363, SMCI 2.5000 |
+| 25% | 25% | 5 | DLR 2029Q1, CORZ 2029Q3 | DLR 1.6742, CORZ 0.4013, AMZN 8.5090, SMCI 2.5000, META 1.0960 |
+| 25% | 100% | 1 | — | SMCI 2.5000 |
+| 50% | 0% | 10 | AMZN 2027Q2, META 2027Q2, DLR 2028Q1, CORZ 2028Q3, NBIS 2028Q4, ORCL 2029Q2, SMCI 2029Q3 | AMZN 253.0243, META 18.0283, DLR 4.5340, CORZ 0.7808, NBIS 6.7832, ORCL 19.8666, SMCI 3.8004, GOOGL 24.1290, SPCX_XAI 4.9147, OPENAI 2.3599 |
+| 50% | 25% | 5 | DLR 2029Q1, SMCI 2029Q3, CORZ 2029Q3 | DLR 1.6742, SMCI 3.4663, CORZ 0.4013, AMZN 35.0000, META 4.2311 |
+| 50% | 100% | 1 | — | SMCI 2.5000 |
+| 75% | 0% | 14 | AMZN 2027Q1, META 2027Q1, GOOGL 2027Q4, DLR 2028Q1, NVDA 2028Q2, NBIS 2028Q2, ORCL 2028Q3, CORZ 2028Q3, OPENAI 2029Q1, SPCX_XAI 2029Q1, SMCI 2029Q1, CRWV 2029Q4 | AMZN 365.7553, META 34.7599, GOOGL 50.8610, DLR 4.5340, NVDA 226.1889, NBIS 10.2091, ORCL 83.2467, CORZ 0.7998, OPENAI 25.0997, SPCX_XAI 16.7944, SMCI 5.7985, CRWV 3.4116, MSFT 1.3987, APLD 0.1802 |
+| 75% | 25% | 8 | AMZN 2027Q3, DLR 2029Q1, OPENAI 2029Q2, SMCI 2029Q2, CORZ 2029Q3 | AMZN 103.7627, DLR 1.6742, OPENAI 18.4398, SMCI 5.3077, CORZ 0.4013, META 7.3662, SPCX_XAI 4.5431, ORCL 2.0720 |
+| 75% | 100% | 2 | SMCI 2029Q3 | SMCI 4.2964, OPENAI 3.1756 |
 
 ### Baseline payment model coverage
 
