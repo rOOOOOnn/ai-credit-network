@@ -631,6 +631,17 @@ async function checkPage(browser, url) {
     const fullCutCells = dashboard.locator("table").first().locator("tbody tr").first().locator("td");
     assert.equal(await fullCutCells.nth(3).innerText(), "2.5");
     assert.equal(await fullCutCells.nth(5).innerText(), "2028Q2");
+    const fullCutDownload = page.waitForEvent("download");
+    await dashboard.getByRole("button", { name: /^(Export ledgers|导出台账)$/ }).click();
+    const fullCutExport = JSON.parse(await fs.readFile(await (await fullCutDownload).path(), "utf8"));
+    const ranks = fullCutExport.result.riskRanking.filter(row => row.rank !== null);
+    const tied = ranks.filter(row => row.firstSimulatedDefault === null && row.metrics.liquidityRisk === 0);
+    assert.ok(tied.length >= 2);
+    const expectedTieRank = ranks.length - tied.length + 1;
+    for (const row of tied.slice(0, 2)) {
+      await dashboard.locator("#contractRiskCompany").selectOption(row.id);
+      assert.equal(await fullCutCells.nth(1).innerText(), String(expectedTieRank));
+    }
     await dashboard.locator("#contractRiskAssumptionCash").fill("2");
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
     await dashboard.locator("#contractRiskCompany").selectOption("MSFT");

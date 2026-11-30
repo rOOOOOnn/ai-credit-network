@@ -366,6 +366,8 @@ const maximumFlexibility = fullCut.riskRanking;
 assert.deepEqual(maximumFlexibility.filter(row => row.metrics.liquidityRisk > 0).map(row =>
   [row.id, row.metrics.liquidityRisk, row.firstLiquidityWarning]), [["SMCI", 2.5, "2028Q2"]]);
 assert.equal(maximumFlexibility.filter(row => row.firstSimulatedDefault).length, 0);
+assert.equal(maximumFlexibility.find(row => row.id === "SMCI").rank, 1);
+assert.equal(maximumFlexibility.filter(row => row.rank === 2 && row.metrics.liquidityRisk === 0).length, 30);
 const superMicro = fullCut.timeline["2028Q2"].entities.SMCI;
 assert.equal(superMicro.capex, 0);
 close(superMicro.begCash + superMicro.ocf - superMicro.principalRepay, 2.0027);

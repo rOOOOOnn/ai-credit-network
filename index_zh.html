@@ -3370,15 +3370,21 @@
         covenantBreach: null, legalDefault: null
       };
     });
+    const compareRisk = (left, right) =>
+      (left.firstSimulatedDefault ?? "9999Q4").localeCompare(right.firstSimulatedDefault ?? "9999Q4") ||
+      right.metrics.liquidityRisk - left.metrics.liquidityRisk;
     rows.sort((left, right) => {
       if (left.inputStatus === "Unavailable" || right.inputStatus === "Unavailable") {
         return Number(left.inputStatus === "Unavailable") - Number(right.inputStatus === "Unavailable") || left.id.localeCompare(right.id);
       }
-      return (left.firstSimulatedDefault ?? "9999Q4").localeCompare(right.firstSimulatedDefault ?? "9999Q4") ||
-        right.metrics.liquidityRisk - left.metrics.liquidityRisk || left.id.localeCompare(right.id);
+      return compareRisk(left, right) || left.id.localeCompare(right.id);
     });
     let rank = 0;
-    return rows.map(row => ({ ...row, rank: row.inputStatus === "Unavailable" ? null : ++rank }));
+    return rows.map((row, index) => {
+      if (row.inputStatus === "Unavailable") return { ...row, rank: null };
+      if (index === 0 || compareRisk(rows[index - 1], row) !== 0) rank = index + 1;
+      return { ...row, rank };
+    });
   }
 
   return {

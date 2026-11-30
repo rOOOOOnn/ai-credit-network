@@ -1,6 +1,6 @@
 # Contractual obligations, CapEx flexibility and AI credit risk
 
-This report models 50 entities and 82 directed transactions over 2026Q4–2029Q4. The results use the inherited Audit 4 financial calibration. Amounts are USD billions. Negative modeled cash represents an unmet funding requirement along the simulated path. Rankings order first simulated default, then largest funding gap anywhere in the window, then entity ID. Financially unavailable entities and pools appear without a rank. Parent companies and SPVs are shown as separate risk locations. Group debt is reconciled through the existing consolidation view, and company rows are unsuitable for summing group debt.
+This report models 50 entities and 82 directed transactions over 2026Q4–2029Q4. The results use the inherited Audit 4 financial calibration. Amounts are USD billions. Negative modeled cash represents an unmet funding requirement along the simulated path. Rankings order first simulated default, then largest funding gap anywhere in the window. Companies with identical outcomes share a rank and appear in entity ID order within the tie. Financially unavailable entities and pools appear without a rank. Parent companies and SPVs are shown as separate risk locations. Group debt is reconciled through the existing consolidation view, and company rows are unsuitable for summing group debt.
 
 ## What is left after expansion cuts
 
@@ -267,37 +267,37 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 
 | Entity | Base rank | Rigid rank | Documented flexibility rank | 25% flexibility rank | Full unallocated cut rank | Full cut peak funding gap | Systemic rank | Systemic closing cash | Systemic peak funding gap | Systemic warning | Systemic simulated default | Closing runway (months) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CRWV | 16 | 20 | 20 | 15 | 13 | 0.0000 | 1 | -65.9877 | 67.9877 | 2026Q4 | 2026Q4 | 0.0000 |
-| AMZN | 1 | 1 | 1 | 4 | 3 | 0.0000 | 2 | -406.8370 | 441.8370 | 2026Q4 | 2027Q1 | 0.0000 |
-| NBIS | 6 | 5 | 5 | 23 | 23 | 0.0000 | 3 | -60.3439 | 61.8439 | 2027Q1 | 2027Q1 | 0.0000 |
-| DLR | 2 | 3 | 3 | 1 | 15 | 0.0000 | 4 | -12.7192 | 13.2192 | 2026Q4 | 2027Q1 | 0.0000 |
-| META | 4 | 2 | 2 | 5 | 20 | 0.0000 | 5 | 53.5787 | 18.9203 | 2026Q4 | 2027Q2 | — |
-| ORCL | 26 | 6 | 6 | 26 | 26 | 0.0000 | 6 | -238.5444 | 248.5444 | 2027Q2 | 2027Q3 | 0.0000 |
-| OPENAI | 25 | 10 | 10 | 25 | 25 | 0.0000 | 7 | -122.3060 | 132.3060 | 2027Q2 | 2027Q3 | 0.0000 |
-| SPV_CRWV8 | 29 | 29 | 29 | 29 | 29 | 0.0000 | 8 | 3.3567 | 0.3484 | 2027Q1 | 2027Q3 | — |
-| CORZ | 3 | 4 | 4 | 3 | 12 | 0.0000 | 9 | -1.7901 | 1.9901 | 2027Q3 | 2027Q4 | 0.0000 |
-| APLD | 9 | 13 | 13 | 8 | 5 | 0.0000 | 10 | -4.6511 | 4.9011 | 2027Q4 | 2028Q1 | 0.0000 |
-| SPCX_XAI | 28 | 9 | 9 | 28 | 28 | 0.0000 | 11 | -19.3663 | 25.3663 | 2028Q1 | 2028Q3 | 0.0000 |
-| NVDA | 24 | 27 | 27 | 24 | 24 | 0.0000 | 12 | -124.2112 | 139.2112 | 2028Q3 | 2028Q4 | 0.0000 |
+| CRWV | 7 | 11 | 11 | 6 | 2 | 0.0000 | 1 | -65.9877 | 67.9877 | 2026Q4 | 2026Q4 | 0.0000 |
+| AMZN | 1 | 1 | 1 | 4 | 2 | 0.0000 | 2 | -406.8370 | 441.8370 | 2026Q4 | 2027Q1 | 0.0000 |
+| NBIS | 6 | 5 | 5 | 6 | 2 | 0.0000 | 3 | -60.3439 | 61.8439 | 2027Q1 | 2027Q1 | 0.0000 |
+| DLR | 2 | 3 | 3 | 1 | 2 | 0.0000 | 4 | -12.7192 | 13.2192 | 2026Q4 | 2027Q1 | 0.0000 |
+| META | 4 | 2 | 2 | 5 | 2 | 0.0000 | 5 | 53.5787 | 18.9203 | 2026Q4 | 2027Q2 | — |
+| ORCL | 7 | 6 | 6 | 6 | 2 | 0.0000 | 6 | -238.5444 | 248.5444 | 2027Q2 | 2027Q3 | 0.0000 |
+| OPENAI | 7 | 10 | 10 | 6 | 2 | 0.0000 | 7 | -122.3060 | 132.3060 | 2027Q2 | 2027Q3 | 0.0000 |
+| SPV_CRWV8 | 7 | 11 | 11 | 6 | 2 | 0.0000 | 8 | 3.3567 | 0.3484 | 2027Q1 | 2027Q3 | — |
+| CORZ | 3 | 4 | 4 | 3 | 2 | 0.0000 | 9 | -1.7901 | 1.9901 | 2027Q3 | 2027Q4 | 0.0000 |
+| APLD | 7 | 11 | 11 | 6 | 2 | 0.0000 | 10 | -4.6511 | 4.9011 | 2027Q4 | 2028Q1 | 0.0000 |
+| SPCX_XAI | 7 | 9 | 9 | 6 | 2 | 0.0000 | 11 | -19.3663 | 25.3663 | 2028Q1 | 2028Q3 | 0.0000 |
+| NVDA | 7 | 11 | 11 | 6 | 2 | 0.0000 | 12 | -124.2112 | 139.2112 | 2028Q3 | 2028Q4 | 0.0000 |
 | SMCI | 5 | 7 | 7 | 2 | 1 | 2.5000 | 13 | -2.9001 | 5.4001 | 2027Q4 | 2029Q1 | 0.0000 |
-| GOOGL | 19 | 8 | 8 | 18 | 17 | 0.0000 | 14 | 68.9335 | 26.3530 | 2027Q1 | — | — |
-| EQIX | 18 | 22 | 22 | 17 | 16 | 0.0000 | 15 | 0.0000 | 1.0000 | 2027Q2 | — | — |
+| GOOGL | 7 | 8 | 8 | 6 | 2 | 0.0000 | 14 | 68.9335 | 26.3530 | 2027Q1 | — | — |
+| EQIX | 7 | 11 | 11 | 6 | 2 | 0.0000 | 15 | 0.0000 | 1.0000 | 2027Q2 | — | — |
 | AMD | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 34.3603 | 0.0000 | — | — | — |
-| ANTHROPIC | 8 | 12 | 12 | 7 | 4 | 0.0000 | 17 | 192.9367 | 0.0000 | — | — | 202.8779 |
-| APOLLO_FUNDS | 10 | 14 | 14 | 9 | 6 | 0.0000 | 18 | 5.1861 | 0.0000 | — | — | — |
-| AVGO | 11 | 15 | 15 | 10 | 7 | 0.0000 | 19 | 226.2868 | 0.0000 | — | — | — |
-| BLK_AIP | 12 | 16 | 16 | 11 | 8 | 0.0000 | 20 | 4.9495 | 0.0000 | — | — | — |
-| BLUEOWL_FUNDS | 13 | 17 | 17 | 12 | 9 | 0.0000 | 21 | 3.7112 | 0.0000 | — | — | — |
-| BX_FUNDS | 14 | 18 | 18 | 13 | 10 | 0.0000 | 22 | 5.1861 | 0.0000 | — | — | — |
-| CEG | 15 | 19 | 19 | 14 | 11 | 0.0000 | 23 | 39.8464 | 0.0000 | — | — | — |
-| DELL | 17 | 21 | 21 | 16 | 14 | 0.0000 | 24 | 19.1226 | 0.0000 | — | — | — |
-| HPE | 20 | 23 | 23 | 19 | 18 | 0.0000 | 25 | 11.2344 | 0.0000 | — | — | — |
-| IREN | 21 | 24 | 24 | 20 | 19 | 0.0000 | 26 | 1.8129 | 0.0000 | — | — | 479.0792 |
-| MSFT | 22 | 25 | 25 | 21 | 21 | 0.0000 | 27 | 100.8710 | 0.0000 | — | — | — |
-| MU | 23 | 26 | 26 | 22 | 22 | 0.0000 | 28 | 459.0959 | 0.0000 | — | — | — |
-| PIMCO_FUNDS | 27 | 28 | 28 | 27 | 27 | 0.0000 | 29 | 4.4812 | 0.0000 | — | — | — |
-| VERTIV | 30 | 30 | 30 | 30 | 30 | 0.0000 | 30 | 16.9014 | 0.0000 | — | — | — |
-| VST | 31 | 31 | 31 | 31 | 31 | 0.0000 | 31 | 20.9029 | 0.0000 | — | — | — |
+| ANTHROPIC | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 192.9367 | 0.0000 | — | — | 202.8779 |
+| APOLLO_FUNDS | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 5.1861 | 0.0000 | — | — | — |
+| AVGO | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 226.2868 | 0.0000 | — | — | — |
+| BLK_AIP | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 4.9495 | 0.0000 | — | — | — |
+| BLUEOWL_FUNDS | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 3.7112 | 0.0000 | — | — | — |
+| BX_FUNDS | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 5.1861 | 0.0000 | — | — | — |
+| CEG | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 39.8464 | 0.0000 | — | — | — |
+| DELL | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 19.1226 | 0.0000 | — | — | — |
+| HPE | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 11.2344 | 0.0000 | — | — | — |
+| IREN | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 1.8129 | 0.0000 | — | — | 479.0792 |
+| MSFT | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 100.8710 | 0.0000 | — | — | — |
+| MU | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 459.0959 | 0.0000 | — | — | — |
+| PIMCO_FUNDS | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 4.4812 | 0.0000 | — | — | — |
+| VERTIV | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 16.9014 | 0.0000 | — | — | — |
+| VST | 7 | 11 | 11 | 6 | 2 | 0.0000 | 16 | 20.9029 | 0.0000 | — | — | — |
 | AIRTRUNK | — | — | — | — | — | — | — | — | — | — | — | — |
 | ALIGNED | — | — | — | — | — | — | — | — | — | — | — | — |
 | COHERE | — | — | — | — | — | — | — | — | — | — | — | — |
