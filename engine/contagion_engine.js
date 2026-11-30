@@ -1031,6 +1031,8 @@
     return {
       txId: tx.id, payer: tx.payer, receiver: tx.receiver, quarter, openingCommitment,
       newCommitment, mandatoryPaymentDue: mandatory, variablePaymentDue: variable,
+      newBilledPrincipal: money(mandatory + variable - deferredPayment + (release ? pending : 0)),
+      releasedDeferredPrincipal: release ? pending : 0,
       due, deferredPayment, deferredUntil: canDefer ? policy.deferUntil : release ? null : previous?.deferredUntil ?? null,
       deferredBalance: money((release ? 0 : pending) + deferredPayment), cancelledCommitment,
       cancellationCost: newPenalty, penaltyDue: money((previous?.unpaidPenalty ?? 0) + newPenalty),
@@ -2355,6 +2357,8 @@
                 evidenceStatus: terms.evidenceStatus, sourceUrl: terms.sourceUrl,
                 disclosedMinimum: terms.minimumPayment, openingCommitment: null, newCommitment: null,
                 mandatoryPaymentDue: null, variablePaymentDue: null, actualCashPaid: null,
+                newBilledPrincipal: null, releasedDeferredPrincipal: null,
+                cashAppliedToOpeningArrears: null, cashAppliedToCurrentBill: null,
                 actualCashReceived: null, unpaidObligations: null, remainingCommitment: null,
                 deferredPayment: null, cancelledCommitment: null, cancellationCost: null,
                 settlementStatus: "Schedule unavailable in contract ledger"
@@ -2378,6 +2382,8 @@
           const paid = money(Math.min(available, row.due));
           const penaltyPaid = money(Math.min(available - paid, row.penaltyDue));
           const settlement = money(paid + penaltyPaid);
+          const cashAppliedToOpeningArrears = money(Math.min(paid, prior?.unpaidObligations ?? 0) +
+            Math.min(penaltyPaid, prior?.unpaidPenalty ?? 0));
           if (settleable) paymentCash[tx.payer] = money(available - settlement);
           if (payer?.contractRevenueBridge) {
             payer.contractCashDue = money((payer.contractCashDue ?? 0) + row.due + row.penaltyDue);
@@ -2396,6 +2402,8 @@
             disclosedMinimum: terms.minimumPayment ?? null,
             actualCashPaid: settleable ? settlement : null, actualCashReceived: settleable ? settlement : null,
             principalPayment: settleable ? paid : null,
+            cashAppliedToOpeningArrears: settleable ? cashAppliedToOpeningArrears : null,
+            cashAppliedToCurrentBill: settleable ? money(settlement - cashAppliedToOpeningArrears) : null,
             unpaidObligations: money(row.due - paid), unpaidPenalty: money(row.penaltyDue - penaltyPaid),
             remainingCommitment: money(row.openingCommitment + row.newCommitment - row.cancelledCommitment - paid),
             settlementStatus: !settleable ? "Unavailable" : paid < row.due || penaltyPaid < row.penaltyDue ? "Unpaid" : "Settled"

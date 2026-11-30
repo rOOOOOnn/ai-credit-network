@@ -115,7 +115,11 @@
       "baseLeaseValue": "Base-term lease value",
       "leaseValueWithOptions": "Lease value with all renewal options",
       "leaseValueSource": "Lease value source",
-      "capacityMilestoneSource": "Capacity milestones source"
+      "capacityMilestoneSource": "Capacity milestones source",
+      "newBilledPrincipal": "New principal billed",
+      "releasedDeferredPrincipal": "Deferred principal due",
+      "cashAppliedToOpeningArrears": "Cash settling opening arrears",
+      "cashAppliedToCurrentBill": "Cash settling current bill"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -251,7 +255,11 @@
       "baseLeaseValue": "基础租期金额",
       "leaseValueWithOptions": "全部续租后金额",
       "leaseValueSource": "租期金额来源",
-      "capacityMilestoneSource": "容量里程碑来源"
+      "capacityMilestoneSource": "容量里程碑来源",
+      "newBilledPrincipal": "本期新增本金账款",
+      "releasedDeferredPrincipal": "本期到期延期本金",
+      "cashAppliedToOpeningArrears": "用于清偿期初欠款的现金",
+      "cashAppliedToCurrentBill": "用于支付本期账单的现金"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
