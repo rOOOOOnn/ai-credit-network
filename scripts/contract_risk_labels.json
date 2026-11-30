@@ -79,6 +79,10 @@
       "source": "Source",
       "quarter": "Quarter",
       "metric": "Measure",
+      "purchasesDue12m": "Purchase commitments due within 12 months",
+      "multiYearMaximum": "Multiyear value at maximum prices and volumes",
+      "includedStandbyCredit": "Standby letters of credit included in multiyear value",
+      "separateGuaranteeMaximum": "Separate maximum financial guarantees",
       "balance": "Balance",
       "ppePayable": "PP&E in accounts payable",
       "serverReceivables": "Current server component receivables",
@@ -128,6 +132,7 @@
     "capexEvidence": "Issuer commitment disclosures",
     "periodDisclosures": "Disclosed amounts by period",
     "procurementBalances": "Procurement-related balance sheet amounts",
+    "purchaseDisclosureScope": "Purchase commitments and credit support",
     "creditFacilities": "Revolving credit by lender"
   },
   "zh": {
@@ -210,6 +215,10 @@
       "source": "来源",
       "quarter": "季度",
       "metric": "指标",
+      "purchasesDue12m": "未来十二个月到期的采购承诺",
+      "multiYearMaximum": "按最高价格及数量列示的多年金额",
+      "includedStandbyCredit": "多年金额已包含的备用信用证",
+      "separateGuaranteeMaximum": "单独披露的财务担保上限",
       "balance": "余额",
       "ppePayable": "应付款中的固定资产",
       "serverReceivables": "服务器部件相关流动应收款",
@@ -259,6 +268,7 @@
     "capexEvidence": "公司披露的承诺",
     "periodDisclosures": "按期间列示的披露金额",
     "procurementBalances": "采购相关资产负债表余额",
+    "purchaseDisclosureScope": "采购承诺及信用支持",
     "creditFacilities": "按贷款人列示的循环授信"
   }
 }

@@ -235,6 +235,9 @@ def capex_composition(entity):
         result.update(
             materialPurchaseCommitments=924.4, materialPurchaseCommitmentsDue12m=213.4,
             materialMultiYearMixedCommitments=802.1,
+            multiYearCommitmentBasis="Maximum contractual prices and volumes. Some agreements permit partial volume reductions.",
+            standbyLettersOfCreditIncludedInMultiYear=4.5,
+            separatelyDisclosedFinancialGuaranteesMaximum=22.8,
             sourceUrl="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
             evidenceStatus="Disclosed",
         )

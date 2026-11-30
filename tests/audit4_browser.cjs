@@ -650,6 +650,10 @@ async function checkPage(browser, url) {
     const procurement = dashboard.locator("table").nth(8);
     assert.deepEqual(await procurement.locator("tbody tr td:nth-child(3)").allTextContents(), ["26.5", "35.7", "4", "8.6"]);
     assert.match(await procurement.locator("a").first().getAttribute("href"), /msft-20260930/);
+    await dashboard.locator("#contractRiskCompany").selectOption("GOOGL");
+    const alphabetScope = dashboard.locator("table").nth(7);
+    assert.deepEqual(await alphabetScope.locator("tbody tr td:nth-child(2)").allTextContents(), ["213.4", "802.1", "4.5", "22.8"]);
+    assert.match(await alphabetScope.locator("a").first().getAttribute("href"), /goog-20260930/);
     await dashboard.locator("#contractRiskCompany").selectOption("META");
     const vistra = dashboard.locator("table").nth(3).locator("tbody tr").filter({ hasText: "TX69" });
     assert.equal(await vistra.locator("td").nth(13).innerText(), "2609");

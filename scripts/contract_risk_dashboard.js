@@ -157,6 +157,12 @@
         }
         if (disclosures.length) table(labels.periodDisclosures,
           [c.period, c.metric, c.low, c.high, c.evidence, c.source], disclosures);
+        if (source.multiYearCommitmentBasis) table(labels.purchaseDisclosureScope, [c.metric, c.balance, c.source], [
+          [c.purchasesDue12m, source.materialPurchaseCommitmentsDue12m],
+          [c.multiYearMaximum, source.materialMultiYearMixedCommitments],
+          [c.includedStandbyCredit, source.standbyLettersOfCreditIncludedInMultiYear],
+          [c.separateGuaranteeMaximum, source.separatelyDisclosedFinancialGuaranteesMaximum]
+        ].map(([name, amount]) => [name, amount, source.sourceUrl]));
         const procurement = source.procurementBalanceSheet;
         if (procurement) table(labels.procurementBalances, [c.period, c.metric, c.balance, c.source], [
           [c.ppePayable, procurement.ppeInAccountsPayable],

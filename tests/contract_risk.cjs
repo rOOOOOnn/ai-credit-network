@@ -363,6 +363,10 @@ for (const [file, records, field] of [
   }
 }
 const root = join(__dirname, "..");
+const alphabetCapex = entities.find(entity => entity.id === "GOOGL").capexComposition;
+assert.equal(alphabetCapex.standbyLettersOfCreditIncludedInMultiYear, 4.5);
+assert.equal(alphabetCapex.separatelyDisclosedFinancialGuaranteesMaximum, 22.8);
+assert.equal(alphabetCapex.disclosedCapitalCommitments, null);
 const microsoftCapex = entities.find(entity => entity.id === "MSFT").capexComposition;
 close(microsoftCapex.capitalCommitmentBuckets.FY2027 + microsoftCapex.capitalCommitmentBuckets.thereafter, 34.566);
 close(microsoftCapex.materialCommitmentBuckets.FY2027 + microsoftCapex.materialCommitmentBuckets.thereafter, 194.06);
