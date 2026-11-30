@@ -141,7 +141,7 @@
         c.unpaid, c.remaining, c.evidence, c.source, c.openingArrears, c.netArrearsChange, c.capacity, c.term, c.announcedCapacity,
         c.baseLeaseValue, c.leaseValueWithOptions, c.leaseValueSource, c.capacityMilestoneSource,
         c.newBilledPrincipal, c.releasedDeferredPrincipal, c.cashAppliedToOpeningArrears, c.cashAppliedToCurrentBill,
-        c.cancelledCommitment, c.cancellationCost],
+        c.cancelledCommitment, c.cancellationCost, c.legalStatus, c.obligationClass, c.cashPosting],
         rows.map(row => {
           const terms = termsById.get(row.txId);
           const leaseValueSource = terms?.leaseValueSourceUrl;
@@ -151,7 +151,8 @@
           row.netArrearsChange, terms?.capacityMW, terms?.termYears, terms?.announcedDeploymentMW,
           leaseValueSource ? terms.disclosedContractValue : null, terms?.valueIncludingOptionalRenewals,
           leaseValueSource, terms?.capacityMilestoneSourceUrl, row.newBilledPrincipal, row.releasedDeferredPrincipal,
-          row.cashAppliedToOpeningArrears, row.cashAppliedToCurrentBill, row.cancelledCommitment, row.cancellationCost];
+          row.cashAppliedToOpeningArrears, row.cashAppliedToCurrentBill, row.cancelledCommitment, row.cancellationCost,
+          labels.contractTerms[terms?.legalStatus], labels.contractTerms[row.obligationClass], labels.contractTerms[row.posting]];
         }));
       table(labels.timeline, [c.quarter, c.id, c.due, c.paid, c.remaining], result.allQuarters.flatMap(quarter =>
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)

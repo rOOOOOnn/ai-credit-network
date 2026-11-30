@@ -74,6 +74,7 @@ Quarterly entity states reconcile the receiver's modeled receivables as opening 
 - Dell's July filing lists $34.8B of purchase obligations when its fiscal buckets are summed, including $22.4B for the remainder of fiscal 2027. Without a capital-only split or quarterly cash schedule, the aggregate remains separate from modeled capital spending. [Dell July 10-Q](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm)
 - Dell reported $20.8B of purchase obligations in May and $34.8B in July. The rolling 12-month portion increased from $17.3B to $24.6B. The $14.0B increase is a change in disclosed balances across two dates. New orders, payments, revisions and their quarter-level timing cannot be separated from those balances. [Dell May 10-Q](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000030/dell-20260501.htm) · [Dell July 10-Q](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm)
 - Dell measures purchase obligations using noncancelable amounts or minimum termination fees. Penalty-free cancellations, ordinary open orders and unpriced portions of strategic supply agreements are excluded. Dell separately discloses $8.6B of maximum gross contract-manufacturer guarantees with full contractual recourse. The guarantor's cash payment and the recovery from the manufacturer can occur at different times. The maximum is neither a forecast receipt nor part of the purchase obligation bucket. [Dell July 10-Q, Note 10 and Capital Commitments](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm)
+- A standalone sensitivity starts with Dell's systemic 2026Q4 closing cash of $10.7124B and overlays hypothetical guarantee calls and collections. Calling the full $8.6B without same-quarter recovery leaves $2.1124B, or $2.8876B below the modeled cash floor. Recovering half in the same quarter leaves $6.4124B. These results hold other flows fixed and assume the calls are incremental. The disclosure does not establish the likelihood or dates of these cash movements.
 - A separate CoreWeave order obliges NVIDIA to buy residual unsold capacity subject to service availability and termination terms. The $6.3B initial value is separate from any quarterly minimum. CoreWeave's September OpenAI order similarly discloses an up-to-$6.5B value conditional on delivery and availability. [CoreWeave Form 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm), [CoreWeave prospectus](https://www.sec.gov/Archives/edgar/data/1769628/000114036125036349/ny20053122x7_424b3.htm)
 - Broadcom's filing confirms five-year lease-related support in the XPV structure. Its $29B maximum support is contingent and separate from scheduled rent and project debt. Applied Digital's amended Polaris Forge 1 leases confirm the need for a hall-level schedule before allocating quarterly cash. [Broadcom June 10-Q](https://investors.broadcom.com/static-files/f6369ec9-58c2-4697-9ad9-be2ae658352b), [Applied Digital February 10-Q](https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm)
 
@@ -676,5 +677,19 @@ For negotiated procurement transfers, supply quarter-keyed `contractRisk.procure
 | 0.25 | 3.6800 | 11.0400 |
 | 0.5 | 7.3600 | 7.3600 |
 | 1 | 14.7200 | 0.0000 |
+
+### Dell guarantee call and recourse timing sensitivity
+
+| Share of guarantee maximum called | Share of call recovered in quarter | Gross cash call | Cash recovery | Closing cash after overlay | Cash floor gap |
+| --- | --- | --- | --- | --- | --- |
+| 0.25 | 0 | 2.1500 | 0.0000 | 8.5624 | 0.0000 |
+| 0.25 | 0.5 | 2.1500 | 1.0750 | 9.6374 | 0.0000 |
+| 0.25 | 1 | 2.1500 | 2.1500 | 10.7124 | 0.0000 |
+| 0.5 | 0 | 4.3000 | 0.0000 | 6.4124 | 0.0000 |
+| 0.5 | 0.5 | 4.3000 | 2.1500 | 8.5624 | 0.0000 |
+| 0.5 | 1 | 4.3000 | 4.3000 | 10.7124 | 0.0000 |
+| 1 | 0 | 8.6000 | 0.0000 | 2.1124 | 2.8876 |
+| 1 | 0.5 | 8.6000 | 4.3000 | 6.4124 | 0.0000 |
+| 1 | 1 | 8.6000 | 8.6000 | 10.7124 | 0.0000 |
 
 <!-- END GENERATED CONTRACT RISK TABLES -->

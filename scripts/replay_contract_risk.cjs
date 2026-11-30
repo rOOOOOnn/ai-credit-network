@@ -329,4 +329,16 @@ if (process.argv.includes("--json")) {
       const maximum = metaCommitments.separateContingentCloudCapacityMaximum;
       return [share, money(maximum * share), money(maximum * (1 - share))];
     })));
+  const dellGuarantee = entities.find(entity => entity.id === "DELL").capexComposition.separateContractManufacturerGuaranteeMaximum;
+  const dellOpening = results.systemic.timeline["2026Q4"].entities.DELL;
+  console.log("\n### Dell guarantee call and recourse timing sensitivity\n");
+  console.log(table(["Share of guarantee maximum called", "Share of call recovered in quarter", "Gross cash call",
+    "Cash recovery", "Closing cash after overlay", "Cash floor gap"],
+    [0.25, 0.5, 1].flatMap(callShare => [0, 0.5, 1].map(recoveryShare => {
+      const call = dellGuarantee * callShare;
+      const recovery = call * recoveryShare;
+      const closingCash = dellOpening.cash - call + recovery;
+      return [callShare, recoveryShare, money(call), money(recovery), money(closingCash),
+        money(Math.max(0, dellOpening.minCash - closingCash))];
+    }))));
 }

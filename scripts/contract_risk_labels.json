@@ -132,7 +132,29 @@
       "cashAppliedToOpeningArrears": "Cash settling opening arrears",
       "cashAppliedToCurrentBill": "Cash settling current bill",
       "cancelledCommitment": "Cancelled commitment",
-      "cancellationCost": "Cancellation cost"
+      "cancellationCost": "Cancellation cost",
+      "legalStatus": "Legal status",
+      "obligationClass": "Obligation class",
+      "cashPosting": "Cash posting"
+    },
+    "contractTerms": {
+      "executed": "Executed",
+      "announced": "Announced",
+      "forecast": "Forecast",
+      "unknown": "Unknown",
+      "fixed_commitment": "Fixed commitment",
+      "take_or_pay": "Take-or-pay",
+      "minimum_purchase": "Minimum purchase",
+      "committed_purchase_order": "Committed purchase order",
+      "fixed_lease": "Fixed lease",
+      "variable_usage": "Variable usage",
+      "cancellable": "Cancellable",
+      "deferrable": "Deferrable",
+      "incremental": "Incremental cash",
+      "reference_only": "Disclosure only",
+      "existing_lease": "Existing lease model",
+      "included_in_capex": "Included in CapEx",
+      "included_in_ocf": "Included in OCF"
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
@@ -285,7 +307,29 @@
       "cashAppliedToOpeningArrears": "用于清偿期初欠款的现金",
       "cashAppliedToCurrentBill": "用于支付本期账单的现金",
       "cancelledCommitment": "取消的承诺金额",
-      "cancellationCost": "解约费用"
+      "cancellationCost": "解约费用",
+      "legalStatus": "签署状态",
+      "obligationClass": "约束类别",
+      "cashPosting": "现金入账口径"
+    },
+    "contractTerms": {
+      "executed": "已签署",
+      "announced": "已公告",
+      "forecast": "预测",
+      "unknown": "未知",
+      "fixed_commitment": "固定承诺",
+      "take_or_pay": "照付不议",
+      "minimum_purchase": "最低采购",
+      "committed_purchase_order": "已承诺采购订单",
+      "fixed_lease": "固定租赁",
+      "variable_usage": "按用量计价",
+      "cancellable": "可取消",
+      "deferrable": "可延期",
+      "incremental": "计入增量现金",
+      "reference_only": "仅披露参考",
+      "existing_lease": "已有租赁模型",
+      "included_in_capex": "已计入资本支出",
+      "included_in_ocf": "已计入经营现金流"
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
