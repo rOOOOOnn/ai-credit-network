@@ -94,7 +94,10 @@ check('Audit-4: Baseline Integrity (0 Insufficient-Data False Defaults; Transpar
   const realL3 = entities.filter(e => !e.isOcean && base.timeline['2027Q4'].entities[e.id].distressLevel === 3);
   realL3.forEach(e => {
     const s = base.timeline['2027Q4'].entities[e.id];
-    assert(s.defaultCause && (s.cash + s.undrawnCredit) < 0, `${e.id} L3 default lacks explicit negative-liquidity cause`);
+    const trigger = base.defaultEvents.find(event => event.entityId === e.id && event.quarter === s.defaultStatus?.since &&
+      ["Simulated liquidity default", "Payment default"].includes(event.kind));
+    assert(s.defaultCause && s.defaultStatus?.active && trigger,
+      `${e.id} L3 default must retain its original liquidity or payment trigger`);
   });
   return `0 Insufficient-Data false defaults; ${realL3.length} data-backed L3 default(s) @ 2027Q4 (${realL3.map(e => e.id).join(', ') || 'None'})`;
 });

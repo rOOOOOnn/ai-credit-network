@@ -3,6 +3,7 @@ const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const creditTotals = require("./audit7_1_credit_totals.cjs");
 
 const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "engine/contagion_engine.js"), "utf8");
@@ -78,6 +79,9 @@ function summarize(result, includeProfiles = false) {
     endingCash: total(corporateRows(last).map(row => row.cash)),
     endingDebt: total(corporateRows(last).map(row => row.debt)),
     endingFundingGap: total(corporateRows(last).map(row => row.fundingGap)),
+    endingNetFundingRequirement: total(corporateRows(last).map(row => row.netFundingRequirement ?? row.requiredFinancing)),
+    endingInterestPayableIdentified: corporateRows(last).some(row => row.interestPayable != null)
+      ? total(corporateRows(last).map(row => row.interestPayable)) : null,
     cumulativeFcf: total(periods.flatMap(period => corporateRows(period).map(row => row.fcf))),
     lenderCreditImpairment: total(result.creditEvents.filter(event => engine.DEBT_TX_TYPES.includes(event.type))
       .map(event => event.recognizedLoss)),
@@ -104,8 +108,7 @@ function summarize(result, includeProfiles = false) {
 }
 
 function validate(result, scenario) {
-  const counts = { liquidityBridges: 0, facilityBalances: 0, poolCashBridges: 0 };
-  const writeOffs = new Map();
+  const counts = { liquidityBridges: 0, facilityBalances: 0, poolCashBridges: 0, interestBridges: 0 };
   const close = (a, b, label) => assert.ok(Math.abs(a - b) <= .000101, `${scenario} ${label}: ${a} != ${b}`);
   for (const period of Object.values(result.timeline).filter(row => row.financingLedger)) {
     for (const [id, row] of Object.entries(period.entities)) {
@@ -116,17 +119,24 @@ function validate(result, scenario) {
         (row.projectGuaranteeCashPaid ?? 0) - (row.unallocatedGuaranteeCashPaid ?? 0), `${period.quarter} ${id} cash`);
       counts.liquidityBridges++;
     }
+    for (const row of Object.values(period.lenderLedger ?? {})) {
+      close(row.closingInterestReceivable, row.openingInterestReceivable + row.accruedUnpaidInterest -
+        row.interestArrearsReceived, `${period.quarter} ${row.borrower} interest`);
+      assert.ok(row.closingInterestReceivable >= 0);
+      assert.ok(row.realizedRecovery <= row.principalReceived + .000101);
+      counts.interestBridges++;
+    }
     for (const row of Object.values(period.financingLedger)) {
       if (row.endingOutstanding === null) continue;
-      const writeOff = (row.writtenOffPrincipal ?? 0) - (writeOffs.get(row.txId) ?? 0);
-      writeOffs.set(row.txId, row.writtenOffPrincipal ?? 0);
       close(row.endingOutstanding, row.beginningOutstanding + row.newDrawdown - row.principalRepayment -
-        (row.nonCashConversion ?? 0) - writeOff, `${period.quarter} ${row.txId} principal`);
+        (row.nonCashConversion ?? 0), `${period.quarter} ${row.txId} principal`);
       counts.facilityBalances++;
     }
     const pool = period.scenarioFundingPools.PRIVATE_CREDIT_OCEAN;
     close(pool.remainingScenarioCapacity, pool.openingCapacity + pool.cumulativeRepayments + pool.cumulativeInterest -
       pool.cumulativeDrawdowns, `${period.quarter} private pool cash`);
+    close(pool.modeledNav, pool.remainingScenarioCapacity + pool.trackedFundedLoanAssets + pool.unattributedPoolAssets,
+      `${period.quarter} private pool NAV`);
     assert.ok(pool.remainingScenarioCapacity >= 0);
     assert.ok(period.scenarioFundingPools.EXTERNAL_EQUITY_POOL.remainingScenarioCapacity >= 0);
     counts.poolCashBridges++;
@@ -155,14 +165,17 @@ for (const demandShock of [0, .05, .1, .15, .2, .3, .4, .5, .6, .7, .8]) {
       corporateDefaults: sortedDefaults(result).filter(row => result.riskRanking.find(entity => entity.id === row.id)?.corporateRankEligible).length,
       firstPoolExhaustion: periods.find(period =>
         Math.min(capacity, period.scenarioFundingPools.PRIVATE_CREDIT_OCEAN.availableForNewIssuance) <= .0001)?.quarter ?? null,
-      lenderImpairment: total(result.creditEvents.map(event => event.recognizedLoss)),
+      ...creditTotals(result.creditEvents, lenderImpairments),
       lendersWithAtLeastFiveBillionImpairment: Object.entries(lenderImpairments).filter(([, loss]) => loss >= 5) });
   }
 }
 
 const auditedSource = execFileSync("git", ["show", `${auditedCommit}:engine/contagion_engine.js`], { cwd: root, encoding: "utf8" });
 const audited = summarize(simulate(readEngine(auditedSource), cases.auditBaseline));
-const output = JSON.stringify({ auditedCommit, currency: "USD billions", auditedBaseline: audited,
+const audit71 = process.argv.includes("--audit7-1");
+const audit7Baseline = audit71 ? require("../docs/audit7_model_results.json").cases.auditBaseline : undefined;
+const output = JSON.stringify({ auditedCommit, currency: "USD billions", auditedBaseline: audited, audit7Baseline,
   historicalCasesReplayed: Object.keys(prior.scenarios).length, reverseStressGrid: thresholds, cases: results }, null, 2) + "\n";
-if (process.argv[2] === "--write") fs.writeFileSync(path.join(root, "docs/audit7_model_results.json"), output);
+if (process.argv.includes("--write")) fs.writeFileSync(path.join(root,
+  audit71 ? "docs/audit7_1_model_results.json" : "docs/audit7_model_results.json"), output);
 else process.stdout.write(output);

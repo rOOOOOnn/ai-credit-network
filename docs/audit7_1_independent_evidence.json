@@ -1,0 +1,448 @@
+[
+  {
+    "label": "Quarterly cash coupon",
+    "inputs": {
+      "cash": 2,
+      "payment": 0.2
+    },
+    "calculation": "From $0.2B due, pay only available cash",
+    "expected": 0.2,
+    "actual": 0.2,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Separate unpaid claim",
+    "inputs": {
+      "cash": 2,
+      "payment": 0.2
+    },
+    "calculation": "$200M due less settlement",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Principal stays at face",
+    "inputs": {
+      "cash": 2
+    },
+    "calculation": "No capitalization on this bond",
+    "expected": 10,
+    "actual": 10,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Quarterly cash coupon",
+    "inputs": {
+      "cash": 0.1,
+      "payment": 0.1
+    },
+    "calculation": "From $0.2B due, pay only available cash",
+    "expected": 0.1,
+    "actual": 0.1,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Separate unpaid claim",
+    "inputs": {
+      "cash": 0.1,
+      "payment": 0.1
+    },
+    "calculation": "$200M due less settlement",
+    "expected": 0.1,
+    "actual": 0.1,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Principal stays at face",
+    "inputs": {
+      "cash": 0.1
+    },
+    "calculation": "No capitalization on this bond",
+    "expected": 10,
+    "actual": 10,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Quarterly cash coupon",
+    "inputs": {
+      "cash": 0,
+      "payment": 0
+    },
+    "calculation": "From $0.2B due, pay only available cash",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Separate unpaid claim",
+    "inputs": {
+      "cash": 0,
+      "payment": 0
+    },
+    "calculation": "$200M due less settlement",
+    "expected": 0.2,
+    "actual": 0.2,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Principal stays at face",
+    "inputs": {
+      "cash": 0
+    },
+    "calculation": "No capitalization on this bond",
+    "expected": 10,
+    "actual": 10,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Three-quarter carried interest",
+    "inputs": {},
+    "calculation": "Three $200M missed coupons",
+    "expected": 0.6,
+    "actual": 0.6,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Recovery and fourth coupon",
+    "inputs": {},
+    "calculation": "600 + 200 - 250 million",
+    "expected": 0.55,
+    "actual": 0.55,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Borrower cash after coupon recovery",
+    "inputs": {},
+    "calculation": "3B equity receipt less $250M repayment",
+    "expected": 2.75,
+    "actual": 2.75,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Pool receives interest recovery",
+    "inputs": {},
+    "calculation": "20B opening cash plus $250M actually collected",
+    "expected": 20.25,
+    "actual": 20.25,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Interest does not inflate credit event EAD",
+    "inputs": {},
+    "calculation": "Original funded principal only",
+    "expected": 10,
+    "actual": 10,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Level 3 recorded",
+    "inputs": {},
+    "calculation": "Opening cash minus capex is -2",
+    "expected": true,
+    "actual": true,
+    "difference": null,
+    "tolerance": null,
+    "pass": true
+  },
+  {
+    "label": "Cash recovery alone does not cure",
+    "inputs": {},
+    "calculation": "Cash recovery without agreed transition",
+    "expected": true,
+    "actual": true,
+    "difference": null,
+    "tolerance": null,
+    "pass": true
+  },
+  {
+    "label": "Explicit workout state",
+    "inputs": {},
+    "calculation": "Lender and borrower agree workout",
+    "expected": "Workout",
+    "actual": "Workout",
+    "difference": null,
+    "tolerance": null,
+    "pass": true
+  },
+  {
+    "label": "Explicit cure",
+    "inputs": {},
+    "calculation": "Cash restored and modeled arrears cleared",
+    "expected": false,
+    "actual": false,
+    "difference": null,
+    "tolerance": null,
+    "pass": true
+  },
+  {
+    "label": "Loss recognition once",
+    "inputs": {},
+    "calculation": "One default, one impairment",
+    "expected": 1,
+    "actual": 1,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Principal impairment",
+    "inputs": {},
+    "calculation": "$10B at 45% loss",
+    "expected": 4.5,
+    "actual": 4.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Private credit NAV",
+    "inputs": {},
+    "calculation": "$20B liquid plus $5.5B net loan",
+    "expected": 25.5,
+    "actual": 25.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Gross cash shortfall",
+    "inputs": {},
+    "calculation": "Cash target $4B less $2B closing cash",
+    "expected": 2,
+    "actual": 2,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Net requirement with committed credit",
+    "inputs": {},
+    "calculation": "$3B line covers $2B gap",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Available liquidity",
+    "inputs": {},
+    "calculation": "$2B cash plus $3B drawable line",
+    "expected": 5,
+    "actual": 5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Maturity shortfall separately identified",
+    "inputs": {},
+    "calculation": "$5B due less $2B available",
+    "expected": 3,
+    "actual": 3,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Gross gap includes unpaid maturity",
+    "inputs": {},
+    "calculation": "$4B target plus $3B unpaid",
+    "expected": 7,
+    "actual": 7,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Net gap without line",
+    "inputs": {},
+    "calculation": "Same $7B with zero committed credit",
+    "expected": 7,
+    "actual": 7,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "No circular repayment",
+    "inputs": {},
+    "calculation": "No borrower liquidity to close the rollover",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Matured old principal",
+    "inputs": {},
+    "calculation": "$5B less $3B internal and $2B new cash",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Replacement recorded once",
+    "inputs": {},
+    "calculation": "$2B new funded note",
+    "expected": 2,
+    "actual": 2,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Fund cash after actual settlement",
+    "inputs": {},
+    "calculation": "2 - 2 + 5",
+    "expected": 5,
+    "actual": 5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Equal simultaneous allocations",
+    "inputs": [
+      "A",
+      "B"
+    ],
+    "calculation": "$3B shared equally",
+    "expected": 1.5,
+    "actual": 1.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Equal simultaneous allocations",
+    "inputs": [
+      "A",
+      "B"
+    ],
+    "calculation": "$3B shared equally",
+    "expected": 1.5,
+    "actual": 1.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Equal simultaneous allocations",
+    "inputs": [
+      "B",
+      "A"
+    ],
+    "calculation": "$3B shared equally",
+    "expected": 1.5,
+    "actual": 1.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Equal simultaneous allocations",
+    "inputs": [
+      "B",
+      "A"
+    ],
+    "calculation": "$3B shared equally",
+    "expected": 1.5,
+    "actual": 1.5,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Guarantee retained in aggregate",
+    "inputs": {},
+    "calculation": "$4B impairment plus $2B guarantee",
+    "expected": 6,
+    "actual": 6,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Guarantee excluded from lender impairment",
+    "inputs": {},
+    "calculation": "$4B in facility allowances only",
+    "expected": 4,
+    "actual": 4,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Hand-calculated LTV",
+    "inputs": {},
+    "calculation": "$2B / $13.44B",
+    "expected": 0.1488,
+    "actual": 0.1488,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "No phantom cure",
+    "inputs": {},
+    "calculation": "14.88% is below 85%",
+    "expected": 0,
+    "actual": 0,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Gross AR roll-forward",
+    "inputs": {},
+    "calculation": "10 + 2 - 1 - 3",
+    "expected": 8,
+    "actual": 8,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  },
+  {
+    "label": "Cash excludes AR write-off",
+    "inputs": {},
+    "calculation": "$5B opening plus $1B collected",
+    "expected": 6,
+    "actual": 6,
+    "difference": 0,
+    "tolerance": 0.000101,
+    "pass": true
+  }
+]

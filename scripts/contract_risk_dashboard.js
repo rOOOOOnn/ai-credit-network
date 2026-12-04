@@ -206,7 +206,7 @@
             row.undrawnCommitment == null ? null : Math.min(row.scenarioDrawLimit ?? Infinity, row.undrawnCommitment),
             row.newDrawdown]));
       }
-      table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
+      table(labels.ranking, [c.rank, c.company, c.warning, c.default, labels.riskMetrics.liquidityRisk, c.cash, c.evidence],
         result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
           row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
     }

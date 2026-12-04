@@ -1,0 +1,9 @@
+# Financial reconciliation
+
+Amounts are USD billions. The replay verifies 25,590 corporate cash and FCF bridges, 51,084 facility principal bridges, 51,084 interest claim bridges and 853 private-pool bridges across 48 scenarios. An additional 55 reverse-stress points preserve the archived grid.
+
+- Principal closes at opening plus funded draws, less principal cash repayments and noncash reductions. Identified borrower interest payable and lender gross accrued interest claim close at opening plus current unpaid coupons, less explicit arrears receipts. The separate interest claim has no automatic collateral allocation or principal capitalization.
+- Loan accounting tracks gross principal, allowance, cash recovered and write-offs separately. A $4.5B allowance on a $10B funded facility leaves $5.5B net loan assets. With $20B cash that gives $25.5B NAV. Unpaid coupons are disclosed as gross claims and do not inflate reported private-pool NAV.
+- Cash-equivalent model output remains a signed cash/deficit bridge. Cash on hand floors this at zero. Available liquidity floors signed cash plus drawable committed credit at zero. Gross cash shortfall is the positive part of the cash target plus unpaid maturities less signed closing cash. Net funding requirement deducts drawable committed credit, floored at zero. Overdue interest payable is displayed separately and is outside these legacy principal-and-cash metrics.
+- Audit 7.1 keeps AR write-off and guarantee accounting separate from revenue and principal. It also restricts named facility interest to the priced and modeled principal used on the borrower side. Late interest settlement is a borrower cash outflow and a lender cash receipt counted once.
+- The model has no complete or auditable (Assets = Liabilities + Equity) representation. Capital adequacy, estimated future recoveries on accrued interest and instrument-level cash schedules absent from the input set remain outside verification.

@@ -59,8 +59,23 @@ jobs:
           node tests/audit6_remediation.cjs
           node tests/audit6_mutations.cjs
 
+      - name: Verify Audit 7 behavior and mutation detection
+        run: |
+          node tests/audit7_remediation.cjs
+          node tests/audit7_mutations.cjs
+
+      - name: Verify Audit 7.1 independent reference, mutations and scenario evidence
+        run: |
+          node tests/audit7_1_independent.cjs
+          node tests/audit7_1_mutations.cjs
+          node tests/audit7_1_replay.cjs
+
   browser:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -69,5 +84,9 @@ jobs:
           node-version: 20.x
       - name: Install the pinned browser test runner
         run: npm install --no-save --no-package-lock playwright@1.55.1
+      - name: Install Chromium
+        run: npx playwright install chromium
       - name: Exercise all three simulator pages
+        env:
+          AI_CREDIT_BROWSER_CHANNEL: chromium
         run: node tests/audit4_browser.cjs

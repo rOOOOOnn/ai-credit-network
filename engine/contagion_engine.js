@@ -1927,7 +1927,8 @@
           row.modeledFloatingPrincipal = money(row.beginningOutstanding * instrumentShare);
           const coupon = disclosedCoupon(tx);
           const installment = modeledInstallments.get(row.txId);
-          row.accruedInterest = money(instrumentInterest(tx, row.beginningOutstanding));
+          row.accruedInterest = pricedDebtTxs.includes(tx)
+            ? money(instrumentInterest(tx, row.beginningOutstanding) * namedScale) : 0;
           if (installment) row.amortization = { basis: "Modeled equal monthly payments",
             openingRemainingMonths: installment.remainingMonths, quarterlyScheduledPrincipal: installment.principal };
           if (coupon !== null) row.reportedCashCoupon = coupon;
@@ -2603,9 +2604,11 @@
         }
         st.unpaidMaturityPrincipal = money(rows.reduce((sum, row) => sum + (row.unpaidMaturityPrincipal ?? 0), 0));
         const priorDefault = borrowerDefaults.get(entityId);
-        if (st.unpaidMaturityPrincipal > 0 || forcedThisQuarter.has(entityId)) {
+        const liquidityExhausted = st.cash + (st.undrawnCredit ?? 0) < 0;
+        if (st.unpaidMaturityPrincipal > 0 || forcedThisQuarter.has(entityId) || liquidityExhausted) {
           if (!priorDefault?.active) {
-            const kind = forcedThisQuarter.has(entityId) ? "Forced default" : "Payment default";
+            const kind = forcedThisQuarter.has(entityId) ? "Forced default"
+              : st.unpaidMaturityPrincipal > 0 ? "Payment default" : "Simulated liquidity default";
             borrowerDefaults.set(entityId, { active: true, since: q, kind });
             defaultEvents.push({ quarter: q, entityId, kind });
           }
@@ -2635,7 +2638,8 @@
           st.distressLabel = "Level 3: Simulated Default";
           st.defaultCause = st.unpaidMaturityPrincipal > 0
             ? `Modeled Maturity Payment Shortfall (${st.unpaidMaturityPrincipal.toFixed(2)}B unpaid)`
-            : `Liquidity Exhausted (Cash+RCF=${totalLiq.toFixed(2)}B < 0)`;
+            : liquidityExhausted ? `Liquidity Exhausted (Cash+RCF=${totalLiq.toFixed(2)}B < 0)`
+              : `Unresolved ${activeDefault.kind.toLowerCase()} from ${activeDefault.since}`;
           st.isSimulatedEvent = true;
         } else if (totalLiq < mandatoryNextQ && mandatoryNextQ > 0) {
           st.distressLevel = 2;
@@ -2868,7 +2872,17 @@
         const prior = borrowerDefaults.get(entityId);
         const outstanding = row?.unpaidMaturityPrincipal ?? 0;
         let settled = 0;
-        if (action.kind === "Repayment" && outstanding > 0) {
+        if (action.kind === "Interest repayment" && row) {
+          const available = nonnegative(lenderFacilityStates.get(row.txId)?.closingInterestReceivable) -
+            (row.interestArrearsReceived ?? 0);
+          settled = money(Math.min(available, nonnegative(action.amount), nonnegative(state.cash)));
+          if (settled > 0) {
+            row.interestArrearsReceived = money((row.interestArrearsReceived ?? 0) + settled);
+            applyCashDelta(entityId, -settled);
+            defaultEvents.push({ quarter: q, entityId, txId: row.txId, kind: action.kind, amount: settled, reason: action.reason });
+          }
+          continue;
+        } else if (action.kind === "Repayment" && outstanding > 0) {
           settled = money(Math.min(outstanding, nonnegative(action.amount), nonnegative(state.cash)));
           state.cash = money(state.cash - settled);
           state.principalRepay = money(state.principalRepay + settled);
@@ -2887,7 +2901,8 @@
           tx.endQ = action.maturityQuarter;
           row.maturityQuarter = action.maturityQuarter;
         } else if (action.kind === "Cure" && prior?.active && !forcedThisQuarter.has(entityId) &&
-            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0)) {
+            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0 ||
+              (lenderFacilityStates.get(item.txId)?.closingInterestReceivable ?? 0) > (item.interestArrearsReceived ?? 0))) {
           borrowerDefaults.set(entityId, { ...prior, active: false, curedAt: q });
           defaultEvents.push({ quarter: q, entityId, kind: "Cure", reason: action.reason });
           continue;
@@ -2907,7 +2922,8 @@
         defaultEvents.push({ quarter: q, entityId, txId: row.txId, kind: action.kind,
           amount: settled, outstanding: row.unpaidMaturityPrincipal, reason: action.reason });
         if (prior?.active && !forcedThisQuarter.has(entityId) &&
-            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0)) {
+            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0 ||
+              (lenderFacilityStates.get(item.txId)?.closingInterestReceivable ?? 0) > (item.interestArrearsReceived ?? 0))) {
           borrowerDefaults.set(entityId, { ...prior, active: false, curedAt: q });
           defaultEvents.push({ quarter: q, entityId, kind: "Cure", reason: action.reason });
         }
@@ -3407,10 +3423,15 @@
       const lenderTotals = {};
       const interestSettlements = {};
       for (const [borrower, rows] of Object.entries(facilityByBorrower)) {
-        const scheduled = Object.fromEntries(rows.filter(row => !row.defaulted)
+        const borrowerDefault = borrowerDefaults.get(borrower);
+        const newLiquidityDefault = borrowerDefault?.kind === "Simulated liquidity default" &&
+          borrowerDefault.since === q;
+        const paysCurrentInterest = row => !row.defaulted ||
+          (newLiquidityDefault && !facilityBalances[row.txId]?.defaulted);
+        const scheduled = Object.fromEntries(rows.filter(paysCurrentInterest)
           .map(row => [row.txId, nonnegative(row.accruedInterest)]));
         const scheduledTotal = Object.values(scheduled).reduce((sum, amount) => sum + amount, 0);
-        const onNonaccrual = rows.filter(row => row.defaulted)
+        const onNonaccrual = rows.filter(row => !paysCurrentInterest(row))
           .reduce((sum, row) => sum + nonnegative(row.accruedInterest), 0);
         const shortfall = Math.max(0, -(states[borrower]?.cash ?? 0) - onNonaccrual);
         Object.assign(interestSettlements, allocateFunding(scheduled, scheduledTotal - shortfall));
@@ -3429,7 +3450,15 @@
         const closingAllowance = money(Math.max(0, Math.min(row.endingOutstanding,
           openingAllowance + impairment - writeOff)));
         const accruedInterest = nonnegative(row.accruedInterest);
-        const interestReceived = row.defaulted ? 0 : interestSettlements[row.txId] ?? 0;
+        const interestReceived = interestSettlements[row.txId] ?? 0;
+        const openingInterestReceivable = previous?.closingInterestReceivable ?? 0;
+        const interestArrearsReceived = row.interestArrearsReceived ?? 0;
+        const closingInterestReceivable = money(openingInterestReceivable + accruedInterest - interestReceived - interestArrearsReceived);
+        if (states[row.borrower] && !states[row.borrower].insufficientData) {
+          const borrower = states[row.borrower];
+          borrower.interestPayable = money((borrower.interestPayable ?? 0) + closingInterestReceivable);
+          borrower.interestArrearsCashPaid = money((borrower.interestArrearsCashPaid ?? 0) + interestArrearsReceived);
+        }
         if (accruedInterest > interestReceived && states[row.borrower] && !states[row.borrower].insufficientData) {
           const unpaid = money(accruedInterest - interestReceived);
           const borrower = states[row.borrower];
@@ -3440,10 +3469,11 @@
         const netLoanAsset = money(row.endingOutstanding - closingAllowance);
         const allowanceRelease = money(Math.max(0, openingAllowance + impairment - writeOff - closingAllowance));
         const uncoveredWriteOff = money(Math.max(0, writeOff - openingAllowance - impairment));
-        const earningsImpact = money(interestReceived - impairment - uncoveredWriteOff + allowanceRelease);
+        const earningsImpact = money(interestReceived + interestArrearsReceived - impairment - uncoveredWriteOff + allowanceRelease);
         const record = { lender, borrower: row.legalBorrower ?? row.borrower, openingFundedExposure: row.beginningOutstanding,
           draws: row.newDrawdown, principalReceived: cashPrincipal, interestReceived, accruedUnpaidInterest: money(accruedInterest - interestReceived),
           cumulativeUnpaidInterest: money((previous?.cumulativeUnpaidInterest ?? 0) + accruedInterest - interestReceived),
+          openingInterestReceivable, interestArrearsReceived, closingInterestReceivable,
           cashShortfall, defaultedPrincipal: row.defaulted ? row.endingOutstanding : 0, expectedRecovery: row.defaulted ? netLoanAsset : null,
           realizedRecovery: cashRecovery, creditImpairment: impairment, writeOff, openingAllowance, closingAllowance,
           closingGrossExposure: row.endingOutstanding, remainingEad: row.endingOutstanding, netLoanAsset,
@@ -3457,7 +3487,7 @@
         totals.fundedLoanAssets = money(totals.fundedLoanAssets + netLoanAsset);
         totals.allowance = money(totals.allowance + closingAllowance);
         totals.principalReceived = money(totals.principalReceived + cashPrincipal);
-        totals.interestReceived = money(totals.interestReceived + interestReceived);
+        totals.interestReceived = money(totals.interestReceived + interestReceived + interestArrearsReceived);
         totals.realizedRecovery = money(totals.realizedRecovery + cashRecovery);
         totals.impairment = money(totals.impairment + impairment);
         totals.writeOff = money(totals.writeOff + writeOff);
@@ -3565,7 +3595,11 @@
             state.defaultCause?.startsWith("Liquidity Exhausted")) {
             state.defaultCause = `Modeled Interest Payment Shortfall (${state.unpaidInterestThisQuarter.toFixed(2)}B unpaid)`;
           }
-          state.requiredFinancing = money(Math.max(0, minimumCash - state.cash - (state.undrawnCredit ?? 0) + (state.unpaidMaturityPrincipal ?? 0)));
+          state.undrawnCommittedFacilities = money(state.undrawnCredit ?? 0);
+          state.unfundedMaturityObligations = money(state.unpaidMaturityPrincipal ?? 0);
+          state.grossCashShortfall = money(Math.max(0, minimumCash - state.cash + state.unfundedMaturityObligations));
+          state.netFundingRequirement = money(Math.max(0, state.grossCashShortfall - state.undrawnCommittedFacilities));
+          state.requiredFinancing = state.netFundingRequirement;
           const newFinancing = (state.newDebt ?? 0) + (state.rcfDraw ?? 0) + (state.equityInflow ?? 0);
           if (state.financingCashSources) {
             state.financingCashSources.rcfDraw = state.rcfDraw ?? 0;
@@ -3576,7 +3610,8 @@
           if (useAudit4Contracts) state.auditedFixedCashObligations = money(obligations +
             (state.computePay ?? 0) + (state.leaseSchedule?.ocfCashPayment ?? 0) -
             (state.leaseSchedule?.financeInterest ?? 0));
-          const cashInterest = Math.max(0, (state.interestExp ?? 0) - (state.unpaidInterestThisQuarter ?? 0)) + leaseInterest;
+          const cashInterest = Math.max(0, (state.interestExp ?? 0) - (state.unpaidInterestThisQuarter ?? 0)) + leaseInterest +
+            (state.interestArrearsCashPaid ?? 0);
           const cashBeforeDebtService = state.ocf + cashInterest;
           state.debtServiceCoverage = obligations > 0 ? money(cashBeforeDebtService / obligations) : null;
           state.cashInterestPaid = money(cashInterest);
@@ -3585,7 +3620,7 @@
           state.financingDependency = cashUses > 0 ? money(newFinancing / cashUses) : null;
           state.revenueGrowth = state.priorQuarterRevenue > 0 ? money(state.revenue / state.priorQuarterRevenue - 1) : null;
           state.cashRunwayMonths = burn > 0 ? money(3 * Math.max(0, state.cash - minimumCash) / burn) : null;
-          state.fundingGap = money(Math.max(0, minimumCash - state.cash + (state.unpaidMaturityPrincipal ?? 0)));
+          state.fundingGap = state.grossCashShortfall;
           const summary = scenarioSummary[e.id] ??= { defaultQuarter: null, breakEvenQuarter: null };
           if (state.distressLevel === 3) summary.defaultQuarter ??= q;
           if (state.fcf >= 0) summary.breakEvenQuarter ??= q;
