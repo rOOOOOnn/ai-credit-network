@@ -42,11 +42,9 @@
     },
     funding_freeze: {
       quarter: "2027Q4",
-      overrides: Object.fromEntries(["OPENAI", "ANTHROPIC"].map(id => [id, {
-        financing: { mode: "manual", capacity: 0, quarterlyLimit: 0 }
-      }])),
-      en: "Freezes scenario financing for OpenAI and Anthropic. Scheduled equity, credit draws and rollovers follow their own rules.",
-      zh: "\u51bb\u7ed3 OpenAI \u548c Anthropic \u7684\u60c5\u666f\u878d\u8d44\u3002\u8ba1\u5212\u80a1\u6743\u3001\u6388\u4fe1\u63d0\u6b3e\u548c\u503a\u52a1\u5c55\u671f\u5206\u522b\u6309\u5404\u81ea\u89c4\u5219\u5904\u7406\u3002"
+      ocean: { fundingAvailability: 0, refiSuccessRate: 0, maxCapacity: 0 },
+      en: "Market financing and rollover freeze, including OpenAI and Anthropic. Eligible committed draws and documented receipts remain available.",
+      zh: "\u51bb\u7ed3\u5e02\u573a\u878d\u8d44\u548c\u503a\u52a1\u5c55\u671f\uff0c\u5305\u62ec OpenAI \u548c Anthropic\u3002\u7b26\u5408\u6761\u4ef6\u7684\u627f\u8bfa\u63d0\u6b3e\u548c\u6709\u8bb0\u5f55\u7684\u6536\u6b3e\u4ecd\u53ef\u7528\u3002"
     }
   };
 

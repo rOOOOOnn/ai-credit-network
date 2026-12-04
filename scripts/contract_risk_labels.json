@@ -14,7 +14,7 @@
     "assumedCancelAmount": "Optional amount with assumed cancellation consent",
     "assumedCancellationFee": "Assumed cancellation fee (%)",
     "cancelComparisonNote": "The primary scenario cancels the optional amount. The comparison retains it.",
-    "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.",
+    "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately. The Amazon base case assumes full opening sale of eligible investments. Anthropic IPO proceeds require opt-in. Funding pool caps and growth paths are scenario assumptions.",
     "liquidity": "Liquidity and scenario comparison",
     "capex": "CapEx flexibility",
     "obligations": "Contractual obligations",
@@ -159,21 +159,22 @@
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
-      "liquidityRisk": "Peak funding gap",
+      "liquidityRisk": "Peak gap / annualized opening forecast revenue",
       "leverageRisk": "Debt / annualized revenue",
       "debtServiceRisk": "Opening-quarter debt service coverage",
       "contractualObligationRisk": "Covered mandatory and lease cash / opening-quarter liquidity",
       "capexRigidity": "Known protected CapEx share",
       "customerConcentrationRisk": "Largest disclosed customer revenue share",
       "refinancingDependency": "Next four quarters’ maturing principal / liquidity",
-      "assetImpairmentRisk": "Peak modeled GPU margin call",
-      "networkContagionRisk": "Incoming contagion events"
+      "assetImpairmentRisk": "Peak GPU margin call / opening forecast liquidity",
+      "networkContagionRisk": "Distinct incoming contagion counterparties"
     },
     "capexEvidence": "Issuer commitment disclosures",
     "periodDisclosures": "Disclosed amounts by period",
     "procurementBalances": "Procurement-related balance sheet amounts",
     "purchaseDisclosureScope": "Purchase commitments and credit support",
-    "creditFacilities": "Revolving credit by lender"
+    "creditFacilities": "Revolving credit by lender",
+    "renegotiationUnavailable": "Renegotiation requires approved or explicitly assumed amendments. No amendments were supplied."
   },
   "zh": {
     "title": "合同与资本开支压力",
@@ -190,7 +191,7 @@
     "assumedCancelAmount": "假设获准取消的额外采购额",
     "assumedCancellationFee": "假设解约费率（%）",
     "cancelComparisonNote": "主情景取消可调整金额，对照情景保留该笔采购。",
-    "note": "金额单位为十亿美元，跑道以月计。违约日期来自情景模拟。横线表示资料不足或不适用。披露承诺与模型现金分别列示。",
+    "note": "金额单位为十亿美元，跑道以月计。违约日期来自情景模拟。横线表示资料不足或不适用。披露承诺与模型现金分别列示。 亚马逊基准情景假设期初全额变现可出售投资。Anthropic 的 IPO 估计净收入须手动启用。资金池上限与增长路径均为情景假设。",
     "liquidity": "流动性与情景对比",
     "capex": "资本开支灵活性",
     "obligations": "合同义务",
@@ -335,20 +336,21 @@
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
-      "liquidityRisk": "最大资金缺口",
+      "liquidityRisk": "最大资金缺口／期初预测年化收入",
       "leverageRisk": "债务／年化收入",
       "debtServiceRisk": "期初预测季度偿债覆盖率",
       "contractualObligationRisk": "已纳入的刚性合同与租赁现金／期初预测季度流动性",
       "capexRigidity": "已识别受保护投资占比",
       "customerConcentrationRisk": "最大已披露客户收入占比",
       "refinancingDependency": "未来四季到期本金／流动性",
-      "assetImpairmentRisk": "模型 GPU 追加保证金峰值",
-      "networkContagionRisk": "收到的传染事件数"
+      "assetImpairmentRisk": "GPU 追加保证金峰值／期初预测流动性",
+      "networkContagionRisk": "产生传染的不同交易对手数量"
     },
     "capexEvidence": "公司披露的承诺",
     "periodDisclosures": "按期间列示的披露金额",
     "procurementBalances": "采购相关资产负债表余额",
     "purchaseDisclosureScope": "采购承诺及信用支持",
-    "creditFacilities": "按贷款人列示的循环授信"
+    "creditFacilities": "按贷款人列示的循环授信",
+    "renegotiationUnavailable": "合同重谈需要获准或明确假设的条款变更。当前未提供条款变更。"
   }
 }

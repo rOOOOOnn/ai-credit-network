@@ -106,10 +106,13 @@
       const q = pickQuarter.value;
       content.replaceChildren();
       const c = labels.columns;
-      note.textContent = labels.note + (report.comparisonOptions !== report.options ? ` ${labels.cancelComparisonNote}` : "");
+      note.textContent = [labels.note,
+        report.comparisonOptions !== report.options ? labels.cancelComparisonNote : null,
+        result.scenarioLimitations?.length || compared.scenarioLimitations?.length ? labels.renegotiationUnavailable : null
+      ].filter(Boolean).join(" ");
       table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
         [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
-          [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
+          [name, row.rank, row.closingCash, row.peakFundingGap, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
       const quarterState = result.timeline[q].entities[primary.id];
       const capex = quarterState.capexComposition ?? {};
       const openingRange = primary.capexRigidityRange;

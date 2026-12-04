@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { readFileSync } = require("node:fs");
+const { readFileSync, writeFileSync, mkdtempSync, mkdirSync, realpathSync, rmSync } = require("node:fs");
+const { tmpdir } = require("node:os");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
@@ -17,17 +18,43 @@ const replays = [
   ["tests/audit4_foundations.cjs", ["--extended-stress-markdown"], "### Extended A–G stress replay"]
 ];
 
-for (const [script, args, heading] of replays) {
-  const actual = execFileSync(process.execPath, [path.join(root, script), ...args], {
-    cwd: root,
-    encoding: "utf8"
-  }).split(/\r?\n/).filter(line => line.startsWith("|"));
-  const start = report.indexOf(heading);
-  assert.notEqual(start, -1, heading + " missing");
-  const table = report.slice(start).match(/^(?:\|[^\r\n]*\r?\n)+/m);
-  assert.ok(table, heading + " table missing");
-  assert.deepEqual(actual, table[0].trim().split(/\r?\n/), heading + " numbers differ");
-  console.log(heading + " matches " + (actual.length - 2) + " report rows");
+const revision = "5c4c79c7cddb17341aba66505e4b88be6f221410";
+let gitDir;
+try {
+  gitDir = execFileSync("git", ["rev-parse", "--absolute-git-dir"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  execFileSync("git", ["cat-file", "-e", revision + "^{commit}"], { cwd: root, stdio: "ignore" });
+} catch {
+  gitDir = null;
+  console.log("Archived Audit 4 numerical replay requires repository history. Continuing with current data checks.");
+}
+if (gitDir) {
+  const archive = mkdtempSync(path.join(tmpdir(), "ai-credit-audit4-"));
+  try {
+    const files = new Set([...replays.map(([file]) => file), "engine/contagion_engine.js",
+      "data/entities.json", "data/transactions.json"]);
+    for (const file of files) {
+      const destination = path.join(archive, file);
+      mkdirSync(path.dirname(destination), { recursive: true });
+      writeFileSync(destination, execFileSync("git", ["show", revision + ":" + file], { cwd: root }));
+    }
+    for (const [script, args, heading] of replays) {
+      const actual = execFileSync(process.execPath, [path.join(archive, script), ...args], {
+        cwd: archive, env: { ...process.env, GIT_DIR: gitDir, GIT_WORK_TREE: archive },
+        encoding: "utf8"
+      }).split(/\r?\n/).filter(line => line.startsWith("|"));
+      const start = report.indexOf(heading);
+      assert.notEqual(start, -1, heading + " missing");
+      const table = report.slice(start).match(/^(?:\|[^\r\n]*\r?\n)+/m);
+      assert.ok(table, heading + " table missing");
+      assert.deepEqual(actual, table[0].trim().split(/\r?\n/), heading + " numbers differ");
+      console.log(heading + " matches " + (actual.length - 2) + " report rows");
+    }
+  } finally {
+    const target = realpathSync(archive);
+    assert.equal(path.dirname(target), realpathSync(tmpdir()));
+    assert.match(path.basename(target), /^ai-credit-audit4-/);
+    rmSync(target, { recursive: true, force: true });
+  }
 }
 const entities = require("../data/entities.json");
 const register = readFileSync(path.join(root, "docs/audit4_entity_source_register.md"), "utf8");

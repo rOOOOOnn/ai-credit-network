@@ -51,6 +51,9 @@ jobs:
       - name: Verify Round 5 model integrity
         run: node tests/round5_integrity.cjs
 
+      - name: Verify Audit 5 remediation
+        run: node tests/audit5_remediation.cjs
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

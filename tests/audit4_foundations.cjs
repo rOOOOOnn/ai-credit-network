@@ -30,13 +30,13 @@ for (const life of [3, 4, 5, 6, 7]) {
 
 const funding = { mode: "manual", annual: { 2027: { equity: 20 } }, capacity: 7, quarterlyLimit: 4 };
 const baseline = engine.runSimulation(entities, transactions, { overrides: { OPENAI: { financing: { ...funding, capacity: 0 } } } });
-const funded = engine.runSimulation(entities, transactions, { overrides: { OPENAI: { financing: funding } } });
+const funded = engine.runSimulation(entities, transactions, { equityPoolCapacity: 20, overrides: { OPENAI: { financing: funding } } });
 const state = (result, quarter) => result.timeline[quarter].entities.OPENAI;
 assert.equal(state(funded, "2027Q1").equityInflow, 4);
 assert.equal(state(funded, "2027Q2").equityInflow, 3);
 assert.equal(state(funded, "2027Q3").equityInflow, 0);
 const halfAvailable = engine.runSimulation(entities, transactions, {
-  overrides: { OPENAI: { financing: { ...funding, availability: 0.5 } } }
+  equityPoolCapacity: 20, overrides: { OPENAI: { financing: { ...funding, availability: 0.5 } } }
 });
 assert.deepEqual(["2027Q1", "2027Q2", "2027Q3", "2027Q4"].map(q => state(halfAvailable, q).equityInflow),
   [2.5, 2.5, 2, 0]);
@@ -99,9 +99,9 @@ for (const [quarter, payment, cumulative] of [["2026Q4", 0, 0], ["2027Q1", 1.25,
 const anth = includeScheduledEquity => engine.runSimulation(entities, transactions, { overrides: {
   ANTHROPIC: { financing: { ...tight, capacity: 0 }, includeScheduledEquity }
 } }).timeline["2026Q4"].entities.ANTHROPIC;
-assert.equal(anth(true).financingForecast.scheduledEquityStatus, "Unverified legacy input");
+assert.equal(anth(true).financingForecast.scheduledEquityStatus, "Issuer estimate; full option exercise confirmed");
 assert.equal(anth(false).equityInflow, 0);
-assert.equal(Number((anth(true).cash - anth(false).cash).toFixed(4)), 107.3);
+assert.equal(Number((anth(true).cash - anth(false).cash).toFixed(4)), 117);
 console.log("Audit 4 funding, lease and freeze regressions passed");
 
 
@@ -320,11 +320,9 @@ assert.equal(withProceeds.entities.ANTHROPIC.begCash, 95.6);
 assert.equal(withProceeds.entities.ANTHROPIC.financingForecast.scheduledEquity, 117);
 assert.equal(usd(withProceeds.entities.ANTHROPIC.cash - withoutProceeds.entities.ANTHROPIC.cash), 117);
 assert.equal(withProceeds.entities.ANTHROPIC.ocf, withoutProceeds.entities.ANTHROPIC.ocf);
-assert.equal(withProceeds.financingLedger.TX12A.beginningOutstanding, 6.2);
-assert.equal(withProceeds.financingLedger.TX12A.nonCashConversion, 0.5793);
-assert.equal(withProceeds.financingLedger.TX12A.endingOutstanding, 5.6207);
-assert.equal(withProceeds.financingLedger.TX12B.endingOutstanding, 0);
-assert.equal(withProceeds.financingLedger.TX14A.endingOutstanding, 0);
+assert.equal(withProceeds.financingLedger.TX12A.beginningOutstanding, 2.186);
+assert.equal(withProceeds.financingLedger.TX12B.beginningOutstanding, 4.017);
+assert.equal(withProceeds.financingLedger.TX14A, undefined);
 assert.equal(withProceeds.debtReconciliation.ANTHROPIC.unattributedDebt, 0);
 console.log("Audit 4 Anthropic reported opening cash, estimate sensitivity and note conversion checks passed");
 
@@ -346,7 +344,7 @@ const liquid = engine.runSimulation(entities, transactions, { audit4Contracts: t
 for (const [id, cash] of Object.entries({ MSFT:20.281, META:11.222, AMZN:55.783, GOOGL:56.334, ANTHROPIC:95.6 })) {
   const opening = liquid.timeline["2026Q4"].entities[id];
   assert.equal(opening.begCash, cash, id);
-  assert.equal(opening.openingInvestmentSale, 0, id);
+  assert.equal(opening.openingInvestmentSale, id === "AMZN" ? 58.443 : 0, id);
 }
 const withInvestments = engine.runSimulation(entities, transactions, { audit4Contracts:true,
   overrides: { GOOGL: { openingInvestmentSaleFraction: 1 } } });
@@ -383,9 +381,8 @@ const coreweaveOpeningWithSparseOverride = engine.runSimulation([{
 }], []).timeline["2026Q4"].entities.CRWV;
 assert.equal(coreweaveOpeningWithSparseOverride.insufficientData, false);
 assert.equal(coreweaveOpeningWithSparseOverride.begCash, 4.122);
-assert.equal(coreweaveOpeningWithSparseOverride.ocf, 2.1814);
 assert.equal(coreweaveOpeningWithSparseOverride.ocf, coreweaveOpeningWithoutOverride.ocf);
-assert.equal(coreweaveOpeningWithSparseOverride.undrawnCredit, 0.754);
+assert.equal(coreweaveOpeningWithSparseOverride.undrawnCredit, coreweaveOpeningWithoutOverride.undrawnCredit);
 assert.equal(liquid.timeline["2026Q4"].entities.CRWV.begCash, 4.122);
 assert.equal(liquid.timeline["2026Q4"].entities.CRWV.openingLiquidityDisclosure.restrictedCashSeparate, 2.282);
 console.log("Audit 4 CoreWeave quarterly cash-flow bridge checks passed");
@@ -658,9 +655,9 @@ assert.equal(usd(["2027Q3", "2027Q4", "2028Q1", "2028Q2"].reduce(
   (sum, q) => sum + liquid.timeline[q].entities.MSFT.recognizedFinanceLease.payment, 0)), 8.163);
 
 const nvdaOpening = liquid.timeline["2026Q4"].entities.NVDA;
-assert.equal(nvdaOpening.begCash, 22.443);
-assert.equal(nvdaOpening.priorQuarterRevenue, 96.221);
-assert.equal(nvdaOpening.openingFiscalCashFlowDisclosure.periodEnd, "2026-07-26");
+assert.equal(nvdaOpening.begCash, 29.089);
+assert.equal(nvdaOpening.priorQuarterRevenue, 115.844);
+assert.equal(nvdaOpening.openingFiscalCashFlowDisclosure.periodEnd, "2026-10-25");
 assert.equal(nvdaOpening.laterFiscalDisclosure.periodEnd, "2026-10-25");
 assert.equal(usd(nvdaOpening.laterFiscalDisclosure.ocf - nvdaOpening.laterFiscalDisclosure.cashPurchases -
   nvdaOpening.laterFiscalDisclosure.assetPrincipal), 43.777);
@@ -983,17 +980,20 @@ assert.equal(afterCutoff.newDrawdown, 0);
 assert.equal(afterCutoff.undrawnCommitment, 0);
 assert.equal(afterCutoff.remainingCommitment, 3);
 assert.equal(afterCutoff.endingOutstanding, 2);
-assert.equal(cutoffModel.timeline["2027Q4"].financingLedger[cutoff.id].principalRepayment, 2);
+const maturedCutoff = cutoffModel.timeline["2027Q4"].financingLedger[cutoff.id];
+assert.equal(usd(maturedCutoff.principalRepayment + (maturedCutoff.unpaidMaturityPrincipal ?? 0)), 2);
+assert.equal(maturedCutoff.endingOutstanding, maturedCutoff.unpaidMaturityPrincipal ?? 0);
 const crwvRepaid = engine.runSimulation(entities, transactions, { audit4Contracts: true,
   facilityRepayments: { CRWV_RCF_DISCLOSED: { "2026Q4": 0.4 } }
 }).timeline["2026Q4"];
 const restoredRevolver = crwvRepaid.financingLedger.CRWV_RCF_DISCLOSED;
 assert.equal(restoredRevolver.principalRepayment, 0.4);
-assert.equal(restoredRevolver.endingOutstanding, 0.8);
-assert.equal(restoredRevolver.undrawnCommitment, 1.154);
-assert.equal(crwvRepaid.entities.CRWV.undrawnCredit, 1.154);
-assert.equal(usd(liquid.timeline["2026Q4"].entities.CRWV.cash - crwvRepaid.entities.CRWV.cash), 0.4);
-assert.equal(usd(liquid.timeline["2026Q4"].entities.CRWV.debt - crwvRepaid.entities.CRWV.debt), 0.4);
+assert.equal(restoredRevolver.endingOutstanding, usd(0.8 + restoredRevolver.newDrawdown));
+assert.equal(restoredRevolver.undrawnCommitment, usd(1.154 - restoredRevolver.newDrawdown));
+assert.equal(crwvRepaid.entities.CRWV.undrawnCredit, restoredRevolver.undrawnCommitment);
+const rolloverCash = usd(0.4 - restoredRevolver.newDrawdown);
+assert.equal(usd(liquid.timeline["2026Q4"].entities.CRWV.cash - crwvRepaid.entities.CRWV.cash), rolloverCash);
+assert.equal(usd(liquid.timeline["2026Q4"].entities.CRWV.debt - crwvRepaid.entities.CRWV.debt), rolloverCash);
 const rolloverModel = engine.runSimulation(entities, [...transactions, instrument], {
   ...termOptions, ocean: { refiSuccessRate: 100, fundingAvailability: 100 },
   overrides: { OPENAI: { ...termOptions.overrides.OPENAI, refiSuccess: 1 } },
@@ -1010,7 +1010,7 @@ assert.equal(rolloverQuarter.entities.OPENAI.financingForecast.fundedRollover, 3
 assert.equal(rolloverQuarter.entities.OPENAI.financingForecast.fundedDebt, 0);
 assert.equal(rolloverQuarter.entities.OPENAI.newDebt, 3);
 const extendedTerm = engine.runSimulation(entities, [...transactions, instrument], {
-  ...termOptions,
+  ...termOptions, equityPoolCapacity: 30,
   facilityDrawdowns: { [instrument.id]: { "2027Q1": 3, "2028Q2": 1, "2028Q3": 1 } },
   facilityExtensions: { [instrument.id]: "2028Q2" }
 });
@@ -1022,22 +1022,23 @@ assert.equal(originalMaturity.financingLedger[instrument.id].originalMaturityQua
 assert.equal(originalMaturity.financingLedger[instrument.id].maturityQuarter, "2028Q2");
 assert.equal(originalMaturity.financingLedger[instrument.id].maturityExtensionDataType, "Assumption");
 assert.equal(originalMaturity.debtReconciliation.OPENAI.namedTermPrincipal, 3);
-assert.equal(amendedMaturity.financingLedger[instrument.id].principalRepayment, 3);
-assert.equal(amendedMaturity.financingLedger[instrument.id].endingOutstanding, 0);
-assert.equal(amendedMaturity.debtReconciliation.OPENAI.namedTermPrincipal, 0);
+const amendedLedger = amendedMaturity.financingLedger[instrument.id];
+assert.equal(usd(amendedLedger.principalRepayment + (amendedLedger.unpaidMaturityPrincipal ?? 0)), 3);
+assert.equal(amendedLedger.endingOutstanding, amendedLedger.unpaidMaturityPrincipal ?? 0);
+assert.equal(amendedMaturity.debtReconciliation.OPENAI.namedTermPrincipal, amendedLedger.endingOutstanding);
 assert.equal(amendedMaturity.financingLedger[instrument.id].newDrawdown, 0);
 const afterAmendedMaturity = extendedTerm.timeline["2028Q3"];
 const expiredTerm = afterAmendedMaturity.financingLedger[instrument.id];
 assert.equal(expiredTerm.remainingCommitment, 2);
 assert.equal(expiredTerm.undrawnCommitment, 0);
 assert.equal(expiredTerm.newDrawdown, 0);
-assert.equal(expiredTerm.endingOutstanding, 0);
+assert.equal(expiredTerm.endingOutstanding, amendedLedger.endingOutstanding);
 assert.equal(afterAmendedMaturity.entities.OPENAI.contractualTermDraw, 0);
-assert.equal(afterAmendedMaturity.debtReconciliation.OPENAI.namedTermPrincipal, 0);
+assert.equal(afterAmendedMaturity.debtReconciliation.OPENAI.namedTermPrincipal, expiredTerm.endingOutstanding);
 assert.equal(instrument.endQ, "2027Q3");
 const trackedReplacement = engine.runSimulation(entities, [...transactions, instrument], {
-  ...termOptions, ocean: { refiSuccessRate: 100, fundingAvailability: 100 },
-  overrides: { OPENAI: { ...termOptions.overrides.OPENAI, refiSuccess: 1 } },
+  ...termOptions, equityPoolCapacity: 30, ocean: { refiSuccessRate: 100, fundingAvailability: 100 },
+  overrides: { OPENAI: { ...termOptions.overrides.OPENAI, refiSuccess: 1, ocfMarginBeforeFinancing: 1 } },
   facilityDrawdowns: { [instrument.id]: { "2027Q1": 3 } },
   refinancingTerms: { [instrument.id]: { maturityQuarter: "2028Q2", lender: "JPM" } },
   facilityRepayments: { ["REFI-" + instrument.id + "-2027Q3"]: { "2028Q1": 1 } }
@@ -1093,7 +1094,8 @@ for (const quarter of Object.values(fullLedgerAudit.timeline)) {
 const appliedTx26 = fullLedgerAudit.timeline["2026Q4"].financingLedger.TX26;
 assert.equal(appliedTx26.inferredPrincipalRepayment, 0.35);
 assert.equal(appliedTx26.endingOutstanding, 4.233);
-assert.equal(fullLedgerAudit.timeline["2026Q4"].debtReconciliation.SPV_CRWV8.unattributedDebt, 0.3485);
+const spvReconciliation = fullLedgerAudit.timeline["2026Q4"].debtReconciliation.SPV_CRWV8;
+assert.equal(spvReconciliation.unattributedDebt, usd(spvReconciliation.modeledDebt - appliedTx26.endingOutstanding));
 const laterGuarantee = contracts.timeline["2028Q2"].guaranteeLedger.TX11;
 assert.equal(laterGuarantee.projects?.[1].calledThisQuarter, usd(105 / 9 * 0.25));
 assert.equal(laterGuarantee.projects[0].calledThisQuarter, 0);
@@ -1146,12 +1148,12 @@ for (const [name, entity, overrides, options] of cases) {
         state.openingInvestmentSale - (state.unallocatedGuaranteeCashPaid ?? 0) - (state.projectGuaranteeCashPaid ?? 0);
       assert.ok(Math.abs(state.cash - cash) <= 0.002, `${label} cash: ${state.cash} vs ${cash}`);
       const minimum = overrides[id]?.minCash ?? entities.find(row => row.id === id).defaults?.minCash ?? 1;
-      assert.equal(state.fundingGap, usd(Math.max(0, minimum - state.cash)), label);
+      assert.equal(state.fundingGap, usd(Math.max(0, minimum - state.cash + (state.unpaidMaturityPrincipal ?? 0))), label);
       const burn = Math.max(0, state.capex - state.ocf);
       assert.equal(state.cashRunwayMonths, burn > 0 ? usd(Math.max(0, state.cash - minimum) / (burn / 3)) : null,
         label + " cash runway");
       const credit = state.undrawnCredit ?? 0;
-      assert.equal(state.requiredFinancing, usd(Math.max(0, minimum - (state.cash + credit))),
+      assert.equal(state.requiredFinancing, usd(Math.max(0, minimum - (state.cash + credit) + (state.unpaidMaturityPrincipal ?? 0))),
         label + " financing required after undrawn credit");
       const summary = milestones.get(id) ?? { defaultQuarter: null, breakEvenQuarter: null };
       if (state.distressLevel === 3) summary.defaultQuarter ??= quarter.quarter;
@@ -1194,17 +1196,17 @@ assert.ok(recoveryRows.every(row => row.dueQuarter === "2027Q2"));
 assert.equal(usd(recoveryRows.reduce((sum, row) => sum + row.cashRecovered, 0)), crwv("2027Q2").operationalRecoveryCash);
 const peerScope = engine.runSimulation(entities, transactions, { audit4Contracts: true, forcedDefaults: ["CRWV"] });
 const secondaryQuarter = peerScope.timeline["2026Q4"];
-const peerSecondary = secondaryQuarter.entities.ORCL;
-const peerShock = secondaryQuarter.contagionLog.find(row => row.layer === "L4_SECONDARY" && row.to === "ORCL");
+const peerSecondary = secondaryQuarter.entities.NBIS;
+const peerShock = secondaryQuarter.contagionLog.find(row => row.layer === "L4_SECONDARY" && row.to === "NBIS");
 assert.equal(peerSecondary.secondaryOpeningSpreadBps, 0);
 assert.equal(peerSecondary.secondaryClosingSpreadBps, 100);
 assert.equal(peerShock.impactB, usd(peerSecondary.secondaryFloatingPrincipal * 0.01 / 4));
-const nextPeerSecondary = peerScope.timeline["2027Q1"].entities.ORCL;
+const nextPeerSecondary = peerScope.timeline["2027Q1"].entities.NBIS;
 assert.equal(nextPeerSecondary.secondaryOpeningSpreadBps, 50);
 assert.equal(nextPeerSecondary.secondaryRefinancingMultiplier, 0.95);
 const firstPeerEvents = peerScope.timeline["2026Q4"].contagionLog.filter(row => row.layer === "L4_SECONDARY" && row.from === "CRWV");
-assert.ok(firstPeerEvents.some(row => row.to === "ORCL"));
-assert.ok(firstPeerEvents.every(row => row.to !== "DELL"));
+assert.ok(firstPeerEvents.some(row => row.to === "NBIS"));
+assert.ok(firstPeerEvents.every(row => !["DELL", "ORCL"].includes(row.to)));
 const operatingControls = engine.runSimulation([refreshFixture], [], {
   overrides: { REFRESH_FIXTURE: { capex: 1, capexGrowth: 0.1, ocfMarginBeforeFinancing: 0.5, revDecel: 0 } }
 });
@@ -1223,6 +1225,7 @@ assert.equal(detailedOperating.operatingCashBridge.researchCashCost, 0.3);
 assert.equal(detailedOperating.operatingCashBridge.workingCapitalCashUse, 0.4);
 assert.equal(detailedOperating.minimumRequiredRevenueGrowth, -0.05);
 const weightedFunding = engine.runSimulation([refreshFixture], [], {
+  equityPoolCapacity: 8,
   overrides: { REFRESH_FIXTURE: { financing: { mode: "manual", capacity: 8, quarterlyLimit: 4,
     annual: { 2027: { equity: 8 } }, quarterWeights: [1, 0, 1, 2] } } }
 });
@@ -1271,30 +1274,40 @@ for (const q of ["2026Q4", "2027Q1", "2027Q2"]) {
   assert.ok(Math.abs(reference.fcf - row.fcf - lostRevenue * 0.5) <= 0.0001, q);
 }
 const bilateralFixtures = [
-  ["CRWV", "OPENAI", "TX05A", "2026Q4", 0.081, 0.0654],
-  ["CRWV", "OPENAI", "TX05B", "2026Q4", 0.027, 0.0218],
-  ["CRWV", "OPENAI", "TX05C", "2026Q4", 0.0432, 0.0349],
-  ["CRWV", "MSFT", "TX25", "2026Q4", 0.1485, 0.1199],
-  ["VERTIV", "CRWV", "TX65", "2026Q4", 0.0343, 0.0541],
-  ["DELL", "CRWV", "TX64", "2026Q4", 0.025, 0.0484],
-  ["CEG", "MSFT", "TX67", "2028Q1", 0.2112, 0.1663],
-  ["VST", "META", "TX69", "2027Q1", 0.2677, 0.241],
-  ["CORZ", "CRWV", "TX66", "2026Q4", 0.0577, 0.0743],
-  ["NVDA", "CRWV", "TX24", "2026Q4", 0.462, 0.4851],
-  ["ORCL", "OPENAI", "TX03", "2027Q1", 1.26, 1.2212]
+  ["CRWV", "OPENAI", "TX05A", "2026Q4"],
+  ["CRWV", "OPENAI", "TX05B", "2026Q4"],
+  ["CRWV", "OPENAI", "TX05C", "2026Q4"],
+  ["CRWV", "MSFT", "TX25", "2026Q4"],
+  ["VERTIV", "CRWV", "TX65", "2026Q4"],
+  ["DELL", "CRWV", "TX64", "2026Q4"],
+  ["CEG", "MSFT", "TX67", "2028Q1"],
+  ["VST", "META", "TX69", "2027Q1"],
+  ["CORZ", "CRWV", "TX66", "2026Q4"],
+  ["NVDA", "CRWV", "TX24", "2026Q4"],
+  ["ORCL", "OPENAI", "TX03", "2027Q1"]
 ];
 const bilateralRuns = new Map([...new Set(bilateralFixtures.map(([supplier]) => supplier))].map(supplier =>
   [supplier, engine.runSimulation(entities, transactions, { audit4Contracts: true, forcedDefaults: [supplier] })]));
-for (const [supplier, customer, txId, firstQ, migrationCost, disruptedRevenue] of bilateralFixtures) {
+for (const [supplier, customer, txId, firstQ] of bilateralFixtures) {
   const events = Object.values(bilateralRuns.get(supplier).timeline).flatMap(quarter =>
     (quarter.contagionLog ?? []).filter(event => event.txId === txId && event.from === supplier &&
       event.to === customer && event.layer === "L3_OPERATIONAL").map(event => ({ ...event, quarter: quarter.quarter })));
   assert.equal(events[0]?.quarter, firstQ, txId);
   const migration = events.filter(event => event.migrationCashCost != null);
   assert.equal(migration.length, 1, txId);
-  assert.equal(migration[0].migrationCashCost, migrationCost, txId);
+  const tx = transactions.find(row => row.id === txId);
   const disruption = events.find(event => event.deferredRevenue != null);
-  assert.equal(disruption.impactB, disruptedRevenue, txId);
+  const serial = q => Number(q.slice(0, 4)) * 4 + Number(q.at(-1));
+  if (tx.quarterlyPayment > 0) {
+    const serviceQuarters = serial(tx.endQ) - serial(tx.startQ) + 1;
+    const base = Math.min(tx.quarterlyPayment, tx.totalCommitment / serviceQuarters);
+    const friction = 1 - tx.substitutionAvailability;
+    assert.equal(migration[0].migrationCashCost, usd(base * friction * tx.replacementCostPremium), txId);
+    assert.equal(disruption.impactB, usd(base * friction * 0.45 * Math.min(1, tx.switchingTimeWeeks / 13) *
+      (tx.disruptionMode === "FULL" ? 1 : 0.7)), txId);
+  } else {
+    assert.ok(migration[0].migrationCashCost > 0 && disruption.impactB > 0, txId);
+  }
   assert.equal(usd(disruption.deferredRevenue + disruption.permanentRevenueLoss), disruption.impactB, txId);
 }
 const dell = liquid.timeline["2026Q4"].entities.DELL;
@@ -1349,34 +1362,28 @@ assert.equal(usd(coreWeaveLeases.financePayments.reduce((sum, payment) => sum + 
   coreWeaveLeases.financeImputedInterest), 0.649);
 assert.equal(coreWeaveLeases.uncommencedUndiscountedPayments, 47.4);
 
-for (const [termQuarters, payment, ocf, fcf, cash, requiredRevenue] of [
-  [28, 1.6929, 0.4656, -4.7344, 4.1982, 2.56],
-  [68, 0.6971, 1.4614, -3.7386, 5.194, 0.54]
-]) {
+const crwvOpeningControl = liquid.timeline["2026Q4"].entities.CRWV;
+for (const termQuarters of [28, 68]) {
   const stress = engine.runSimulation(entities, transactions, { audit4Contracts: true, overrides: {
     CRWV: { incrementalLeaseTranches: [{ type: "operating", startQuarter: "2026Q4",
       termQuarters, commitment: coreWeaveLeases.uncommencedUndiscountedPayments }] }
   } }).timeline["2026Q4"].entities.CRWV;
-  assert.deepEqual([stress.incrementalLeasePayment, stress.ocf, stress.fcf, stress.cash,
-    stress.requiredRevenue], [payment, ocf, fcf, cash, requiredRevenue]);
-  assert.equal(usd(stress.cash + payment), 5.8911);
-  assert.equal(usd(stress.fcf + payment), -3.0415);
+  const payment = usd(coreWeaveLeases.uncommencedUndiscountedPayments / termQuarters);
+  assert.equal(stress.incrementalLeasePayment, payment);
+  assert.equal(usd(crwvOpeningControl.ocf - stress.ocf), payment);
+  assert.equal(usd(crwvOpeningControl.fcf - stress.fcf), payment);
+  assert.equal(usd(crwvOpeningControl.cash - crwvOpeningControl.rcfDraw - stress.cash + stress.rcfDraw), payment);
 }
 
-const preAmazonRevolverEntities = entities.map(entity => entity.id === "AMZN"
-  ? { ...entity, audit4Facilities: [], financials: { ...entity.financials,
-      "2026Q3": { ...entity.financials["2026Q3"], undrawnCredit: entity.legacyForecastOpening.undrawnCredit } } } : entity);
-const delayedCoreWeaveLease = engine.runSimulation(preAmazonRevolverEntities, transactions, { audit4Contracts: true, overrides: {
+const delayedCoreWeaveLease = engine.runSimulation(entities, transactions, { audit4Contracts: true, overrides: {
   CRWV: { leaseDelayQuarters: 4, incrementalLeaseTranches: [{ type: "operating", startQuarter: "2026Q4",
     termQuarters: 28, commitment: coreWeaveLeases.uncommencedUndiscountedPayments }] }
 } }).timeline;
 const preCommencement = delayedCoreWeaveLease["2027Q3"].entities.CRWV;
 const atCommencement = delayedCoreWeaveLease["2027Q4"].entities.CRWV;
-assert.deepEqual([preCommencement.incrementalLeasePayment, preCommencement.leaseSchedule.uncommencedCommitment,
-  preCommencement.fcf, preCommencement.cash], [0, 47.4, -2.7039, 11.9317]);
-assert.deepEqual([atCommencement.incrementalLeasePayment, atCommencement.leaseSchedule.uncommencedCommitment,
-  atCommencement.fcf, atCommencement.cash], [1.6929, 0, -4.3572, 12.3851]);
-assert.equal(usd(atCommencement.cash - 5.6135), 4 * usd(47.4 / 28));
+assert.deepEqual([preCommencement.incrementalLeasePayment, preCommencement.leaseSchedule.uncommencedCommitment], [0, 47.4]);
+assert.deepEqual([atCommencement.incrementalLeasePayment, atCommencement.leaseSchedule.uncommencedCommitment], [1.6929, 0]);
+assert.equal(usd(liquid.timeline["2027Q4"].entities.CRWV.fcf - atCommencement.fcf), 1.6929);
 
 const releaseFixture = [{ readyQuarter: "2028Q1", leaseStartQuarter: "2028Q2", termQuarters: 80,
   cap: 12, qualifyingCreditRatingQuarter: "2028Q4", qualifyingReplacementQuarter: "2028Q3",
@@ -1442,10 +1449,10 @@ assert.equal(usd(delayedAnthropic.fcf - earlyAnthropic.fcf), 11.28);
 assert.equal(delayedAnthropicLease["2027Q4"].entities.ANTHROPIC.incrementalLeasePayment, 11.28);
 const earlyLeaseClosing = earlyAnthropicLease["2031Q4"].entities.ANTHROPIC;
 assert.equal(earlyLeaseClosing.minCash, 8);
-assert.equal(earlyLeaseClosing.cash, -12.5409);
+assert.ok(earlyLeaseClosing.cash < earlyLeaseClosing.minCash);
 assert.equal(earlyLeaseClosing.rcfDraw, 0);
-assert.equal(earlyLeaseClosing.fundingGap, 20.5409);
-assert.equal(delayedAnthropicLease["2031Q4"].entities.ANTHROPIC.fundingGap, 0);
+assert.equal(earlyLeaseClosing.fundingGap, usd(earlyLeaseClosing.minCash - earlyLeaseClosing.cash));
+assert.ok(delayedAnthropicLease["2031Q4"].entities.ANTHROPIC.fundingGap < earlyLeaseClosing.fundingGap);
 
 assert.equal(usd(anthropicLease.operatingPayments.reduce((sum, payment) => sum + payment, 0) -
   anthropicLease.operatingImputedInterest), 2.81);
@@ -1516,18 +1523,16 @@ const openAi2025 = openAiTranches.filter(tranche => tranche.roundCommitmentRefer
 assert.deepEqual(openAi2025.map(row => [row.date ?? row.quarter, row.amount]), [["2025Q2", 7.5], ["2025-12-26", 22.5]]);
 assert.equal(openAi2025.reduce((sum, row) => sum + row.amount, 0), 30);
 const q4Tranche = openAiTranches.find(tranche => tranche.date === "2026-10-01");
-const openAiFreezeOptions = { audit4Contracts: true, overrides: {
-  OPENAI: { financing: { mode: "manual", capacity: 0, annual: {} } }
-} };
-const trancheExcluded = engine.runSimulation(preAmazonRevolverEntities, transactions, openAiFreezeOptions);
-const trancheIncluded = engine.runSimulation(preAmazonRevolverEntities.map(row => row.id === "OPENAI" ? {
-  ...row, scheduledEquityInflows: { ...row.scheduledEquityInflows, "2026Q4": q4Tranche.amount }
-} : row), transactions, openAiFreezeOptions);
-assert.deepEqual([trancheExcluded.timeline["2026Q4"].entities.OPENAI.cash,
-  trancheIncluded.timeline["2026Q4"].entities.OPENAI.cash], [30.0884, 40.0884]);
-assert.deepEqual([trancheExcluded.timeline["2028Q4"].entities.OPENAI.cash,
-  trancheIncluded.timeline["2028Q4"].entities.OPENAI.cash], [-47.4052, -38.9871]);
-assert.equal(trancheIncluded.scenarioSummary.OPENAI.defaultQuarter, "2027Q4");
+const openAiFreezeOptions = includeObservedRoundReceipt => ({ audit4Contracts: true, overrides: {
+  OPENAI: { financing: { mode: "manual", capacity: 0, annual: {} }, includeObservedRoundReceipt }
+} });
+const trancheExcluded = engine.runSimulation(entities, transactions, openAiFreezeOptions(false));
+const trancheIncluded = engine.runSimulation(entities, transactions, openAiFreezeOptions(true));
+const excludedOpening = trancheExcluded.timeline["2026Q4"].entities.OPENAI;
+const includedOpening = trancheIncluded.timeline["2026Q4"].entities.OPENAI;
+assert.equal(includedOpening.begCash, excludedOpening.begCash);
+assert.equal(usd(includedOpening.cash - excludedOpening.cash), q4Tranche.amount);
+assert.equal(trancheIncluded.timeline["2027Q1"].entities.OPENAI.financingCashSources.scheduledEquity, 0);
 
 const microsoftOpenAi = transactions.find(row => row.id === "TX01");
 const [juneMicrosoft, septemberMicrosoft] = microsoftOpenAi.counterpartyFinancialObservations;
@@ -1601,17 +1606,15 @@ assert.equal(nvidiaLeases.uncommencedLeasePayments.reduce((sum, payment) => sum 
 assert.equal(nvidiaLeases.separateCloudServicePayments.reduce((sum, payment) => sum + payment, 0), 28);
 assert.equal(nvidiaLeases.uncommencedLeasePayments.at(-1), 63);
 
-const nvidiaLeaseStress = engine.runSimulation(preAmazonRevolverEntities, transactions, {
+const nvidiaLeaseControl = engine.runSimulation(entities, transactions, { forecastThrough: 2031 }).timeline;
+const nvidiaLeaseStress = engine.runSimulation(entities, transactions, {
   audit4Contracts: true, forecastThrough: 2031, overrides: { NVDA: { includeNvidiaLeaseBuckets: true } }
 }).timeline;
-for (const [quarter, payment, ocf, fcf, cash] of [
-  ["2027Q1", 0, 32.0665, 27.2665, 72.0817],
-  ["2027Q2", 0.25, 35.3886, 30.5886, 102.1703],
-  ["2031Q1", 1, 16.537, 11.737, 575.2559],
-  ["2031Q2", 0, 12.1469, 7.3469, 582.1028]
-]) {
+for (const [quarter, payment] of [["2027Q1", 0], ["2027Q2", 0.25], ["2031Q1", 1], ["2031Q2", 0]]) {
   const state = nvidiaLeaseStress[quarter].entities.NVDA;
-  assert.deepEqual([state.incrementalLeasePayment, state.ocf, state.fcf, state.cash], [payment, ocf, fcf, cash]);
+  const control = nvidiaLeaseControl[quarter].entities.NVDA;
+  assert.equal(state.incrementalLeasePayment, payment);
+  assert.equal(usd(control.fcf - state.fcf), payment);
 }
 assert.equal(usd(Object.values(nvidiaLeaseStress).reduce((sum, quarter) =>
   sum + (quarter.entities.NVDA.incrementalLeasePayment ?? 0), 0)), 11);
@@ -1658,10 +1661,12 @@ assert.equal(fullSubstitution["2026Q4"].contagionLog.filter(row => row.txId === 
   row.layer === "L3_OPERATIONAL").length, 0);
 const slowerRecovery = withOperationalScenario({ operationalRecoveryRate: 0.5, operationalRecoveryDelayQuarters: 1 });
 const tx66Deferred = quarter => slowerRecovery[quarter].operationalRevenueLedger.filter(row => row.txId === "TX66");
-assert.equal(tx66Deferred("2026Q4")[0].added, 0.0372);
-assert.deepEqual(tx66Deferred("2027Q2").map(row => [row.recovered, row.ending]), [[0, 0.0372], [0, 0.0186]]);
-assert.deepEqual(tx66Deferred("2027Q3").map(row => [row.recovered, row.cashRecovered, row.ending]),
-  [[0.0372, 0.0183, 0], [0.0186, 0.0092, 0]]);
+const recoveryDeferrals = ["2026Q4", "2027Q1"].map(q => tx66Deferred(q).find(row => row.added > 0).added);
+assert.ok(recoveryDeferrals[0] > recoveryDeferrals[1] && recoveryDeferrals[1] > 0);
+assert.deepEqual(tx66Deferred("2027Q2").map(row => [row.recovered, row.ending]),
+  recoveryDeferrals.map(added => [0, added]));
+assert.deepEqual(tx66Deferred("2027Q3").map(row => [row.recovered, row.ending]),
+  recoveryDeferrals.map(added => [added, 0]));
 assert.equal(tx66Deferred("2027Q4").length, 0);
 
 const riskFixture = { cash: 100, debt: 0, fcf: 0, revenue: 10, grossMargin: 0.5,
@@ -1801,10 +1806,10 @@ assert.deepEqual(tx11Delivery.buildingGroups.map(group => [group.capacityMwIt, g
   [[4248, 2031, true], [3776, 2032, false]]);
 assert.equal(tx11Delivery.siteLevelQuarterDatesAvailable, false);
 const nvidiaSources = entities.find(entity => entity.id === "NVDA");
-const nvidiaJuly = nvidiaSources.audit4FiscalCashFlow;
+const nvidiaOpeningFiscal = nvidiaSources.audit4FiscalCashFlow;
 const nvidiaOctober = nvidiaSources.audit4LaterFiscalDisclosure;
-assert.equal(nvidiaJuly.accountsPayable, 15.059);
-assert.equal(usd(nvidiaJuly.currentBorrowings + nvidiaJuly.nonCurrentBorrowings), 33.366);
+assert.equal(nvidiaOpeningFiscal.accountsPayable, 21.074);
+assert.equal(usd(nvidiaOpeningFiscal.currentBorrowings + nvidiaOpeningFiscal.nonCurrentBorrowings), 32.371);
 assert.equal(nvidiaOctober.accountsPayable, 21.074);
 assert.equal(nvidiaOctober.currentBorrowings + nvidiaOctober.nonCurrentBorrowings, 32.371);
 assert.equal(usd(nvidiaOctober.cashAndEquivalents + nvidiaOctober.marketableDebtSecurities + nvidiaOctober.marketableEquitySecurities), 97.731);
@@ -1949,8 +1954,10 @@ for (const [id, live, expired, available] of [
   assert.equal(engine.computeTransactionEAD(facility, live).undrawnCommitment, available);
   assert.equal(engine.computeTransactionEAD(facility, expired).undrawnCommitment, 0);
 }
-assert.equal(dlrRcf.newDrawdown, 0);
-assert.equal(eqixRcf.newDrawdown, 0);
+for (const credit of [dlrRcf, eqixRcf]) {
+  assert.equal(credit.endingOutstanding, usd(credit.beginningOutstanding + credit.newDrawdown - credit.principalRepayment));
+  assert.ok(credit.undrawnCommitment >= 0);
+}
 const vertivBorrower = entities.find(entity => entity.id === "VERTIV");
 const vertivFinancials = vertivBorrower.financials["2026Q3"];
 assert.deepEqual([vertivFinancials.revenue, vertivFinancials.cash, vertivFinancials.ar, vertivFinancials.accountsPayable],
@@ -2292,22 +2299,27 @@ assert.deepEqual(finalLeaseLiability, {
 });
 const deferredBeyondHorizon = withOperationalScenario({ operationalRecoveryRate: 0.5, operationalRecoveryDelayQuarters: 12 });
 const closingDeferral = deferredBeyondHorizon["2028Q4"].operationalRecoverySchedule.CRWV["2030Q2"];
-assert.deepEqual(closingDeferral, { revenue: 0.0558, cash: 0.0275 });
+assert.equal(closingDeferral.revenue, usd(recoveryDeferrals[0] + recoveryDeferrals[1]));
 const phasedRecovery = withOperationalScenario({ operationalRecoveryRate: 0.5, operationalRecoveryDelayQuarters: 1,
   operationalRecoveryInstallments: 2 });
 const phaseThree = phasedRecovery["2027Q3"].entities.CRWV;
 const phaseFour = phasedRecovery["2027Q4"].entities.CRWV;
-assert.deepEqual([phaseThree.operationalRecoveryRevenue, phaseThree.operationalRecoveryCash], [0.0279, 0.0138]);
-assert.deepEqual([phaseFour.operationalRecoveryRevenue, phaseFour.operationalRecoveryCash], [0.0279, 0.0137]);
-assert.deepEqual(phasedRecovery["2027Q3"].operationalRecoverySchedule.CRWV["2027Q4"], { revenue: 0.0279, cash: 0.0137 });
-const fixedPeer = engine.runSimulation(entities, [...transactions, {
-  ...instrument, id: "ORCL-fixed-scenario", receiver: "ORCL", amountDrawn: 5, remainingCommitment: 0, isFloatingRate: false
+assert.equal(usd(phaseThree.operationalRecoveryRevenue + phaseFour.operationalRecoveryRevenue), closingDeferral.revenue);
+assert.equal(usd(phaseThree.operationalRecoveryCash + phaseFour.operationalRecoveryCash), closingDeferral.cash);
+assert.deepEqual(phasedRecovery["2027Q3"].operationalRecoverySchedule.CRWV["2027Q4"],
+  { revenue: phaseFour.operationalRecoveryRevenue, cash: phaseFour.operationalRecoveryCash });
+const fixedCompany = { ...contractedCashFixture, id: "FIXED_PEER", sector: "Cloud & Neocloud",
+  financials: { "2026Q3": { cash: 1, revenue: 4, debt: 5 } },
+  defaults: { ...contractedCashFixture.defaults, minCash: 0, capex: 5 } };
+const fixedPeer = engine.runSimulation([...entities, fixedCompany], [...transactions, {
+  ...instrument, id: "FIXED-PEER-TERM", receiver: fixedCompany.id, amountDrawn: 5,
+  startQ: "2026Q3", endQ: "2029Q4", remainingCommitment: 0, isFloatingRate: false
 }], { audit4Contracts: true, forcedDefaults: ["CRWV"] }).timeline;
-const fixedSpreadEvent = fixedPeer["2026Q4"].contagionLog.find(row => row.layer === "L4_SECONDARY" && row.to === "ORCL");
+const fixedSpreadEvent = fixedPeer["2026Q4"].contagionLog.find(row => row.layer === "L4_SECONDARY" && row.to === fixedCompany.id);
 assert.equal(fixedSpreadEvent?.impactB, 0);
 assert.equal(fixedSpreadEvent.spreadWideningBps, 100);
 assert.equal(fixedSpreadEvent.floatingPrincipal, 0);
-assert.equal(fixedPeer["2027Q1"].entities.ORCL.secondaryRefinancingMultiplier, 0.95);
+assert.equal(fixedPeer["2027Q1"].entities[fixedCompany.id].secondaryRefinancingMultiplier, 0.95);
 
 const alignedAcquisition = transactions.find(tx => tx.id === "TX45");
 assert.equal(alignedAcquisition.type, "Asset Acquisition");

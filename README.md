@@ -123,3 +123,13 @@ Open **Contract and CapEx stress** in any simulator page to compare scenarios, i
 The main network uses the Round 5 model profile. Earlier audit replays and the Contract and CapEx stress dashboard retain their published calibration. See the [Round 5 findings and sensitivities](docs/round5_model_integrity.md). Run `node scripts/replay_round5.cjs` to reproduce the scenario tables.
 
 主网络使用第五轮模型口径。历史审计复算及合同与资本开支压力面板保留原有口径。参见[第五轮整改报告](docs/round5_model_integrity.md)。
+
+## Audit 5 model and validation
+
+Open any of the three HTML pages with the adjacent `vendor/` directory in place. The charts and scenario controls work offline.
+
+- [Remediation findings and research readiness](docs/audit5_remediation_report.md)
+- [Data validation and coverage](docs/audit5_data_validation_report.md)
+- [Baseline and stress outputs](docs/audit5_model_results.json)
+
+Run `node tests/audit5_remediation.cjs` for the independent accounting and contagion checks and `node scripts/replay_audit5.cjs` to regenerate the model outputs. Prior report tables document historical model revisions.

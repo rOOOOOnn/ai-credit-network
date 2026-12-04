@@ -1,6 +1,25 @@
-const engine = require("../engine/contagion_engine.js");
-const entities = require("../data/entities.json");
-const transactions = require("../data/transactions.json");
+const { execFileSync } = require("node:child_process");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const archive = "5c4c79c7cddb17341aba66505e4b88be6f221410";
+const load = file => execFileSync("git", ["show", archive + ":" + file], {
+  cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"]
+});
+let raw;
+try {
+  raw = ["engine/contagion_engine.js", "data/entities.json", "data/transactions.json"].map(load);
+} catch {
+  console.error("Git history is unavailable. Showing the saved pre-remediation replay.");
+  console.log(readFileSync(path.join(root, "docs/audit5_pre_remediation_round5.md"), "utf8").replace(/^\uFEFF/, "").trim());
+  process.exit(0);
+}
+const archived = { exports: {} };
+vm.runInNewContext(raw[0], { module: archived });
+const engine = archived.exports;
+const entities = JSON.parse(raw[1]);
+const transactions = JSON.parse(raw[2]);
 const options = { forecastThrough: 2033, includeFirstGpuRefresh: true, audit4Contracts: true };
 const base = { lifecycle: true, financing: true, forecasts: true };
 const severe = { round5: { ...base, path: "severe" },

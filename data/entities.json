@@ -1,13 +1,162 @@
 [
   {
     "id": "NVDA",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm", "evidenceStatus": "Disclosed", "materialPurchaseCommitments": 390, "materialCommitmentBuckets": {"FY2027 remainder": 69, "FY2028": 203, "FY2029": 92, "FY2030": 10, "FY2031": 8, "FY2032 and thereafter": 8}, "separateCloudServices": 28, "separateUncommencedLeasePayments": 74, "separateEquityCommitments": 20, "separateConditionalNeocloudMaximum": 32},
-    "audit4LeaseDisclosure": {"asOf":"2026-10-25","disclosedDate":"2026-11-17","uncommencedUndiscountedPayments":74,"fiscalBuckets":["FY2027 remaining","FY2028","FY2029","FY2030","FY2031","FY2032 and later"],"uncommencedLeasePayments":[0,1,2,4,4,63],"separateCloudServicePayments":[2,7,7,6,4,2],"expectedCommencementFiscalYears":[2027,2033],"maximumLeaseTermYears":20,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"},
-    "audit4HardwareDisclosure": {"assetClass":"Depreciable property and equipment, excluding buildings","accountingUsefulLifeRangeYears":[2,7],"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"},
-    "audit4FiscalCashFlow": {"fiscalPeriod":"FY2027Q2","periodStart":"2026-04-27","periodEnd":"2026-07-26","calendarBucket":"2026Q3","revenue":96.221,"ocf":24.077,"capex":2.677,"currentBorrowings":1,"nonCurrentBorrowings":32.366,"accountsPayable":15.059,"nonCurrentOperatingLeaseLiability":4.985,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm","cashFlowSourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"},
-    "audit4Liquidity": {"asOf":"2026-07-26","cashAndEquivalents":22.443,"currentInvestments":34.143,"knownRestrictedWithinCurrentInvestments":0,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"},
-    "audit4LaterFiscalDisclosure": {"fiscalPeriod":"FY2027Q3","periodEnd":"2026-10-25","disclosedDate":"2026-11-17","revenue":115.844,"cashAndEquivalents":29.089,"ocf":48.253,"cashPurchases":4.422,"assetPrincipal":0.054,"reportedFcf":43.777,"borrowings":32.371,"currentBorrowings":0,"nonCurrentBorrowings":32.371,"accountsPayable":21.074,"marketableDebtSecurities":24.423,"marketableEquitySecurities":44.219,"nonCurrentOperatingLeaseLiability":5.777,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"},
-    "audit4GuaranteeDisclosure": {"asOf":"2026-10-25","disclosedDate":"2026-11-17","total":118,"paidToDate":0,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm","categories":[{"id":"NVDA_NEOCLOUD_UNALLOCATED","label":"Neocloud land, power and shell","maximum":3.5,"priorNotionalEvidence":{"asOf":"2026-07-26","grossNotional":3.529,"partnerEscrow":0.712,"leaseTermYears":[5,7],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"}},{"id":"TX11","label":"SB Energy credit support","maximum":105},{"id":"NVDA_POWER_SYSTEMS_UNALLOCATED","label":"Power and systems credit support","maximum":9.5}],"counterpartyDisclosures":[{"beneficiary":"ION Digital Corp.","tenant":"Nscale Ward County LLC","project":"Ward County, Texas","maximumFaceAmount":0.8603,"coveredRentYears":5,"leaseTermMonths":126,"sourceAsOf":"2026-09-30","portfolioCategory":null,"overlapWithReportedPortfolio":"Unverified","sourceUrl":"https://www.sec.gov/Archives/edgar/data/2007691/000200769126000026/iondq32026propsupp333-2971.htm"}]},
+    "capexComposition": {
+      "maintenance": null,
+      "committed": null,
+      "discretionary": null,
+      "deferrable": null,
+      "cancellationCost": null,
+      "disclosedCapitalCommitments": null,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+      "evidenceStatus": "Disclosed",
+      "materialPurchaseCommitments": 390,
+      "materialCommitmentBuckets": {
+        "FY2027 remainder": 69,
+        "FY2028": 203,
+        "FY2029": 92,
+        "FY2030": 10,
+        "FY2031": 8,
+        "FY2032 and thereafter": 8
+      },
+      "separateCloudServices": 28,
+      "separateUncommencedLeasePayments": 74,
+      "separateEquityCommitments": 20,
+      "separateConditionalNeocloudMaximum": 32
+    },
+    "audit4LeaseDisclosure": {
+      "asOf": "2026-10-25",
+      "disclosedDate": "2026-11-17",
+      "uncommencedUndiscountedPayments": 74,
+      "fiscalBuckets": [
+        "FY2027 remaining",
+        "FY2028",
+        "FY2029",
+        "FY2030",
+        "FY2031",
+        "FY2032 and later"
+      ],
+      "uncommencedLeasePayments": [
+        0,
+        1,
+        2,
+        4,
+        4,
+        63
+      ],
+      "separateCloudServicePayments": [
+        2,
+        7,
+        7,
+        6,
+        4,
+        2
+      ],
+      "expectedCommencementFiscalYears": [
+        2027,
+        2033
+      ],
+      "maximumLeaseTermYears": 20,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+    },
+    "audit4HardwareDisclosure": {
+      "assetClass": "Depreciable property and equipment, excluding buildings",
+      "accountingUsefulLifeRangeYears": [
+        2,
+        7
+      ],
+      "accountingSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    },
+    "audit4FiscalCashFlow": {
+      "fiscalPeriod": "FY2027Q3",
+      "periodStart": "2026-07-27",
+      "periodEnd": "2026-10-25",
+      "calendarBucket": "2026Q3",
+      "revenue": 115.844,
+      "ocf": 48.253,
+      "capex": 4.422,
+      "currentBorrowings": 0,
+      "nonCurrentBorrowings": 32.371,
+      "accountsPayable": 21.074,
+      "nonCurrentOperatingLeaseLiability": 5.777,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+      "cashFlowSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+    },
+    "audit4Liquidity": {
+      "asOf": "2026-10-25",
+      "cashAndEquivalents": 29.089,
+      "currentInvestments": 68.642,
+      "knownRestrictedWithinCurrentInvestments": null,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+      "verifiedMarketableDebtSecurities": 24.423
+    },
+    "audit4LaterFiscalDisclosure": {
+      "fiscalPeriod": "FY2027Q3",
+      "periodEnd": "2026-10-25",
+      "disclosedDate": "2026-11-17",
+      "revenue": 115.844,
+      "cashAndEquivalents": 29.089,
+      "ocf": 48.253,
+      "cashPurchases": 4.422,
+      "assetPrincipal": 0.054,
+      "reportedFcf": 43.777,
+      "borrowings": 32.371,
+      "currentBorrowings": 0,
+      "nonCurrentBorrowings": 32.371,
+      "accountsPayable": 21.074,
+      "marketableDebtSecurities": 24.423,
+      "marketableEquitySecurities": 44.219,
+      "nonCurrentOperatingLeaseLiability": 5.777,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+    },
+    "audit4GuaranteeDisclosure": {
+      "asOf": "2026-10-25",
+      "disclosedDate": "2026-11-17",
+      "total": 118,
+      "paidToDate": 0,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+      "categories": [
+        {
+          "id": "NVDA_NEOCLOUD_UNALLOCATED",
+          "label": "Neocloud land, power and shell",
+          "maximum": 3.5,
+          "priorNotionalEvidence": {
+            "asOf": "2026-07-26",
+            "grossNotional": 3.529,
+            "partnerEscrow": 0.712,
+            "leaseTermYears": [
+              5,
+              7
+            ],
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+          }
+        },
+        {
+          "id": "TX11",
+          "label": "SB Energy credit support",
+          "maximum": 105
+        },
+        {
+          "id": "NVDA_POWER_SYSTEMS_UNALLOCATED",
+          "label": "Power and systems credit support",
+          "maximum": 9.5
+        }
+      ],
+      "counterpartyDisclosures": [
+        {
+          "beneficiary": "ION Digital Corp.",
+          "tenant": "Nscale Ward County LLC",
+          "project": "Ward County, Texas",
+          "maximumFaceAmount": 0.8603,
+          "coveredRentYears": 5,
+          "leaseTermMonths": 126,
+          "sourceAsOf": "2026-09-30",
+          "portfolioCategory": null,
+          "overlapWithReportedPortfolio": "Unverified",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2007691/000200769126000026/iondq32026propsupp333-2971.htm"
+        }
+      ]
+    },
     "name": "NVIDIA Corp.",
     "ticker": "NVDA",
     "cik": "0001045810",
@@ -15,7 +164,7 @@
     "ring": 1,
     "isPublic": true,
     "infraRole": 100,
-    "filingCoverage": "Full SEC 10-Q/10-K (2022Q1–2026Q3; Q3 FY27 PR Nov 17, 2026)",
+    "filingCoverage": "Full SEC 10-Q/10-K (2022Q1\u20132026Q3; Q3 FY27 PR Nov 17, 2026)",
     "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
     "confidence": "A",
     "dataType": "Actual",
@@ -165,7 +314,7 @@
         "revenueGrowth": null
       },
       "2026Q3": {
-        "revenue": 115.84,
+        "revenue": 115.844,
         "revenueSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
         "cash": 29.089,
         "cashSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
@@ -1365,20 +1514,149 @@
   },
   {
     "id": "ANTHROPIC",
-    "capexComposition": {"maintenance": null, "committed": null, "discretionary": null, "deferrable": null, "cancellationCost": null, "disclosedCapitalCommitments": null, "sourceUrl": null, "evidenceStatus": "Unavailable"},
-    "audit4Facilities": [{"id":"ANTHROPIC_RCF_RESTATED","type":"Direct Loan","payer":null,"receiver":"ANTHROPIC","announcedDate":"2026-11-18","startQ":"2026Q3","endQ":"2031Q3","maturityDate":"2031-09-04","totalCommitment":15,"principalOutstanding":0,"principalAsOfQuarter":"2026Q3","amountDrawn":null,"amountRepaid":null,"remainingCommitment":14.795,"lettersOfCredit":0.205,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","supersedesFacilityIds":["TX17A","TX17B"],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","exposureBasis":"Reported restated revolving commitment net of standby letters of credit; lender shares and earlier springing maturity inputs unavailable"}],
-    "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":451.2,"uncommencedStartYears":[2026,2028],"uncommencedWeightedAverageTermYears":10,"postCutoffSeparateCommitments":105.7,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","fiscalBuckets":["2026 remaining","2027","2028","2029","2030","Thereafter"],"operatingPayments":[0.057,0.303,0.462,0.445,0.466,2.491],"financePayments":[0.121,0.438,0.422,0.406,0.39,0.173],"operatingImputedInterest":1.414,"financeImputedInterest":0.276,"operatingLeaseLiability":2.81,"financeLeaseLiability":1.674,"separatePurchaseCommitments":[5.053,28.424,43.473,46.901,44.214,145.754]},
-    "verifiedFinancingHistory": {
-      "2023": {"dataType":"Actual","fullYear":true,"amounts":{"equity":0.448,"debt":1.750,"other":0.122},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"},
-      "2024": {"dataType":"Actual","fullYear":true,"amounts":{"equity":1.198,"debt":6.050,"other":0},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"},
-      "2025": {"dataType":"Actual","fullYear":true,"amounts":{"equity":16.659,"debt":3.450,"other":0},"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"}
+    "capexComposition": {
+      "maintenance": null,
+      "committed": null,
+      "discretionary": null,
+      "deferrable": null,
+      "cancellationCost": null,
+      "disclosedCapitalCommitments": null,
+      "sourceUrl": null,
+      "evidenceStatus": "Unavailable"
     },
-    "audit4Liquidity": {"asOf":"2026-09-30","cashAndEquivalents":95.6,"currentInvestments":36.3,"knownRestrictedWithinCurrentInvestments":0,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"},
+    "audit4Facilities": [
+      {
+        "id": "ANTHROPIC_RCF_RESTATED",
+        "type": "Direct Loan",
+        "payer": null,
+        "receiver": "ANTHROPIC",
+        "announcedDate": "2026-11-18",
+        "startQ": "2026Q3",
+        "endQ": "2031Q3",
+        "maturityDate": "2031-09-04",
+        "totalCommitment": 15,
+        "principalOutstanding": 0,
+        "principalAsOfQuarter": "2026Q3",
+        "amountDrawn": null,
+        "amountRepaid": null,
+        "remainingCommitment": 14.795,
+        "lettersOfCredit": 0.205,
+        "facilityKind": "Revolver",
+        "lenderAllocationVerified": false,
+        "isFloatingRate": true,
+        "networkLayer": "Financial",
+        "supersedesFacilityIds": [
+          "TX17A",
+          "TX17B"
+        ],
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "exposureBasis": "Reported restated revolving commitment net of standby letters of credit; lender shares and earlier springing maturity inputs unavailable"
+      }
+    ],
+    "audit4LeaseDisclosure": {
+      "asOf": "2026-09-30",
+      "uncommencedUndiscountedPayments": 451.2,
+      "uncommencedStartYears": [
+        2026,
+        2028
+      ],
+      "uncommencedWeightedAverageTermYears": 10,
+      "postCutoffSeparateCommitments": 105.7,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "fiscalBuckets": [
+        "2026 remaining",
+        "2027",
+        "2028",
+        "2029",
+        "2030",
+        "Thereafter"
+      ],
+      "operatingPayments": [
+        0.057,
+        0.303,
+        0.462,
+        0.445,
+        0.466,
+        2.491
+      ],
+      "financePayments": [
+        0.121,
+        0.438,
+        0.422,
+        0.406,
+        0.39,
+        0.173
+      ],
+      "operatingImputedInterest": 1.414,
+      "financeImputedInterest": 0.276,
+      "operatingLeaseLiability": 2.81,
+      "financeLeaseLiability": 1.674,
+      "separatePurchaseCommitments": [
+        5.053,
+        28.424,
+        43.473,
+        46.901,
+        44.214,
+        145.754
+      ]
+    },
+    "verifiedFinancingHistory": {
+      "2023": {
+        "dataType": "Actual",
+        "fullYear": true,
+        "amounts": {
+          "equity": 0.448,
+          "debt": 1.75,
+          "other": 0.122
+        },
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      "2024": {
+        "dataType": "Actual",
+        "fullYear": true,
+        "amounts": {
+          "equity": 1.198,
+          "debt": 6.05,
+          "other": 0
+        },
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      "2025": {
+        "dataType": "Actual",
+        "fullYear": true,
+        "amounts": {
+          "equity": 16.659,
+          "debt": 3.45,
+          "other": 0
+        },
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      }
+    },
+    "audit4Liquidity": {
+      "asOf": "2026-09-30",
+      "cashAndEquivalents": 95.6,
+      "currentInvestments": 36.3,
+      "knownRestrictedWithinCurrentInvestments": 0,
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
     "audit4Observations": {
       "cashAtQ3": 95.6,
-      "principalAtQ3": 6.2,
+      "principalAtQ3": 6.203,
       "nineMonthOperatingCashFlow": 6.569,
-      "nineMonthOperatingCashReconciliation": {"netLoss":-104.039,"stockCompensation":3.255,"depreciationAndAmortization":0.25,"fairValueRevaluation":94.324,"donationMatchingLiability":2.086,"otherFinancialInstruments":10.277,"otherNoncash":-0.011,"receivables":-7.076,"prepaidAndOtherAssets":1.435,"payablesAndOtherLiabilities":4.377,"leaseLiabilities":-0.011,"deferredRevenue":1.702},
+      "nineMonthOperatingCashReconciliation": {
+        "netLoss": -104.039,
+        "stockCompensation": 3.255,
+        "depreciationAndAmortization": 0.25,
+        "fairValueRevaluation": 94.324,
+        "donationMatchingLiability": 2.086,
+        "otherFinancialInstruments": 10.277,
+        "otherNoncash": -0.011,
+        "receivables": -7.076,
+        "prepaidAndOtherAssets": 1.435,
+        "payablesAndOtherLiabilities": 4.377,
+        "leaseLiabilities": -0.011,
+        "deferredRevenue": 1.702
+      },
       "nineMonthCashPpePurchases": 0.925,
       "nineMonthLeasedAssetAndEquipmentPrepayments": 1.955,
       "nineMonthFinanceLeasePrincipalPaid": 0.088,
@@ -1393,8 +1671,11 @@
         "finalIssuerNetCashProceedsUsd": null,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm"
       },
-      "noteExposureIds": ["TX12A", "TX12B", "TX14A"],
-      "nonCashConversionByQuarter": {"2026Q4": 0.5793},
+      "noteExposureIds": [
+        "TX12A",
+        "TX12B",
+        "TX14A"
+      ],
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
       "closingSourceUrl": "https://www.anthropic.com/news/ipo-close"
     },
@@ -1440,8 +1721,13 @@
       },
       "2026Q3": {
         "revenue": 17,
-        "cash": 35,
-        "debt": 0,
+        "cash": 95.6,
+        "cashDataType": "Actual",
+        "cashSourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "debt": 6.203,
+        "debtDataType": "Actual",
+        "debtBasis": "Aggregate outstanding principal of AWS note purchase agreements, before the IPO partial conversion.",
+        "debtSourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
         "ocf": 2.64,
         "capex": 0.3,
         "fcf": 2.34,
@@ -1451,15 +1737,15 @@
         "interestExp": 0,
         "undrawnCredit": 15,
         "dataType": "Assumption",
-        "disclosedDate": "2026-11-17",
-        "note": "Legacy quarterly model calibration. Audited September cash, principal and nine-month operating cash are separate observations in the final prospectus.",
+        "disclosedDate": "2026-11-19",
+        "note": "Mixed evidence. September cash and outstanding note principal are disclosed. Standalone quarterly revenue, OCF and CapEx remain model assumptions.",
         "fiscalPeriod": "2026Q3",
         "calendarPeriod": "2026Q3",
         "periodStart": "2026-07-01",
         "periodEnd": "2026-09-30",
         "restrictedCash": null,
         "shortTermDebt": null,
-        "longTermDebt": 0,
+        "longTermDebt": null,
         "debtMaturity": null,
         "accountsPayable": null,
         "offBalanceGuarantees": null,
@@ -1481,9 +1767,6 @@
       "refiSuccess": 0.88,
       "cashConv": 0.92,
       "minCash": 8
-    },
-    "scheduledEquityInflows": {
-      "2026Q4": 107.3
     },
     "hardwareSupplyShare": 0,
     "isHardwareSupplier": false,
@@ -1972,6 +2255,8 @@
         "capex": 11.11,
         "capexSourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
         "fcf": 32.863,
+        "fcfBasis": "Gross CapEx basis. Issuer adjusted FCF adds back proceeds from equipment sales and government incentives.",
+        "issuerAdjustedFcf": 33.199,
         "fcfSourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
         "ar": 31.793,
         "arSourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
@@ -3886,6 +4171,15 @@
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
     "disclosedDate": "2026-10-14",
+    "audit5CapitalProviderObservation": {
+        "status": "Actual",
+        "asOf": "2026-09-30",
+        "currency": "USD",
+        "unit": "billions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+        "cashAndDueFromBanks": 21.259,
+        "depositsWithBanks": 305.012
+      },
     "financials": {},
     "defaults": {
       "mode": "B",
@@ -3924,6 +4218,16 @@
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
     "disclosedDate": "2026-10-16",
+    "audit5CapitalProviderObservation": {
+        "status": "Actual",
+        "asOf": "2026-09-30",
+        "currency": "USD",
+        "unit": "billions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000293/ms-20260930.htm",
+        "cashAndEquivalents": 138.669,
+        "restrictedCash": 33.169,
+        "quarterlyNetRevenueRounded": 20.3
+      },
     "financials": {},
     "defaults": {
       "mode": "B",
@@ -3962,6 +4266,16 @@
     "dataType": "Actual",
     "latestDisclosedQuarter": "2026Q3",
     "disclosedDate": "2026-11-12",
+    "audit5CapitalProviderObservation": {
+        "status": "Actual",
+        "asOf": "2026-09-30",
+        "currency": "JPY",
+        "unit": "billions",
+        "sourceUrl": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf",
+        "cashAndEquivalents": 7432.165,
+        "consolidatedInterestBearingDebtIncludingLeases": 33719.282,
+        "sixMonthOperatingCashFlow": -527.298
+      },
     "financials": {},
     "defaults": {
       "mode": "B",

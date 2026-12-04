@@ -1,5 +1,7 @@
 # Round 5 model integrity review
 
+This report describes the earlier optional profile. Current findings and results appear in the [Audit 5 remediation report](audit5_remediation_report.md).
+
 The baseline is commit 7780f014d80b720e16971e3c5956431f89b56006. Every case reruns 50 entities and 82 input transactions to 2033Q4. Values are USD billions unless shown as percentages. A dash under first L3 means the trigger was absent within the window. The trigger is modeled liquidity exhaustion or a forced scenario event. It carries no legal finding or calibrated probability.
 
 ## Root causes and corrections

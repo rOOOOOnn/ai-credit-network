@@ -1,8 +1,14 @@
 {
-  "version": "v4.1-contract-rigidity",
+  "version": "v5.0-audit-remediation",
   "retrievedAt": "2026-11-25",
   "currency": "USD",
   "unit": "Billions",
+  "audit5Conventions": {
+    "contractualMaturity": "Operational service windows include endQ. Matured funded debt may retain lender EAD after draw availability expires.",
+    "convertedQ": "First quarter without funded principal after a confirmed full conversion.",
+    "quarterlyPayment": "Legacy operational run-rate proxy when no explicit cash schedule is present. Apply any term-wide exposure cap separately from cash postings.",
+    "capitalProviderObservation": "Source-native reference balances using the stated currency and period, separate from corporate forecast inputs."
+  },
   "entityCount": 50,
   "transactionCount": 82,
   "quarters": {
