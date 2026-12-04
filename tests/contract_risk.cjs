@@ -86,14 +86,18 @@ const companyRisk = id => baseline.riskRanking.find(row => row.id === id);
 assert.equal(companyRisk("MSFT").recognizedFinanceLeaseCash12m, 8.0468);
 assert.equal(companyRisk("MSFT").incrementalLeaseCash12m, null);
 assert.equal(companyRisk("MSFT").modeledMandatoryAndLease12m, 8.0468);
-assert.equal(companyRisk("ORCL").incrementalLeaseCash12m, 4.2354);
+assert.equal(companyRisk("ORCL").incrementalLeaseCash12m, null);
 assert.equal(companyRisk("ORCL").recognizedFinanceLeaseCash12m, null);
 const oracleLeaseMaturities = entities.find(entity => entity.id === "ORCL").capexComposition.recognizedLeaseMaturities;
 for (const lease of [oracleLeaseMaturities.operating, oracleLeaseMaturities.finance]) {
   close(lease.undiscounted - lease.imputedInterest, lease.liability);
 }
 close(oracleLeaseMaturities.operating.remainingFY2027 + oracleLeaseMaturities.finance.remainingFY2027, 3.839);
-assert.equal(companyRisk("ORCL").modeledMandatoryAndLease12m, 4.2354);
+assert.equal(companyRisk("ORCL").modeledMandatoryAndLease12m, null);
+const phasedOracle = engine.runSimulation(entities, transactions, {
+  overrides: { ORCL: { includeOracleUncommencedLeaseScenario: true } }
+}).riskRanking.find(row => row.id === "ORCL");
+assert.equal(phasedOracle.modeledMandatoryAndLease12m, 4.2354);
 assert.equal(companyRisk("OPENAI").modeledMandatoryAndLease12m, null);
 assert.ok(companyRisk("OPENAI").contractCoverage36m.visibleContracts > 0);
 assert.equal(companyRisk("OPENAI").contractCoverage36m.scheduledContracts, 0);
@@ -513,7 +517,8 @@ const fullCut = engine.runContractRiskScenario(entities, transactions, "fullUnal
 const maximumFlexibility = fullCut.riskRanking;
 const smciRisk = maximumFlexibility.find(row => row.id === "SMCI");
 const openingSmciRevenue = fullCut.timeline["2026Q4"].entities.SMCI.revenue;
-const smciLiquidity = fullCut.allQuarters.filter(q => q >= "2026Q4").map(q => fullCut.timeline[q].entities.SMCI);
+const smciLiquidity = fullCut.allQuarters.filter(q => q >= "2026Q4").slice(0, 4)
+  .map(q => fullCut.timeline[q].entities.SMCI);
 close(smciRisk.metrics.liquidityRisk, Math.max(...smciLiquidity.map(row =>
   row.minCash - row.cash - row.undrawnCredit + row.unpaidMaturityPrincipal)) / (4 * openingSmciRevenue), 0.0001);
 const ranked = maximumFlexibility.filter(row => row.rank != null);

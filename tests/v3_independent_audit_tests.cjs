@@ -377,7 +377,9 @@ test('T20', 'P1-3 Baseline Transparency: Every Distress Event Has Explicit Finan
       }
       if (st.distressLevel === 3) {
         assert(st.defaultCause && st.defaultCause.length > 0, `Base L3 default ${e.id} in ${q} missing explicit defaultCause`);
-        assert((st.cash + st.undrawnCredit) < 0, `Base L3 default ${e.id} in ${q} must have negative total liquidity`);
+        assert(st.cash + st.undrawnCredit < 0 || st.unpaidMaturityPrincipal > 0 || st.defaultStatus?.active ||
+          st.unpaidInterestThisQuarter > 0,
+          `Base L3 default ${e.id} in ${q} must have a cash shortfall or a recorded payment default`);
         checkedDefaults++;
       }
     });

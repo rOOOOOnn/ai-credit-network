@@ -30,6 +30,7 @@
     };
     const scenario = select(labels.scenario, "contractRiskScenario");
     const comparison = select(labels.comparison, "contractRiskComparison");
+    const proxy = select(labels.commercialExposure, "contractRiskCommercialExposure");
     const company = select(labels.company, "contractRiskCompany");
     company.setAttribute("aria-label", labels.company);
     const pickQuarter = select(labels.quarter, "contractRiskQuarter");
@@ -48,7 +49,11 @@
     };
     const cancelAmount = scenarioNumber(labels.assumedCancelAmount, "contractRiskCancelAmount");
     const cancellationFee = scenarioNumber(labels.assumedCancellationFee, "contractRiskCancellationFee");
+    const realization = scenarioNumber(labels.investmentRealization, "contractRiskInvestmentRealization");
+    realization.max = "100";
+    realization.value = "0";
     const option = (input, id, title) => { add(input, "option", title).value = id; };
+    for (const [id, title] of Object.entries(labels.commercialExposureBases)) option(proxy, id, title);
     for (const [id, title] of Object.entries(labels.scenarios)) {
       option(scenario, id, title);
       option(comparison, id, title);
@@ -208,7 +213,8 @@
 
     function recalculate() {
       const options = { ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
-        gpuCollateralHaircut: state.gpuCollateralHaircut };
+        gpuCollateralHaircut: state.gpuCollateralHaircut, commercialExposureBasis: proxy.value,
+        openingInvestmentSaleFraction: Math.min(100, Math.max(0, realization.valueAsNumber || 0)) / 100 };
       let comparisonOptions = options;
       const incrementalCash = cashInput.valueAsNumber;
       const quarter = pickQuarter.value;
@@ -242,6 +248,8 @@
     }
     scenario.addEventListener("change", recalculate);
     comparison.addEventListener("change", recalculate);
+    proxy.addEventListener("change", recalculate);
+    realization.addEventListener("change", recalculate);
     company.addEventListener("change", render);
     pickQuarter.addEventListener("change", recalculate);
     contractInput.addEventListener("change", recalculate);

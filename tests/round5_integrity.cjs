@@ -86,7 +86,7 @@ close(corrected.timeline["2027Q2"].entities.AMZN.baseCapexAssumption, 68.5);
 const terminal = corrected.timeline["2033Q4"].entities;
 assert.equal(terminal.AMZN.baseCapexAssumption, 60);
 const initialNvda = corrected.timeline["2026Q4"].entities.NVDA.standaloneRevenueGrowthAssumption;
-close(terminal.NVDA.standaloneRevenueGrowthAssumption, 0.02 + (initialNvda - 0.02) / 128);
+close(terminal.NVDA.standaloneRevenueGrowthAssumption, initialNvda / 128);
 close(terminal.AMZN.fcf, terminal.AMZN.ocf - terminal.AMZN.capex);
 const included = engine.runSimulation(entities, transactions, { ...options,
   overrides: { ANTHROPIC: { includeScheduledEquity: true } } });

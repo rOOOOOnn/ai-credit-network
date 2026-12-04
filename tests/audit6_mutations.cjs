@@ -16,7 +16,7 @@ const mutations = [
   ["preferential CoreWeave financing", "pool", 'options.financingPlans?.[e.id] ?? { mode: "manual", capacity: 0 }',
     'options.financingPlans?.[e.id] ?? (e.id === "CRWV" ? { mode: "manual", capacity: 30.8, quarterlyLimit: 8, annual: { 2027: { debt: 24.8, equity: 6 } } } : { mode: "manual", capacity: 0 })'],
   ["reset pool quarterly", "pool", "let oceanUsedThisQ = 0;", "let oceanUsedThisQ = 0; oceanFundingRemaining = oceanOpeningCapacity;"],
-  ["oversubscribe shared pool", "pool", "ocean.maxCapacity - oceanUsedThisQ, oceanFundingRemaining - privateReserve()", "ocean.maxCapacity - oceanUsedThisQ, Infinity"],
+  ["oversubscribe shared pool", "pool", "ocean.maxCapacity, oceanFundingRemaining - privateReserve()", "ocean.maxCapacity, Infinity"],
   ["irreversible L2", "commercial", "relationship.originalLoss * (1 - relationship.restoreFraction)", "relationship.originalLoss"],
   ["repeated L2 deduction", "commercial", "prev.commercialNeutralRevenue ?? priorQuarterRevenue", "priorQuarterRevenue"],
   ["repeated L4 events", "spread", "if (secondaryPairs.has(pair)) return;", "if (false) return;"],

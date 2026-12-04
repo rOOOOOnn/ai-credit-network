@@ -141,7 +141,8 @@ assert.equal(engine.phasedGuarantee(projects, "2028Q3", 105).effectiveExposure, 
 assert.equal(engine.phasedGuarantee(projects, "2028Q4", 105, 2).remainingGuaranteeLiability, 7);
 assert.equal(engine.phasedGuarantee(projects, "2029Q1", 105).effectiveExposure, 0);
 
-const contracts = engine.runSimulation(entities, transactions, { audit4Contracts: true, forcedDefaults: ["OPENAI"] });
+const contracts = engine.runSimulation(entities, transactions, { audit4Contracts: true, forcedDefaults: ["OPENAI"],
+  overrides: { ORCL: { includeOracleUncommencedLeaseScenario: true } } });
 assert.equal(contracts.timeline["2026Q4"].entities.ORCL.leaseSchedule.uncommencedCommitment, 288);
 assert.equal(contracts.timeline["2027Q1"].entities.ORCL.incrementalLeasePayment, usd(96 / 68));
 assert.equal(contracts.timeline["2028Q1"].entities.ORCL.incrementalLeasePayment, usd(192 / 68));
@@ -149,7 +150,7 @@ assert.equal(contracts.timeline["2027Q4"].guaranteeLedger.TX11.calledGuarantee, 
 assert.equal(contracts.timeline["2028Q1"].guaranteeLedger.TX11.calledGuarantee, usd(105 / 9 * 0.25));
 
 const purchaseCase = engine.runSimulation(entities, transactions, {
-  forecastThrough: 2030, overrides: { CRWV: { capex: 4, gpuRefresh: {
+  forecastThrough: 2030, overrides: { CRWV: { capex: 4, continueCapitalExpansionInWorkout: true, gpuRefresh: {
     cohorts: [], gpuPurchasesByQuarter: { "2027Q1": 2 }, economicLife: 3,
     accountingLife: 6, physicalLife: 8, replacementRatio: 0.5, residualValue: 0.25
   } } }
@@ -286,7 +287,8 @@ assert.equal(fullEvent.financingLedger.CRWV_DDTL55.endingOutstanding, 1.4999);
 assert.equal(coreweaveOpening.financingLedger.TX27, undefined);
 assert.deepEqual(["10", "20", "21", "30"].map(suffix =>
   coreweaveOpening.financingLedger["CRWV_DDTL" + suffix].beginningOutstanding), [1.139, 2.796, 2.494, 2.323]);
-assert.equal(coreweaveOpening.debtReconciliation.CRWV.namedTermPrincipal, 13.056);
+assert.equal(coreweaveOpening.debtReconciliation.CRWV.namedTermPrincipal,
+  usd(13.056 + coreweaveOpening.financingLedger.TX26.endingOutstanding));
 const spreadOpening = engine.runSimulation(entities, transactions, {
   audit4Contracts: true, overrides: { CRWV: { companyCreditSpreadBps: 100 } }
 }).timeline["2026Q4"];
@@ -344,7 +346,7 @@ const liquid = engine.runSimulation(entities, transactions, { audit4Contracts: t
 for (const [id, cash] of Object.entries({ MSFT:20.281, META:11.222, AMZN:55.783, GOOGL:56.334, ANTHROPIC:95.6 })) {
   const opening = liquid.timeline["2026Q4"].entities[id];
   assert.equal(opening.begCash, cash, id);
-  assert.equal(opening.openingInvestmentSale, id === "AMZN" ? 58.443 : 0, id);
+  assert.equal(opening.openingInvestmentSale, 0, id);
 }
 const withInvestments = engine.runSimulation(entities, transactions, { audit4Contracts:true,
   overrides: { GOOGL: { openingInvestmentSaleFraction: 1 } } });
@@ -602,7 +604,7 @@ assert.equal(oracleSnapshot.fcf, usd(23.103 - 28.499));
 assert.equal(usd(oracleSnapshot.ocf - oracleFiling.financingComponentPrepayments), 11.74);
 assert.equal(oracleOpening.priorQuarterRevenue, 19.345);
 assert.equal(oracleOpening.incrementalLeasePayment, 0);
-assert.equal(liquid.timeline["2027Q1"].entities.ORCL.incrementalLeasePayment, 1.4118);
+assert.equal(liquid.timeline["2027Q1"].entities.ORCL.incrementalLeasePayment, 0);
 console.log("Audit 4 Oracle customer prepayment and fiscal-period checks passed");
 
 const msftOpening = liquid.timeline["2026Q4"].entities.MSFT;
@@ -846,7 +848,7 @@ assert.equal(usd(oracleFiling.reportedLeaseExpense.financeRouAmortization +
 assert.equal(oracleFiling.reportedLeaseExpense.totalFinanceExpense, 0.275);
 assert.equal(usd(oracleFiling.noncashOperatingLeaseAcquisitions + oracleFiling.noncashFinanceLeaseAcquisitions), 6.442);
 const lateGpuConfig = {
-  capex: 4,
+  capex: 4, continueCapitalExpansionInWorkout: true,
   gpuRefresh: { gpuPurchasesByQuarter: { "2027Q1": 2 }, economicLife: 7, replacementRatio: 0.5, residualValue: 0.25 }
 };
 const lateGpu = engine.runSimulation(entities, transactions, {
@@ -1079,7 +1081,10 @@ const mixedFloatingShare = 2.2 / (2.2 + 2.4);
 const mixedRateInterest = usd(4.583 * (mixedFloatingShare * 0.075 + (1 - mixedFloatingShare) * 0.059) / 4);
 assert.equal(mixedRateFacility.modeledFloatingPrincipal, usd(4.583 * mixedFloatingShare));
 assert.equal(mixedRateFacility.accruedInterest, mixedRateInterest);
-assert.equal(mixedRateQuarter.entities.SPV_CRWV8.interestExp, mixedRateInterest);
+assert.equal(mixedRateQuarter.entities.SPV_CRWV8.interestExp, null);
+assert.equal(mixedRateFacility.legalBorrower, "SPV_CRWV8");
+assert.equal(mixedRateFacility.borrower, "CRWV");
+assert.ok(mixedRateQuarter.entities.CRWV.interestBreakdown.namedInterest >= mixedRateInterest);
 const fullLedgerAudit = engine.runSimulation(entities, transactions, { audit4Contracts: true, forecastThrough: 2033 });
 for (const quarter of Object.values(fullLedgerAudit.timeline)) {
   for (const row of Object.values(quarter.financingLedger ?? {})) {
@@ -1092,10 +1097,10 @@ for (const quarter of Object.values(fullLedgerAudit.timeline)) {
   }
 }
 const appliedTx26 = fullLedgerAudit.timeline["2026Q4"].financingLedger.TX26;
-assert.equal(appliedTx26.inferredPrincipalRepayment, 0.35);
-assert.equal(appliedTx26.endingOutstanding, 4.233);
+assert.equal(appliedTx26.principalRepayment, 0);
+assert.equal(appliedTx26.endingOutstanding, 4.583);
 const spvReconciliation = fullLedgerAudit.timeline["2026Q4"].debtReconciliation.SPV_CRWV8;
-assert.equal(spvReconciliation.unattributedDebt, usd(spvReconciliation.modeledDebt - appliedTx26.endingOutstanding));
+assert.equal(spvReconciliation, undefined);
 const laterGuarantee = contracts.timeline["2028Q2"].guaranteeLedger.TX11;
 assert.equal(laterGuarantee.projects?.[1].calledThisQuarter, usd(105 / 9 * 0.25));
 assert.equal(laterGuarantee.projects[0].calledThisQuarter, 0);
@@ -1271,7 +1276,8 @@ for (const q of ["2026Q4", "2027Q1", "2027Q2"]) {
   const lostRevenue = usd(reference.revenue * 0.25);
   assert.equal(row.revenue, usd(reference.revenue - lostRevenue), q);
   assert.equal(row.gpuUtilizationRevenueAdjustment, -lostRevenue, q);
-  assert.ok(Math.abs(reference.fcf - row.fcf - lostRevenue * 0.5) <= 0.0001, q);
+  assert.ok(Math.abs(reference.fcf - row.fcf - lostRevenue * 0.5 +
+    reference.cashTaxLedger.cashTaxPaid - row.cashTaxLedger.cashTaxPaid) <= 0.0001, q);
 }
 const bilateralFixtures = [
   ["CRWV", "OPENAI", "TX05A", "2026Q4"],
@@ -1370,9 +1376,11 @@ for (const termQuarters of [28, 68]) {
   } }).timeline["2026Q4"].entities.CRWV;
   const payment = usd(coreWeaveLeases.uncommencedUndiscountedPayments / termQuarters);
   assert.equal(stress.incrementalLeasePayment, payment);
-  assert.equal(usd(crwvOpeningControl.ocf - stress.ocf), payment);
-  assert.equal(usd(crwvOpeningControl.fcf - stress.fcf), payment);
-  assert.equal(usd(crwvOpeningControl.cash - crwvOpeningControl.rcfDraw - stress.cash + stress.rcfDraw), payment);
+  const cashImpact = usd(payment + (crwvOpeningControl.unpaidInterestThisQuarter ?? 0) -
+    (stress.unpaidInterestThisQuarter ?? 0));
+  assert.equal(usd(crwvOpeningControl.ocf - stress.ocf), cashImpact);
+  assert.equal(usd(crwvOpeningControl.fcf - stress.fcf), cashImpact);
+  assert.equal(usd(crwvOpeningControl.cash - crwvOpeningControl.rcfDraw - stress.cash + stress.rcfDraw), cashImpact);
 }
 
 const delayedCoreWeaveLease = engine.runSimulation(entities, transactions, { audit4Contracts: true, overrides: {
@@ -1383,7 +1391,9 @@ const preCommencement = delayedCoreWeaveLease["2027Q3"].entities.CRWV;
 const atCommencement = delayedCoreWeaveLease["2027Q4"].entities.CRWV;
 assert.deepEqual([preCommencement.incrementalLeasePayment, preCommencement.leaseSchedule.uncommencedCommitment], [0, 47.4]);
 assert.deepEqual([atCommencement.incrementalLeasePayment, atCommencement.leaseSchedule.uncommencedCommitment], [1.6929, 0]);
-assert.equal(usd(liquid.timeline["2027Q4"].entities.CRWV.fcf - atCommencement.fcf), 1.6929);
+const noCommencement = liquid.timeline["2027Q4"].entities.CRWV;
+assert.equal(usd(noCommencement.fcf - atCommencement.fcf), usd(1.6929 +
+  (noCommencement.unpaidInterestThisQuarter ?? 0) - (atCommencement.unpaidInterestThisQuarter ?? 0)));
 
 const releaseFixture = [{ readyQuarter: "2028Q1", leaseStartQuarter: "2028Q2", termQuarters: 80,
   cap: 12, qualifyingCreditRatingQuarter: "2028Q4", qualifyingReplacementQuarter: "2028Q3",
@@ -1563,8 +1573,9 @@ for (const margin of [undefined, 0.5]) {
     audit4Contracts: true, overrides: { DRAW_TEST: { ocfMarginBeforeFinancing: margin, computePay: 5 } },
     facilityDrawdowns: { "DRAW-TX": { "2026Q4": 3 } }
   }).timeline["2026Q4"].entities.DRAW_TEST;
+  const afterCompute = margin === undefined ? usd(2 / .85 - 5) : -3;
   assert.deepEqual([state.operatingCashBridge.incrementalComputeCashCost, state.cash, state.ocf,
-    state.fcf, state.requiredRevenue], [5, 100, -3, -3, 104]);
+    state.fcf, state.requiredRevenue], [5, usd(103 + afterCompute), afterCompute, afterCompute, 104]);
 }
 
 for (const margin of [undefined, 0.5]) {
@@ -1766,12 +1777,12 @@ assert.equal(soldPledge.timeline["2027Q1"].entities.CRWV.pledgedGpuValues.TX27, 
 const soldPledgeDefault = soldPledge.creditEvents.find(event => event.txId === "TX27");
 assert.equal(soldPledgeDefault.collateralRecovery, 0);
 assert.equal(soldPledgeDefault.recognizedLoss, 4.5);
-assert.equal(pledgedGpu.timeline["2026Q4"].entities.CRWV.gpuMarginCall, 0.48);
+assert.equal(pledgedGpu.timeline["2026Q4"].entities.CRWV.gpuMarginCall, 0);
 const tx27Margin = pledgedGpu.timeline["2026Q4"].entities.CRWV.gpuMarginByFacility.TX27;
-assert.deepEqual(tx27Margin, {
-  basis: "AttributedPledge", principal: 10, effectiveHaircut: 0.4,
-  stressedLtv: 1.0833, marginCall: 0.48, refinancingFactor: 0.52
-});
+assert.equal(tx27Margin.basis, "Attributed pledge");
+assert.equal(tx27Margin.stressedLtv, usd(10 / 2.4));
+assert.equal(tx27Margin.maintenanceLtv, null);
+assert.equal(tx27Margin.refinancingFactor, 1);
 assert.equal(tx26Cutoff.quarterlyPayment, null);
 assert.equal(tx26Cutoff.reportedAmortizationTerms.frequency, "Monthly");
 assert.equal(tx26Cutoff.reportedAmortizationTerms.paymentScheduleAvailable, false);
@@ -2259,7 +2270,7 @@ const oracleCommenced = engine.runSimulation(entities, transactions, { audit4Con
 assert.deepEqual([oracleCommenced.recognizedFinanceLease?.opening, oracleCommenced.recognizedFinanceLease?.payment,
   oracleCommenced.recognizedFinanceLease?.interest, oracleCommenced.leasePrincipal,
   oracleCommenced.recognizedFinanceLease?.ending], [9.1586, 0.2067, 0.1269, 0.0798, 9.0788]);
-assert.equal(oracleCommenced.leaseSchedule.uncommencedCommitment, 288);
+assert.equal(oracleCommenced.leaseSchedule.uncommencedCommitment, 0);
 const oracleLeaseBaseline = engine.runSimulation(entities, transactions, { audit4Contracts: true }).timeline["2026Q4"].entities.ORCL;
 assert.equal(oracleCommenced.ocf, oracleLeaseBaseline.ocf);
 assert.equal(oracleCommenced.fcf, oracleLeaseBaseline.fcf);

@@ -100,7 +100,11 @@ const suites = {
       const observed = all.filter(row => row.corporateRankEligible && row.inputStatus !== "Unavailable" && Number.isFinite(row.metrics[key]));
       observed.sort((a, b) => (key === "debtServiceRisk" ? a.metrics[key] - b.metrics[key] : b.metrics[key] - a.metrics[key]) ||
         a.id.localeCompare(b.id));
-      for (let i = 0; i < observed.length; i++) assert.equal(observed[i].dimensionRanks[key], i + 1, key);
+      for (const row of observed) {
+        const valuesAhead = observed.filter(peer => key === "debtServiceRisk"
+          ? peer.metrics[key] < row.metrics[key] : peer.metrics[key] > row.metrics[key]);
+        assert.equal(row.dimensionRanks[key], valuesAhead.length + 1, key);
+      }
     }
   },
   pool() {
@@ -136,7 +140,8 @@ const suites = {
     for (const result of [base, r, p]) for (const period of Object.values(result.timeline)) {
       const row = period.scenarioFundingPools?.[lender];
       if (!row) continue;
-      close(row.openingCapacity + row.cumulativeRepayments - row.cumulativeDrawdowns, row.remainingScenarioCapacity);
+      close(row.openingCapacity + row.cumulativeRepayments + row.cumulativeInterest -
+        row.cumulativeDrawdowns, row.remainingScenarioCapacity);
       assert.ok(row.remainingScenarioCapacity >= 0);
     }
   },

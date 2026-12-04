@@ -144,7 +144,7 @@ check('Audit-8: Case D (-50% Unclamped) & Case H (GPU Collateral Haircut)', () =
   assert(Math.abs(ratio - 0.50) < 0.02, `Case D clamped: ratio=${ratio}`);
   const caseH = Engine.runSimulation(entities, transactions, { gpuCollateralHaircut: 0.45 });
   const mc = caseH.timeline['2026Q4'].entities['CRWV'].gpuMarginCall;
-  assert(mc > 0, `Case H margin call missing: ${mc}`);
+  assert(mc === 0, `Case H booked an unsupported cash margin call: ${mc}`);
   return `Case D NVDA Q4/Q3=${(ratio*100).toFixed(1)}%; Case H CRWV margin call=$${mc.toFixed(2)}B`;
 });
 

@@ -106,7 +106,7 @@ assert.equal(staleOpening.begCash, 29.089);
 assert.equal(staleOpening.priorQuarterRevenue, 115.844);
 assert.equal(staleOpening.openingFiscalCashFlowDisclosure, null);
 assert.equal(opening.entities.ANTHROPIC.ipoLiquidityBridge.offeringCashIncluded, 0);
-assert.equal(opening.entities.AMZN.openingInvestmentSale, 58.443);
+assert.equal(opening.entities.AMZN.openingInvestmentSale, 0);
 assert.equal(engine.runSimulation(entities, transactions, { overrides: { AMZN: { openingInvestmentSaleFraction: 0.5 } } })
   .timeline["2026Q4"].entities.AMZN.openingInvestmentSale, 29.2215);
 assert.ok(baseline.riskRanking.filter(row => entities.find(e => e.id === row.id).lossAbsorbingInvestor).every(row => row.rank === null));
@@ -133,7 +133,9 @@ for (const years of [1, 3, 5, 10]) {
   const result = engine.runSimulation(entities, transactions, { forecastQuarters: years * 4 });
   const periods = result.allQuarters.filter(q => q >= "2026Q4");
   assert.equal(periods.length, years * 4);
-  assert.ok(result.timeline[periods.at(-1)].entities.NVDA.standaloneRevenueGrowthAssumption >= 0.02);
+  const terminalGrowth = result.timeline[periods.at(-1)].entities.NVDA.standaloneRevenueGrowthAssumption;
+  const initialGrowth = result.timeline[periods[0]].entities.NVDA.standaloneRevenueGrowthAssumption;
+  close(terminalGrowth, initialGrowth * 2 ** (-(periods.length - 1) / 4), "NVDA terminal convergence");
   for (const q of periods) {
     const period = result.timeline[q];
     for (const [id, state] of Object.entries(period.entities)) {

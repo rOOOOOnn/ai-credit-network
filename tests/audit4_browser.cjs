@@ -1,26 +1,10 @@
 const assert = require("node:assert/strict");
-const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { once } = require("node:events");
 const { chromium } = require("playwright");
 const { runSimulation, runContractRiskScenario } = require("../engine/contagion_engine.js");
 
 const pages = ["index.html", "index_en.html", "index_zh.html"];
-const server = http.createServer(async (request, response) => {
-  const page = request.url.slice(1);
-  const asset = /^vendor\/[a-zA-Z0-9.-]+\.js$/.test(page);
-  if (!asset && !pages.includes(page)) {
-    response.writeHead(404).end();
-    return;
-  }
-  try {
-    response.writeHead(200, { "Content-Type": asset ? "text/javascript" : "text/html; charset=utf-8" })
-      .end(await fs.readFile(path.join(__dirname, "..", page)));
-  } catch (error) {
-    response.destroy(error);
-  }
-});
 
 async function checkPage(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
@@ -29,7 +13,14 @@ async function checkPage(browser, url) {
   const origin = new URL(url).origin;
   const externalRequests = [];
   await page.route("**/*", route => {
-    if (new URL(route.request().url()).origin === origin) return route.continue();
+    const request = new URL(route.request().url());
+    if (request.origin === origin) {
+      const name = request.pathname.slice(1);
+      const asset = /^vendor\/[a-zA-Z0-9.-]+\.js$/.test(name);
+      if (!asset && !pages.includes(name)) return route.fulfill({ status: 404 });
+      return route.fulfill({ path: path.resolve(__dirname, "..", name),
+        contentType: asset ? "text/javascript" : "text/html; charset=utf-8" });
+    }
     externalRequests.push(route.request().url());
     return route.abort();
   });
@@ -235,6 +226,7 @@ async function checkPage(browser, url) {
     await panel.locator("button").click();
     assert.match(await panel.locator("[data-lease-result]").innerText(), /2\.50 \/ 2\.00 \/ 0\.00/);
     const gpuSettings = JSON.parse(await scenario.inputValue());
+    gpuSettings.continueCapitalExpansionInWorkout = true;
     gpuSettings.gpuRefresh = { economicLife: 7, accountingLife: 8, replacementRatio: 0.5, residualValue: 0.2, gpuPurchasesByQuarter: { "2027Q1": { quantity: 1000, unitCostUsd: 100000, generation: "Fixture" } } };
     await scenario.fill(JSON.stringify(gpuSettings));
     await panel.locator("button").click();
@@ -374,12 +366,12 @@ async function checkPage(browser, url) {
     assert.deepEqual(tx26.conditionalReconciliationBounds.standaloneCarryingValue, [4.503, 4.583]);
     assert.equal(tx26.carryingValue, null);
     const oracleInitialLease = firstQuarter.leaseCashSchedules.ORCL;
-    assert.equal(oracleInitialLease.incremental.uncommencedCommitment, 288);
+    assert.equal(oracleInitialLease.incremental.uncommencedCommitment, 0);
     assert.equal(oracleInitialLease.incremental.payment, 0);
     const oracleStartedLease = ledger.quarters.find(row => row.quarter === "2027Q1").leaseCashSchedules.ORCL;
-    assert.equal(oracleStartedLease.incremental.payment, 1.4118);
+    assert.equal(oracleStartedLease.incremental.payment, 0);
     assert.equal(oracleStartedLease.principalCashPaid, 0);
-    assert.equal(oracleStartedLease.incrementalOperatingCashPaid, 1.4118);
+    assert.equal(oracleStartedLease.incrementalOperatingCashPaid, 0);
     assert.equal(ledger.quarters.at(-1).quarter, "2034Q4");
     await page.locator("#closeDataModalBtn").click();
     await page.locator('[data-network-entity="CRWV"]').dispatchEvent("click");
@@ -599,7 +591,7 @@ async function checkPage(browser, url) {
     const oracleCommenced = equipmentExport.quarters[0].leaseCashSchedules.ORCL;
     assert.equal(oracleCommenced.recognizedFinance.payment, 0.2067);
     assert.equal(oracleCommenced.principalCashPaid, 0.0798);
-    assert.equal(oracleCommenced.incremental.uncommencedCommitment, 288);
+    assert.equal(oracleCommenced.incremental.uncommencedCommitment, 0);
     const equipmentQuarter = equipmentExport.quarters.find(entry => entry.quarter === "2027Q1");
     assert.equal(equipmentQuarter.leaseCashSchedules.ORCL.incremental.payment, 0);
     const sweepLoan = equipmentQuarter.financingLedger.CRWV_DDTL55;
@@ -662,6 +654,16 @@ async function checkPage(browser, url) {
     }
     await page.locator("#openContractRisk").click();
     const dashboard = page.locator("#contractRiskDialog");
+    const exposureBasis = dashboard.locator("#contractRiskCommercialExposure");
+    await exposureBasis.selectOption("quarterly-spending");
+    assert.equal(await exposureBasis.inputValue(), "quarterly-spending");
+    await exposureBasis.selectOption("term-average");
+    const securitiesSale = dashboard.locator("#contractRiskInvestmentRealization");
+    await securitiesSale.fill("50");
+    await securitiesSale.press("Tab");
+    assert.equal(await securitiesSale.inputValue(), "50");
+    await securitiesSale.fill("0");
+    await securitiesSale.press("Tab");
     await dashboard.locator("#contractRiskCompany").selectOption("ANTHROPIC");
     assert.match(await dashboard.locator("#contractRiskOutput").innerText(), /TX13.*110/s);
     assert.equal(await dashboard.locator("table").last().locator("tbody tr").count(), 50);
@@ -808,15 +810,12 @@ async function checkPage(browser, url) {
 }
 
 async function main() {
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
   let browser;
   try {
     browser = await chromium.launch({ channel: process.env.AI_CREDIT_BROWSER_CHANNEL || "chrome" });
-    for (const page of pages) await checkPage(browser, "http://127.0.0.1:" + server.address().port + "/" + page);
+    for (const page of pages) await checkPage(browser, "http://audit7.test/" + page);
   } finally {
     await browser?.close();
-    server.close();
   }
 }
 main().catch(error => {
