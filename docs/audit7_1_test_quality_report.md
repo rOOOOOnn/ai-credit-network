@@ -13,3 +13,5 @@ The local environment is Windows. Node suites are run separately as `node tests/
 | M71-D | Sum identified lender impairment → substitute all recognized credit losses | $4B debt impairment and $2B guarantee |
 
 All seven mutations were detected by a financial assertion or state transition. The five Audit 7 and fifteen Audit 6 mutations retain their own suites. Run `node tests/audit7_1_independent.cjs` for the 41 direct assertions and `node tests/audit7_1_replay.cjs` for the 48 scenarios, 55 reverse-stress points, published schema and exact reproducibility. All are wired into the existing Ubuntu, Windows and macOS workflow matrix. A remote job is counted only after GitHub returns a successful conclusion.
+
+The first remote browser attempt stopped before testing because the pinned Playwright release could not install Chromium on Ubuntu 26.04. The browser matrix now names supported Ubuntu and macOS image versions, while the Node matrix retains the original runner coverage.
