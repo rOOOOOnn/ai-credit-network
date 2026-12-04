@@ -54,6 +54,11 @@ jobs:
       - name: Verify Audit 5 remediation
         run: node tests/audit5_remediation.cjs
 
+      - name: Verify Audit 6 behavior and mutation detection
+        run: |
+          node tests/audit6_remediation.cjs
+          node tests/audit6_mutations.cjs
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

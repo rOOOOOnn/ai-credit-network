@@ -7,9 +7,6 @@
 <script src="vendor/tailwind-3.4.17.js"></script>
 <script src="vendor/d3-7.9.0.min.js"></script>
 <script src="vendor/chart-4.4.1.umd.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0C0F14;
@@ -25,13 +22,13 @@
     --warn: #D99B38;
   }
   body {
-    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
     color: var(--ink);
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  .mono { font-family: 'JetBrains Mono', monospace; }
+  .mono { font-family: 'Cascadia Mono', monospace; }
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #262E3D; border-radius: 3px; }
@@ -1364,7 +1361,7 @@ body { height: 100dvh; width: 100%; }
     const newCommitment = previous ? 0 : money(nonnegative(terms.remainingObligation));
     const outstanding = previous?.unpaidObligations ?? 0;
     const pending = previous?.deferredBalance ?? 0;
-    const scheduled = compareQuarter(quarter, tx.endQ) <= 0
+    const scheduled = !policy.stopNewServiceBilling && compareQuarter(quarter, tx.endQ) <= 0
       ? (terms.paymentSchedule ?? []).find(row => row.quarter === quarter) : null;
     const freeCommitment = money(Math.max(0, openingCommitment + newCommitment - outstanding - pending));
     const notice = terms.noticePeriodMonths;
@@ -1529,14 +1526,6 @@ body { height: 100dvh; width: 100%; }
     severe: { amazonCapex: [75, 75, 75, 75], amazonCashConversionMultiplier: 0.9, nvidiaGrowth: [0.08, -0.05, -0.06, -0.02] }
   };
 
-  function round5DefaultFinancing(entityId, includeEquity = true) {
-    if (entityId !== "CRWV") return null;
-    const equity = includeEquity ? 6 : 0;
-    return {
-      mode: "manual", capacity: 24.8 + equity, quarterlyLimit: 6.2 + equity / 4,
-      annual: { 2027: { debt: 24.8, equity } }
-    };
-  }
 
   function round5PathValue(annualAnchors, quarterIndex) {
     const yearIndex = Math.floor(quarterIndex / 4);
@@ -1589,8 +1578,15 @@ body { height: 100dvh; width: 100%; }
     if (!forecastPath) throw new RangeError("Unknown Round 5 forecast path: " + round5.path);
     const financingRemaining = {};
     const commercialLosses = new Map();
+    const defaultEvents = [];
+    const commercialEvents = [];
+    const borrowerDefaults = new Map();
+    const rateResets = new WeakMap();
     const secondaryPairs = new Set();
-    let oceanFundingRemaining = nonnegative(ocean.cumulativeCapacity ?? ocean.maxCapacity);
+    const oceanOpeningCapacity = nonnegative(ocean.cumulativeCapacity ?? ocean.maxCapacity);
+    let oceanFundingRemaining = oceanOpeningCapacity;
+    let oceanCumulativeDraws = 0;
+    let oceanCumulativeRepayments = 0;
     let equityFundingRemaining = nonnegative(options.equityPoolCapacity ?? 6);
     const cumulativeScenarioEquity = {};
     const equityOwnershipRetention = {};
@@ -1618,7 +1614,7 @@ body { height: 100dvh; width: 100%; }
         DEBT_TX_TYPES.includes(tx.type) && !tx.drawTenorQuarters;
       return canExtend && /^\d{4}Q[1-4]$/.test(extension ?? "") &&
         /^\d{4}Q[1-4]$/.test(tx.endQ ?? "") && compareQuarter(extension, tx.endQ) > 0
-        ? { ...tx, originalMaturityQuarter: tx.endQ, endQ: extension } : tx;
+        ? { ...tx, originalMaturityQuarter: tx.endQ, endQ: extension } : { ...tx };
     });
     const reportedAnthropic = entities.find(e => e.id === "ANTHROPIC")?.audit4Observations;
     for (const tx of transactions) txById.set(tx.id, tx);
@@ -1755,6 +1751,23 @@ body { height: 100dvh; width: 100%; }
 
     forwardQs.forEach((q, stepIdx) => {
       const status = q === QUARTER_PARTIAL ? "PARTIAL" : "FORECAST";
+      const forcedThisQuarter = new Set([...forcedDefaults, ...(options.forcedDefaultsByQuarter?.[q] ?? [])]);
+      for (const action of options.commercialActions?.[q] ?? []) {
+        const previous = commercialLosses.get(action.txId);
+        const tx = txById.get(action.txId);
+        if (!tx || !OPERATIONAL_TX_TYPES.includes(tx.type) || !isTransactionActive(tx, q, lifecycle) ||
+            typeof action.reason !== "string" || !action.reason.trim() || previous?.status === "Terminated") continue;
+        const restores = ["Reinstate", "Replace", "Partial recovery"].includes(action.kind);
+        if (restores && !previous) continue;
+        if (!restores && !["Terminate", "Suspend"].includes(action.kind)) continue;
+        const restoreFraction = action.kind === "Partial recovery" ? Math.max(0, Math.min(1, action.fraction ?? 0)) : restores ? 1 : 0;
+        const updated = { originalLoss: previous?.originalLoss ?? commercialQuarterlyProxy(tx) * defaultHaircut,
+          status: action.kind === "Terminate" ? "Terminated" : action.kind === "Suspend" ? "Suspended"
+            : restoreFraction === 1 ? "Restored" : "Partially restored", restoreFraction, actionQuarter: q };
+        commercialLosses.set(tx.id, updated);
+        commercialEvents.push({ quarter: q, txId: tx.id, payer: tx.payer, kind: action.kind, reason: action.reason,
+          previousStatus: previous?.status ?? null, ...updated });
+      }
       const visibleTxs = getVisibleTransactions(transactions, q, null, lifecycle);
       const activeTxs = lifecycle.contractualMaturity
         ? transactions.filter(tx => {
@@ -1767,6 +1780,7 @@ body { height: 100dvh; width: 100%; }
         : visibleTxs.filter(tx => isTransactionActive(tx, q));
       const states = {};
       let oceanUsedThisQ = 0;
+      let privateFacilityDraws = 0;
       const financingLedger = {};
       const refinancingOriginations = [];
       const guaranteeLedger = {};
@@ -1825,6 +1839,11 @@ body { height: 100dvh; width: 100%; }
             : 0,
           defaultExposure: previous?.defaultExposure ?? 0,
           defaulted: previous?.defaulted ?? false,
+          unpaidMaturityPrincipal: previous?.unpaidMaturityPrincipal ?? 0,
+          originalMaturedPrincipal: previous?.originalMaturedPrincipal ?? 0,
+          workoutRecoveredPrincipal: previous?.workoutRecoveredPrincipal ?? 0,
+          restructuredPrincipal: previous?.restructuredPrincipal ?? 0,
+          writtenOffPrincipal: previous?.writtenOffPrincipal ?? 0,
           accruedInterest: 0
         };
         if (tx.commercialPaperBackstop != null) row.commercialPaperBackstop = tx.commercialPaperBackstop;
@@ -1848,14 +1867,34 @@ body { height: 100dvh; width: 100%; }
         (facilityByBorrower[tx.receiver] ??= []).push(row);
       }
 
+      const poolLender = "PRIVATE_CREDIT_OCEAN";
+      const privateReserve = () => Object.values(financingLedger).reduce((sum, row) =>
+        sum + (row.lender === poolLender ? nonnegative(row.undrawnCommitment) : 0), 0);
+
+      const committedPrivateLimits = allocateFunding(Object.fromEntries(Object.values(financingLedger)
+        .filter(row => row.lender === poolLender)
+        .map(row => [row.txId, nonnegative(row.undrawnCommitment)])), oceanFundingRemaining);
+      const drawableFacility = row => {
+        const contractual = Math.min(nonnegative(row.undrawnCommitment), row.scenarioDrawLimit ?? Infinity);
+        return row.lender === poolLender
+          ? Math.min(contractual, committedPrivateLimits[row.txId] ?? 0, oceanFundingRemaining) : contractual;
+      };
+      const chargePrivateDraw = (row, amount) => {
+        committedPrivateLimits[row.txId] = money((committedPrivateLimits[row.txId] ?? 0) - amount);
+        privateFacilityDraws = money(privateFacilityDraws + amount);
+        oceanFundingRemaining = money(oceanFundingRemaining - amount);
+      };
+
       function drawFacilities(borrower, requested) {
         const rows = facilityByBorrower[borrower]?.filter(row => row.isRevolver);
         if (!rows?.length) return money(requested);
         const available = Object.fromEntries(rows.map(row =>
-          [row.txId, Math.min(row.undrawnCommitment, row.scenarioDrawLimit ?? Infinity)]));
+          [row.txId, drawableFacility(row)]));
         const allocation = allocateFunding(available, requested);
         for (const row of rows) {
-          const draw = allocation[row.txId];
+          const draw = row.lender === poolLender ? Math.min(allocation[row.txId], oceanFundingRemaining) : allocation[row.txId];
+          allocation[row.txId] = draw;
+          if (row.lender === poolLender) chargePrivateDraw(row, draw);
           row.newDrawdown = money(row.newDrawdown + draw);
           row.endingOutstanding = money(row.endingOutstanding + draw);
           if (row.cumulativeDrawdown !== null) row.cumulativeDrawdown = money(row.cumulativeDrawdown + draw);
@@ -1960,16 +1999,51 @@ body { height: 100dvh; width: 100%; }
           }
           return tx.isFloatingRate ? 1 : 0;
         };
-        const floatingPrincipal = myDebtTxs.reduce((sum, tx) => sum + loanPrincipal(tx) * floatingShare(tx), 0);
-        const totalTxPrincipal = myDebtTxs.reduce((s, tx) => s + loanPrincipal(tx), 0);
-        const floatShare = totalTxPrincipal > 0 ? Math.min(1, floatingPrincipal / totalTxPrincipal) : 0.35;
-
+        const overdue = (facilities ?? []).filter(row => row.unpaidMaturityPrincipal > 0 && !myDebtTxs.some(tx => tx.id === row.txId))
+          .map(row => txById.get(row.txId)).filter(Boolean);
+        const pricedDebtTxs = [...myDebtTxs, ...overdue];
+        const totalTxPrincipal = pricedDebtTxs.reduce((sum, tx) => sum + nonnegative(loanPrincipal(tx)), 0);
+        const namedScale = totalTxPrincipal > 0 ? Math.min(1, begDebt / totalTxPrincipal) : 1;
+        const residualDebt = Math.max(0, begDebt - totalTxPrincipal);
         const baseFixedRate = p.interestRate ?? 0.06;
         const oceanBaseRate = (ocean.interestRate ?? 7.5) / 100;
         const companySpreadBps = Math.min(2500, nonnegative(ov?.companyCreditSpreadBps));
-        const tightening = ((ocean.creditTighteningBps ?? 0) + (secondarySpreadBpsById[e.id] || 0) + companySpreadBps) / 10000;
-        const blendedRate = share => (1 - share) * baseFixedRate + share * Math.max(0.01, oceanBaseRate + tightening);
-        const effectiveRate = blendedRate(floatShare);
+        const spread = ((ocean.creditTighteningBps ?? 0) + (secondarySpreadBpsById[e.id] || 0) + companySpreadBps) / 10000;
+        const rateShock = (options.floatingRateShockBps ?? 0) / 10000;
+        const blendedRate = share => (1 - share) * baseFixedRate + share * Math.max(0, oceanBaseRate + spread + rateShock);
+        const rateFor = pricing => {
+          const last = rateResets.get(pricing);
+          const elapsed = last ? parseQuarterNumber(q) - parseQuarterNumber(last.quarter) : 0;
+          if (last && (q < (pricing.nextRepricingQuarter ?? q) ||
+              elapsed < (pricing.resetFrequencyQuarters ?? 1))) return last.rate;
+          const index = options.referenceRates?.[pricing.index];
+          const reference = typeof index === "number" ? index : index?.[q];
+          const base = reference ?? ({ SOFR: 0.04, EURIBOR: 0.025 })[pricing.index] ?? oceanBaseRate;
+          const low = pricing.spreadLow ?? pricing.spread ?? 0;
+          const high = pricing.spreadHigh ?? low;
+          const margin = low + (high - low) *
+            Math.max(0, Math.min(1, ov?.couponRangePosition ?? 0.5));
+          const rate = Math.min(pricing.cap ?? Infinity, Math.max(pricing.floor ?? 0, base + margin + rateShock));
+          rateResets.set(pricing, { quarter: q, rate });
+          return rate;
+        };
+        const debtProfile = e.audit6DebtProfile;
+        const fixedNotes = debtProfile?.fixedNoteCohorts ?? [];
+        const floatingNotes = debtProfile?.floatingNoteCohorts ?? [];
+        const face = [...fixedNotes, ...floatingNotes].reduce((sum, note) => sum + note.facePrincipal, 0);
+        const noteScale = face > 0 ? Math.min(1, residualDebt / face) : 0;
+        const residualFloatingShare = Math.max(0, Math.min(1, ov?.unclassifiedFloatingShare ?? 0));
+        const unmapped = residualDebt - face * noteScale;
+        const fixedInterest = fixedNotes.reduce((sum, note) => sum + note.facePrincipal * noteScale *
+          (note.couponLow + (note.couponHigh - note.couponLow) * Math.max(0, Math.min(1, ov?.couponRangePosition ?? 0.5))) / 4, 0);
+        const floatingNoteInterest = floatingNotes.reduce((sum, note) => sum + note.facePrincipal * noteScale * rateFor(note) / 4, 0);
+        const namedFloating = pricedDebtTxs.reduce((sum, tx) => sum +
+          nonnegative(loanPrincipal(tx)) * namedScale * floatingShare(tx), 0);
+        const floatingPrincipal = namedFloating + unmapped * residualFloatingShare +
+          floatingNotes.reduce((sum, note) => sum + note.facePrincipal * noteScale, 0);
+        const spreadSensitivePrincipal = unmapped * residualFloatingShare + pricedDebtTxs.reduce((sum, tx) =>
+          sum + (tx.pricing || Number.isFinite(tx.reportedCashCoupon) ? 0 :
+            nonnegative(loanPrincipal(tx)) * namedScale * floatingShare(tx)), 0);
         const disclosedCoupon = tx => useAudit4Contracts && Number.isFinite(tx?.reportedCashCoupon)
           ? tx.reportedCashCoupon : null;
         const couponBasis = (tx, principal) => principal / (tx?.couponPrincipalRatio ?? 1);
@@ -1994,16 +2068,16 @@ body { height: 100dvh; width: 100%; }
           }
           modeledInstallments.set(tx.id, { remainingMonths, principal: money(opening - balance), interest });
         }
-        const disclosedCouponAdjustment = myDebtTxs.reduce((sum, tx) => {
+        const instrumentInterest = (tx, principal) => {
           const coupon = disclosedCoupon(tx);
-          if (coupon === null) return sum;
-          const interest = modeledInstallments.get(tx.id)?.interest ?? couponBasis(tx, loanPrincipal(tx)) * coupon / 4;
-          return sum + interest - loanPrincipal(tx) * blendedRate(floatingShare(tx)) / 4;
-        }, 0);
-        const interestPaid = money(begDebt * effectiveRate / 4 + disclosedCouponAdjustment);
-        const secondaryIntAdd = secondarySpreadBpsById[e.id]
-          ? Number(((begDebt * floatShare * (secondarySpreadBpsById[e.id] / 10000)) / 4).toFixed(4))
-          : 0;
+          return modeledInstallments.get(tx?.id)?.interest ?? (coupon != null
+            ? couponBasis(tx, principal) * coupon / 4
+            : principal * (tx?.pricing ? rateFor(tx.pricing) : blendedRate(tx ? floatingShare(tx) : 0)) / 4);
+        };
+        const namedInterest = pricedDebtTxs.reduce((sum, tx) => sum + instrumentInterest(tx, nonnegative(loanPrincipal(tx))) * namedScale, 0);
+        const residualInterest = fixedInterest + floatingNoteInterest + unmapped * blendedRate(residualFloatingShare) / 4;
+        const interestPaid = money(namedInterest + residualInterest);
+        const secondaryIntAdd = money(spreadSensitivePrincipal * (secondarySpreadBpsById[e.id] ?? 0) / 40000);
 
         // Case H: GPU Collateral Haircut & LTV Trigger
         const gpuDebtTxs = myDebtTxs.filter(tx => tx.type === "GPU-backed Financing" || tx.type === "Equipment Financing");
@@ -2066,13 +2140,14 @@ body { height: 100dvh; width: 100%; }
         // 100% Maturity Wall with Refinancing Rollover (strictly on fundedEAD of maturing ACTIVE debt)
         const maturityByFacility = Object.fromEntries(myDebtTxs.map(tx => {
           const row = financingLedger[tx.id];
-          const due = row?.defaulted ? 0 : tx.endQ === q ? loanPrincipal(tx) :
+          const due = tx.endQ === q ? loanPrincipal(tx) :
             (row?.trancheBalances ?? []).filter(tranche => tranche.maturityQuarter === q)
               .reduce((sum, tranche) => sum + tranche.principal, 0);
           return [tx.id, money(due)];
         }));
         const maturingPrincipal = money(Object.values(maturityByFacility).reduce((sum, due) => sum + due, 0));
-        const refiRollover = Number((maturingPrincipal * availFactor * refiFactor).toFixed(4));
+        const refinancingEligible = Object.entries(maturityByFacility).reduce((sum, [id, due]) => sum + (financingLedger[id]?.defaulted ? 0 : due), 0);
+        const refiRollover = money(refinancingEligible * availFactor * refiFactor);
         const scheduledFacilityRepayments = Object.fromEntries((facilities ?? []).map(row => {
           const tx = transactions.find(item => item.id === row.txId);
           const equalPrincipalMonths = tx.principalSchedule?.equalPrincipalMonthsAtOpening ?? 0;
@@ -2104,7 +2179,7 @@ body { height: 100dvh; width: 100%; }
           if (sweep > 0) row.assumedCashSweepRequested = sweep;
           const requested = tx.endQ === q ? row.beginningOutstanding :
             (maturityByFacility[tx.id] ?? 0) + scheduledRepayment + eventSweep + sweep;
-          return [row.txId, row.defaulted ? 0 : Math.min(row.beginningOutstanding - row.nonCashConversion, requested)];
+          return [row.txId, Math.min(row.beginningOutstanding - row.nonCashConversion, row.defaulted ? maturityByFacility[tx.id] ?? 0 : requested)];
         }));
         const explicitRepayments = (facilities ?? []).reduce((sum, row) => {
           const tx = transactions.find(item => item.id === row.txId);
@@ -2121,17 +2196,18 @@ body { height: 100dvh; width: 100%; }
           genericRepayment + maturingPrincipal + explicitRepayments));
         let repaymentRoom = principalRepay;
         for (const row of facilities ?? []) {
-          const tx = myDebtTxs.find(item => item.id === row.txId);
-          const instrumentShare = useAudit4Contracts && tx ? floatingShare(tx) : floatShare;
+          const tx = txById.get(row.txId);
+          const instrumentShare = tx ? floatingShare(tx) : 0;
           row.modeledFloatingPrincipal = money(row.beginningOutstanding * instrumentShare);
           const coupon = disclosedCoupon(tx);
           const installment = modeledInstallments.get(row.txId);
-          row.accruedInterest = money(installment?.interest ?? (coupon == null ? row.beginningOutstanding * blendedRate(instrumentShare)
-            : couponBasis(tx, row.beginningOutstanding) * coupon) / 4);
+          row.accruedInterest = money(instrumentInterest(tx, row.beginningOutstanding));
           if (installment) row.amortization = { basis: "Modeled equal monthly payments",
             openingRemainingMonths: installment.remainingMonths, quarterlyScheduledPrincipal: installment.principal };
           if (coupon !== null) row.reportedCashCoupon = coupon;
           row.principalRepayment = money(Math.min(scheduledFacilityRepayments[row.txId], repaymentRoom));
+          row.maturityPaidThisQuarter = money(Math.min(maturityByFacility[row.txId] ?? 0, row.principalRepayment));
+          row.originalMaturedPrincipal = money(row.originalMaturedPrincipal + (maturityByFacility[row.txId] ?? 0));
           if (row.assumedCashSweepRequested != null) {
             const otherPrincipal = scheduledFacilityRepayments[row.txId] - row.assumedCashSweepRequested;
             row.assumedCashSweepPaid = money(Math.max(0, row.principalRepayment - otherPrincipal));
@@ -2185,7 +2261,7 @@ body { height: 100dvh; width: 100%; }
             const factor = privateLender ? contractPolicy?.privateCredit : bankLender && contractPolicy?.bankOnly
               ? contractPolicy.bankCredit : null;
             if (Number.isFinite(factor)) row.scenarioDrawLimit = money(row.undrawnCommitment * Math.max(0, Math.min(1, factor)));
-            scenarioAvailable += row.scenarioDrawLimit ?? row.undrawnCommitment;
+            scenarioAvailable += drawableFacility(row);
           }
           undrawn = money(scenarioAvailable);
         }
@@ -2198,7 +2274,11 @@ body { height: 100dvh; width: 100%; }
           const requestedDraw = ov?.facilityDrawdowns?.[row.txId]?.[q] ?? options.facilityDrawdowns?.[row.txId]?.[q];
           const availability = row.lender === "PRIVATE_CREDIT_OCEAN"
             ? Math.min(1, nonnegative(contractPolicy?.privateCredit ?? 1)) : 1;
-          const draw = money(Math.min(row.undrawnCommitment * availability, nonnegative(requestedDraw)));
+          const eligible = ov?.eligibleEquipmentPurchases?.[row.txId]?.[q] ?? options.eligibleEquipmentPurchases?.[row.txId]?.[q];
+          const documentedLimit = txById.get(row.txId)?.requiresEligiblePurchaseEvidence ? nonnegative(eligible) : Infinity;
+          const requested = money(Math.min(drawableFacility(row) * availability, nonnegative(requestedDraw), documentedLimit));
+          const draw = row.lender === poolLender ? Math.min(requested, oceanFundingRemaining) : requested;
+          if (row.lender === poolLender) chargePrivateDraw(row, draw);
           row.newDrawdown = draw;
           row.endingOutstanding = money(row.endingOutstanding + draw);
           if (row.cumulativeDrawdown !== null) row.cumulativeDrawdown = money(row.cumulativeDrawdown + draw);
@@ -2210,14 +2290,13 @@ body { height: 100dvh; width: 100%; }
           }
           contractualTermDraw = money(contractualTermDraw + draw);
         }
-        const coreWeavePlan = round5.financing ? round5DefaultFinancing(e.id, round5.coreWeaveEquity !== false) : null;
-        const configuredForecast = ov?.financing ?? coreWeavePlan ?? { mode: "manual", capacity: 0 };
-        const defaultPlanBlocked = coreWeavePlan != null && configuredForecast === coreWeavePlan && scenarioSummary[e.id]?.defaultQuarter != null;
+        const configuredForecast = ov?.financing ?? options.financingPlans?.[e.id] ?? { mode: "manual", capacity: 0 };
+        const defaultPlanBlocked = configuredForecast.stopOnDefault === true && prev.defaultStatus?.active === true;
         const forecastConfig = configuredForecast?.curve === "historical" && configuredForecast.history == null
           ? { ...configuredForecast, history: e.verifiedFinancingHistory } : configuredForecast;
         const remaining = forecastConfig.frozen ? 0 : financingRemaining[e.id] ?? nonnegative(forecastConfig.capacity);
         const funding = scenarioFunding(forecastConfig, q, remaining, defaultPlanBlocked ? 0 : availFactor, refiFactor);
-        const sharedDebtRoom = Math.max(0, Math.min(ocean.maxCapacity - oceanUsedThisQ, oceanFundingRemaining));
+        const sharedDebtRoom = Math.max(0, Math.min(ocean.maxCapacity - oceanUsedThisQ, oceanFundingRemaining - privateReserve()));
         const fundedRollover = Math.floor(Math.min(refiRollover, sharedDebtRoom) * 10000 + 1e-8) / 10000;
         const debt = allocateFunding({ debt: funding.amounts.debt, assetBacked: funding.amounts.assetBacked },
           Math.max(0, sharedDebtRoom - fundedRollover));
@@ -2228,7 +2307,7 @@ body { height: 100dvh; width: 100%; }
           const realizedRollover = fundedRollover;
           const principalByFacility = Object.fromEntries(Object.entries(maturityByFacility)
             .filter(([, due]) => due > 0)
-            .map(([txId, due]) => [txId, Math.min(due, financingLedger[txId]?.principalRepayment ?? 0)]));
+            .map(([txId, due]) => [txId, financingLedger[txId]?.defaulted ? 0 : Math.min(due, financingLedger[txId]?.principalRepayment ?? 0)]));
           const allocation = allocateFunding(principalByFacility, realizedRollover);
           for (const [txId, amount] of Object.entries(allocation)) {
             if (amount <= 0) continue;
@@ -2247,6 +2326,7 @@ body { height: 100dvh; width: 100%; }
               exposureBasis: "Modeled replacement facility with scenario terms"
             };
             transactions.push(replacement);
+            txById.set(replacementTxId, replacement);
             activeTxs.push(replacement);
             financingLedger[replacementTxId] = {
               txId: replacementTxId, borrower: e.id, lender, instrumentType: replacement.type, isRevolver: false,
@@ -2665,7 +2745,11 @@ body { height: 100dvh; width: 100%; }
           secondaryFinancingHit: secondaryIntAdd,
           secondaryOpeningSpreadBps: secondarySpreadBpsById[e.id] ?? 0,
           secondaryClosingSpreadBps: secondarySpreadBpsById[e.id] ?? 0,
-          secondaryFloatingPrincipal: money(begDebt * floatShare),
+          secondaryFloatingPrincipal: money(spreadSensitivePrincipal),
+          interestBreakdown: { openingDebt: begDebt, namedPrincipal: money(totalTxPrincipal * namedScale),
+            floatingPrincipal: money(floatingPrincipal), unidentifiedPrincipal: money(unmapped),
+            namedInterest: money(namedInterest), fixedNoteInterest: money(fixedInterest),
+            floatingNoteInterest: money(floatingNoteInterest), residualInterest: money(residualInterest) },
           secondaryRefinancingMultiplier: secRefiPenalty,
           auditedRefinancingFactor: useAudit4Contracts ? refiFactor : null,
           auditedRefinancingPrincipalDue: useAudit4Contracts ? maturingPrincipal : null,
@@ -2713,20 +2797,35 @@ body { height: 100dvh; width: 100%; }
           st.isSimulatedEvent = false;
           return;
         }
-        if (round5.lifecycle && st.cash < 0) {
-          for (const row of facilityByBorrower[entityId] ?? []) {
-            if (!row.contractuallyMaturesThisQuarter || row.trancheBalances || row.principalRepayment <= 0) continue;
-            const unpaid = money(Math.min(-st.cash, row.principalRepayment));
+        const rows = facilityByBorrower[entityId] ?? [];
+        if (st.cash < 0) {
+          for (const row of rows) {
+            if (!(row.maturityPaidThisQuarter > 0)) continue;
+            const unpaid = money(Math.min(-st.cash, row.maturityPaidThisQuarter));
             if (unpaid <= 0) break;
-            row.unpaidMaturityPrincipal = money((row.unpaidMaturityPrincipal ?? 0) + unpaid);
+            row.unpaidMaturityPrincipal = money(row.unpaidMaturityPrincipal + unpaid);
+
+            row.maturityPaidThisQuarter = money(row.maturityPaidThisQuarter - unpaid);
+            defaultEvents.push({ quarter: q, entityId, txId: row.txId, kind: "Missed principal",
+              amount: unpaid, outstanding: row.unpaidMaturityPrincipal });
             row.principalRepayment = money(row.principalRepayment - unpaid);
             row.endingOutstanding = money(row.endingOutstanding + unpaid);
             st.principalRepay = money(st.principalRepay - unpaid);
             st.debt = money(st.debt + unpaid);
             st.cash = money(st.cash + unpaid);
-            st.unpaidMaturityPrincipal = money((st.unpaidMaturityPrincipal ?? 0) + unpaid);
+
           }
         }
+        st.unpaidMaturityPrincipal = money(rows.reduce((sum, row) => sum + (row.unpaidMaturityPrincipal ?? 0), 0));
+        const priorDefault = borrowerDefaults.get(entityId);
+        if (st.unpaidMaturityPrincipal > 0 || forcedThisQuarter.has(entityId)) {
+          if (!priorDefault?.active) {
+            const kind = forcedThisQuarter.has(entityId) ? "Forced default" : "Payment default";
+            borrowerDefaults.set(entityId, { active: true, since: q, kind });
+            defaultEvents.push({ quarter: q, entityId, kind });
+          }
+        }
+        const activeDefault = borrowerDefaults.get(entityId);
         const nextIndex = parseQuarterNumber(q) + 1;
         const nextQuarter = Math.floor(nextIndex / 4) + "Q" + (nextIndex % 4 + 1);
         const nextPrincipal = (facilityByBorrower[entityId] ?? []).reduce((sum, row) => {
@@ -2741,12 +2840,12 @@ body { height: 100dvh; width: 100%; }
         const mandatoryNextQ = (st.interestExp || 0) + nextPrincipal + (st.leasePrincipal ?? 0) + (st.recognizedFinanceLease?.interest ?? 0) + (st.leaseSchedule?.financeInterest ?? 0);
         const totalLiq = (st.cash || 0) + (st.undrawnCredit || 0) - (st.unpaidMaturityPrincipal ?? 0);
 
-        if (forcedDefaults.has(entityId)) {
+        if (forcedThisQuarter.has(entityId)) {
           st.distressLevel = 3;
           st.distressLabel = "Level 3: Simulated Default";
           st.defaultCause = "Forced Scenario Default";
           st.isSimulatedEvent = true;
-        } else if (totalLiq < 0) {
+        } else if (activeDefault?.active || totalLiq < 0) {
           st.distressLevel = 3;
           st.distressLabel = "Level 3: Simulated Default";
           st.defaultCause = st.unpaidMaturityPrincipal > 0
@@ -2769,6 +2868,13 @@ body { height: 100dvh; width: 100%; }
           st.defaultCause = null;
           st.isSimulatedEvent = false;
         }
+        st.defaultStatus = {
+          active: Boolean(activeDefault?.active),
+          state: activeDefault?.active ? activeDefault.kind : st.distressLevel > 0 ? "Financial distress"
+            : activeDefault?.curedAt ? "Cured" : "Normal",
+          since: activeDefault?.since ?? null, curedAt: activeDefault?.curedAt ?? null,
+          unpaidPrincipal: st.unpaidMaturityPrincipal
+        };
       }
 
       if (useAudit4Contracts) {
@@ -2869,7 +2975,9 @@ body { height: 100dvh; width: 100%; }
             nonnegative(contractPolicy.demandExposure?.[tx.payer]));
           const actions = contractPolicy.renegotiate ? contractPolicy.renegotiationActions?.[tx.id] : null;
           const substitution = substitutions.get(tx.id);
-          const policy = { usage, ...actions, ...explicitAction, variableAdjustment: substitution?.delta ?? 0 };
+          const commercialStatus = commercialLosses.get(tx.id)?.status;
+          const policy = { usage, ...actions, ...explicitAction, variableAdjustment: substitution?.delta ?? 0,
+            stopNewServiceBilling: commercialStatus === "Terminated" };
           const prior = contractBalances.get(tx.id);
           const row = canPost ? contractPaymentDue({ ...tx, contractTerms: terms }, q, prior, policy) : null;
           if (!row) {
@@ -2965,6 +3073,60 @@ body { height: 100dvh; width: 100%; }
           state.requiredRevenue = Number(Math.max(0, cashNeeded / bridge.revenueCashRate).toFixed(2));
         }
       }
+      for (const action of options.workoutEvents?.[q] ?? []) {
+        if (typeof action.reason !== "string" || !action.reason.trim()) continue;
+        const row = financingLedger[action.txId];
+        const tx = txById.get(action.txId);
+        const entityId = row?.borrower ?? action.entityId;
+        const state = states[entityId];
+        if (!state || state.insufficientData) continue;
+        const prior = borrowerDefaults.get(entityId);
+        const outstanding = row?.unpaidMaturityPrincipal ?? 0;
+        let settled = 0;
+        if (action.kind === "Repayment" && outstanding > 0) {
+          settled = money(Math.min(outstanding, nonnegative(action.amount), nonnegative(state.cash)));
+          state.cash = money(state.cash - settled);
+          state.principalRepay = money(state.principalRepay + settled);
+          row.principalRepayment = money(row.principalRepayment + settled);
+          row.workoutRecoveredPrincipal = money(row.workoutRecoveredPrincipal + settled);
+        } else if (action.kind === "Waiver" && outstanding > 0) {
+          settled = money(Math.min(outstanding, nonnegative(action.amount)));
+          row.writtenOffPrincipal = money(row.writtenOffPrincipal + settled);
+          row.nonCashConversion = money(row.nonCashConversion + settled);
+          state.nonCashDebtConversion = money(state.nonCashDebtConversion + settled);
+        } else if (action.kind === "Restructure" && outstanding > 0 && tx &&
+            /^\d{4}Q[1-4]$/.test(action.maturityQuarter ?? "") && action.maturityQuarter > q && !row.trancheBalances) {
+          settled = outstanding;
+          row.restructuredPrincipal = money(row.restructuredPrincipal + settled);
+          row.defaulted = false;
+          tx.endQ = action.maturityQuarter;
+          row.maturityQuarter = action.maturityQuarter;
+        } else if (action.kind === "Cure" && prior?.active && !forcedThisQuarter.has(entityId) &&
+            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0)) {
+          borrowerDefaults.set(entityId, { ...prior, active: false, curedAt: q });
+          defaultEvents.push({ quarter: q, entityId, kind: "Cure", reason: action.reason });
+          continue;
+        } else if (action.kind === "Workout" && prior?.active) {
+          prior.kind = "Workout";
+          defaultEvents.push({ quarter: q, entityId, kind: action.kind, reason: action.reason });
+          continue;
+        } else {
+          continue;
+        }
+        if (!(settled > 0)) continue;
+        row.unpaidMaturityPrincipal = money(outstanding - settled);
+        if (action.kind !== "Restructure") {
+          row.endingOutstanding = money(row.endingOutstanding - settled);
+          state.debt = money(state.debt - settled);
+        }
+        defaultEvents.push({ quarter: q, entityId, txId: row.txId, kind: action.kind,
+          amount: settled, outstanding: row.unpaidMaturityPrincipal, reason: action.reason });
+        if (prior?.active && !forcedThisQuarter.has(entityId) &&
+            !(facilityByBorrower[entityId] ?? []).some(item => item.unpaidMaturityPrincipal > 0)) {
+          borrowerDefaults.set(entityId, { ...prior, active: false, curedAt: q });
+          defaultEvents.push({ quarter: q, entityId, kind: "Cure", reason: action.reason });
+        }
+      }
       entities.forEach(e => evaluateDistress(e.id));
 
       // Step 2B: Dynamic Multi-Hop 4-Layer Contagion (strictly on activeTxs!)
@@ -2982,9 +3144,17 @@ body { height: 100dvh; width: 100%; }
         const supBaseRev = (entityById[supId]?.financials?.["2026Q3"]?.revenue) || (sup.revenue + 1);
         const preCommercialRevenue = sup.revenue + (sup.commercialRevenueLoss ?? 0);
         const macroScale = Math.min(1, preCommercialRevenue / Math.max(1, supBaseRev));
-        const existingLoss = commercialLosses.get(tx.id);
-        const contractualRunRateLoss = existingLoss ?? money(qPay * defaultHaircut * macroScale);
-        if (existingLoss == null) commercialLosses.set(tx.id, contractualRunRateLoss);
+        const prior = commercialLosses.get(tx.id);
+        const openingLoss = prior?.originalLoss ?? money(qPay * defaultHaircut * macroScale);
+        const relapsed = hop > 0 && prior && ["Restored", "Partially restored"].includes(prior.status);
+        const firstLoss = !prior || relapsed;
+        if (firstLoss) {
+          commercialLosses.set(tx.id, { originalLoss: openingLoss, status: "Default interruption", restoreFraction: 0 });
+          commercialEvents.push({ quarter: q, txId: tx.id, payer: defId, kind: relapsed ? "Second default" : "Customer default",
+            originalLoss: openingLoss });
+        }
+        const relationship = commercialLosses.get(tx.id);
+        const contractualRunRateLoss = money(relationship.originalLoss * (1 - relationship.restoreFraction));
         const grossLoss = Math.min(sup.revenue, contractualRunRateLoss);
         const loss = money(Math.max(0, grossLoss - (round5.lifecycle ? crisisCutByTransaction[tx.id] ?? 0 : 0)));
         if (loss > 0) {
@@ -3000,7 +3170,7 @@ body { height: 100dvh; width: 100%; }
           }
           // Layer 1 (Direct Financial): One-Time AR Bad-Debt Write-Off with AR balance decrement
           const arKey = `${defId}->${supId}`;
-          if (existingLoss == null && sup.ar > 0 && entityById[supId]?.isHardwareSupplier && !arWrittenOffPairs.has(arKey) &&
+          if (firstLoss && sup.ar > 0 && entityById[supId]?.isHardwareSupplier && !arWrittenOffPairs.has(arKey) &&
               !(round5.lifecycle && usesCommercialExposureProxy(tx))) {
             arWrittenOffPairs.add(arKey);
             const baseAr = sup.ar;
@@ -3015,12 +3185,13 @@ body { height: 100dvh; width: 100%; }
           }
           evaluateDistress(supId);
           contagionLog.push({ hop, layer: "L2_COMMERCIAL", from: defId, to: supId, txId: tx.id, channel: `L2 Commercial: ${tx.type} Cut (-${Math.round(defaultHaircut * 100)}%)`,
-            impactB: loss, exposureEvent: existingLoss == null ? "INITIAL_LOSS" : "ONGOING_REVENUE_LOSS" });
+            impactB: loss, exposureEvent: firstLoss ? "INITIAL_LOSS" : "ONGOING_REVENUE_LOSS" });
       }
       }
 
       for (const tx of activeTxs) {
-        if (commercialLosses.has(tx.id)) applyCustomerLoss(tx, tx.payer, 0);
+        const relationship = commercialLosses.get(tx.id);
+        if (relationship && relationship.restoreFraction < 1) applyCustomerLoss(tx, tx.payer, 0);
       }
 
       for (let hop = 1; hop <= 5; hop++) {
@@ -3067,12 +3238,17 @@ body { height: 100dvh; width: 100%; }
             // Layer 2 (Commercial) + Layer 1 (AR Bad-Debt): Defaulter is PAYER (Customer Defaults -> Supplier Loses Revenue & AR)
             if (tx.payer === defId && OPERATIONAL_TX_TYPES.includes(tx.type) &&
                 contractPaymentLedger[tx.id]?.posting !== "incremental") {
-              if (!commercialLosses.has(tx.id)) applyCustomerLoss(tx, defId, hop);
+              const relationship = commercialLosses.get(tx.id);
+              if (!relationship || ((relationship.status === "Restored" || relationship.status === "Partially restored") &&
+                  relationship.actionQuarter !== q && (forcedThisQuarter.has(defId) ||
+                    borrowerDefaults.get(defId)?.since === q || prevStates[defId]?.distressLevel < 3))) {
+                applyCustomerLoss(tx, defId, hop);
+              }
             }
 
             // P0-4 Layer 3 (Operational Contagion): Defaulter is RECEIVER (Supplier/OEM/Cooling/DC/Power Defaults -> Downstream Customer!)
             // Covers ALL 7 service categories, including undisclosed-value contracts via operationalExposureShare
-            if (tx.receiver === defId && OPERATIONAL_TX_TYPES.includes(tx.type)) {
+            if (tx.receiver === defId && OPERATIONAL_TX_TYPES.includes(tx.type) && commercialLosses.get(tx.id)?.status !== "Terminated") {
               const custId = tx.payer;
               if (isPoolId(custId) || !states[custId] || states[custId].insufficientData) return;
               const cust = states[custId];
@@ -3445,6 +3621,11 @@ body { height: 100dvh; width: 100%; }
           recovered, cashRecovered, ending: money(entry.amount - recovered), dataType: "Forecast" };
       });
       deferredRevenue = deferredRevenue.filter(entry => !entry.settled);
+      oceanCumulativeDraws = money(oceanCumulativeDraws + oceanUsedThisQ + privateFacilityDraws);
+      const privateRepayments = money(Object.values(financingLedger).reduce((sum, row) =>
+        sum + (row.lender === poolLender ? row.principalRepayment : 0), 0));
+      oceanCumulativeRepayments = money(oceanCumulativeRepayments + privateRepayments);
+      oceanFundingRemaining = money(oceanFundingRemaining + privateRepayments);
       for (const row of Object.values(financingLedger)) {
         if (row.endingOutstanding === null) continue;
         const prior = facilityBalances[row.txId]?.forecastPrincipalMovements;
@@ -3528,9 +3709,16 @@ body { height: 100dvh; width: 100%; }
       }
       timeline[q] = { quarter: q, status, entities: states, contagionLog, financingLedger, refinancingOriginations, guaranteeLedger, debtReconciliation, operationalRevenueLedger, operationalRecoverySchedule,
         scenarioFundingPools: {
-          PRIVATE_CREDIT_OCEAN: { issuanceThisQuarter: money(oceanUsedThisQ), remainingScenarioCapacity: oceanFundingRemaining },
+          PRIVATE_CREDIT_OCEAN: { openingCapacity: oceanOpeningCapacity, issuanceThisQuarter: money(oceanUsedThisQ),
+            committedDrawsThisQuarter: privateFacilityDraws, repaymentsThisQuarter: privateRepayments,
+            cumulativeDrawdowns: oceanCumulativeDraws, cumulativeRepayments: oceanCumulativeRepayments,
+            reservedUndrawn: money(privateReserve()), remainingScenarioCapacity: oceanFundingRemaining,
+            availableForNewIssuance: money(Math.max(0, oceanFundingRemaining - privateReserve())) },
           EXTERNAL_EQUITY_POOL: { remainingScenarioCapacity: equityFundingRemaining }
         },
+        commercialRelationships: Object.fromEntries([...commercialLosses].map(([id, relationship]) =>
+          [id, { ...relationship, expired: !isTransactionActive(txById.get(id), q, lifecycle),
+            contractualArrears: contractBalances.get(id)?.unpaidObligations ?? null }])),
         ...(contractPolicy ? { contractPaymentLedger } : {}) };
       prevStates = states;
     });
@@ -3538,7 +3726,7 @@ body { height: 100dvh; width: 100%; }
     const parentSpvReconciliation = reconcileParentSpvDebt(entities, transactions);
     const riskRanking = rankContractRisk(entities, timeline, forwardQs, scenarioSummary, overrides);
     return { timeline, allQuarters: [...QUARTERS_HIST, ...forwardQs], scenarioSummary, cumCreditLossByTx, creditEvents, parentSpvReconciliation,
-      riskRanking,
+      riskRanking, defaultEvents, commercialEvents,
       scenarioLimitations: contractPolicy?.renegotiate &&
         !Object.keys(contractPolicy.renegotiationActions ?? {}).length &&
         !Object.keys(contractPolicy.capexDeferrals ?? {}).length
@@ -3605,12 +3793,14 @@ body { height: 100dvh; width: 100%; }
         id, corporateRankEligible: !entity.isOcean && !entity.lossAbsorbingInvestor && !isPoolId(id),
         inputStatus: usable ? first.dataType ?? "Forecast" : "Unavailable",
         metrics: {
-          liquidityRisk: usable ? ratio(peakFundingGap, first.revenue * 4) : null,
+          liquidityRisk: usable ? ratio(Math.max(...series.map(state => minCash - state.cash -
+            (state.undrawnCredit ?? 0) + (state.unpaidMaturityPrincipal ?? 0))), first.revenue * 4) : null,
           leverageRisk: usable ? ratio(first.debt, first.revenue * 4) : null,
           debtServiceRisk: usable ? first.debtServiceCoverage : null,
           contractualObligationRisk: usable ? ratio(modeledMandatoryAndLease12m, first.availableLiquidity) : null,
           capexRigidity: ratio(knownProtectedCapex, first.capex + (capex?.cut ?? 0)),
-          customerConcentrationRisk: concentration ? Math.max(...Object.values(concentration)) : null,
+          customerConcentrationRisk: entity.financials?.["2026Q3"]?.customerConcentration ??
+            (concentration && Object.keys(concentration).length ? Math.max(...Object.values(concentration)) : null),
           refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
           assetImpairmentRisk: usable && marginCalls.length ? ratio(Math.max(...marginCalls), first.availableLiquidity) : null,
           networkContagionRisk: usable ? new Set(incoming.map(event => event.from).filter(Boolean)).size : null
@@ -3627,28 +3817,26 @@ body { height: 100dvh; width: 100%; }
         undrawnCredit: usable ? first.undrawnCredit : null,
         runwayMonths: usable ? last.cashRunwayMonths : null,
         firstLiquidityWarning: usable ? quarters.find(q => timeline[q].entities[id].cash < minCash) ?? null : null,
-        firstModeledPaymentShortfall: usable ? quarters.find(q => timeline[q].entities[id].contractPaymentShortfall > 0) ?? null : null,
+        firstModeledPaymentShortfall: usable ? quarters.find(q => timeline[q].entities[id].contractPaymentShortfall > 0 ||
+          timeline[q].entities[id].unpaidMaturityPrincipal > 0) ?? null : null,
         firstSimulatedDefault: usable ? summary[id]?.defaultQuarter ?? null : null,
         covenantBreach: null, legalDefault: null
       };
     });
-    const compareRisk = (left, right) =>
-      (left.firstSimulatedDefault ?? "9999Q4").localeCompare(right.firstSimulatedDefault ?? "9999Q4") ||
-      (right.metrics.liquidityRisk ?? -1) - (left.metrics.liquidityRisk ?? -1);
-    rows.sort((left, right) => {
-      const leftEligible = left.corporateRankEligible && left.inputStatus !== "Unavailable";
-      const rightEligible = right.corporateRankEligible && right.inputStatus !== "Unavailable";
-      if (!leftEligible || !rightEligible) {
-        return Number(rightEligible) - Number(leftEligible) || left.id.localeCompare(right.id);
-      }
-      return compareRisk(left, right) || left.id.localeCompare(right.id);
-    });
-    let rank = 0;
-    return rows.map((row, index) => {
-      if (!row.corporateRankEligible || row.inputStatus === "Unavailable") return { ...row, rank: null };
-      if (index === 0 || compareRisk(rows[index - 1], row) !== 0) rank = index + 1;
-      return { ...row, rank };
-    });
+    const eligible = rows.filter(row => row.corporateRankEligible && row.inputStatus !== "Unavailable");
+    const dimensions = Object.keys(rows[0]?.metrics ?? {});
+    for (const row of rows) row.dimensionRanks = {};
+    for (const dimension of dimensions) {
+      const direction = dimension === "debtServiceRisk" ? 1 : -1;
+      const observed = eligible.filter(row => Number.isFinite(row.metrics[dimension]));
+      observed.sort((left, right) => direction * (left.metrics[dimension] - right.metrics[dimension]) ||
+        left.id.localeCompare(right.id));
+      for (const row of rows) row.dimensionRanks[dimension] = null;
+      observed.forEach((row, index) => { row.dimensionRanks[dimension] = index + 1; });
+    }
+    for (const row of rows) row.rank = row.dimensionRanks.liquidityRisk;
+    return rows.sort((left, right) => (left.rank ?? Infinity) - (right.rank ?? Infinity) ||
+      left.id.localeCompare(right.id));
   }
 
   return {
@@ -3680,7 +3868,6 @@ body { height: 100dvh; width: 100%; }
     capexFlexibility,
     CONTRACT_RISK_SCENARIOS,
     runContractRiskScenario,
-    round5DefaultFinancing,
     runSimulation
   };
 });
@@ -4002,6 +4189,9 @@ const INITIAL_ENTITIES = [
         "revenueGrowth": null
       },
       "2026Q3": {
+        "customerConcentration": 0.14,
+        "customerConcentrationBasis": "Largest disclosed direct customer share of FY2027 Q3 revenue. Direct and end customer identities differ.",
+        "customerConcentrationSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
         "revenue": 115.844,
         "revenueSourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
         "cash": 29.089,
@@ -4521,7 +4711,8 @@ const INITIAL_ENTITIES = [
     "audit4LeaseDisclosure": {"asOf":"2026-09-30","uncommencedUndiscountedPayments":164.922,"operatingLeaseLiability":100.288,"financeLeaseLiability":14.495,"uncommencedPaymentsThereafter":114.829,"uncommencedPaymentBuckets":[{"year":2026,"quarters":[4],"amount":2.59},{"year":2027,"quarters":[1,2,3,4],"amount":12.448},{"year":2028,"quarters":[1,2,3,4],"amount":11.477},{"year":2029,"quarters":[1,2,3,4],"amount":12.193},{"year":2030,"quarters":[1,2,3,4],"amount":11.385}],"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},
     "audit4ForecastCalibration": {"revenue":201.9,"interestExp":1.95,"dataType":"Assumption"},
     "legacyForecastOpening": {"revenue":201.9,"cash":114.2,"debt":180.3,"ocf":42.08,"interestExp":1.95,"undrawnCredit":80,"dataType":"Assumption"},
-    "audit4Facilities": [{"id":"AMZN_RCF_2023","type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q4","endQ":"2031Q4","totalCommitment":15,"principalOutstanding":0,"principalAsOfQuarter":"2026Q4","amountDrawn":null,"amountRepaid":null,"remainingCommitment":15,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported revolving commitment, opening draw assumed zero at replacement for the forecast; lender shares unavailable"},{"id":"AMZN_RCF_2026","type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q4","endQ":"2027Q4","totalCommitment":5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q4","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported revolving commitment, opening draw assumed zero at replacement for the forecast; lender shares unavailable"},{"id":"AMZN_TERM_2026","type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q3","endQ":"2029Q3","totalCommitment":17.5,"amountDrawn":17.5,"amountRepaid":0,"remainingCommitment":0,"facilityKind":"Term","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported September term loan principal and September 2029 maturity; lender shares unavailable"},{"id":"AMZN_EQUIPMENT_DDTL","type":"Equipment Financing","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2027Q1","commitmentTerminationDate":"2028-09-30","drawTenorQuarters":20,"drawEligibilityRequired":true,"totalCommitment":80,"amountDrawn":0,"amountRepaid":0,"remainingCommitment":80,"lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Conditional equipment financing; scenario draws require eligible purchases and pricing"}],
+    "audit6DebtProfile": {"asOf": "2026-09-30", "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm", "reportedQuarterlyInterestExpense": 1.691, "reportedQuarterlyCashInterest": 1.377, "fixedNoteCohorts": [{"issue": "2014", "facePrincipal": 2.75, "couponLow": 0.048, "couponHigh": 0.0495}, {"issue": "2017", "facePrincipal": 12, "couponLow": 0.0315, "couponHigh": 0.0425}, {"issue": "2020", "facePrincipal": 7.75, "couponLow": 0.012, "couponHigh": 0.027}, {"issue": "2021", "facePrincipal": 12.25, "couponLow": 0.0165, "couponHigh": 0.0325}, {"issue": "April 2022", "facePrincipal": 9.75, "couponLow": 0.033, "couponHigh": 0.041}, {"issue": "December 2022", "facePrincipal": 5.75, "couponLow": 0.0455, "couponHigh": 0.047}, {"issue": "2025", "facePrincipal": 15, "couponLow": 0.039, "couponHigh": 0.0555}, {"issue": "March 2026 USD", "facePrincipal": 34.2, "couponLow": 0.0385, "couponHigh": 0.0605}, {"issue": "March 2026 EUR", "facePrincipal": 14.387786, "couponLow": 0.025, "couponHigh": 0.0485}, {"issue": "May 2026 CHF", "facePrincipal": 3.375, "couponLow": 0.0084, "couponHigh": 0.0208}, {"issue": "June 2026 CAD", "facePrincipal": 9.834, "couponLow": 0.034, "couponHigh": 0.05}, {"issue": "July 2026 USD", "facePrincipal": 24.25, "couponLow": 0.042, "couponHigh": 0.0625}, {"issue": "September 2026 GBP", "facePrincipal": 5.637, "couponLow": 0.052, "couponHigh": 0.0665}], "floatingNoteCohorts": [{"issue": "March 2026 USD", "facePrincipal": 2.8, "index": "SOFR", "spreadLow": 0.0044, "spreadHigh": 0.0059, "maturityYears": [2028, 2029]}, {"issue": "March 2026 EUR", "facePrincipal": 2.039214, "index": "EURIBOR", "spreadLow": 0.0035, "spreadHigh": 0.0035, "maturityYears": [2028]}, {"issue": "July 2026 USD", "facePrincipal": 0.75, "index": "SOFR", "spreadLow": 0.0058, "spreadHigh": 0.0058, "maturityYears": [2029]}], "unallocatedRateBasis": "Fixed cohort coupons use reported ranges. EUR floating principal uses the issue translation ratio. Residual balances amortize proportionally where issue-level redemptions are unknown."},
+    "audit4Facilities": [{"id":"AMZN_RCF_2023","pricing":{"index":"SOFR","spreadLow":0.0045,"spreadHigh":0.0045},"type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q4","endQ":"2031Q4","totalCommitment":15,"principalOutstanding":0,"principalAsOfQuarter":"2026Q4","amountDrawn":null,"amountRepaid":null,"remainingCommitment":15,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported revolving commitment, opening draw assumed zero at replacement for the forecast; lender shares unavailable"},{"id":"AMZN_RCF_2026","pricing":{"index":"SOFR","spreadLow":0.0045,"spreadHigh":0.0045},"type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q4","endQ":"2027Q4","totalCommitment":5,"principalOutstanding":0,"principalAsOfQuarter":"2026Q4","amountDrawn":null,"amountRepaid":null,"remainingCommitment":5,"facilityKind":"Revolver","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported revolving commitment, opening draw assumed zero at replacement for the forecast; lender shares unavailable"},{"id":"AMZN_TERM_2026","pricing":{"index":"SOFR","spreadLow":0.00625,"spreadHigh":0.00875,"maturityDate":"2029-09","hedged":null},"type":"Direct Loan","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2026Q3","endQ":"2029Q3","totalCommitment":17.5,"amountDrawn":17.5,"amountRepaid":0,"remainingCommitment":0,"facilityKind":"Term","lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Reported September term loan principal and September 2029 maturity; lender shares unavailable"},{"id":"AMZN_EQUIPMENT_DDTL","requiresEligiblePurchaseEvidence":true,"type":"Equipment Financing","payer":null,"receiver":"AMZN","announcedDate":"2026-10-29","startQ":"2027Q1","commitmentTerminationDate":"2028-09-30","drawTenorQuarters":20,"drawEligibilityRequired":true,"totalCommitment":80,"amountDrawn":0,"amountRepaid":0,"remainingCommitment":80,"lenderAllocationVerified":false,"isFloatingRate":true,"networkLayer":"Financial","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","exposureBasis":"Conditional equipment financing; scenario draws require eligible purchases and pricing"}],
     "audit4BalanceSheetEvidence": {"asOf":"2026-09-30","accountsPayable":158.715,"currentPortionOfLongTermDebt":6.827,"nonCurrentBorrowings":173.125,"longTermBorrowingsFaceValue":180.887,"workingCapitalBorrowings":0.38,"borrowingsPrincipal":181.267,"unamortizedDiscountAndIssuanceCosts":0.935,"commercialPaperOutstanding":0,"unsecuredRevolverCommitment":20,"unsecuredRevolverOutstanding":0,"equipmentFacilityMaximum":80,"equipmentFacilityFirstDrawQuarter":"2027Q1","equipmentFacilityLastDrawQuarter":"2028Q3","nonCurrentLeaseLiabilities":98.824,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"},
     "audit4HardwareDisclosure": {"assetClass":"Subset of servers and networking equipment","accountingUsefulLifeYears":5,"priorAccountingUsefulLifeYears":6,"accountingLifeAppliesToSubset":true,"accountingChangeEffective":"2025-01-01","incrementalDepreciationExpense":1.4,"accountingSourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"},
     "audit4CashFlowBridge": {"quarter":"2026Q3","direct":{"ocf":42.422,"capex":77.259,"propertySaleAndIncentiveProceeds":1.381,"sourceUrl":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"}},
@@ -12150,12 +12341,13 @@ const I18N = {
     panel.dataset.entity = entity.id;
     panel.hidden = Boolean(entity.isOcean);
     panel.querySelector("summary").textContent = t("Financing and GPU assumptions", "\u878d\u8d44\u4e0e GPU \u5047\u8bbe");
-    const example = {mode:"manual", capacity:100, quarterlyLimit:10,
-      annual:{2027:{equity:20,debt:8},2028:{equity:15,strategic:5}},
+    const example = {mode:"manual", capacity:0, quarterlyLimit:0,
+      annual:{},
       quarterWeights:[1,1,1,1],base:{equity:10},curve:"linear",initialGrowth:0.8,annualDecline:0.2,minimumGrowth:0,horizon:6};
     const text = panel.querySelector("textarea");
     text.value = JSON.stringify({financing:config ?? example,
       facilityDrawdowns:state.overrides[entity.id]?.facilityDrawdowns ?? {},
+      eligibleEquipmentPurchases:state.overrides[entity.id]?.eligibleEquipmentPurchases ?? {},
       revGrowth:state.overrides[entity.id]?.revGrowth ?? null,
       companyCreditSpreadBps:state.overrides[entity.id]?.companyCreditSpreadBps ?? 0,
       gpuRefresh:state.overrides[entity.id]?.gpuRefresh ?? {economicLife:5,replacementRatio:0.25,residualValue:0.2,cohorts:[]},
@@ -12287,7 +12479,7 @@ const I18N = {
     panel.querySelector("[data-closing-cash-heading]").textContent = t("Closing cash", "\u671f\u672b\u73b0\u91d1");
     const forecast = panel.querySelector("[data-financing-years]");
     forecast.replaceChildren();
-    const selectedConfig = config ?? Engine.round5DefaultFinancing(entity.id) ?? example;
+    const selectedConfig = config ?? example;
     const projectionConfig = selectedConfig.curve === "historical" && selectedConfig.history == null
       ? { ...selectedConfig, history: entity.verifiedFinancingHistory } : selectedConfig;
     const mode = panel.querySelector("select");
@@ -12385,6 +12577,12 @@ const I18N = {
             (drawdowns[facility.id] ??= {})[quarter] = Math.max(0, Math.min(facility.totalCommitment, value));
           });
           control.dataset.equipmentDraw = quarter;
+          const eligibleLabel = quarter + " " + t("Eligible purchases assumption ($B)", "\u5408\u683c\u91c7\u8d2d\u5047\u8bbe\uff08\u5341\u4ebf\u7f8e\u5143\uff09");
+          const eligible = setting(eligibleLabel, operating.eligibleEquipmentPurchases?.[facility.id]?.[quarter] ?? 0, value => {
+            const purchaseAssumptions = settings().eligibleEquipmentPurchases ??= {};
+            (purchaseAssumptions[facility.id] ??= {})[quarter] = Math.max(0, value);
+          });
+          eligible.dataset.eligibleEquipment = quarter;
         }
       }
     }
@@ -12743,6 +12941,7 @@ const I18N = {
         else if (Number.isFinite(data.revGrowth)) settings.revGrowth = Math.max(-1, data.revGrowth);
         if (Number.isFinite(data.companyCreditSpreadBps)) settings.companyCreditSpreadBps = Math.min(2500, Math.max(0, data.companyCreditSpreadBps));
         settings.facilityDrawdowns = data.facilityDrawdowns;
+        settings.eligibleEquipmentPurchases = data.eligibleEquipmentPurchases;
         if (panel.dataset.entity === "CRWV") {
           settings.facilitySweepCash = data.facilitySweepCash;
           settings.facilitySweepEvents = data.facilitySweepEvents;
@@ -13434,7 +13633,8 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
       table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
-        Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+        Object.entries(labels.riskMetrics).map(([key, name]) => [name, ...[primary, other].map(row => row.dimensionRanks?.[key] == null ? row.metrics[key]
+          : String(row.metrics[key]) + " (#" + row.dimensionRanks[key] + ")")]));
       const source = state.entities.find(row => row.id === primary.id)?.capexComposition;
       if (source?.sourceUrl) {
         table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
@@ -13546,7 +13746,7 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
       dialog.showModal();
     });
   }
-  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "\u5408\u540c\u4e0e\u8d44\u672c\u5f00\u652f\u538b\u529b", "scenario": "\u60c5\u666f", "comparison": "\u5bf9\u6bd4\u60c5\u666f", "company": "\u516c\u53f8", "quarter": "\u5b63\u5ea6", "download": "\u5bfc\u51fa\u53f0\u8d26", "close": "\u5173\u95ed", "unavailable": "\u2014", "source": "\u67e5\u770b\u6765\u6e90", "assumptionContract": "\u5408\u540c\u73b0\u91d1\u654f\u611f\u6027", "assumptionAmount": "\u57fa\u51c6\u672a\u542b\u7684\u989d\u5916\u4ed8\u6b3e\uff08\u60c5\u666f\u5047\u8bbe\uff09", "assumedCancelAmount": "\u5047\u8bbe\u83b7\u51c6\u53d6\u6d88\u7684\u989d\u5916\u91c7\u8d2d\u989d", "assumedCancellationFee": "\u5047\u8bbe\u89e3\u7ea6\u8d39\u7387\uff08%\uff09", "cancelComparisonNote": "\u4e3b\u60c5\u666f\u53d6\u6d88\u53ef\u8c03\u6574\u91d1\u989d\uff0c\u5bf9\u7167\u60c5\u666f\u4fdd\u7559\u8be5\u7b14\u91c7\u8d2d\u3002", "note": "\u91d1\u989d\u5355\u4f4d\u4e3a\u5341\u4ebf\u7f8e\u5143\uff0c\u8dd1\u9053\u4ee5\u6708\u8ba1\u3002\u8fdd\u7ea6\u65e5\u671f\u6765\u81ea\u60c5\u666f\u6a21\u62df\u3002\u6a2a\u7ebf\u8868\u793a\u8d44\u6599\u4e0d\u8db3\u6216\u4e0d\u9002\u7528\u3002\u62ab\u9732\u627f\u8bfa\u4e0e\u6a21\u578b\u73b0\u91d1\u5206\u522b\u5217\u793a\u3002 \u4e9a\u9a6c\u900a\u57fa\u51c6\u60c5\u666f\u5047\u8bbe\u671f\u521d\u5168\u989d\u53d8\u73b0\u53ef\u51fa\u552e\u6295\u8d44\u3002Anthropic \u7684 IPO \u4f30\u8ba1\u51c0\u6536\u5165\u987b\u624b\u52a8\u542f\u7528\u3002\u8d44\u91d1\u6c60\u4e0a\u9650\u4e0e\u589e\u957f\u8def\u5f84\u5747\u4e3a\u60c5\u666f\u5047\u8bbe\u3002", "liquidity": "\u6d41\u52a8\u6027\u4e0e\u60c5\u666f\u5bf9\u6bd4", "capex": "\u8d44\u672c\u5f00\u652f\u7075\u6d3b\u6027", "obligations": "\u5408\u540c\u4e49\u52a1", "ledger": "\u9010\u7b14\u5408\u540c\u73b0\u91d1\u53f0\u8d26", "timeline": "\u5408\u540c\u4ed8\u6b3e\u65f6\u95f4\u7ebf", "ranking": "\u7f51\u7edc\u4fe1\u7528\u98ce\u9669\u6392\u540d", "scenarios": {"baseline": "\u57fa\u51c6", "demand25": "AI \u9700\u6c42\u4e0b\u964d 25%", "demand50": "AI \u9700\u6c42\u4e0b\u964d 50%", "demand75": "AI \u9700\u6c42\u4e0b\u964d 75%", "rigid": "\u521a\u6027\u4ed8\u6b3e", "flexible": "\u7075\u6d3b\u524a\u51cf\u8d44\u672c\u5f00\u652f\uff08\u5df2\u5206\u7c7b\uff09", "flexible10": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 10% \u53ef\u524a\u51cf", "flexible25": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 25% \u53ef\u524a\u51cf", "fullUnallocatedCut": "\u5047\u8bbe\u5168\u90e8\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u53ef\u524a\u51cf", "renegotiation": "\u5408\u540c\u91cd\u8c08", "funding100": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "funding200": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "funding300": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9", "systemic": "\u7cfb\u7edf\u6027\u538b\u529b", "bankTightening": "\u94f6\u884c\u6388\u4fe1\u51cf\u534a", "privateCreditStress": "\u6a21\u578b\u79c1\u52df\u4fe1\u8d37\u53ef\u63d0\u6b3e\u989d\u51cf\u534a", "collateralStress": "GPU \u62b5\u62bc\u4ef7\u503c\u4e0b\u964d 40%", "refinancingStress": "\u518d\u878d\u8d44\u5e02\u573a\u7cfb\u6570 40%", "rolloverFailure": "\u503a\u52a1\u65e0\u6cd5\u5c55\u671f", "spread100": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "spread200": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "spread300": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9"}, "columns": {"scenario": "\u60c5\u666f", "rank": "\u6392\u540d", "cash": "\u671f\u672b\u73b0\u91d1", "gap": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "runway": "\u73b0\u91d1\u8dd1\u9053\uff08\u6708\uff09", "warning": "\u9996\u6b21\u9884\u8b66", "default": "\u9996\u6b21\u6a21\u578b\u8fdd\u7ea6", "paymentShortfall": "\u9996\u6b21\u6a21\u578b\u4ed8\u6b3e\u7f3a\u53e3", "company": "\u516c\u53f8", "total": "\u8d44\u672c\u5f00\u652f\u5408\u8ba1", "maintenance": "\u7ef4\u62a4", "replacement": "\u66f4\u65b0", "committed": "\u5df2\u627f\u8bfa", "gpu": "\u53d7\u4fdd\u62a4\u7684 GPU \u91c7\u8d2d", "discretionary": "\u53ef\u81ea\u7531\u524a\u51cf", "deferrable": "\u53ef\u5ef6\u671f", "cut": "\u524a\u51cf\u989d", "unknown": "\u672a\u5206\u7c7b", "evidence": "\u8bc1\u636e", "mandatory": "\u672a\u6765\u56db\u5b63\u521a\u6027\u5e94\u4ed8", "paid": "\u6a21\u578b\u5df2\u4ed8", "commitment": "\u672a\u6765 36 \u4e2a\u6708\u521a\u6027\u5e94\u4ed8", "lease": "\u672a\u6765 12 \u4e2a\u6708\u6a21\u578b\u79df\u8d41\u73b0\u91d1", "credit": "\u672a\u63d0\u6388\u4fe1", "dscr": "\u507f\u503a\u8986\u76d6\u7387", "id": "\u5408\u540c", "payer": "\u4ed8\u6b3e\u65b9", "receiver": "\u6536\u6b3e\u65b9", "disclosed": "\u62ab\u9732\u7684\u6700\u4f4e\u627f\u8bfa", "due": "\u521a\u6027\u5e94\u4ed8", "received": "\u6a21\u578b\u5df2\u6536", "unpaid": "\u672a\u4ed8\u4e49\u52a1", "remaining": "\u5269\u4f59\u627f\u8bfa", "source": "\u6765\u6e90", "quarter": "\u5b63\u5ea6", "metric": "\u6307\u6807", "purchasesDue12m": "\u672a\u6765\u5341\u4e8c\u4e2a\u6708\u5230\u671f\u7684\u91c7\u8d2d\u627f\u8bfa", "multiYearMaximum": "\u6309\u6700\u9ad8\u4ef7\u683c\u53ca\u6570\u91cf\u5217\u793a\u7684\u591a\u5e74\u91d1\u989d", "includedStandbyCredit": "\u591a\u5e74\u91d1\u989d\u5df2\u5305\u542b\u7684\u5907\u7528\u4fe1\u7528\u8bc1", "separateGuaranteeMaximum": "\u5355\u72ec\u62ab\u9732\u7684\u8d22\u52a1\u62c5\u4fdd\u4e0a\u9650", "balance": "\u4f59\u989d", "ppePayable": "\u5e94\u4ed8\u6b3e\u4e2d\u7684\u56fa\u5b9a\u8d44\u4ea7", "serverReceivables": "\u670d\u52a1\u5668\u90e8\u4ef6\u76f8\u5173\u6d41\u52a8\u5e94\u6536\u6b3e", "restrictedShortTerm": "\u53d7\u9650\u77ed\u671f\u6295\u8d44", "restrictedLongTerm": "\u53d7\u9650\u957f\u671f\u6295\u8d44", "period": "\u671f\u95f4", "low": "\u4e0b\u9650", "high": "\u4e0a\u9650", "capexGuidance": "\u8d44\u672c\u652f\u51fa\u6307\u5f15", "recurringCapexGuidance": "\u7ecf\u5e38\u6027\u8d44\u672c\u652f\u51fa\u6307\u5f15", "capitalCommitments": "\u62ab\u9732\u7684\u8d44\u672c\u652f\u51fa\u627f\u8bfa", "mixedCommitments": "\u62ab\u9732\u7684\u6df7\u5408\u91c7\u8d2d\u627f\u8bfa", "requiredRevenue": "\u6240\u9700\u6536\u5165", "openingReceivables": "\u671f\u521d\u5408\u540c\u5e94\u6536\u6b3e", "newBillings": "\u672c\u671f\u5408\u540c\u5f00\u8d26\u91d1\u989d", "cashCollected": "\u5408\u540c\u73b0\u91d1\u56de\u6b3e", "closingReceivables": "\u671f\u672b\u5408\u540c\u5e94\u6536\u6b3e", "openingPayables": "\u671f\u521d\u5408\u540c\u5e94\u4ed8\u6b3e", "newInvoices": "\u672c\u671f\u6536\u5230\u7684\u5408\u540c\u8d26\u5355", "cashSettled": "\u5408\u540c\u73b0\u91d1\u652f\u51fa", "closingPayables": "\u671f\u672b\u5408\u540c\u5e94\u4ed8\u6b3e", "incrementalLease": "\u589e\u91cf\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "recognizedFinanceLease": "\u5df2\u786e\u8ba4\u878d\u8d44\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "coveredRigid": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "coveredRigid36m": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0836\u4e2a\u6708\uff09", "contractCoverage": "\u6709\u73b0\u91d1\u6392\u671f\uff0f\u53ef\u89c1\u5408\u540c\u6570\uff0836\u4e2a\u6708\uff09", "openingRange": "\u9996\u4e2a\u9884\u6d4b\u5b63\u5ea6\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4\u533a\u95f4", "openingAmountRange": "\u9996\u4e2a\u9884\u6d4b\u5b63\u5ea6\u53d7\u4fdd\u62a4\u6295\u8d44\u91d1\u989d\u533a\u95f4", "openingArrears": "\u671f\u521d\u6b20\u6b3e", "netArrearsChange": "\u6b20\u6b3e\u51c0\u53d8\u52a8", "floorTopUp": "\u5df2\u627f\u8bfa\u652f\u51fa\u8865\u8db3\u989d", "lender": "\u8d37\u6b3e\u4eba", "modeledDrawable": "\u63d0\u6b3e\u540e\u6a21\u578b\u53ef\u7528\u989d\u5ea6", "drawn": "\u672c\u5b63\u5df2\u63d0", "capacity": "\u62ab\u9732\u5bb9\u91cf\uff08MW\uff09", "term": "\u5408\u540c\u671f\u9650\uff08\u5e74\uff09", "announcedCapacity": "\u516c\u544a\u90e8\u7f72\u89c4\u6a21\uff08MW\uff09", "baseLeaseValue": "\u57fa\u7840\u79df\u671f\u91d1\u989d", "leaseValueWithOptions": "\u5168\u90e8\u7eed\u79df\u540e\u91d1\u989d", "leaseValueSource": "\u79df\u671f\u91d1\u989d\u6765\u6e90", "capacityMilestoneSource": "\u5bb9\u91cf\u91cc\u7a0b\u7891\u6765\u6e90", "newBilledPrincipal": "\u672c\u671f\u65b0\u589e\u672c\u91d1\u8d26\u6b3e", "releasedDeferredPrincipal": "\u672c\u671f\u5230\u671f\u5ef6\u671f\u672c\u91d1", "cashAppliedToOpeningArrears": "\u7528\u4e8e\u6e05\u507f\u671f\u521d\u6b20\u6b3e\u7684\u73b0\u91d1", "cashAppliedToCurrentBill": "\u7528\u4e8e\u652f\u4ed8\u672c\u671f\u8d26\u5355\u7684\u73b0\u91d1", "cancelledCommitment": "\u53d6\u6d88\u7684\u627f\u8bfa\u91d1\u989d", "cancellationCost": "\u89e3\u7ea6\u8d39\u7528", "serviceFeeWaiver": "\u670d\u52a1\u8d39\u51cf\u514d", "legalStatus": "\u7b7e\u7f72\u72b6\u6001", "obligationClass": "\u7ea6\u675f\u7c7b\u522b", "cashPosting": "\u73b0\u91d1\u5165\u8d26\u53e3\u5f84"}, "contractTerms": {"executed": "\u5df2\u7b7e\u7f72", "announced": "\u5df2\u516c\u544a", "forecast": "\u9884\u6d4b", "unknown": "\u672a\u77e5", "fixed_commitment": "\u56fa\u5b9a\u627f\u8bfa", "take_or_pay": "\u7167\u4ed8\u4e0d\u8bae", "minimum_purchase": "\u6700\u4f4e\u91c7\u8d2d", "committed_purchase_order": "\u5df2\u627f\u8bfa\u91c7\u8d2d\u8ba2\u5355", "fixed_lease": "\u56fa\u5b9a\u79df\u8d41", "variable_usage": "\u6309\u7528\u91cf\u8ba1\u4ef7", "cancellable": "\u53ef\u53d6\u6d88", "deferrable": "\u53ef\u5ef6\u671f", "incremental": "\u8ba1\u5165\u589e\u91cf\u73b0\u91d1", "reference_only": "\u4ec5\u62ab\u9732\u53c2\u8003", "existing_lease": "\u5df2\u6709\u79df\u8d41\u6a21\u578b", "included_in_capex": "\u5df2\u8ba1\u5165\u8d44\u672c\u652f\u51fa", "included_in_ocf": "\u5df2\u8ba1\u5165\u7ecf\u8425\u73b0\u91d1\u6d41"}, "riskDrivers": "\u4fe1\u7528\u98ce\u9669\u5206\u9879", "riskMetrics": {"liquidityRisk": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3\uff0f\u671f\u521d\u9884\u6d4b\u5e74\u5316\u6536\u5165", "leverageRisk": "\u503a\u52a1\uff0f\u5e74\u5316\u6536\u5165", "debtServiceRisk": "\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u507f\u503a\u8986\u76d6\u7387", "contractualObligationRisk": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0f\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u6d41\u52a8\u6027", "capexRigidity": "\u5df2\u8bc6\u522b\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4", "customerConcentrationRisk": "\u6700\u5927\u5df2\u62ab\u9732\u5ba2\u6237\u6536\u5165\u5360\u6bd4", "refinancingDependency": "\u672a\u6765\u56db\u5b63\u5230\u671f\u672c\u91d1\uff0f\u6d41\u52a8\u6027", "assetImpairmentRisk": "GPU \u8ffd\u52a0\u4fdd\u8bc1\u91d1\u5cf0\u503c\uff0f\u671f\u521d\u9884\u6d4b\u6d41\u52a8\u6027", "networkContagionRisk": "\u4ea7\u751f\u4f20\u67d3\u7684\u4e0d\u540c\u4ea4\u6613\u5bf9\u624b\u6570\u91cf"}, "capexEvidence": "\u516c\u53f8\u62ab\u9732\u7684\u627f\u8bfa", "periodDisclosures": "\u6309\u671f\u95f4\u5217\u793a\u7684\u62ab\u9732\u91d1\u989d", "procurementBalances": "\u91c7\u8d2d\u76f8\u5173\u8d44\u4ea7\u8d1f\u503a\u8868\u4f59\u989d", "purchaseDisclosureScope": "\u91c7\u8d2d\u627f\u8bfa\u53ca\u4fe1\u7528\u652f\u6301", "creditFacilities": "\u6309\u8d37\u6b3e\u4eba\u5217\u793a\u7684\u5faa\u73af\u6388\u4fe1", "renegotiationUnavailable": "\u5408\u540c\u91cd\u8c08\u9700\u8981\u83b7\u51c6\u6216\u660e\u786e\u5047\u8bbe\u7684\u6761\u6b3e\u53d8\u66f4\u3002\u5f53\u524d\u672a\u63d0\u4f9b\u6761\u6b3e\u53d8\u66f4\u3002"}));
+  window.addEventListener("DOMContentLoaded", () => installContractRiskDashboard({"title": "\u5408\u540c\u4e0e\u8d44\u672c\u5f00\u652f\u538b\u529b", "scenario": "\u60c5\u666f", "comparison": "\u5bf9\u6bd4\u60c5\u666f", "company": "\u516c\u53f8", "quarter": "\u5b63\u5ea6", "download": "\u5bfc\u51fa\u53f0\u8d26", "close": "\u5173\u95ed", "unavailable": "\u2014", "source": "\u67e5\u770b\u6765\u6e90", "assumptionContract": "\u5408\u540c\u73b0\u91d1\u654f\u611f\u6027", "assumptionAmount": "\u57fa\u51c6\u672a\u542b\u7684\u989d\u5916\u4ed8\u6b3e\uff08\u60c5\u666f\u5047\u8bbe\uff09", "assumedCancelAmount": "\u5047\u8bbe\u83b7\u51c6\u53d6\u6d88\u7684\u989d\u5916\u91c7\u8d2d\u989d", "assumedCancellationFee": "\u5047\u8bbe\u89e3\u7ea6\u8d39\u7387\uff08%\uff09", "cancelComparisonNote": "\u4e3b\u60c5\u666f\u53d6\u6d88\u53ef\u8c03\u6574\u91d1\u989d\uff0c\u5bf9\u7167\u60c5\u666f\u4fdd\u7559\u8be5\u7b14\u91c7\u8d2d\u3002", "note": "\u91d1\u989d\u5355\u4f4d\u4e3a\u5341\u4ebf\u7f8e\u5143\uff0c\u8dd1\u9053\u4ee5\u6708\u8ba1\u3002\u8fdd\u7ea6\u65e5\u671f\u6765\u81ea\u60c5\u666f\u6a21\u62df\u3002\u6a2a\u7ebf\u8868\u793a\u8d44\u6599\u4e0d\u8db3\u6216\u4e0d\u9002\u7528\u3002\u62ab\u9732\u627f\u8bfa\u4e0e\u6a21\u578b\u73b0\u91d1\u5206\u522b\u5217\u793a\u3002 \u4e9a\u9a6c\u900a\u57fa\u51c6\u60c5\u666f\u5047\u8bbe\u671f\u521d\u5168\u989d\u53d8\u73b0\u53ef\u51fa\u552e\u6295\u8d44\u3002Anthropic \u7684 IPO \u4f30\u8ba1\u51c0\u6536\u5165\u987b\u624b\u52a8\u542f\u7528\u3002\u8d44\u91d1\u6c60\u4e0a\u9650\u4e0e\u589e\u957f\u8def\u5f84\u5747\u4e3a\u60c5\u666f\u5047\u8bbe\u3002", "liquidity": "\u6d41\u52a8\u6027\u4e0e\u60c5\u666f\u5bf9\u6bd4", "capex": "\u8d44\u672c\u5f00\u652f\u7075\u6d3b\u6027", "obligations": "\u5408\u540c\u4e49\u52a1", "ledger": "\u9010\u7b14\u5408\u540c\u73b0\u91d1\u53f0\u8d26", "timeline": "\u5408\u540c\u4ed8\u6b3e\u65f6\u95f4\u7ebf", "ranking": "\u6d41\u52a8\u6027\u8106\u5f31\u6027\u6392\u540d", "scenarios": {"baseline": "\u57fa\u51c6", "demand25": "AI \u9700\u6c42\u4e0b\u964d 25%", "demand50": "AI \u9700\u6c42\u4e0b\u964d 50%", "demand75": "AI \u9700\u6c42\u4e0b\u964d 75%", "rigid": "\u521a\u6027\u4ed8\u6b3e", "flexible": "\u7075\u6d3b\u524a\u51cf\u8d44\u672c\u5f00\u652f\uff08\u5df2\u5206\u7c7b\uff09", "flexible10": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 10% \u53ef\u524a\u51cf", "flexible25": "\u5047\u8bbe\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u6709 25% \u53ef\u524a\u51cf", "fullUnallocatedCut": "\u5047\u8bbe\u5168\u90e8\u672a\u5206\u7c7b\u8d44\u672c\u5f00\u652f\u53ef\u524a\u51cf", "renegotiation": "\u5408\u540c\u91cd\u8c08", "funding100": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "funding200": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "funding300": "\u878d\u8d44\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9", "systemic": "\u7cfb\u7edf\u6027\u538b\u529b", "bankTightening": "\u94f6\u884c\u6388\u4fe1\u51cf\u534a", "privateCreditStress": "\u6a21\u578b\u79c1\u52df\u4fe1\u8d37\u53ef\u63d0\u6b3e\u989d\u51cf\u534a", "collateralStress": "GPU \u62b5\u62bc\u4ef7\u503c\u4e0b\u964d 40%", "refinancingStress": "\u518d\u878d\u8d44\u5e02\u573a\u7cfb\u6570 40%", "rolloverFailure": "\u503a\u52a1\u65e0\u6cd5\u5c55\u671f", "spread100": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 100 \u57fa\u70b9", "spread200": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 200 \u57fa\u70b9", "spread300": "\u4ec5\u4fe1\u7528\u5229\u5dee\u4e0a\u5347 300 \u57fa\u70b9"}, "columns": {"scenario": "\u60c5\u666f", "rank": "\u6392\u540d", "cash": "\u671f\u672b\u73b0\u91d1", "gap": "\u6700\u5927\u8d44\u91d1\u7f3a\u53e3", "runway": "\u73b0\u91d1\u8dd1\u9053\uff08\u6708\uff09", "warning": "\u9996\u6b21\u9884\u8b66", "default": "\u9996\u6b21\u6a21\u578b\u8fdd\u7ea6", "paymentShortfall": "\u9996\u6b21\u6a21\u578b\u4ed8\u6b3e\u7f3a\u53e3", "company": "\u516c\u53f8", "total": "\u8d44\u672c\u5f00\u652f\u5408\u8ba1", "maintenance": "\u7ef4\u62a4", "replacement": "\u66f4\u65b0", "committed": "\u5df2\u627f\u8bfa", "gpu": "\u53d7\u4fdd\u62a4\u7684 GPU \u91c7\u8d2d", "discretionary": "\u53ef\u81ea\u7531\u524a\u51cf", "deferrable": "\u53ef\u5ef6\u671f", "cut": "\u524a\u51cf\u989d", "unknown": "\u672a\u5206\u7c7b", "evidence": "\u8bc1\u636e", "mandatory": "\u672a\u6765\u56db\u5b63\u521a\u6027\u5e94\u4ed8", "paid": "\u6a21\u578b\u5df2\u4ed8", "commitment": "\u672a\u6765 36 \u4e2a\u6708\u521a\u6027\u5e94\u4ed8", "lease": "\u672a\u6765 12 \u4e2a\u6708\u6a21\u578b\u79df\u8d41\u73b0\u91d1", "credit": "\u672a\u63d0\u6388\u4fe1", "dscr": "\u507f\u503a\u8986\u76d6\u7387", "id": "\u5408\u540c", "payer": "\u4ed8\u6b3e\u65b9", "receiver": "\u6536\u6b3e\u65b9", "disclosed": "\u62ab\u9732\u7684\u6700\u4f4e\u627f\u8bfa", "due": "\u521a\u6027\u5e94\u4ed8", "received": "\u6a21\u578b\u5df2\u6536", "unpaid": "\u672a\u4ed8\u4e49\u52a1", "remaining": "\u5269\u4f59\u627f\u8bfa", "source": "\u6765\u6e90", "quarter": "\u5b63\u5ea6", "metric": "\u6307\u6807", "purchasesDue12m": "\u672a\u6765\u5341\u4e8c\u4e2a\u6708\u5230\u671f\u7684\u91c7\u8d2d\u627f\u8bfa", "multiYearMaximum": "\u6309\u6700\u9ad8\u4ef7\u683c\u53ca\u6570\u91cf\u5217\u793a\u7684\u591a\u5e74\u91d1\u989d", "includedStandbyCredit": "\u591a\u5e74\u91d1\u989d\u5df2\u5305\u542b\u7684\u5907\u7528\u4fe1\u7528\u8bc1", "separateGuaranteeMaximum": "\u5355\u72ec\u62ab\u9732\u7684\u8d22\u52a1\u62c5\u4fdd\u4e0a\u9650", "balance": "\u4f59\u989d", "ppePayable": "\u5e94\u4ed8\u6b3e\u4e2d\u7684\u56fa\u5b9a\u8d44\u4ea7", "serverReceivables": "\u670d\u52a1\u5668\u90e8\u4ef6\u76f8\u5173\u6d41\u52a8\u5e94\u6536\u6b3e", "restrictedShortTerm": "\u53d7\u9650\u77ed\u671f\u6295\u8d44", "restrictedLongTerm": "\u53d7\u9650\u957f\u671f\u6295\u8d44", "period": "\u671f\u95f4", "low": "\u4e0b\u9650", "high": "\u4e0a\u9650", "capexGuidance": "\u8d44\u672c\u652f\u51fa\u6307\u5f15", "recurringCapexGuidance": "\u7ecf\u5e38\u6027\u8d44\u672c\u652f\u51fa\u6307\u5f15", "capitalCommitments": "\u62ab\u9732\u7684\u8d44\u672c\u652f\u51fa\u627f\u8bfa", "mixedCommitments": "\u62ab\u9732\u7684\u6df7\u5408\u91c7\u8d2d\u627f\u8bfa", "requiredRevenue": "\u6240\u9700\u6536\u5165", "openingReceivables": "\u671f\u521d\u5408\u540c\u5e94\u6536\u6b3e", "newBillings": "\u672c\u671f\u5408\u540c\u5f00\u8d26\u91d1\u989d", "cashCollected": "\u5408\u540c\u73b0\u91d1\u56de\u6b3e", "closingReceivables": "\u671f\u672b\u5408\u540c\u5e94\u6536\u6b3e", "openingPayables": "\u671f\u521d\u5408\u540c\u5e94\u4ed8\u6b3e", "newInvoices": "\u672c\u671f\u6536\u5230\u7684\u5408\u540c\u8d26\u5355", "cashSettled": "\u5408\u540c\u73b0\u91d1\u652f\u51fa", "closingPayables": "\u671f\u672b\u5408\u540c\u5e94\u4ed8\u6b3e", "incrementalLease": "\u589e\u91cf\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "recognizedFinanceLease": "\u5df2\u786e\u8ba4\u878d\u8d44\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "coveredRigid": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0812\u4e2a\u6708\uff09", "coveredRigid36m": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0836\u4e2a\u6708\uff09", "contractCoverage": "\u6709\u73b0\u91d1\u6392\u671f\uff0f\u53ef\u89c1\u5408\u540c\u6570\uff0836\u4e2a\u6708\uff09", "openingRange": "\u9996\u4e2a\u9884\u6d4b\u5b63\u5ea6\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4\u533a\u95f4", "openingAmountRange": "\u9996\u4e2a\u9884\u6d4b\u5b63\u5ea6\u53d7\u4fdd\u62a4\u6295\u8d44\u91d1\u989d\u533a\u95f4", "openingArrears": "\u671f\u521d\u6b20\u6b3e", "netArrearsChange": "\u6b20\u6b3e\u51c0\u53d8\u52a8", "floorTopUp": "\u5df2\u627f\u8bfa\u652f\u51fa\u8865\u8db3\u989d", "lender": "\u8d37\u6b3e\u4eba", "modeledDrawable": "\u63d0\u6b3e\u540e\u6a21\u578b\u53ef\u7528\u989d\u5ea6", "drawn": "\u672c\u5b63\u5df2\u63d0", "capacity": "\u62ab\u9732\u5bb9\u91cf\uff08MW\uff09", "term": "\u5408\u540c\u671f\u9650\uff08\u5e74\uff09", "announcedCapacity": "\u516c\u544a\u90e8\u7f72\u89c4\u6a21\uff08MW\uff09", "baseLeaseValue": "\u57fa\u7840\u79df\u671f\u91d1\u989d", "leaseValueWithOptions": "\u5168\u90e8\u7eed\u79df\u540e\u91d1\u989d", "leaseValueSource": "\u79df\u671f\u91d1\u989d\u6765\u6e90", "capacityMilestoneSource": "\u5bb9\u91cf\u91cc\u7a0b\u7891\u6765\u6e90", "newBilledPrincipal": "\u672c\u671f\u65b0\u589e\u672c\u91d1\u8d26\u6b3e", "releasedDeferredPrincipal": "\u672c\u671f\u5230\u671f\u5ef6\u671f\u672c\u91d1", "cashAppliedToOpeningArrears": "\u7528\u4e8e\u6e05\u507f\u671f\u521d\u6b20\u6b3e\u7684\u73b0\u91d1", "cashAppliedToCurrentBill": "\u7528\u4e8e\u652f\u4ed8\u672c\u671f\u8d26\u5355\u7684\u73b0\u91d1", "cancelledCommitment": "\u53d6\u6d88\u7684\u627f\u8bfa\u91d1\u989d", "cancellationCost": "\u89e3\u7ea6\u8d39\u7528", "serviceFeeWaiver": "\u670d\u52a1\u8d39\u51cf\u514d", "legalStatus": "\u7b7e\u7f72\u72b6\u6001", "obligationClass": "\u7ea6\u675f\u7c7b\u522b", "cashPosting": "\u73b0\u91d1\u5165\u8d26\u53e3\u5f84"}, "contractTerms": {"executed": "\u5df2\u7b7e\u7f72", "announced": "\u5df2\u516c\u544a", "forecast": "\u9884\u6d4b", "unknown": "\u672a\u77e5", "fixed_commitment": "\u56fa\u5b9a\u627f\u8bfa", "take_or_pay": "\u7167\u4ed8\u4e0d\u8bae", "minimum_purchase": "\u6700\u4f4e\u91c7\u8d2d", "committed_purchase_order": "\u5df2\u627f\u8bfa\u91c7\u8d2d\u8ba2\u5355", "fixed_lease": "\u56fa\u5b9a\u79df\u8d41", "variable_usage": "\u6309\u7528\u91cf\u8ba1\u4ef7", "cancellable": "\u53ef\u53d6\u6d88", "deferrable": "\u53ef\u5ef6\u671f", "incremental": "\u8ba1\u5165\u589e\u91cf\u73b0\u91d1", "reference_only": "\u4ec5\u62ab\u9732\u53c2\u8003", "existing_lease": "\u5df2\u6709\u79df\u8d41\u6a21\u578b", "included_in_capex": "\u5df2\u8ba1\u5165\u8d44\u672c\u652f\u51fa", "included_in_ocf": "\u5df2\u8ba1\u5165\u7ecf\u8425\u73b0\u91d1\u6d41"}, "riskDrivers": "\u4fe1\u7528\u98ce\u9669\u5206\u9879", "riskMetrics": {"liquidityRisk": "\u6700\u5dee\u6d41\u52a8\u6027\u7f3a\u53e3\u6216\u76c8\u4f59\uff0f\u671f\u521d\u9884\u6d4b\u5e74\u5316\u6536\u5165", "leverageRisk": "\u503a\u52a1\uff0f\u5e74\u5316\u6536\u5165", "debtServiceRisk": "\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u507f\u503a\u8986\u76d6\u7387", "contractualObligationRisk": "\u5df2\u7eb3\u5165\u7684\u521a\u6027\u5408\u540c\u4e0e\u79df\u8d41\u73b0\u91d1\uff0f\u671f\u521d\u9884\u6d4b\u5b63\u5ea6\u6d41\u52a8\u6027", "capexRigidity": "\u5df2\u8bc6\u522b\u53d7\u4fdd\u62a4\u6295\u8d44\u5360\u6bd4", "customerConcentrationRisk": "\u6700\u5927\u5df2\u62ab\u9732\u5ba2\u6237\u6536\u5165\u5360\u6bd4", "refinancingDependency": "\u672a\u6765\u56db\u5b63\u5230\u671f\u672c\u91d1\uff0f\u6d41\u52a8\u6027", "assetImpairmentRisk": "GPU \u8ffd\u52a0\u4fdd\u8bc1\u91d1\u5cf0\u503c\uff0f\u671f\u521d\u9884\u6d4b\u6d41\u52a8\u6027", "networkContagionRisk": "\u4ea7\u751f\u4f20\u67d3\u7684\u4e0d\u540c\u4ea4\u6613\u5bf9\u624b\u6570\u91cf"}, "capexEvidence": "\u516c\u53f8\u62ab\u9732\u7684\u627f\u8bfa", "periodDisclosures": "\u6309\u671f\u95f4\u5217\u793a\u7684\u62ab\u9732\u91d1\u989d", "procurementBalances": "\u91c7\u8d2d\u76f8\u5173\u8d44\u4ea7\u8d1f\u503a\u8868\u4f59\u989d", "purchaseDisclosureScope": "\u91c7\u8d2d\u627f\u8bfa\u53ca\u4fe1\u7528\u652f\u6301", "creditFacilities": "\u6309\u8d37\u6b3e\u4eba\u5217\u793a\u7684\u5faa\u73af\u6388\u4fe1", "renegotiationUnavailable": "\u5408\u540c\u91cd\u8c08\u9700\u8981\u83b7\u51c6\u6216\u660e\u786e\u5047\u8bbe\u7684\u6761\u6b3e\u53d8\u66f4\u3002\u5f53\u524d\u672a\u63d0\u4f9b\u6761\u6b3e\u53d8\u66f4\u3002"}));
   // END CONTRACT RISK DASHBOARD
   window.addEventListener("DOMContentLoaded", () => {
     state.appliedPresetInputs = presetInputs();

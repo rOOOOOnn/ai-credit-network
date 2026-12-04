@@ -71,7 +71,7 @@ assert.equal(state(zero, "2027Q1").equityInflow, 0);
 assert.equal(state(zero, "2027Q1").financingForecast.remainingCapacity, 1.0003);
 assert.equal(Number((first.cash - state(zero, "2027Q1").cash).toFixed(4)), 1.0003);
 const mixedFunding = { ...tight, capacity: 20, quarterlyLimit: 10, annual: { 2027: { equity: 8, debt: 40, assetBacked: 40 } } };
-const constrained = state(simulate({ financing: mixedFunding }, { ocean: { maxCapacity: 0.125 } }), "2027Q1");
+const constrained = state(simulate({ financing: mixedFunding }, { ocean: { maxCapacity: 0.125, cumulativeCapacity: 250 } }), "2027Q1");
 const { amounts, fundedDebt, fundedRollover, remainingCapacity } = constrained.financingForecast;
 assert.equal(fundedDebt, 0.125);
 assert.equal(fundedRollover, 0);
@@ -79,7 +79,7 @@ assert.equal(amounts.debt, 0.0625);
 assert.equal(amounts.assetBacked, 0.0625);
 assert.equal(constrained.equityInflow, amounts.equity);
 assert.equal(remainingCapacity, Number((20 - amounts.equity - 0.125).toFixed(4)));
-const priorDebt = state(simulate({ financing: mixedFunding }, { ocean: { maxCapacity: 0.125 } }), "2026Q4").debt;
+const priorDebt = state(simulate({ financing: mixedFunding }, { ocean: { maxCapacity: 0.125, cumulativeCapacity: 250 } }), "2026Q4").debt;
 assert.equal(constrained.debt, Number(Math.max(0, priorDebt + constrained.newDebt + constrained.rcfDraw - constrained.principalRepay).toFixed(4)));
 assert.equal(constrained.cash, Number((constrained.begCash + constrained.fcf + constrained.equityInflow + constrained.newDebt +
   constrained.rcfDraw - constrained.principalRepay - constrained.gpuMarginCall).toFixed(4)));
@@ -1451,7 +1451,7 @@ const earlyLeaseClosing = earlyAnthropicLease["2031Q4"].entities.ANTHROPIC;
 assert.equal(earlyLeaseClosing.minCash, 8);
 assert.ok(earlyLeaseClosing.cash < earlyLeaseClosing.minCash);
 assert.equal(earlyLeaseClosing.rcfDraw, 0);
-assert.equal(earlyLeaseClosing.fundingGap, usd(earlyLeaseClosing.minCash - earlyLeaseClosing.cash));
+assert.equal(earlyLeaseClosing.fundingGap, usd(earlyLeaseClosing.minCash - earlyLeaseClosing.cash + earlyLeaseClosing.unpaidMaturityPrincipal));
 assert.ok(delayedAnthropicLease["2031Q4"].entities.ANTHROPIC.fundingGap < earlyLeaseClosing.fundingGap);
 
 assert.equal(usd(anthropicLease.operatingPayments.reduce((sum, payment) => sum + payment, 0) -
@@ -2106,6 +2106,7 @@ assert.equal(termAfterExpiry.endingOutstanding, 0);
 assert.equal(termExpiry["2027Q4"].entities.AMZN.contractualTermDraw, 0);
 const withEquipment = engine.runSimulation([equipmentBorrower], [], { ...equipmentOptions,
   overrides: { AMZN: { ...equipmentOptions.overrides.AMZN,
+    eligibleEquipmentPurchases: { [equipmentId]: { "2026Q4": 10, "2027Q1": 20, "2028Q3": 70, "2028Q4": 10 } },
     facilityDrawdowns: { [equipmentId]: { "2026Q4": 10, "2027Q1": 20, "2028Q3": 70, "2028Q4": 10 } }
   } }
 }).timeline;

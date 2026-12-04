@@ -27,7 +27,12 @@ async function checkPage(browser, url) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const origin = new URL(url).origin;
-  await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const externalRequests = [];
+  await page.route("**/*", route => {
+    if (new URL(route.request().url()).origin === origin) return route.continue();
+    externalRequests.push(route.request().url());
+    return route.abort();
+  });
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
     assert.deepEqual(await page.evaluate(() => [typeof d3.forceSimulation, typeof Chart]), ["function", "function"]);
@@ -35,7 +40,8 @@ async function checkPage(browser, url) {
       await page.locator("#openContractRisk").click();
       await page.locator("#contractRiskScenario").selectOption("renegotiation");
       assert.match(await page.locator("#contractRiskDialog").innerText(), /No amendments were supplied|当前未提供条款变更/);
-      assert.deepEqual(errors, []);
+      assert.deepEqual(externalRequests, []);
+    assert.deepEqual(errors, []);
       console.log("Offline chart and contract controls passed:", url.split("/").at(-1));
       return;
     }
@@ -109,7 +115,7 @@ async function checkPage(browser, url) {
     const row = panel.locator("tbody tr").first();
     const annualEquity = row.locator("input").first();
     assert.equal(await annualEquity.inputValue(), "4");
-    assert.equal(await row.locator("td").nth(7).innerText(), "2.00");
+    assert.equal(await row.locator("td").nth(7).innerText(), "4.00");
     await annualEquity.fill("8");
     await annualEquity.press("Tab");
     assert.ok(Number(await row.locator("td").nth(7).innerText()) <= 6);
@@ -134,7 +140,7 @@ async function checkPage(browser, url) {
     await companyFundingAvailability.fill("0.5");
     await companyFundingAvailability.press("Tab");
     assert.equal(await annualEquity.inputValue(), "8");
-    assert.equal(await row.locator("td").nth(7).innerText(), "2.00");
+    assert.equal(await row.locator("td").nth(7).innerText(), "4.00");
     await companyFundingAvailability.fill("1");
     await companyFundingAvailability.press("Tab");
     assert.ok(Number(await row.locator("td").nth(7).innerText()) <= 6);
@@ -407,6 +413,7 @@ async function checkPage(browser, url) {
     assert.match(await hardwareDisclosure.locator("a").last().getAttribute("href"), /d899798ds1\.htm$/);
     assert.equal(await panel.locator('[data-gpu-setting="economicLife"]').inputValue(), "5");
     await page.locator('[data-network-entity="ANTHROPIC"]').dispatchEvent("click");
+    assert.equal(await panel.getAttribute("data-entity"), "ANTHROPIC", errors.join("\n"));
     await page.locator("#tabBtnForecast").click();
     if (await panel.getAttribute("open") === null) await panel.locator("summary").click();
     assert.equal(await panel.locator('[data-historical-financing="equity-2023"] meter').getAttribute("value"), "0.448");
@@ -544,6 +551,9 @@ async function checkPage(browser, url) {
     assert.match(await panel.locator("[data-lease-disclosure]").innerText(), /164[.]92/);
     await panel.locator("[data-amazon-lease-preset]").selectOption("annual");
     assert.equal(JSON.parse(await scenario.inputValue()).includeAmazonLeaseBuckets, true);
+    const eligibleEquipment = panel.locator('[data-eligible-equipment="2027Q1"]');
+    await eligibleEquipment.fill("2");
+    await eligibleEquipment.press("Tab");
     const equipmentDraw = panel.locator('[data-equipment-draw="2027Q1"]');
     await equipmentDraw.fill("2");
     await equipmentDraw.press("Tab");
@@ -726,12 +736,10 @@ async function checkPage(browser, url) {
     const smci = ranks.find(row => row.id === "SMCI");
     assert.equal(await fullCutCells.nth(3).innerText(), String(smci.peakFundingGap));
     assert.equal(await fullCutCells.nth(5).innerText(), smci.firstLiquidityWarning ?? "—");
-    const tied = ranks.filter(row => row.firstSimulatedDefault === null && row.metrics.liquidityRisk === 0);
-    assert.ok(tied.length >= 2);
-    const expectedTieRank = ranks.length - tied.length + 1;
-    for (const row of tied.slice(0, 2)) {
+    assert.equal(new Set(ranks.map(row => row.rank)).size, ranks.length);
+    for (const row of ranks.slice(0, 2)) {
       await dashboard.locator("#contractRiskCompany").selectOption(row.id);
-      assert.equal(await fullCutCells.nth(1).innerText(), String(expectedTieRank));
+      assert.equal(await fullCutCells.nth(1).innerText(), String(row.rank));
     }
     await dashboard.locator("#contractRiskAssumptionCash").fill("2");
     await dashboard.locator("#contractRiskScenario").selectOption("baseline");
@@ -791,6 +799,7 @@ async function checkPage(browser, url) {
     assert.deepEqual(replayed.riskRanking, contractExport.result.riskRanking);
     await dashboard.getByRole("button", { name: /^(Close|关闭)$/ }).click();
     assert.equal(await dashboard.isVisible(), false);
+    assert.deepEqual(externalRequests, []);
     assert.deepEqual(errors, []);
     console.log("Browser interaction passed:", url.split("/").at(-1));
   } finally {

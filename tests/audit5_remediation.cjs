@@ -112,8 +112,11 @@ assert.equal(engine.runSimulation(entities, transactions, { overrides: { AMZN: {
 assert.ok(baseline.riskRanking.filter(row => entities.find(e => e.id === row.id).lossAbsorbingInvestor).every(row => row.rank === null));
 const privatized = engine.runContractRiskScenario(entities, transactions, "privateCreditStress");
 assert.equal(privatized.timeline["2026Q4"].financingLedger.TX06B.scenarioDrawLimit, 2.05);
-assert.notEqual(privatized.timeline["2027Q1"].entities.CRWV.assumedNewDebt,
-  baseline.timeline["2027Q1"].entities.CRWV.assumedNewDebt);
+const financingPlans = { CRWV: { mode: "manual", capacity: 10, quarterlyLimit: 3, annual: { 2027: { debt: 10 } } } };
+const privateWithPlan = engine.runContractRiskScenario(entities, transactions, "privateCreditStress", { financingPlans });
+const baselineWithPlan = engine.runContractRiskScenario(entities, transactions, "baseline", { financingPlans });
+assert.ok(privateWithPlan.timeline["2027Q1"].entities.CRWV.assumedNewDebt <
+  baselineWithPlan.timeline["2027Q1"].entities.CRWV.assumedNewDebt);
 const renegotiation = engine.runContractRiskScenario(entities, transactions, "renegotiation");
 assert.equal(renegotiation.scenarioLimitations.length, 1);
 assert.equal(renegotiation.timeline["2026Q4"].entities.NVDA.contractDemandRevenueLoss, 0);

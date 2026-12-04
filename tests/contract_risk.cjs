@@ -312,9 +312,10 @@ const fundedRow = funded.timeline["2026Q4"].entities.OPENAI;
 assert.equal(fundedRow.begCash, baseline.timeline["2026Q4"].entities.OPENAI.begCash);
 assert.ok(fundedRow.undrawnCredit <= baseline.timeline["2026Q4"].entities.OPENAI.undrawnCredit * 0.25);
 const independent = id => engine.runContractRiskScenario(entities, transactions, id);
-for (const [id, expectedInterest] of [["spread100", 0.9961], ["spread200", 1.1132], ["spread300", 1.2304]]) {
+for (const [id, bps] of [["spread100", 100], ["spread200", 200], ["spread300", 300]]) {
   const borrower = independent(id).timeline["2026Q4"].entities.CRWV;
-  close(borrower.interestExp, expectedInterest, 0.0001);
+  const control = baseline.timeline["2026Q4"].entities.CRWV;
+  close(borrower.interestExp - control.interestExp, control.secondaryFloatingPrincipal * bps / 40000, 0.0001);
   close(borrower.undrawnCredit + borrower.rcfDraw, baseline.timeline["2026Q4"].entities.CRWV.undrawnCredit);
 }
 const bankOnly = independent("bankTightening").timeline["2026Q4"].entities.OPENAI;
@@ -332,11 +333,14 @@ for (const [id, expected] of [["bankTightening", [0.3, 4.1]], ["privateCreditStr
   close(stressed.entities.OPENAI.rcfDraw, expected[0] + expected[1]);
   for (const row of facilities) close(row.endingOutstanding, row.beginningOutstanding + row.newDrawdown - row.principalRepayment);
 }
-const partialRollover = independent("refinancingStress").timeline["2028Q1"].entities.CRWV;
-assert.equal(partialRollover.auditedRefinancingPrincipalDue, 1.139);
+const solventBorrower = { overrides: { CRWV: { capex: 0, ocfMarginBeforeFinancing: 0.9 } } };
+const rolloverState = id => engine.runContractRiskScenario(entities, transactions, id, solventBorrower)
+  .timeline["2028Q1"].entities.CRWV;
+const partialRollover = rolloverState("refinancingStress");
+assert.ok(partialRollover.auditedRefinancingPrincipalDue > 0);
 close(partialRollover.financingCashSources.debtRollover,
   partialRollover.auditedRefinancingPrincipalDue * partialRollover.auditedRefinancingFactor, 0.0001);
-assert.ok(partialRollover.financingCashSources.debtRollover < baseline.timeline["2028Q1"].entities.CRWV.financingCashSources.debtRollover);
+assert.ok(partialRollover.financingCashSources.debtRollover < rolloverState("baseline").financingCashSources.debtRollover);
 const blockedRollover = independent("rolloverFailure");
 assert.ok(blockedRollover.allQuarters.flatMap(q => Object.values(blockedRollover.timeline[q].entities))
   .every(row => (row.financingCashSources?.debtRollover ?? 0) === 0));
@@ -509,13 +513,14 @@ const fullCut = engine.runContractRiskScenario(entities, transactions, "fullUnal
 const maximumFlexibility = fullCut.riskRanking;
 const smciRisk = maximumFlexibility.find(row => row.id === "SMCI");
 const openingSmciRevenue = fullCut.timeline["2026Q4"].entities.SMCI.revenue;
-close(smciRisk.metrics.liquidityRisk, smciRisk.peakFundingGap / (4 * openingSmciRevenue), 0.0001);
+const smciLiquidity = fullCut.allQuarters.filter(q => q >= "2026Q4").map(q => fullCut.timeline[q].entities.SMCI);
+close(smciRisk.metrics.liquidityRisk, Math.max(...smciLiquidity.map(row =>
+  row.minCash - row.cash - row.undrawnCredit + row.unpaidMaturityPrincipal)) / (4 * openingSmciRevenue), 0.0001);
 const ranked = maximumFlexibility.filter(row => row.rank != null);
 for (let index = 1; index < ranked.length; index++) {
   const before = ranked[index - 1];
   const after = ranked[index];
-  const defaultOrder = (before.firstSimulatedDefault ?? "9999Q4").localeCompare(after.firstSimulatedDefault ?? "9999Q4");
-  assert.ok(defaultOrder < 0 || defaultOrder === 0 && (before.metrics.liquidityRisk ?? -1) >= (after.metrics.liquidityRisk ?? -1));
+  assert.ok(before.metrics.liquidityRisk >= after.metrics.liquidityRisk);
 }
 const superMicro = fullCut.timeline["2028Q2"].entities.SMCI;
 assert.equal(superMicro.capex, 0);

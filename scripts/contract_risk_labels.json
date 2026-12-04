@@ -20,7 +20,7 @@
     "obligations": "Contractual obligations",
     "ledger": "Contract cash ledger",
     "timeline": "Payment timeline",
-    "ranking": "Network risk ranking",
+    "ranking": "Liquidity vulnerability ranking",
     "scenarios": {
       "baseline": "Baseline",
       "demand25": "AI demand −25%",
@@ -159,7 +159,7 @@
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
-      "liquidityRisk": "Peak gap / annualized opening forecast revenue",
+      "liquidityRisk": "Worst liquidity deficit or surplus / annualized opening forecast revenue",
       "leverageRisk": "Debt / annualized revenue",
       "debtServiceRisk": "Opening-quarter debt service coverage",
       "contractualObligationRisk": "Covered mandatory and lease cash / opening-quarter liquidity",
@@ -197,7 +197,7 @@
     "obligations": "合同义务",
     "ledger": "逐笔合同现金台账",
     "timeline": "合同付款时间线",
-    "ranking": "网络信用风险排名",
+    "ranking": "流动性脆弱性排名",
     "scenarios": {
       "baseline": "基准",
       "demand25": "AI 需求下降 25%",
@@ -336,7 +336,7 @@
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
-      "liquidityRisk": "最大资金缺口／期初预测年化收入",
+      "liquidityRisk": "最差流动性缺口或盈余／期初预测年化收入",
       "leverageRisk": "债务／年化收入",
       "debtServiceRisk": "期初预测季度偿债覆盖率",
       "contractualObligationRisk": "已纳入的刚性合同与租赁现金／期初预测季度流动性",

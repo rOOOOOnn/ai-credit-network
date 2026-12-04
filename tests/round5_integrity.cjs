@@ -63,7 +63,9 @@ assert.equal(afterExpiry.newBilledPrincipal, 0);
 close(afterExpiry.openingArrears, billed.unpaidObligations);
 close(afterExpiry.actualCashPaid, afterExpiry.actualCashReceived);
 
-const crwv = q => corrected.timeline[q].entities.CRWV;
+const financing = { mode: "manual", capacity: 30.8, quarterlyLimit: 7.7, annual: { 2027: { debt: 24.8, equity: 6 } } };
+const financed = engine.runSimulation(entities, transactions, { ...options, financingPlans: { CRWV: financing } });
+const crwv = q => financed.timeline[q].entities.CRWV;
 const firstEquity = crwv("2027Q1");
 close(firstEquity.financingCashSources.scenarioDebt, 6.2 * 0.78 * 0.85);
 close(firstEquity.financingCashSources.scenarioEquity, 1.5);
@@ -76,7 +78,7 @@ assert.equal(crwv("2027Q4").scenarioCapitalAccounting.cumulativeEquityIssued, 6)
 assert.equal(crwv("2028Q1").financingCashSources.scenarioEquity, 0);
 assert.equal(crwv("2028Q1").financingCashSources.scenarioDebt, 0);
 const exhausted = engine.runSimulation(entities, transactions, { ...options, round5: true,
-  overrides: { CRWV: { financing: { ...engine.round5DefaultFinancing("CRWV"), capacity: 1 } } } });
+  overrides: { CRWV: { financing: { ...financing, capacity: 1 } } } });
 assert.equal(exhausted.timeline["2027Q1"].entities.CRWV.financingForecast.remainingCapacity, 0);
 assert.equal(exhausted.timeline["2027Q2"].entities.CRWV.assumedNewDebt, 0);
 

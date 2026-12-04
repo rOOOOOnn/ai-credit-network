@@ -161,7 +161,8 @@
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
       table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
-        Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+        Object.entries(labels.riskMetrics).map(([key, name]) => [name, ...[primary, other].map(row => row.dimensionRanks?.[key] == null ? row.metrics[key]
+          : String(row.metrics[key]) + " (#" + row.dimensionRanks[key] + ")")]));
       const source = state.entities.find(row => row.id === primary.id)?.capexComposition;
       if (source?.sourceUrl) {
         table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
