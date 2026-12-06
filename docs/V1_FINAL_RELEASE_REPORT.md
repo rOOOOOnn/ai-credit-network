@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 912 normalized observations from seventeen issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 942 normalized observations from seventeen issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -68,4 +68,4 @@ Equinix covers twelve consecutive quarters of consolidated GAAP revenue, gross p
 
 Equinix now also covers twelve consecutive quarters for operating cash flow and purchases of other property, plant and equipment. This cash CapEx basis excludes separately reported real estate purchases. Calculated FCF uses that same basis and derived quarters retain the underlying filing inputs.
 
-Dell covers eight consecutive fiscal quarters for GAAP revenue, gross profit, operating income and operating cash flow, plus cash capital expenditures including capitalized software before dispositions. Calculated FCF uses that same basis. Cash is included at the July 31, 2026 fiscal close.
+Dell covers thirteen consecutive fiscal quarters, including all twelve target historical calendar-quarter buckets, for GAAP revenue, gross profit, operating income and operating cash flow, plus cash capital expenditures including capitalized software before dispositions. Calculated FCF uses that same basis. Cash is included at the July 31, 2026 fiscal close. Earlier comparative periods use Dell’s revised presentation where the issuer corrected the timing of supplier credits.
