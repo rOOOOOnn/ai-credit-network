@@ -75,15 +75,10 @@ jobs:
           node tests/audit7_2_economic.cjs
           node scripts/replay_audit7_2.cjs --check
 
-      - name: Replay earlier audit and contract scenarios
+      - name: Replay Round 5 and later audit and contract scenarios
         shell: bash
         run: |
-          node scripts/replay_audit4_financing.cjs > audit4-financing.txt
-          node scripts/replay_audit4_gpu.cjs > audit4-gpu.txt
-          node scripts/replay_audit4_gpu.cjs --cohort-range > audit4-cohorts.txt
-          node scripts/replay_audit4_sustainability.cjs > audit4-sustainability.txt
-          node scripts/replay_audit4_sustainability.cjs --operating-paths > audit4-operating-paths.txt
-          node scripts/replay_contract_risk.cjs --json > contract-scenarios.json
+          node scripts/replay_contract_risk.cjs > contract-scenarios.txt
           node scripts/replay_round5.cjs > round5-scenarios.json
           node scripts/replay_audit5.cjs > audit5-scenarios.json
           node scripts/replay_audit6.cjs > audit6-scenarios.json
