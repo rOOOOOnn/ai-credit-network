@@ -14,7 +14,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 334 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 370 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
 
@@ -27,3 +27,5 @@ Amazon covers twelve consecutive quarters for net sales, operating income, opera
 Alphabet now covers twelve quarters for revenue, operating income, operating cash flow, cash CapEx and calculated FCF. Some older quarters are sourced from comparative columns and carry the date of the disclosure used.
 
 Meta now covers twelve quarters for revenue, operating income, operating cash flow, cash purchases of property and equipment and calculated FCF. The calculated metric uses cash capex and therefore excludes principal payments on finance leases, which Meta includes in its separately defined non-GAAP FCF.
+
+NVIDIA covers twelve consecutive calendar-quarter buckets for revenue, GAAP operating income and operating cash flow. Records retain the fiscal quarter and actual period ends, including off-cycle closes. Standalone cash CapEx remains unfilled where the issuer groups property and equipment with intangible asset purchases.

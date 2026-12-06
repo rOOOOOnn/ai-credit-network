@@ -188,3 +188,14 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
   }
   assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
 }
+
+const nvidiaPanel = [...require("../data/research/nvidia-history.json"),
+  require("../data/research/nvda-fy27-q3.json")].flatMap(observations.normalize);
+observations.validate(nvidiaPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const latest = observations.atDate(nvidiaPanel.filter(row => row.quarter === quarter), "NVDA", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf"]) {
+    assert.ok(latest[metric], `NVIDIA ${quarter}: ${metric} missing`);
+  }
+}
+assert.equal(nvidiaPanel.find(row => row.quarter === "2026Q3").periodEnd, "2026-07-26");
