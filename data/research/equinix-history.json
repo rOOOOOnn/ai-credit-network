@@ -1,0 +1,254 @@
+[
+  {
+    "source": {
+      "id": "eqix-2024q4-results",
+      "url": "https://investor.equinix.com/news-events/press-releases/detail/1063/equinix-reports-strong-fourth-quarter-and-full-year-2024",
+      "document": "Equinix 2024Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-12",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 2110,
+          "grossProfit": 1018,
+          "operatingIncome": 346
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 2201,
+          "grossProfit": 1103,
+          "operatingIncome": 425
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 2261,
+          "grossProfit": 1065,
+          "operatingIncome": 103
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "eqix-2025q1-results",
+      "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001628280-25-021080/eqix-033125xpr8k.htm",
+      "document": "Equinix 2025Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-04-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 2127,
+          "grossProfit": 1036,
+          "operatingIncome": 364
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 2225,
+          "grossProfit": 1141,
+          "operatingIncome": 458
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "eqix-2025q2-results",
+      "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-25-000028/june302025pressrelease-8k.htm",
+      "document": "Equinix 2025Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-07-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 2159,
+          "grossProfit": 1077,
+          "operatingIncome": 436
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 2256,
+          "grossProfit": 1172,
+          "operatingIncome": 494
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "eqix-2025q4-results",
+      "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000030/february112026pressrelease-.htm",
+      "document": "Equinix 2025Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 2316,
+          "grossProfit": 1174,
+          "operatingIncome": 474
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 2420,
+          "grossProfit": 1222,
+          "operatingIncome": 422
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "eqix-2026q2-results",
+      "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000145/a991eqix-q226xpr.htm",
+      "document": "Equinix 2026Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 2444,
+          "grossProfit": 1258,
+          "operatingIncome": 577
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 2625,
+          "grossProfit": 1395,
+          "operatingIncome": 665
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "eqix-2026q3-results",
+      "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000178/a991eqix-q326xpr.htm",
+      "document": "Equinix 2026Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-10-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, revenues",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "revenue": 2571,
+          "grossProfit": 1314,
+          "operatingIncome": 600
+        }
+      }
+    ]
+  }
+]
