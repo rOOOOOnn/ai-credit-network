@@ -106259,5 +106259,491 @@
         ]
       }
     }
+  },
+  "reverseStress": {
+    "criteria": {
+      "minimumDefaults": 10,
+      "minimumDefaultsInOneQuarter": 3
+    },
+    "assumptions": {
+      "forecastQuarters": 9,
+      "gpuCollateralHaircut": 0.35,
+      "floatingRateShockBps": 300,
+      "refinancingSuccessPercent": 25,
+      "demandExposure": {
+        "MSFT": 1,
+        "AMZN": 1,
+        "GOOGL": 1,
+        "META": 1,
+        "CRWV": 1,
+        "NBIS": 1,
+        "APLD": 1,
+        "CORZ": 1
+      }
+    },
+    "grids": [
+      {
+        "startingPoolCapacity": 15,
+        "points": [
+          {
+            "demandShock": 0,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.05,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.1,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.15,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.2,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.25,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.3,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.35,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.4,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.2645,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.45,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 56.919,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.5,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.43,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.55,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.4374,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.6,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.65,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.7,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.75,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.8,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.85,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.9,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.95,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 1,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          }
+        ],
+        "firstPassingTestedDemandShock": 0.15,
+        "precedingTestedDemandShock": 0.1
+      },
+      {
+        "startingPoolCapacity": 50,
+        "points": [
+          {
+            "demandShock": 0,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.05,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.1,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.15,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.2,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.25,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.3,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.35,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.4,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.2645,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.45,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 56.919,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.5,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.43,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.55,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.4374,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.6,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.65,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.7,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.75,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.8,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.85,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.9,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.95,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 1,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          }
+        ],
+        "firstPassingTestedDemandShock": 0.15,
+        "precedingTestedDemandShock": 0.1
+      },
+      {
+        "startingPoolCapacity": 150,
+        "points": [
+          {
+            "demandShock": 0,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.05,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.1,
+            "defaultCount": 8,
+            "peakQuarterDefaults": 2,
+            "recognizedCreditLoss": 52.4705,
+            "meetsCriteria": false
+          },
+          {
+            "demandShock": 0.15,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.2,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.25,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.3,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.35,
+            "defaultCount": 10,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.1366,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.4,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 55.2645,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.45,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 56.919,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.5,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.43,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.55,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.4374,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.6,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.65,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 3,
+            "recognizedCreditLoss": 57.4458,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.7,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.75,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.8,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.85,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.9,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 0.95,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 4,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          },
+          {
+            "demandShock": 1,
+            "defaultCount": 11,
+            "peakQuarterDefaults": 5,
+            "recognizedCreditLoss": 57.496,
+            "meetsCriteria": true
+          }
+        ],
+        "firstPassingTestedDemandShock": 0.15,
+        "precedingTestedDemandShock": 0.1
+      }
+    ]
   }
 }

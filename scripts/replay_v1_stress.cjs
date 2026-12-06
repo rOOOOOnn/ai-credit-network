@@ -113,10 +113,48 @@ assert.equal(delayedSale.collateralRecoveryAssumption.netSaleValue, immediateSal
 assert.ok(delayedSale.collateralRecovery < immediateSale.collateralRecovery);
 assert.ok(delayedSale.recognizedLoss > immediateSale.recognizedLoss);
 
+// Search the entire grid because losses and defaults need not increase monotonically.
+const baselineComparison = cases.baseline.comparison;
+const reverseStressCriteria = {
+  minimumDefaults: baselineComparison.defaultCount + 2,
+  minimumDefaultsInOneQuarter: Math.max(...Object.values(baselineComparison.defaultsByQuarter)) + 1
+};
+const reverseStress = {
+  criteria: reverseStressCriteria,
+  assumptions: { forecastQuarters: 9, gpuCollateralHaircut: .35, floatingRateShockBps: 300,
+    refinancingSuccessPercent: 25, demandExposure },
+  grids: [15, 50, 150].map(startingPoolCapacity => {
+    const points = Array.from({ length: 21 }, (_, index) => {
+      const demandShock = index / 20;
+      const result = engine.runSimulation(entities, transactions, {
+        forecastQuarters: 9, gpuCollateralHaircut: .35, floatingRateShockBps: 300,
+        contractRisk: { demandShock, demandExposure },
+        ocean: { cumulativeCapacity: startingPoolCapacity, maxCapacity: startingPoolCapacity, refiSuccessRate: 25 }
+      });
+      const defaultsByQuarter = {};
+      for (const row of Object.values(result.scenarioSummary)) {
+        if (row.defaultQuarter) defaultsByQuarter[row.defaultQuarter] = (defaultsByQuarter[row.defaultQuarter] ?? 0) + 1;
+      }
+      const defaultCount = Object.values(defaultsByQuarter).reduce((sum, count) => sum + count, 0);
+      const peakQuarterDefaults = Math.max(0, ...Object.values(defaultsByQuarter));
+      const recognizedCreditLoss = Number(result.creditEvents.reduce((sum, event) => sum + event.recognizedLoss, 0).toFixed(4));
+      return { demandShock, defaultCount, peakQuarterDefaults, recognizedCreditLoss,
+        meetsCriteria: defaultCount >= reverseStressCriteria.minimumDefaults &&
+          peakQuarterDefaults >= reverseStressCriteria.minimumDefaultsInOneQuarter };
+    });
+    const firstMatch = points.findIndex(point => point.meetsCriteria);
+    return {
+      startingPoolCapacity, points,
+      firstPassingTestedDemandShock: points[firstMatch]?.demandShock ?? null,
+      precedingTestedDemandShock: firstMatch > 0 ? points[firstMatch - 1].demandShock : null
+    };
+  })
+};
+
 const file = path.join(__dirname, "../docs/V1_STRESS_RESULTS.json");
-const output = JSON.stringify({ currency: "USD billions", cases }, null, 2) + "\n";
+const output = JSON.stringify({ currency: "USD billions", cases, reverseStress }, null, 2) + "\n";
 if (process.argv.includes("--write")) fs.writeFileSync(file, output);
 else {
   assert.equal(output, fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n"));
-  console.log(`${Object.keys(cases).length} unforced research cases reproduced`);
+  console.log(`${Object.keys(cases).length} unforced research cases and ${reverseStress.grids.reduce((count, grid) => count + grid.points.length, 0)} reverse stress points reproduced`);
 }
