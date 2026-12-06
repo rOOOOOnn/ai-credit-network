@@ -1,0 +1,39 @@
+{
+  "source": {
+    "id": "nvda-fy27-q3",
+    "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/Supplemental-Financial-Information-NVDA-2027-Q3.pdf",
+    "document": "NVIDIA FY27 Q3 Supplemental Financial Information",
+    "evidenceClass": "C",
+    "publicationDate": "2026-11-17",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "NVDA",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q4",
+      "fiscalPeriod": "FY27 Q3",
+      "periodStart": "2026-07-27",
+      "periodEnd": "2026-10-25",
+      "values": {
+        "revenue": 115844,
+        "cash": 29089,
+        "ocf": 48253,
+        "operatingIncome": 77520
+      }
+    },
+    {
+      "quarter": "2025Q4",
+      "fiscalPeriod": "FY26 Q3",
+      "periodStart": "2025-07-28",
+      "periodEnd": "2025-10-26",
+      "values": {
+        "revenue": 57006,
+        "cash": 11486,
+        "ocf": 23750,
+        "operatingIncome": 36010
+      }
+    }
+  ]
+}

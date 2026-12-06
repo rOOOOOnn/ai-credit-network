@@ -1,0 +1,38 @@
+{
+  "source": {
+    "id": "meta-2026-q3",
+    "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+    "document": "Meta Reports Third Quarter 2026 Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-10-21",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "META",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "Q3 2026",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 64601,
+        "operatingIncome": 12988,
+        "ocf": 32786,
+        "capex": 33942,
+        "cash": 11222
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "Q3 2025",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "ocf": 29999,
+        "capex": 18829
+      }
+    }
+  ]
+}

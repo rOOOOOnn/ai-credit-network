@@ -1,0 +1,357 @@
+[
+  {
+    "source": {
+      "id": "dell-fy25q4-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/126/dell-technologies-delivers-fourth-quarter-and-full-year-fiscal-2025-financial-results",
+      "document": "Dell Technologies FY25Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2023-08-05",
+        "periodEnd": "2023-11-03",
+        "values": {
+          "revenue": 22251,
+          "grossProfit": 5201,
+          "operatingIncome": 1539,
+          "ocf": 2152,
+          "capex": 704
+        }
+      },
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2023-11-04",
+        "periodEnd": "2024-02-02",
+        "values": {
+          "revenue": 22318,
+          "grossProfit": 5372,
+          "operatingIncome": 1547,
+          "ocf": 1533,
+          "capex": 727
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy26q1-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/118/dell-technologies-delivers-first-quarter-fiscal-2026-financial-results",
+      "document": "Dell Technologies FY26Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-05-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-02-03",
+        "periodEnd": "2024-05-03",
+        "values": {
+          "revenue": 22244,
+          "grossProfit": 4851,
+          "operatingIncome": 965,
+          "ocf": 1043,
+          "capex": 596
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy26q2-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/114/dell-technologies-delivers-second-quarter-fiscal-2026-financial-results",
+      "document": "Dell Technologies FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-08-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-05-04",
+        "periodEnd": "2024-08-02",
+        "values": {
+          "revenue": 25026,
+          "grossProfit": 5361,
+          "operatingIncome": 1392,
+          "ocf": 1340,
+          "capex": 682
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy26q3-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/101/dell-technologies-delivers-third-quarter-fiscal-2026-financial-results",
+      "document": "Dell Technologies FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-11-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-08-03",
+        "periodEnd": "2024-11-01",
+        "values": {
+          "revenue": 24366,
+          "grossProfit": 5360,
+          "operatingIncome": 1721,
+          "ocf": 1553,
+          "capex": 639
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy26q4-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/93/dell-technologies-delivers-fourth-quarter-and-full-year-fiscal-2026-results",
+      "document": "Dell Technologies FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-26",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2024-11-02",
+        "periodEnd": "2025-01-31",
+        "values": {
+          "revenue": 23931,
+          "grossProfit": 5678,
+          "operatingIncome": 2159,
+          "ocf": 585,
+          "capex": 735
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2025-11-01",
+        "periodEnd": "2026-01-30",
+        "values": {
+          "revenue": 33379,
+          "grossProfit": 6730,
+          "operatingIncome": 3092,
+          "ocf": 4674,
+          "capex": 721
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy27q1-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/428/dell-technologies-delivers-first-quarter-fiscal-2027-financial-results",
+      "document": "Dell Technologies FY27Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-02-01",
+        "periodEnd": "2025-05-02",
+        "values": {
+          "revenue": 23378,
+          "grossProfit": 4937,
+          "operatingIncome": 1165,
+          "ocf": 2796,
+          "capex": 568
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-01-31",
+        "periodEnd": "2026-05-01",
+        "values": {
+          "revenue": 43842,
+          "grossProfit": 7782,
+          "operatingIncome": 3656,
+          "ocf": 4081,
+          "capex": 963
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy27q2-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/1653/dell-technologies-delivers-second-quarter-fiscal-2027-financial-results",
+      "document": "Dell Technologies FY27Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions",
+        "cash": "Condensed consolidated statements of financial position, cash and cash equivalents"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-05-03",
+        "periodEnd": "2025-08-01",
+        "values": {
+          "revenue": 29776,
+          "grossProfit": 5447,
+          "operatingIncome": 1773,
+          "ocf": 2543,
+          "capex": 675
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q2",
+        "periodStart": "2026-05-02",
+        "periodEnd": "2026-07-31",
+        "values": {
+          "revenue": 46971,
+          "grossProfit": 9830,
+          "operatingIncome": 5385,
+          "ocf": 2225,
+          "capex": 1239,
+          "cash": 11569
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dell-fy27q3-results",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+      "document": "Dell Technologies FY27Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-24",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of income, net revenue",
+        "grossProfit": "Condensed consolidated statements of income, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of income, operating income",
+        "ocf": "Condensed consolidated statements of cash flows, change in cash from operating activities",
+        "capex": "Condensed consolidated statements of cash flows, capital expenditures and capitalized software development costs, before dispositions",
+        "fcf": "Operating cash flow less cash capital expenditures and capitalized software development costs before dispositions"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-08-02",
+        "periodEnd": "2025-10-31",
+        "values": {
+          "revenue": 27005,
+          "grossProfit": 5593,
+          "operatingIncome": 2119,
+          "ocf": 1172,
+          "capex": 669
+        }
+      },
+      {
+        "quarter": "2026Q4",
+        "fiscalPeriod": "FY27 Q3",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-10-30",
+        "values": {
+          "revenue": 54937,
+          "grossProfit": 11559,
+          "operatingIncome": 7442,
+          "ocf": 4459,
+          "capex": 985
+        }
+      }
+    ]
+  }
+]

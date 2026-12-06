@@ -1,0 +1,143 @@
+[
+  {
+    "source": {
+      "id": "crwv-2025q4-results",
+      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Fourth-Quarter-and-Fiscal-Year-2025-Results/",
+      "document": "CoreWeave quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-26",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, quarterly revenue",
+        "operatingIncome": "GAAP quarterly financial highlights, Operating income (loss)",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended, Net cash from operating activities",
+        "capex": "Consolidated Statements of Cash Flows, cash purchases of property and equipment including capitalized internal-use software",
+        "cash": "Consolidated Balance Sheets, Cash and cash equivalents"
+      }
+    },
+    "entityId": "CRWV",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 747,
+          "operatingIncome": 113,
+          "ocf": 187,
+          "capex": 3498,
+          "cash": 1361
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 1572,
+          "operatingIncome": -89,
+          "ocf": 1559,
+          "capex": 4060,
+          "cash": 3127
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "crwv-2026q1-results",
+      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-First-Quarter-2026-Results/",
+      "document": "CoreWeave quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-07",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, quarterly revenue",
+        "operatingIncome": "GAAP quarterly financial highlights, Operating income (loss)",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended, Net cash from operating activities",
+        "capex": "Consolidated Statements of Cash Flows, cash purchases of property and equipment including capitalized internal-use software",
+        "cash": "Consolidated Balance Sheets, Cash and cash equivalents"
+      }
+    },
+    "entityId": "CRWV",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 982,
+          "operatingIncome": -27,
+          "ocf": 61,
+          "capex": 1407
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 2078,
+          "operatingIncome": -144,
+          "ocf": 2984,
+          "capex": 7695,
+          "cash": 2244
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "crwv-2026q2-results",
+      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Second-Quarter-2026-Results/",
+      "document": "CoreWeave quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-08-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, quarterly revenue",
+        "operatingIncome": "GAAP quarterly financial highlights, Operating income (loss)",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended, Net cash from operating activities",
+        "capex": "Consolidated Statements of Cash Flows, cash purchases of property and equipment including capitalized internal-use software",
+        "cash": "Consolidated Balance Sheets, Cash and cash equivalents"
+      }
+    },
+    "entityId": "CRWV",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "operatingIncome": 19,
+          "ocf": -251,
+          "capex": 2453
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 2575,
+          "operatingIncome": -49,
+          "ocf": 679,
+          "capex": 6422,
+          "cash": 5524
+        }
+      }
+    ]
+  }
+]

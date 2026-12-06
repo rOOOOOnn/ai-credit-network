@@ -1,0 +1,40 @@
+{
+  "source": {
+    "id": "amzn-2026-q3",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+    "document": "Amazon.com Announces Third Quarter Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-10-29",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "AMZN",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "Q3 2026",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 201944,
+        "operatingIncome": 28076,
+        "cash": 55783,
+        "ocf": 42422,
+        "capex": 77259
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "Q3 2025",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "revenue": 180169,
+        "operatingIncome": 17422,
+        "ocf": 35525,
+        "capex": 35095
+      }
+    }
+  ]
+}

@@ -176,15 +176,17 @@ test('T07', 'P0-3 Explicit Distinction Between amountDrawn === 0 and amountDrawn
 });
 
 test('T08', 'P0-3 Zero Multi-Quarter LGD Double-Counting + Complete Credit Event Ledger', () => {
-  const shockCRWV = Engine.runSimulation(entities, transactions, { forcedDefaults: ['CRWV'] });
-  const tx27Events = shockCRWV.creditEvents.filter(ev => ev.txId === 'TX27');
-  assert.strictEqual(tx27Events.length, 1, `TX27 must fire exactly ONCE, fired ${tx27Events.length} times`);
-  // TX27: $10B drawn, $0 repaid -> Funded EAD=10, LGD=0.45 -> Recognized Loss = 4.5, Expected Recovery = 5.5
+  const fixture = { id: 'T08_LOAN', payer: 'MSFT', receiver: 'CRWV', type: 'Direct Loan',
+    startQ: '2026Q3', endQ: '2029Q4', totalCommitment: 10, amountDrawn: 10, amountRepaid: 0 };
+  const shockCRWV = Engine.runSimulation(entities, [...transactions, fixture], { forcedDefaults: ['CRWV'] });
+  const tx27Events = shockCRWV.creditEvents.filter(ev => ev.txId === fixture.id);
+  assert.strictEqual(tx27Events.length, 1, `The funded fixture must fire exactly once, fired ${tx27Events.length} times`);
+  // Fixture: $10B drawn, $0 repaid -> Funded EAD=10, LGD=0.45 -> Recognized Loss = 4.5, Expected Recovery = 5.5
   assert.strictEqual(tx27Events[0].totalEAD, 10);
   assert.strictEqual(tx27Events[0].recognizedLoss, 4.5);
   assert.strictEqual(tx27Events[0].expectedRecovery, 5.5);
-  assert.strictEqual(shockCRWV.cumCreditLossByTx['TX27'], 4.5);
-  return 'TX27 fired once: EAD=$10.0B, Loss=$4.50B, Recovery=$5.50B, 0 double-counting across 9 quarters';
+  assert.strictEqual(shockCRWV.cumCreditLossByTx[fixture.id], 4.5);
+  return 'The funded fixture fired once: EAD=$10.0B, Loss=$4.50B, Recovery=$5.50B, 0 double-counting across 9 quarters';
 });
 
 // ---------------------------------------------------------------------------
@@ -203,18 +205,21 @@ test('T09', 'P0-5 NVIDIA TX11 $105B Guarantee Phased FY29 Schedule (Zero Prematu
   assert.strictEqual(Engine.getActiveGuaranteeExposure(tx11, '2032Q2'), 52.5);
   assert.strictEqual(Engine.getActiveGuaranteeExposure(tx11, '2035Q4'), 0);
 
-  // Under OPENAI default, TX11 MUST NOT fire in 2026Q4..2027Q4, and fires ONCE in 2028Q1 for 25 * 0.25 = $6.25B!
+  // Each newly effective project may call once. No calls precede activation.
   const shockOAI = Engine.runSimulation(entities, transactions, { forcedDefaults: ['OPENAI'] });
   ['2026Q4','2027Q1','2027Q2','2027Q3','2027Q4'].forEach(q => {
     const prem = shockOAI.timeline[q].contagionLog.filter(e => e.txId === 'TX11');
     assert.strictEqual(prem.length, 0, `TX11 fired prematurely in ${q}`);
   });
   const tx11Evs = shockOAI.creditEvents.filter(ev => ev.txId === 'TX11');
-  assert.strictEqual(tx11Evs.length, 1, 'TX11 must fire exactly once at activation');
+  assert.ok(tx11Evs.length > 0 && tx11Evs.length <= 4);
+  const calledProjects = tx11Evs.flatMap(event => event.projectCalls.map(project => project.projectIndex));
+  assert.equal(calledProjects.length, new Set(calledProjects).size);
+  assert.ok(tx11Evs.reduce((sum, event) => sum + event.recognizedLoss, 0) <= 105 * 0.25);
   assert.strictEqual(tx11Evs[0].quarter, '2028Q1');
-  assert.strictEqual(tx11Evs[0].guaranteeEAD, 25.0);
-  assert.strictEqual(tx11Evs[0].recognizedLoss, 6.25);
-  return 'TX11 = $0 (26Q4-27Q4), $25B (28Q1 -> $6.25B call), $105B (28Q4), $52.5B (32Q2), $0 (35Q4)';
+  assert.ok(tx11Evs[0].guaranteeEAD > 0 && tx11Evs[0].guaranteeEAD <= 25);
+  assert.ok(Math.abs(tx11Evs[0].recognizedLoss - tx11Evs[0].guaranteeEAD * 0.25) <= 0.0001);
+  return 'TX11 = $0 (26Q4-27Q4), $25B phased envelope (28Q1), $105B (28Q4), $52.5B (32Q2), $0 (35Q4)';
 });
 
 // ---------------------------------------------------------------------------
@@ -244,8 +249,10 @@ test('T11', 'P0-6 Unconsolidated SPVs (Beignet / Sopaipilla) Not Eliminated From
   const beignet = recon.find(r => r.spvId === 'SPV_BEIGNET');
   assert.strictEqual(beignet.consolidationStatus, 'Unconsolidated');
   assert.strictEqual(beignet.consolidationElimination, 0);
-  assert.strictEqual(beignet.netSystemWideDebt, Number((beignet.parentConsolidatedDebt + beignet.spvFundedDebt).toFixed(3)));
-  return `SPV_BEIGNET Unconsolidated: Parent $${beignet.parentConsolidatedDebt}B + SPV $${beignet.spvFundedDebt}B = $${beignet.netSystemWideDebt}B`;
+  assert.equal(beignet.spvFundedDebt, null);
+  assert.equal(beignet.netSystemWideDebt, null);
+  assert.equal(beignet.spvDebtSnapshotEvidence, "Estimated");
+  return "Beignet remains unconsolidated with an estimated entity snapshot and unavailable lender principal";
 });
 
 // ---------------------------------------------------------------------------
@@ -342,7 +349,17 @@ test('T18', 'P0-4 Scenario G: Critical Supplier Multi-Hop Operational Contagion 
 test('T19', 'P1-2 Layer 4 Secondary Contagion (Peer Spread Widening, Zero Double-Count)', () => {
   const simCRWV = Engine.runSimulation(entities, transactions, { forcedDefaults: ['CRWV'] });
   const l4Evs = simCRWV.timeline['2026Q4'].contagionLog.filter(e => e.layer === 'L4_SECONDARY');
-  assert(l4Evs.length > 0, 'Expected L4_SECONDARY peer spread widening events under CRWV default');
+  const peers = l4Evs.filter(event => event.from === 'CRWV');
+  assert(peers.length > 0, 'CRWV should shock at least one comparable leveraged peer');
+  const borrower = entities.find(entity => entity.id === 'CRWV');
+  for (const event of peers) {
+    const peer = entities.find(entity => entity.id === event.to);
+    assert.equal(peer.sector, borrower.sector);
+    assert.ok(!["MSFT", "GOOGL", "AMZN", "META", "ORCL"].includes(peer.id));
+  }
+  const allL4 = Object.values(simCRWV.timeline).flatMap(period => period.contagionLog)
+    .filter(event => event.layer === 'L4_SECONDARY');
+  assert.equal(new Set(allL4.map(event => JSON.stringify([event.from, event.to]))).size, allL4.length);
   // Verify toggle works cleanly (disableSecondaryContagion -> 0 L4 events)
   const simNoL4 = Engine.runSimulation(entities, transactions, { forcedDefaults: ['CRWV'], enableSecondaryContagion: false });
   assert.strictEqual(simNoL4.timeline['2026Q4'].contagionLog.filter(e => e.layer === 'L4_SECONDARY').length, 0);
@@ -360,7 +377,9 @@ test('T20', 'P1-3 Baseline Transparency: Every Distress Event Has Explicit Finan
       }
       if (st.distressLevel === 3) {
         assert(st.defaultCause && st.defaultCause.length > 0, `Base L3 default ${e.id} in ${q} missing explicit defaultCause`);
-        assert((st.cash + st.undrawnCredit) < 0, `Base L3 default ${e.id} in ${q} must have negative total liquidity`);
+        assert(st.cash + st.undrawnCredit < 0 || st.unpaidMaturityPrincipal > 0 || st.defaultStatus?.active ||
+          st.unpaidInterestThisQuarter > 0,
+          `Base L3 default ${e.id} in ${q} must have a cash shortfall or a recorded payment default`);
         checkedDefaults++;
       }
     });

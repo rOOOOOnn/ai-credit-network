@@ -14,13 +14,16 @@
     "assumedCancelAmount": "Optional amount with assumed cancellation consent",
     "assumedCancellationFee": "Assumed cancellation fee (%)",
     "cancelComparisonNote": "The primary scenario cancels the optional amount. The comparison retains it.",
-    "note": "USD billions except months and ratios. Simulated defaults are scenario outputs. A dash indicates unavailable or not applicable. Disclosed commitments and modeled cash are shown separately.",
+    "note": "USD billions except months and ratios. Defaults are deterministic scenario outputs. A dash indicates unavailable or not applicable. Commercial spending estimates affect exposure sensitivity only. Securities sales, uncommenced leases and estimated IPO proceeds require explicit assumptions.",
+    "commercialExposure": "Estimated commercial exposure",
+    "commercialExposureBases": { "term-average": "Term-average reference", "quarterly-spending": "Quarterly spending estimate", "excluded": "Exclude unverified estimates" },
+    "investmentRealization": "Eligible opening securities sold (%)",
     "liquidity": "Liquidity and scenario comparison",
     "capex": "CapEx flexibility",
     "obligations": "Contractual obligations",
     "ledger": "Contract cash ledger",
     "timeline": "Payment timeline",
-    "ranking": "Network risk ranking",
+    "ranking": "Liquidity vulnerability rank, first four quarters",
     "scenarios": {
       "baseline": "Baseline",
       "demand25": "AI demand −25%",
@@ -49,7 +52,7 @@
       "scenario": "Scenario",
       "rank": "Rank",
       "cash": "Closing cash",
-      "gap": "Peak funding gap",
+      "gap": "Peak gross cash shortfall before committed credit",
       "runway": "Runway months",
       "warning": "First warning",
       "default": "First simulated default",
@@ -159,21 +162,22 @@
     },
     "riskDrivers": "Risk measures",
     "riskMetrics": {
-      "liquidityRisk": "Peak funding gap",
+      "liquidityRisk": "Worst liquidity deficit or surplus / annualized opening forecast revenue",
       "leverageRisk": "Debt / annualized revenue",
       "debtServiceRisk": "Opening-quarter debt service coverage",
       "contractualObligationRisk": "Covered mandatory and lease cash / opening-quarter liquidity",
       "capexRigidity": "Known protected CapEx share",
       "customerConcentrationRisk": "Largest disclosed customer revenue share",
       "refinancingDependency": "Next four quarters’ maturing principal / liquidity",
-      "assetImpairmentRisk": "Peak modeled GPU margin call",
-      "networkContagionRisk": "Incoming contagion events"
+      "assetImpairmentRisk": "Peak GPU margin call / opening forecast liquidity",
+      "networkContagionRisk": "Distinct incoming contagion counterparties"
     },
     "capexEvidence": "Issuer commitment disclosures",
     "periodDisclosures": "Disclosed amounts by period",
     "procurementBalances": "Procurement-related balance sheet amounts",
     "purchaseDisclosureScope": "Purchase commitments and credit support",
-    "creditFacilities": "Revolving credit by lender"
+    "creditFacilities": "Revolving credit by lender",
+    "renegotiationUnavailable": "Renegotiation requires approved or explicitly assumed amendments. No amendments were supplied."
   },
   "zh": {
     "title": "合同与资本开支压力",
@@ -190,13 +194,16 @@
     "assumedCancelAmount": "假设获准取消的额外采购额",
     "assumedCancellationFee": "假设解约费率（%）",
     "cancelComparisonNote": "主情景取消可调整金额，对照情景保留该笔采购。",
-    "note": "金额单位为十亿美元，跑道以月计。违约日期来自情景模拟。横线表示资料不足或不适用。披露承诺与模型现金分别列示。",
+    "note": "金额单位为十亿美元，跑道以月计。违约来自确定性情景模拟。横线表示资料不足或不适用。商业支出估计仅用于敞口敏感性。证券变现、未起租租约及 IPO 估计所得须显式设定。",
+    "commercialExposure": "估计商业敞口",
+    "commercialExposureBases": { "term-average": "期限平均参考值", "quarterly-spending": "季度支出估计", "excluded": "排除未核实估计" },
+    "investmentRealization": "期初可出售证券变现比例（%）",
     "liquidity": "流动性与情景对比",
     "capex": "资本开支灵活性",
     "obligations": "合同义务",
     "ledger": "逐笔合同现金台账",
     "timeline": "合同付款时间线",
-    "ranking": "网络信用风险排名",
+    "ranking": "前四季度流动性脆弱性排名",
     "scenarios": {
       "baseline": "基准",
       "demand25": "AI 需求下降 25%",
@@ -225,7 +232,7 @@
       "scenario": "情景",
       "rank": "排名",
       "cash": "期末现金",
-      "gap": "最大资金缺口",
+      "gap": "扣除可用承诺授信前的峰值现金缺口",
       "runway": "现金跑道（月）",
       "warning": "首次预警",
       "default": "首次模型违约",
@@ -335,20 +342,21 @@
     },
     "riskDrivers": "信用风险分项",
     "riskMetrics": {
-      "liquidityRisk": "最大资金缺口",
+      "liquidityRisk": "最差流动性缺口或盈余／期初预测年化收入",
       "leverageRisk": "债务／年化收入",
       "debtServiceRisk": "期初预测季度偿债覆盖率",
       "contractualObligationRisk": "已纳入的刚性合同与租赁现金／期初预测季度流动性",
       "capexRigidity": "已识别受保护投资占比",
       "customerConcentrationRisk": "最大已披露客户收入占比",
       "refinancingDependency": "未来四季到期本金／流动性",
-      "assetImpairmentRisk": "模型 GPU 追加保证金峰值",
-      "networkContagionRisk": "收到的传染事件数"
+      "assetImpairmentRisk": "GPU 追加保证金峰值／期初预测流动性",
+      "networkContagionRisk": "产生传染的不同交易对手数量"
     },
     "capexEvidence": "公司披露的承诺",
     "periodDisclosures": "按期间列示的披露金额",
     "procurementBalances": "采购相关资产负债表余额",
     "purchaseDisclosureScope": "采购承诺及信用支持",
-    "creditFacilities": "按贷款人列示的循环授信"
+    "creditFacilities": "按贷款人列示的循环授信",
+    "renegotiationUnavailable": "合同重谈需要获准或明确假设的条款变更。当前未提供条款变更。"
   }
 }

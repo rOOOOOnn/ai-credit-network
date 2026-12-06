@@ -1,0 +1,18 @@
+{
+  "source": {
+    "id": "crwv-2025-q2",
+    "url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Reports-Strong-Second-Quarter-2025-Results/",
+    "document": "CoreWeave Reports Strong Second Quarter 2025 Results",
+    "evidenceClass": "C",
+    "publicationDate": "2025-08-12",
+    "retrievalDate": "2026-12-06",
+    "tableReferences": {"revenue":"Condensed Consolidated Statements of Operations, Revenue"}
+  },
+  "entityId": "CRWV",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {"quarter":"2024Q2","fiscalPeriod":"Q2 2024","periodStart":"2024-04-01","periodEnd":"2024-06-30","values":{"revenue":395.371}},
+    {"quarter":"2025Q2","fiscalPeriod":"Q2 2025","periodStart":"2025-04-01","periodEnd":"2025-06-30","values":{"revenue":1212.788}}
+  ]
+}

@@ -1,0 +1,743 @@
+[
+  {
+    "source": {
+      "id": "sec-0001375365-24-000011",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536524000011/smci-20231231.htm",
+      "document": "Supermicro Form 10-Q accession 0001375365-24-000011",
+      "evidenceClass": "A",
+      "publicationDate": "2024-02-02",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 3664.924,
+          "grossProfit": 564.322,
+          "operatingIncome": 371.464,
+          "ocf": -595.085,
+          "capex": 14.72
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-24-000011",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2024-02-02",
+              "value": -324620000
+            },
+            "prior": {
+              "accession": "0001375365-23-000041",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-09-30",
+              "publicationDate": "2023-11-03",
+              "value": 270465000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-24-000011",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2024-02-02",
+              "value": 17351000
+            },
+            "prior": {
+              "accession": "0001375365-23-000041",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-09-30",
+              "publicationDate": "2023-11-03",
+              "value": 2631000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001375365-24-000022",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536524000022/smci-20240331.htm",
+      "document": "Supermicro Form 10-Q accession 0001375365-24-000022",
+      "evidenceClass": "A",
+      "publicationDate": "2024-05-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "ocf": -1519.538,
+          "capex": 92.945
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-24-000022",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2024-05-06",
+              "value": -1844158000
+            },
+            "prior": {
+              "accession": "0001375365-24-000011",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2024-02-02",
+              "value": -324620000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-24-000022",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2024-05-06",
+              "value": 110296000
+            },
+            "prior": {
+              "accession": "0001375365-24-000011",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2024-02-02",
+              "value": 17351000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001375365-25-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm",
+      "document": "Supermicro Form 10-K accession 0001375365-25-000004",
+      "evidenceClass": "A",
+      "publicationDate": "2025-02-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "ocf": -641.814,
+          "capex": 13.983
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-25-000004",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-02-25",
+              "value": -2485972000
+            },
+            "prior": {
+              "accession": "0001375365-24-000022",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2024-05-06",
+              "value": -1844158000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-25-000004",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-02-25",
+              "value": 124279000
+            },
+            "prior": {
+              "accession": "0001375365-24-000022",
+              "periodStart": "2023-07-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2024-05-06",
+              "value": 110296000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "smci-2025-05-06",
+      "url": "https://ir.supermicro.com/news/news-details/2025/Supermicro-Announces-Third-Quarter-Fiscal-Year-2025-Financial-Results/default.aspx",
+      "document": "Supermicro earnings release, prior year comparative",
+      "evidenceClass": "C",
+      "publicationDate": "2025-05-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 3850.066,
+          "grossProfit": 597.368,
+          "operatingIncome": 378.314
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "smci-2025-08-05",
+      "url": "https://ir.supermicro.com/news/news-details/2025/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results/default.aspx",
+      "document": "Supermicro earnings release, prior year comparative",
+      "evidenceClass": "C",
+      "publicationDate": "2025-08-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 5354.589,
+          "grossProfit": 546.029,
+          "operatingIncome": 288.486
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "smci-2025-11-04",
+      "url": "https://ir.supermicro.com/news/news-details/2025/Supermicro-Announces-First-Quarter-Fiscal-Year-2026-Financial-Results/default.aspx",
+      "document": "Supermicro earnings release, prior year comparative",
+      "evidenceClass": "C",
+      "publicationDate": "2025-11-04",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations",
+        "ocf": "Consolidated cash flow statement, operating cash flow",
+        "capex": "Consolidated cash flow statement, purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 5937.256,
+          "grossProfit": 775.58,
+          "operatingIncome": 509.199,
+          "ocf": 408.904,
+          "capex": 44.3
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001375365-26-000006",
+      "url": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Second-Quarter-Fiscal-Year-2026-Financial-Results/",
+      "document": "Supermicro FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-03",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations",
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 5677.962,
+          "grossProfit": 670.022,
+          "operatingIncome": 368.624,
+          "ocf": -239.757,
+          "capex": 27.536
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 169147000
+            },
+            "prior": {
+              "accession": "0001375365-25-000029",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-11-04",
+              "value": 408904000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 71836000
+            },
+            "prior": {
+              "accession": "0001375365-25-000029",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-11-04",
+              "value": 44300000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 12682.491,
+          "grossProfit": 798.567,
+          "operatingIncome": 474.298,
+          "ocf": -23.898,
+          "capex": 21.221
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-03",
+              "value": -941421000
+            },
+            "prior": {
+              "accession": "0001375365-25-000029",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2025-11-04",
+              "value": -917523000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 53491000
+            },
+            "prior": {
+              "accession": "0001375365-25-000029",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2025-11-04",
+              "value": 32270000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001375365-26-000013",
+      "url": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Third-Quarter-Fiscal-Year-2026-Financial-Results/default.aspx",
+      "document": "Supermicro FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations",
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 4599.913,
+          "grossProfit": 440.218,
+          "operatingIncome": 146.78,
+          "ocf": 626.764,
+          "capex": 32.7
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 795911000
+            },
+            "prior": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 169147000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 104536000
+            },
+            "prior": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 71836000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 10243.014,
+          "grossProfit": 1018.68,
+          "operatingIncome": 625.868,
+          "ocf": -6615.426,
+          "capex": 80.278
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-05",
+              "value": -7556847000
+            },
+            "prior": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-03",
+              "value": -941421000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 133769000
+            },
+            "prior": {
+              "accession": "0001375365-26-000006",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-03",
+              "value": 53491000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001375365-26-000021",
+      "url": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Financial-Results/default.aspx",
+      "document": "Supermicro FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-08-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations",
+        "ocf": "Consolidated cash flow statement, difference of year-to-date operating cash flows",
+        "capex": "Consolidated cash flow statement, difference of year-to-date purchases of property, plant and equipment"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 5756.911,
+          "grossProfit": 544.102,
+          "operatingIncome": 228.391,
+          "ocf": 863.613,
+          "capex": 22.678
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000021",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-08-11",
+              "value": 1659524000
+            },
+            "prior": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 795911000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000021",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-08-11",
+              "value": 127214000
+            },
+            "prior": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 104536000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 11119.777,
+          "grossProfit": 1942.631,
+          "operatingIncome": 1488.064,
+          "ocf": 746.961,
+          "capex": 28.23
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000021",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-08-11",
+              "value": -6809886000
+            },
+            "prior": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-05",
+              "value": -7556847000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001375365-26-000021",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-08-11",
+              "value": 161999000
+            },
+            "prior": {
+              "accession": "0001375365-26-000013",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-05",
+              "value": 133769000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "smci-fy27q1-results",
+      "url": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+      "document": "Supermicro FY27Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-03",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net sales",
+        "grossProfit": "Condensed consolidated statements of operations, gross profit",
+        "operatingIncome": "Condensed consolidated statements of operations, income from operations",
+        "ocf": "Condensed consolidated statements of cash flows, net cash used in operating activities",
+        "capex": "Condensed consolidated statements of cash flows, purchases of property, plant and equipment",
+        "cash": "Condensed consolidated balance sheets, cash and cash equivalents"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 5017.79,
+          "grossProfit": 467.373,
+          "operatingIncome": 182.256,
+          "ocf": -917.523,
+          "capex": 32.27
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "revenue": 19945.832,
+          "grossProfit": 2541.043,
+          "operatingIncome": 2064.493,
+          "ocf": -434.021,
+          "capex": 41.588,
+          "cash": 6897.497
+        }
+      }
+    ]
+  }
+]

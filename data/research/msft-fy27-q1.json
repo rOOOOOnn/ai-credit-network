@@ -1,0 +1,42 @@
+{
+  "source": {
+    "id": "msft-fy27-q1",
+    "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+    "document": "Microsoft FY27 Q1 Earnings Release",
+    "evidenceClass": "C",
+    "publicationDate": "2026-10-28",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "MSFT",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "FY27 Q1",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 92279,
+        "operatingIncome": 45915,
+        "ocf": 58000,
+        "capex": 39367,
+        "cash": 20281,
+        "shortTermInvestments": 44228
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "FY26 Q1",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "revenue": 77673,
+        "operatingIncome": 37961,
+        "ocf": 45057,
+        "capex": 19394,
+        "cash": 28849
+      }
+    }
+  ]
+}

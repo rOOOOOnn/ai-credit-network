@@ -1,0 +1,300 @@
+[
+  {
+    "source": {
+      "id": "amd-2024q4-results",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results",
+      "document": "AMD 2024Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-04",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-30",
+        "values": {
+          "revenue": 6168,
+          "grossProfit": 2911,
+          "operatingIncome": 342,
+          "ocf": 628,
+          "capex": 132
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-06-30",
+        "periodEnd": "2024-09-28",
+        "values": {
+          "revenue": 6819,
+          "grossProfit": 3419,
+          "operatingIncome": 724,
+          "ocf": 381,
+          "capex": 139
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-09-29",
+        "periodEnd": "2024-12-28",
+        "values": {
+          "revenue": 7658,
+          "grossProfit": 3882,
+          "operatingIncome": 871,
+          "ocf": 1299,
+          "capex": 208
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amd-2025q1-results",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm",
+      "document": "AMD 2025Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-05-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2023-12-31",
+        "periodEnd": "2024-03-30",
+        "values": {
+          "revenue": 5473,
+          "grossProfit": 2560,
+          "operatingIncome": 36,
+          "ocf": 521,
+          "capex": 142
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2024-12-29",
+        "periodEnd": "2025-03-29",
+        "values": {
+          "revenue": 7438,
+          "grossProfit": 3736,
+          "operatingIncome": 806,
+          "ocf": 939,
+          "capex": 212
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amd-2025q2-results",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1257/amd-reports-second-quarter-2025-financial-results",
+      "document": "AMD 2025Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-08-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-03-31",
+        "periodEnd": "2024-06-29",
+        "values": {
+          "revenue": 5835,
+          "grossProfit": 2864,
+          "operatingIncome": 269,
+          "ocf": 593,
+          "capex": 154
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-03-30",
+        "periodEnd": "2025-06-28",
+        "values": {
+          "revenue": 7685,
+          "grossProfit": 3059,
+          "operatingIncome": -134,
+          "ocf": 1462,
+          "capex": 282
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amd-2025q4-results",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "document": "AMD 2025Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-03",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-06-29",
+        "periodEnd": "2025-09-27",
+        "values": {
+          "revenue": 9246,
+          "grossProfit": 4780,
+          "operatingIncome": 1270,
+          "ocf": 1788,
+          "capex": 258
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-09-28",
+        "periodEnd": "2025-12-27",
+        "values": {
+          "revenue": 10270,
+          "grossProfit": 5577,
+          "operatingIncome": 1752,
+          "ocf": 2304,
+          "capex": 222
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amd-2026q1-results",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results",
+      "document": "AMD 2026Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2025-12-28",
+        "periodEnd": "2026-03-28",
+        "values": {
+          "revenue": 10253,
+          "grossProfit": 5416,
+          "operatingIncome": 1476,
+          "ocf": 2955,
+          "capex": 389
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amd-2026q3-results",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+      "document": "AMD 2026Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-03",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results",
+        "grossProfit": "GAAP quarterly financial results",
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "shortTermInvestments": "Consolidated balance sheets, short-term investments"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-03-29",
+        "periodEnd": "2026-06-27",
+        "values": {
+          "revenue": 11536,
+          "grossProfit": 6203,
+          "operatingIncome": 1990,
+          "ocf": 2366,
+          "capex": 808
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-06-28",
+        "periodEnd": "2026-09-26",
+        "values": {
+          "revenue": 13377,
+          "grossProfit": 7210,
+          "operatingIncome": 2832,
+          "ocf": 1202,
+          "capex": 648,
+          "cash": 7404,
+          "shortTermInvestments": 8372
+        }
+      }
+    ]
+  }
+]

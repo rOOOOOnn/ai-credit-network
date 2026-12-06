@@ -1,0 +1,522 @@
+[
+  {
+    "source": {
+      "id": "apld-fy26q2-results",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/142/applied-digital-reports-fiscal-second-quarter-2026-results",
+      "document": "Applied Digital FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-01-07",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-09-01",
+        "periodEnd": "2024-11-30",
+        "values": {
+          "revenue": 36.163,
+          "operatingIncome": -12.805
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "revenue": 126.589,
+          "operatingIncome": -30.957
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "apld-fy26q3-results",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/148/applied-digital-reports-fiscal-third-quarter-2026-results",
+      "document": "Applied Digital FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-12-01",
+        "periodEnd": "2025-02-28",
+        "values": {
+          "revenue": 52.921,
+          "operatingIncome": -18.943
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "revenue": 126.637,
+          "operatingIncome": -85.667
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "apld-fy26q4-results",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000044/apldq426earningsreleaseasf.htm",
+      "document": "Applied Digital FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-03-01",
+        "periodEnd": "2025-05-31",
+        "values": {
+          "revenue": 51.076,
+          "operatingIncome": -44.101
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "revenue": 258.748,
+          "operatingIncome": -124.82
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001144879-25-000069",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487925000069/apld-20250831.htm",
+      "document": "Applied Digital Form 10-Q accession 0001144879-25-000069",
+      "evidenceClass": "A",
+      "publicationDate": "2025-10-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by or used in operating activities",
+        "capex": "Consolidated statements of cash flows, purchases of property and equipment and other assets as a positive outflow",
+        "fcf": "Quarterly consolidated operating cash flow less purchases of property and equipment and other assets"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-06-01",
+        "periodEnd": "2024-08-31",
+        "values": {
+          "ocf": -75.89,
+          "capex": 54.798
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-06-01",
+        "periodEnd": "2025-08-31",
+        "values": {
+          "ocf": -82.023,
+          "capex": 249.42
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001144879-26-000006",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000006/apld-20251130.htm",
+      "document": "Applied Digital Form 10-Q accession 0001144879-26-000006",
+      "evidenceClass": "A",
+      "publicationDate": "2026-01-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by or used in operating activities",
+        "capex": "Consolidated statements of cash flows, purchases of property and equipment and other assets as a positive outflow",
+        "fcf": "Quarterly consolidated operating cash flow less purchases of property and equipment and other assets"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-09-01",
+        "periodEnd": "2024-11-30",
+        "values": {
+          "ocf": -52.264,
+          "capex": 171.049
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "publicationDate": "2026-01-08",
+              "value": -128154000
+            },
+            "prior": {
+              "accession": "0001144879-25-000069",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-08-31",
+              "publicationDate": "2025-10-09",
+              "value": -75890000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "publicationDate": "2026-01-08",
+              "value": 225847000
+            },
+            "prior": {
+              "accession": "0001144879-25-000069",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-08-31",
+              "publicationDate": "2025-10-09",
+              "value": 54798000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "ocf": -15.845,
+          "capex": 552.07
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "publicationDate": "2026-01-08",
+              "value": -97868000
+            },
+            "prior": {
+              "accession": "0001144879-25-000069",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-08-31",
+              "publicationDate": "2025-10-09",
+              "value": -82023000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "publicationDate": "2026-01-08",
+              "value": 801490000
+            },
+            "prior": {
+              "accession": "0001144879-25-000069",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-08-31",
+              "publicationDate": "2025-10-09",
+              "value": 249420000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001144879-26-000030",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm",
+      "document": "Applied Digital Form 10-Q accession 0001144879-26-000030",
+      "evidenceClass": "A",
+      "publicationDate": "2026-04-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by or used in operating activities",
+        "capex": "Consolidated statements of cash flows, purchases of property and equipment and other assets as a positive outflow",
+        "fcf": "Quarterly consolidated operating cash flow less purchases of property and equipment and other assets"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-12-01",
+        "periodEnd": "2025-02-28",
+        "values": {
+          "ocf": 5.897,
+          "capex": 257.493
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "publicationDate": "2026-04-08",
+              "value": -122257000
+            },
+            "prior": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "publicationDate": "2026-01-08",
+              "value": -128154000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "publicationDate": "2026-04-08",
+              "value": 483340000
+            },
+            "prior": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "publicationDate": "2026-01-08",
+              "value": 225847000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "ocf": 55.008,
+          "capex": 775.207
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "publicationDate": "2026-04-08",
+              "value": -42860000
+            },
+            "prior": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "publicationDate": "2026-01-08",
+              "value": -97868000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "publicationDate": "2026-04-08",
+              "value": 1576697000
+            },
+            "prior": {
+              "accession": "0001144879-26-000006",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "publicationDate": "2026-01-08",
+              "value": 801490000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001144879-26-000048",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+      "document": "Applied Digital Form 10-K accession 0001144879-26-000048",
+      "evidenceClass": "A",
+      "publicationDate": "2026-07-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by or used in operating activities",
+        "capex": "Consolidated statements of cash flows, purchases of property and equipment and other assets as a positive outflow",
+        "fcf": "Quarterly consolidated operating cash flow less purchases of property and equipment and other assets"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-03-01",
+        "periodEnd": "2025-05-31",
+        "values": {
+          "ocf": 6.855,
+          "capex": 198.263
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000048",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-05-31",
+              "publicationDate": "2026-07-29",
+              "value": -115402000
+            },
+            "prior": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "publicationDate": "2026-04-08",
+              "value": -122257000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000048",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-05-31",
+              "publicationDate": "2026-07-29",
+              "value": 681603000
+            },
+            "prior": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "publicationDate": "2026-04-08",
+              "value": 483340000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "ocf": 132.545,
+          "capex": 1289.068
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000048",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-05-31",
+              "publicationDate": "2026-07-29",
+              "value": 89685000
+            },
+            "prior": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "publicationDate": "2026-04-08",
+              "value": -42860000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001144879-26-000048",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-05-31",
+              "publicationDate": "2026-07-29",
+              "value": 2865765000
+            },
+            "prior": {
+              "accession": "0001144879-26-000030",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "publicationDate": "2026-04-08",
+              "value": 1576697000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  }
+]

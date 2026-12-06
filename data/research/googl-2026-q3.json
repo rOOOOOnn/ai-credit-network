@@ -1,0 +1,41 @@
+{
+  "source": {
+    "id": "googl-2026-q3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+    "document": "Alphabet Announces Third Quarter 2026 Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-10-28",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "GOOGL",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "Q3 2026",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 127577,
+        "operatingIncome": 40576,
+        "cash": 56334,
+        "ocf": 42290,
+        "capex": 51355
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "Q3 2025",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "revenue": 102346,
+        "operatingIncome": 31228,
+        "cash": 23090,
+        "ocf": 48414,
+        "capex": 23953
+      }
+    }
+  ]
+}

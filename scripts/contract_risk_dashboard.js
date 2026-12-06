@@ -30,6 +30,7 @@
     };
     const scenario = select(labels.scenario, "contractRiskScenario");
     const comparison = select(labels.comparison, "contractRiskComparison");
+    const proxy = select(labels.commercialExposure, "contractRiskCommercialExposure");
     const company = select(labels.company, "contractRiskCompany");
     company.setAttribute("aria-label", labels.company);
     const pickQuarter = select(labels.quarter, "contractRiskQuarter");
@@ -48,7 +49,11 @@
     };
     const cancelAmount = scenarioNumber(labels.assumedCancelAmount, "contractRiskCancelAmount");
     const cancellationFee = scenarioNumber(labels.assumedCancellationFee, "contractRiskCancellationFee");
+    const realization = scenarioNumber(labels.investmentRealization, "contractRiskInvestmentRealization");
+    realization.max = "100";
+    realization.value = "0";
     const option = (input, id, title) => { add(input, "option", title).value = id; };
+    for (const [id, title] of Object.entries(labels.commercialExposureBases)) option(proxy, id, title);
     for (const [id, title] of Object.entries(labels.scenarios)) {
       option(scenario, id, title);
       option(comparison, id, title);
@@ -106,10 +111,13 @@
       const q = pickQuarter.value;
       content.replaceChildren();
       const c = labels.columns;
-      note.textContent = labels.note + (report.comparisonOptions !== report.options ? ` ${labels.cancelComparisonNote}` : "");
+      note.textContent = [labels.note,
+        report.comparisonOptions !== report.options ? labels.cancelComparisonNote : null,
+        result.scenarioLimitations?.length || compared.scenarioLimitations?.length ? labels.renegotiationUnavailable : null
+      ].filter(Boolean).join(" ");
       table(labels.liquidity, [c.scenario, c.rank, c.cash, c.gap, c.runway, c.warning, c.default, c.paymentShortfall],
         [[labels.scenarios[scenario.value], primary], [labels.scenarios[comparison.value], other]].map(([name, row]) =>
-          [name, row.rank, row.closingCash, row.metrics.liquidityRisk, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
+          [name, row.rank, row.closingCash, row.peakFundingGap, row.runwayMonths, row.firstLiquidityWarning, row.firstSimulatedDefault, row.firstModeledPaymentShortfall]));
       const quarterState = result.timeline[q].entities[primary.id];
       const capex = quarterState.capexComposition ?? {};
       const openingRange = primary.capexRigidityRange;
@@ -158,7 +166,8 @@
         Object.values(result.timeline[quarter].contractPaymentLedger ?? {}).filter(row => row.payer === primary.id)
           .map(row => [quarter, row.txId, row.mandatoryPaymentDue, row.actualCashPaid, row.remainingCommitment])));
       table(labels.riskDrivers, [c.metric, labels.scenarios[scenario.value], labels.scenarios[comparison.value]],
-        Object.entries(labels.riskMetrics).map(([key, name]) => [name, primary.metrics[key], other.metrics[key]]));
+        Object.entries(labels.riskMetrics).map(([key, name]) => [name, ...[primary, other].map(row => row.dimensionRanks?.[key] == null ? row.metrics[key]
+          : String(row.metrics[key]) + " (#" + row.dimensionRanks[key] + ")")]));
       const source = state.entities.find(row => row.id === primary.id)?.capexComposition;
       if (source?.sourceUrl) {
         table(labels.capexEvidence, [c.capitalCommitments, c.mixedCommitments, c.source],
@@ -197,14 +206,15 @@
             row.undrawnCommitment == null ? null : Math.min(row.scenarioDrawLimit ?? Infinity, row.undrawnCommitment),
             row.newDrawdown]));
       }
-      table(labels.ranking, [c.rank, c.company, c.warning, c.default, c.gap, c.cash, c.evidence],
+      table(labels.ranking, [c.rank, c.company, c.warning, c.default, labels.riskMetrics.liquidityRisk, c.cash, c.evidence],
         result.riskRanking.map(row => [row.rank, row.id, row.firstLiquidityWarning,
           row.firstSimulatedDefault, row.metrics.liquidityRisk, row.closingCash, row.inputStatus]));
     }
 
     function recalculate() {
       const options = { ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
-        gpuCollateralHaircut: state.gpuCollateralHaircut };
+        gpuCollateralHaircut: state.gpuCollateralHaircut, commercialExposureBasis: proxy.value,
+        openingInvestmentSaleFraction: Math.min(100, Math.max(0, realization.valueAsNumber || 0)) / 100 };
       let comparisonOptions = options;
       const incrementalCash = cashInput.valueAsNumber;
       const quarter = pickQuarter.value;
@@ -238,6 +248,8 @@
     }
     scenario.addEventListener("change", recalculate);
     comparison.addEventListener("change", recalculate);
+    proxy.addEventListener("change", recalculate);
+    realization.addEventListener("change", recalculate);
     company.addEventListener("change", render);
     pickQuarter.addEventListener("change", recalculate);
     contractInput.addEventListener("change", recalculate);

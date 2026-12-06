@@ -2,15 +2,17 @@
 
 [简体中文](#chinese)
 
-An institutional research model and interactive network platform mapping capital flows, financing structures, operational dependencies, and 4-layer credit contagion across the global AI infrastructure value chain (**50 entities**, **82 directed transaction records**).
+An exploratory research model and interactive network platform mapping capital flows, financing structures, operational dependencies, and 4-layer credit contagion across the global AI infrastructure value chain (**50 entities**, **82 directed transaction records**).
 
-## Audit 4 research branch
+## V1.0 research release
 
-Open [the default page](index.html), [English](index_en.html), or [简体中文](index_zh.html) in a modern browser. Each page embeds the model and data and uses CDN resources.
+Open [the default page](index.html), [English](index_en.html), or [简体中文](index_zh.html) in a modern browser. The simulator uses locally vendored assets. The Financials tab displays the normalized source profile as of the selected historical quarter where available.
 
-The company forecast panel supports source-by-source manual financing and linear, exponential, logistic, or historical curves. Financing eligibility and limits feed cash and debt. The audit JSON includes the loan ledger, GPU cohorts, lease and guarantee schedules, and the inputs needed to replay the simulation.
+Use Node.js 20 or later. Generate the release evidence with `node scripts/build_v1_coverage.cjs --as-of 2026-12-06`. The export includes dated financial, financing and contract disclosures alongside the modeled facility and relationship inventories. After editing the reviewed data in `data/research/`, run `node tests/v1_financial_observations.cjs` and rebuild the three pages with `python3 scripts/sync_frontend_and_docs.py --html-only`. Run `node scripts/replay_v1_stress.cjs` and `node scripts/replay_audit7_2.cjs --check` for deterministic stress replays.
 
-Audit 4 acceptance remains open for the data and verification gaps listed in the [audit report](docs/audit4_remediation_report.md) and [historical field coverage](docs/audit4_field_coverage.md).
+To stage a public issuer's SEC Company Facts snapshot, run `node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END > candidate.json`. Review the filing accessions, metric definitions and reported conflicts before placing the catalog in `data/research/`. The loader accepts one source record or an array of source records per file. For multiple issuers, use `node scripts/import_sec_companyfacts.cjs --batch SNAPSHOT_DIR RETRIEVAL_DATE FIRST_PERIOD_END MSFT AMZN GOOGL META CRWV NBIS APLD CORZ NVDA`. The directory uses the SEC filename format `CIK0000789019.json`.
+
+The [release report](docs/V1_FINAL_RELEASE_REPORT.md) links to the financial and network methodologies, independent checks and reproducible scenarios. Unavailable private balances, bilateral lender allocations and settlement terms limit the results to conditional research use.
 
 ## Model capabilities
 
@@ -32,7 +34,7 @@ Audit 4 acceptance remains open for the data and verification gaps listed in the
 .
 ├── .github/workflows/ci.yml              # Cross-platform CI (Ubuntu, Windows, macOS)
 ├── data/
-│   ├── entities.json / entities.csv      # 50 entities with verified SEC/official financials
+│   ├── entities.json / entities.csv      # 50 network entities with mixed historical data coverage
 │   ├── transactions.json / .csv          # 82 directed transactions with source URLs
 │   └── schema.json                       # Schema metadata & anti-double-counting rules
 ├── docs/
@@ -80,7 +82,11 @@ AI Credit Network 是一个交互式信用风险模拟器，覆盖 **50 个主�
 
 ### 快速启动
 
-下载或克隆仓库后，用现代浏览器打开 [默认入口](index.html)、[中文版](index_zh.html) 或 [英文版](index_en.html)。页面内嵌数据与引擎，加载 CDN 资源需要联网。
+下载或克隆仓库后，用现代浏览器打开 [默认入口](index.html)、[中文版](index_zh.html) 或 [英文版](index_en.html)。页面内嵌数据与引擎，并使用本地静态资源。财务页可查看有来源的历史披露以及预测情景中的债务到期情况。
+
+### V1.0 研究版
+
+[发布状态](docs/V1_FINAL_RELEASE_REPORT.md)汇总了数据覆盖、模型方法、独立验证与压力测试。部分公司的历史数据和私募合同条款仍然缺失。模拟结果用于研究情景比较。
 
 ### 第四轮审计整改
 
@@ -117,3 +123,21 @@ Open **Contract and CapEx stress** in any simulator page to compare scenarios, i
 在任一模拟页面打开**合同与资本开支压力**，对比情景、查看企业流动性、追踪逐季付款并导出台账。专题报告列出 50 家实体，说明哪些合同与投资承诺缺少可核实的付款计划。可用 `node scripts/replay_contract_risk.cjs` 复算报告表格，用 `node tests/contract_risk.cjs` 运行专项核对。
 
 [合同义务与信用风险报告](docs/contractual_obligation_risk_report.md)
+
+## Round 5 model integrity
+
+The main network uses the Round 5 model profile. Earlier audit replays and the Contract and CapEx stress dashboard retain their published calibration. See the [Round 5 findings and sensitivities](docs/round5_model_integrity.md). Run `node scripts/replay_round5.cjs` to reproduce the scenario tables.
+
+主网络使用第五轮模型口径。历史审计复算及合同与资本开支压力面板保留原有口径。参见[第五轮整改报告](docs/round5_model_integrity.md)。
+
+## Audit 5 model and validation
+
+Open any of the three HTML pages with the adjacent `vendor/` directory in place. The charts and scenario controls work offline.
+
+- [Remediation findings and research readiness](docs/audit5_remediation_report.md)
+- [Data validation and coverage](docs/audit5_data_validation_report.md)
+- [Baseline and stress outputs](docs/audit5_model_results.json)
+
+Run `node tests/audit5_remediation.cjs` for the independent accounting and contagion checks and `node scripts/replay_audit5.cjs` to regenerate the model outputs. Prior report tables document historical model revisions.
+
+The [V1 release specification](V1_RELEASE_SPEC.md) records the original acceptance criteria. Use `node scripts/build_v1_coverage.cjs --as-of YYYY-MM-DD` to check which normalized financial observations had been published by a given date. Baseline network and financing inventory fields retain their own disclosure dates.

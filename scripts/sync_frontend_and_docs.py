@@ -7,6 +7,8 @@ import json
 import os
 import re
 import shutil
+import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -14,6 +16,12 @@ DOCS = os.path.join(ROOT, "docs")
 os.makedirs(DOCS, exist_ok=True)
 
 engine_js = open(os.path.join(ROOT, "engine/contagion_engine.js"), encoding="utf-8").read().strip()
+observations_js = open(os.path.join(ROOT, "engine/financial_observations.js"), encoding="utf-8").read().strip()
+research_records = []
+for research_file in sorted(Path(DATA, "research").glob("*.json")):
+    records = json.loads(research_file.read_text(encoding="utf-8"))
+    research_records.extend(records if isinstance(records, list) else [records])
+research_values = json.dumps(research_records, ensure_ascii=True).replace("<", r"<")
 entities_raw = open(os.path.join(DATA, "entities.json"), encoding="utf-8").read().strip()
 txs_raw = open(os.path.join(DATA, "transactions.json"), encoding="utf-8").read().strip()
 schema_raw = open(os.path.join(DATA, "schema.json"), encoding="utf-8").read().strip()
@@ -35,6 +43,12 @@ for fn in ["index.html", "index_zh.html", "index_en.html"]:
     eng_pat = re.compile(r"/\*\*\s*\n \* AI Credit Network.*?return \{\s*QUARTERS_HIST,.*?runSimulation\s*\};\s*\}\);", re.S)
     assert eng_pat.search(html), f"Engine block not found in {fn}"
     html = eng_pat.sub(lambda _: engine_js, html, count=1)
+
+    html = re.sub(r"// BEGIN RESEARCH DATA\n.*?// END RESEARCH DATA\n", "", html, count=1, flags=re.S)
+    html = html.replace(engine_js,
+        f"// BEGIN RESEARCH DATA\n{observations_js}\n"
+        f"const RESEARCH_OBSERVATIONS = {research_values}.flatMap(AICreditObservations.normalize);\n"
+        f"// END RESEARCH DATA\n{engine_js}", 1)
 
     # Replace INITIAL_ENTITIES, INITIAL_TRANSACTIONS, INITIAL_SCHEMA
     e_pat = re.compile(r"const INITIAL_ENTITIES = \[.*?\];(?=\s*\nconst INITIAL_TRANSACTIONS)", re.S)
@@ -82,6 +96,9 @@ if canvas_out:
     os.makedirs(os.path.dirname(os.path.abspath(canvas_out)), exist_ok=True)
     shutil.copy2(os.path.join(ROOT, "index.html"), canvas_out)
     print(f"Copied index.html -> {canvas_out}")
+
+if "--html-only" in sys.argv:
+    sys.exit(0)
 
 # 2. Generate docs/entity_data_coverage_matrix.md (P1-4)
 QUARTERS = [

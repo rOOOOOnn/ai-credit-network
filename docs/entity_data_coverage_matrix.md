@@ -11,7 +11,7 @@ Legend: `A` = Actual (SEC / Official Filing), `E` = Estimated / Disclosed Proxy,
 | `ORCL` | Oracle Corp. |  | 6/19 | A | A | A | A | A | - | - | A | 2026-09-11 |
 | `META` | Meta Platforms (incl. Meta AI) |  | 6/19 | A | A | A | A | A | - | - | A | 2026-10-22 |
 | `OPENAI` | OpenAI Group PBC |  | 3/19 | - | - | - | - | - | E | E | E | 2026-11-14 |
-| `ANTHROPIC` | Anthropic, PBC (S-1) |  | 2/19 | - | - | - | - | - | - | A | E | 2026-11-17 |
+| `ANTHROPIC` | Anthropic, PBC (S-1) |  | 2/19 | - | - | - | - | - | - | A | E | 2026-11-19 |
 | `CRWV` | CoreWeave, Inc. |  | 1/19 | - | - | - | - | - | - | - | A | 2026-11-12 |
 | `SPCX_XAI` | SpaceX / xAI (SI Segment) |  | 1/19 | - | - | - | - | - | - | - | E | 2026-10-20 |
 | `AVGO` | Broadcom Inc. |  | 2/19 | - | - | - | - | - | - | A | A | 2026-09-10 |

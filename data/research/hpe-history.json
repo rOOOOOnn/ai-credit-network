@@ -1,0 +1,288 @@
+[
+  {
+    "source": {
+      "id": "hpe-fy24q4-historical-presentation",
+      "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2024/hpe-q4-24-earnings-presentation.pdf",
+      "document": "HPE FY24Q4 earnings presentation and supplemental historical reconciliations",
+      "evidenceClass": "C",
+      "publicationDate": "2024-12-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated quarterly historical results, net revenue",
+        "grossProfit": "Supplemental reconciliation of GAAP to non-GAAP gross profit, GAAP gross profit",
+        "operatingIncome": "Supplemental reconciliation of GAAP to non-GAAP operating profit, GAAP earnings from operations",
+        "ocf": "Historical reconciliation of operating cash flow to free cash flow, operating cash flow",
+        "capex": "Historical reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY23 Q4",
+        "periodStart": "2023-08-01",
+        "periodEnd": "2023-10-31",
+        "values": {
+          "revenue": 7351,
+          "grossProfit": 2559,
+          "operatingIncome": 507,
+          "ocf": 2843,
+          "capex": 675
+        }
+      },
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q1",
+        "periodStart": "2023-11-01",
+        "periodEnd": "2024-01-31",
+        "values": {
+          "revenue": 6755,
+          "grossProfit": 2457,
+          "operatingIncome": 525,
+          "ocf": 64,
+          "capex": 656
+        }
+      },
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2024-02-01",
+        "periodEnd": "2024-04-30",
+        "values": {
+          "revenue": 7204,
+          "grossProfit": 2376,
+          "operatingIncome": 425,
+          "ocf": 1093,
+          "capex": 560
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-05-01",
+        "periodEnd": "2024-07-31",
+        "values": {
+          "revenue": 7710,
+          "grossProfit": 2439,
+          "operatingIncome": 547,
+          "ocf": 1154,
+          "capex": 543
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-08-01",
+        "periodEnd": "2024-10-31",
+        "values": {
+          "revenue": 8458,
+          "grossProfit": 2606,
+          "operatingIncome": 693,
+          "ocf": 2030,
+          "capex": 608
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "hpe-fy26q1-results",
+      "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q1-2026/q1-2026-quarterly-results.pdf",
+      "document": "Hewlett Packard Enterprise FY26Q1 quarterly results tables",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of earnings, net revenue",
+        "grossProfit": "GAAP to non-GAAP reconciliation, GAAP gross profit",
+        "operatingIncome": "Condensed consolidated statements of earnings, earnings or loss from operations",
+        "ocf": "Reconciliation of operating cash flow to free cash flow, net cash provided by or used in operating activities",
+        "capex": "Reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-11-01",
+        "periodEnd": "2025-01-31",
+        "values": {
+          "revenue": 7854,
+          "grossProfit": 2295,
+          "operatingIncome": 433,
+          "ocf": -390,
+          "capex": 528
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-11-01",
+        "periodEnd": "2026-01-31",
+        "values": {
+          "revenue": 9301,
+          "grossProfit": 3340,
+          "operatingIncome": 470,
+          "ocf": 1178,
+          "capex": 569
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "hpe-fy26q2-results",
+      "url": "https://www.hpe.com/content/dam/hpe/newsroom/2026/06/HPE_Q2FY26_earnings_financial_tables.pdf",
+      "document": "Hewlett Packard Enterprise FY26Q2 quarterly results tables",
+      "evidenceClass": "C",
+      "publicationDate": "2026-06-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of earnings, net revenue",
+        "grossProfit": "GAAP to non-GAAP reconciliation, GAAP gross profit",
+        "operatingIncome": "Condensed consolidated statements of earnings, earnings or loss from operations",
+        "ocf": "Reconciliation of operating cash flow to free cash flow, net cash provided by or used in operating activities",
+        "capex": "Reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2025-02-01",
+        "periodEnd": "2025-04-30",
+        "values": {
+          "revenue": 7627,
+          "grossProfit": 2169,
+          "operatingIncome": -1109,
+          "ocf": -461,
+          "capex": 547
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2026-02-01",
+        "periodEnd": "2026-04-30",
+        "values": {
+          "revenue": 10678,
+          "grossProfit": 3900,
+          "operatingIncome": 747,
+          "ocf": 1410,
+          "capex": 583
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "hpe-fy26q3-results",
+      "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q3-2026/q3-2026-quarterly-results.pdf",
+      "document": "Hewlett Packard Enterprise FY26Q3 quarterly results tables",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-02",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of earnings, net revenue",
+        "grossProfit": "GAAP to non-GAAP reconciliation, GAAP gross profit",
+        "operatingIncome": "Condensed consolidated statements of earnings, earnings or loss from operations",
+        "ocf": "Reconciliation of operating cash flow to free cash flow, net cash provided by or used in operating activities",
+        "capex": "Reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects",
+        "cash": "Condensed consolidated balance sheets, cash and cash equivalents"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-05-01",
+        "periodEnd": "2025-07-31",
+        "values": {
+          "revenue": 9136,
+          "grossProfit": 2672,
+          "operatingIncome": 247,
+          "ocf": 1305,
+          "capex": 576
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-05-01",
+        "periodEnd": "2026-07-31",
+        "values": {
+          "revenue": 12213,
+          "grossProfit": 4899,
+          "operatingIncome": 1393,
+          "ocf": 1641,
+          "capex": 745,
+          "cash": 6216
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "hpe-fy26q4-results",
+      "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2026/q4-2026-quarterly-results.pdf",
+      "document": "Hewlett Packard Enterprise FY26Q4 quarterly results tables",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-23",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of earnings, net revenue",
+        "grossProfit": "GAAP to non-GAAP reconciliation, GAAP gross profit",
+        "operatingIncome": "Condensed consolidated statements of earnings, earnings or loss from operations",
+        "ocf": "Reconciliation of operating cash flow to free cash flow, net cash provided by or used in operating activities",
+        "capex": "Reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-08-01",
+        "periodEnd": "2025-10-31",
+        "values": {
+          "revenue": 9679,
+          "grossProfit": 3241,
+          "operatingIncome": -8,
+          "ocf": 2465,
+          "capex": 641
+        }
+      },
+      {
+        "quarter": "2026Q4",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-10-31",
+        "values": {
+          "revenue": 14547,
+          "grossProfit": 5527,
+          "operatingIncome": 1954,
+          "ocf": 2337,
+          "capex": 807
+        }
+      }
+    ]
+  }
+]

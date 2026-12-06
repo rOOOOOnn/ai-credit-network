@@ -1,0 +1,274 @@
+[
+  {
+    "source": {
+      "id": "nvda-fy25q3-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2025/",
+      "document": "NVIDIA FY25Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-11-20",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2023-07-31",
+        "periodEnd": "2023-10-29",
+        "values": {
+          "revenue": 18120,
+          "operatingIncome": 10417,
+          "ocf": 7333
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-04-29",
+        "periodEnd": "2024-07-28",
+        "values": {
+          "revenue": 30040,
+          "operatingIncome": 18642,
+          "ocf": 14489
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-07-29",
+        "periodEnd": "2024-10-27",
+        "values": {
+          "revenue": 35082,
+          "operatingIncome": 21869,
+          "ocf": 17629
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy25q4-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/",
+      "document": "NVIDIA FY25Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-26",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2023-10-30",
+        "periodEnd": "2024-01-28",
+        "values": {
+          "revenue": 22103,
+          "operatingIncome": 13615,
+          "ocf": 11499
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2024-10-28",
+        "periodEnd": "2025-01-26",
+        "values": {
+          "revenue": 39331,
+          "operatingIncome": 24034,
+          "ocf": 16628
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy26q1-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2026/",
+      "document": "NVIDIA FY26Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-05-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-01-29",
+        "periodEnd": "2024-04-28",
+        "values": {
+          "revenue": 26044,
+          "operatingIncome": 16909,
+          "ocf": 15345
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-01-27",
+        "periodEnd": "2025-04-27",
+        "values": {
+          "revenue": 44062,
+          "operatingIncome": 21638,
+          "ocf": 27414
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy26q2-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2026/",
+      "document": "NVIDIA FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-08-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-04-28",
+        "periodEnd": "2025-07-27",
+        "values": {
+          "revenue": 46743,
+          "operatingIncome": 28440,
+          "ocf": 15365
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy26q4-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/",
+      "document": "NVIDIA FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-07-28",
+        "periodEnd": "2025-10-26",
+        "values": {
+          "revenue": 57006,
+          "operatingIncome": 36010,
+          "ocf": 23750
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2025-10-27",
+        "periodEnd": "2026-01-25",
+        "values": {
+          "revenue": 68127,
+          "operatingIncome": 44299,
+          "ocf": 36190
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy27q1-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/",
+      "document": "NVIDIA FY27Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-20",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-01-26",
+        "periodEnd": "2026-04-26",
+        "values": {
+          "revenue": 81615,
+          "operatingIncome": 53536,
+          "ocf": 50344
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "nvda-fy27q2-results",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/",
+      "document": "NVIDIA FY27Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-08-26",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP quarterly financial results, Revenue",
+        "operatingIncome": "GAAP quarterly financial results, Operating income",
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q2",
+        "periodStart": "2026-04-27",
+        "periodEnd": "2026-07-26",
+        "values": {
+          "revenue": 96221,
+          "operatingIncome": 63734,
+          "ocf": 24077
+        }
+      }
+    ]
+  }
+]

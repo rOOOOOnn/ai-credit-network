@@ -1,0 +1,821 @@
+[
+  {
+    "source": {
+      "id": "dlr-2024q4-results",
+      "url": "https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-fourth-quarter-2024-results",
+      "document": "Digital Realty 2024Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-13",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated income statements, total operating revenues",
+        "operatingIncome": "Consolidated income statements, operating income as presented, including property disposal gains when classified in operating income"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 1369.633,
+          "operatingIncome": 134.035
+        }
+      },
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 1331.143,
+          "operatingIncome": 149.367
+        }
+      },
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 1356.749,
+          "operatingIncome": 9.889
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 1431.214,
+          "operatingIncome": 168.286
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 1435.862,
+          "operatingIncome": 144.322
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001558370-25-001424",
+      "url": "https://investor.digitalrealty.com/static-files/2457e6c9-9b27-474b-8fec-9e4e491a4b35",
+      "document": "Digital Realty Form 10-K accession 0001558370-25-001424",
+      "evidenceClass": "A",
+      "publicationDate": "2025-02-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "ocf": 462.305,
+          "capex": 1059.136
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001558370-25-001424",
+              "periodStart": "2023-01-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2025-02-25",
+              "value": 1634780000
+            },
+            "prior": {
+              "accession": "0001558370-23-018593",
+              "periodStart": "2023-01-01",
+              "periodEnd": "2023-09-30",
+              "publicationDate": "2023-11-09",
+              "value": 1172475000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001558370-25-001424",
+              "periodStart": "2023-01-01",
+              "periodEnd": "2023-12-31",
+              "publicationDate": "2025-02-25",
+              "value": 3525598000
+            },
+            "prior": {
+              "accession": "0001558370-23-018593",
+              "periodStart": "2023-01-01",
+              "periodEnd": "2023-09-30",
+              "publicationDate": "2023-11-09",
+              "value": 2466462000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001558370-25-006125",
+      "url": "https://investor.digitalrealty.com/static-files/5f9e44c8-6a8b-4c06-90ca-67fe4999bdb5",
+      "document": "Digital Realty Form 10-Q accession 0001558370-25-006125",
+      "evidenceClass": "A",
+      "publicationDate": "2025-05-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "ocf": 352.275,
+          "capex": 659.315
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001558370-25-009991",
+      "url": "https://www.sec.gov/Archives/edgar/data/1297996/000155837025009991/dlr-20250630x10q.htm",
+      "document": "Digital Realty Form 10-Q accession 0001558370-25-009991",
+      "evidenceClass": "A",
+      "publicationDate": "2025-08-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "ocf": 573.212,
+          "capex": 655.485
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001558370-25-009991",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-08-01",
+              "value": 925487000
+            },
+            "prior": {
+              "accession": "0001558370-25-006125",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2025-05-01",
+              "value": 352275000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001558370-25-009991",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-08-01",
+              "value": 1314800000
+            },
+            "prior": {
+              "accession": "0001558370-25-006125",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-03-31",
+              "publicationDate": "2025-05-01",
+              "value": 659315000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001104659-25-104945",
+      "url": "https://investor.digitalrealty.com/static-files/0ef4ef78-63bb-44fb-b9a0-a118f19dc2c5",
+      "document": "Digital Realty Form 10-Q accession 0001104659-25-104945",
+      "evidenceClass": "A",
+      "publicationDate": "2025-10-31",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "ocf": 566.515,
+          "capex": 781.53
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 1492002000
+            },
+            "prior": {
+              "accession": "0001558370-25-009991",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-08-01",
+              "value": 925487000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 2096330000
+            },
+            "prior": {
+              "accession": "0001558370-25-009991",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-06-30",
+              "publicationDate": "2025-08-01",
+              "value": 1314800000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001104659-26-015365",
+      "url": "https://investor.digitalrealty.com/static-files/a444db72-d0c1-45e2-b082-ed6363542a9e",
+      "document": "Digital Realty Form 10-K accession 0001104659-26-015365",
+      "evidenceClass": "A",
+      "publicationDate": "2026-02-13",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "ocf": 769.475,
+          "capex": 735.41
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-015365",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-13",
+              "value": 2261477000
+            },
+            "prior": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 1492002000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-015365",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "publicationDate": "2026-02-13",
+              "value": 2831740000
+            },
+            "prior": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 2096330000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "ocf": 718.953,
+          "capex": 1002.161
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-015365",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-13",
+              "value": 2412136000
+            },
+            "prior": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 1693183000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-015365",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "publicationDate": "2026-02-13",
+              "value": 3181179000
+            },
+            "prior": {
+              "accession": "0001104659-25-104945",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2025-10-31",
+              "value": 2179018000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dlr-2026q1-results",
+      "url": "https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-first-quarter-2026-results",
+      "document": "Digital Realty 2026Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-23",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated income statements, total operating revenues",
+        "operatingIncome": "Consolidated income statements, operating income as presented, including property disposal gains when classified in operating income"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 1407.637,
+          "operatingIncome": 196.86
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 1493.15,
+          "operatingIncome": 1143.527
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 1577.234,
+          "operatingIncome": 158.2
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 1634.671,
+          "operatingIncome": 155.489
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 1635.173,
+          "operatingIncome": 267.806
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001104659-26-054255",
+      "url": "https://investor.digitalrealty.com/static-files/6c079723-d60e-4e8d-bccf-a1c7b8a5a6b2#page=11",
+      "document": "Digital Realty Form 10-Q accession 0001104659-26-054255",
+      "evidenceClass": "A",
+      "publicationDate": "2026-05-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "ocf": 532.421,
+          "capex": 870.038
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "ocf": 399.085,
+          "capex": 787.303
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001104659-26-089296",
+      "url": "https://investor.digitalrealty.com/node/30566/xbrl-viewer",
+      "document": "Digital Realty Form 10-Q accession 0001104659-26-089296",
+      "evidenceClass": "A",
+      "publicationDate": "2026-07-31",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "ocf": 1062.806,
+          "capex": 914.191
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1595227000
+            },
+            "prior": {
+              "accession": "0001104659-26-054255",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-01",
+              "value": 532421000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1784229000
+            },
+            "prior": {
+              "accession": "0001104659-26-054255",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "publicationDate": "2026-05-01",
+              "value": 870038000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "ocf": 641.237,
+          "capex": 704.323
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1040322000
+            },
+            "prior": {
+              "accession": "0001104659-26-054255",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-01",
+              "value": 399085000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1491626000
+            },
+            "prior": {
+              "accession": "0001104659-26-054255",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "publicationDate": "2026-05-01",
+              "value": 787303000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "dlr-2026q3-results",
+      "url": "https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-third-quarter-2026-results",
+      "document": "Digital Realty 2026Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-10-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated income statements, total operating revenues",
+        "operatingIncome": "Consolidated income statements, operating income as presented, including property disposal gains when classified in operating income"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 1924.04,
+          "operatingIncome": 467.245
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "revenue": 1902.418,
+          "operatingIncome": 302.131
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001104659-26-120710",
+      "url": "https://investor.digitalrealty.com/node/30876/xbrl-viewer",
+      "document": "Digital Realty Form 10-Q accession 0001104659-26-120710",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, improvements to investments in real estate",
+        "fcf": "Quarterly operating cash flow less cash improvements to investments in real estate",
+        "cash": "Consolidated balance sheets, cash and cash equivalents excluding restricted cash"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "ocf": 382.259,
+          "capex": 1381.983,
+          "cash": 802.903
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-120710",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "publicationDate": "2026-10-30",
+              "value": 1977486000
+            },
+            "prior": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1595227000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-120710",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "publicationDate": "2026-10-30",
+              "value": 3166212000
+            },
+            "prior": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1784229000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "ocf": 652.861,
+          "capex": 687.392
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-120710",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2026-10-30",
+              "value": 1693183000
+            },
+            "prior": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1040322000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001104659-26-120710",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "publicationDate": "2026-10-30",
+              "value": 2179018000
+            },
+            "prior": {
+              "accession": "0001104659-26-089296",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "publicationDate": "2026-07-31",
+              "value": 1491626000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  }
+]

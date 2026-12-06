@@ -1,0 +1,1049 @@
+[
+  {
+    "source": {
+      "id": "orcl-fy25q2-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024134537/orcl-ex99_1.htm",
+      "document": "Oracle FY25Q2 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2024-12-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2023-09-01",
+        "periodEnd": "2023-11-30",
+        "values": {
+          "revenue": 12941,
+          "operatingIncome": 3622
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-09-01",
+        "periodEnd": "2024-11-30",
+        "values": {
+          "revenue": 14059,
+          "operatingIncome": 4220
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy25q3-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025036295/orcl-ex99_1.htm",
+      "document": "Oracle FY25Q3 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-03-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2023-12-01",
+        "periodEnd": "2024-02-29",
+        "values": {
+          "revenue": 13280,
+          "operatingIncome": 3750
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-12-01",
+        "periodEnd": "2025-02-28",
+        "values": {
+          "revenue": 14130,
+          "operatingIncome": 4358
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy25q4-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025084831/orcl-ex99_1.htm",
+      "document": "Oracle FY25Q4 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-06-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-03-01",
+        "periodEnd": "2024-05-31",
+        "values": {
+          "revenue": 14287,
+          "operatingIncome": 4686
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-03-01",
+        "periodEnd": "2025-05-31",
+        "values": {
+          "revenue": 15903,
+          "operatingIncome": 5109
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy25q1-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024104753/orcl-ex99_1.htm",
+      "document": "Oracle FY25Q1 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2024-09-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-06-01",
+        "periodEnd": "2024-08-31",
+        "values": {
+          "revenue": 13307,
+          "operatingIncome": 3991
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy27q1-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
+      "document": "Oracle FY27Q1 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-06-01",
+        "periodEnd": "2025-08-31",
+        "values": {
+          "revenue": 14926,
+          "operatingIncome": 4277,
+          "ocf": 8140,
+          "capex": 8502
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-06-01",
+        "periodEnd": "2026-08-31",
+        "values": {
+          "revenue": 19345,
+          "operatingIncome": 6728,
+          "ocf": 23103,
+          "capex": 28499
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "ocf": 2066,
+          "capex": 12033
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "ocf": 7151,
+          "capex": 18635
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "ocf": 14620,
+          "capex": 16493
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy26q2-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525314207/orcl-ex99_1.htm",
+      "document": "Oracle FY26Q2 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-12-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "revenue": 16058,
+          "operatingIncome": 4731
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy26q3-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526100148/orcl-ex99_1.htm",
+      "document": "Oracle FY26Q3 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "revenue": 17190,
+          "operatingIncome": 5464
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "orcl-fy26q4-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm",
+      "document": "Oracle FY26Q4 financial results, Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-06-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "GAAP Condensed Consolidated Statements of Operations, Total revenues",
+        "operatingIncome": "GAAP Condensed Consolidated Statements of Operations, Operating income",
+        "ocf": "Free Cash Flow by Quarter, GAAP Operating Cash Flow",
+        "capex": "Free Cash Flow by Quarter, cash Capital Expenditures before financing offsets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "revenue": 19184,
+          "operatingIncome": 6133
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0000950170-24-104753",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024104753/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0000950170-24-104753",
+      "evidenceClass": "C",
+      "publicationDate": "2024-09-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-06-01",
+        "periodEnd": "2024-08-31",
+        "values": {
+          "cash": 10616,
+          "ocf": 7427,
+          "capex": 2303,
+          "debt": 84515,
+          "shortTermInvestments": 295
+        }
+      },
+      {
+        "quarter": "2023Q3",
+        "fiscalPeriod": "FY24 Q1",
+        "periodStart": "2023-06-01",
+        "periodEnd": "2023-08-31",
+        "values": {
+          "ocf": 6974,
+          "capex": 1314
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0000950170-24-134537",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024134537/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0000950170-24-134537",
+      "evidenceClass": "C",
+      "publicationDate": "2024-12-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-09-01",
+        "periodEnd": "2024-11-30",
+        "values": {
+          "cash": 10941,
+          "ocf": 1304.0,
+          "capex": 3970.0,
+          "debt": 88624,
+          "shortTermInvestments": 370
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "value": 8731000000
+            },
+            "prior": {
+              "accession": "0000950170-24-104753",
+              "publicationDate": "2024-09-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-08-31",
+              "value": 7427000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "value": 6273000000
+            },
+            "prior": {
+              "accession": "0000950170-24-104753",
+              "publicationDate": "2024-09-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-08-31",
+              "value": 2303000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2023-09-01",
+        "periodEnd": "2023-11-30",
+        "values": {
+          "ocf": 143.0,
+          "capex": 1080.0
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-11-30",
+              "value": 7117000000
+            },
+            "prior": {
+              "accession": "0000950170-24-104753",
+              "publicationDate": "2024-09-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-08-31",
+              "value": 6974000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-11-30",
+              "value": 2394000000
+            },
+            "prior": {
+              "accession": "0000950170-24-104753",
+              "publicationDate": "2024-09-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-08-31",
+              "value": 1314000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0000950170-25-036295",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025036295/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0000950170-25-036295",
+      "evidenceClass": "C",
+      "publicationDate": "2025-03-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-12-01",
+        "periodEnd": "2025-02-28",
+        "values": {
+          "cash": 17406,
+          "ocf": 5933.0,
+          "capex": 5862.0,
+          "debt": 96276,
+          "shortTermInvestments": 417
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "value": 14664000000
+            },
+            "prior": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "value": 8731000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "value": 12135000000
+            },
+            "prior": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2024-11-30",
+              "value": 6273000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2023-12-01",
+        "periodEnd": "2024-02-29",
+        "values": {
+          "ocf": 5475.0,
+          "capex": 1674.0
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-02-29",
+              "value": 12592000000
+            },
+            "prior": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-11-30",
+              "value": 7117000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-02-29",
+              "value": 4068000000
+            },
+            "prior": {
+              "accession": "0000950170-24-134537",
+              "publicationDate": "2024-12-09",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2023-11-30",
+              "value": 2394000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0000950170-25-084831",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025084831/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0000950170-25-084831",
+      "evidenceClass": "C",
+      "publicationDate": "2025-06-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-03-01",
+        "periodEnd": "2025-05-31",
+        "values": {
+          "cash": 10786,
+          "ocf": 6157.0,
+          "capex": 9080.0,
+          "debt": 92568,
+          "shortTermInvestments": 417
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-084831",
+              "publicationDate": "2025-06-11",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-05-31",
+              "value": 20821000000
+            },
+            "prior": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "value": 14664000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-084831",
+              "publicationDate": "2025-06-11",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-05-31",
+              "value": 21215000000
+            },
+            "prior": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2024-06-01",
+              "periodEnd": "2025-02-28",
+              "value": 12135000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-03-01",
+        "periodEnd": "2024-05-31",
+        "values": {
+          "cash": 10454,
+          "ocf": 6081.0,
+          "capex": 2798.0,
+          "debt": 86869,
+          "shortTermInvestments": 207
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-084831",
+              "publicationDate": "2025-06-11",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-05-31",
+              "value": 18673000000
+            },
+            "prior": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-02-29",
+              "value": 12592000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0000950170-25-084831",
+              "publicationDate": "2025-06-11",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-05-31",
+              "value": 6866000000
+            },
+            "prior": {
+              "accession": "0000950170-25-036295",
+              "publicationDate": "2025-03-10",
+              "periodStart": "2023-06-01",
+              "periodEnd": "2024-02-29",
+              "value": 4068000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001193125-25-199175",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0001193125-25-199175",
+      "evidenceClass": "C",
+      "publicationDate": "2025-09-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-06-01",
+        "periodEnd": "2025-08-31",
+        "values": {
+          "cash": 10445,
+          "ocf": 8140,
+          "capex": 8502,
+          "debt": 91315,
+          "shortTermInvestments": 560
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001193125-25-314207",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525314207/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0001193125-25-314207",
+      "evidenceClass": "C",
+      "publicationDate": "2025-12-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "cash": 19241,
+          "ocf": 2066.0,
+          "capex": 12033.0,
+          "debt": 108075,
+          "shortTermInvestments": 525
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-25-314207",
+              "publicationDate": "2025-12-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "value": 10206000000
+            },
+            "prior": {
+              "accession": "0001193125-25-199175",
+              "publicationDate": "2025-09-09",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-08-31",
+              "value": 8140000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-25-314207",
+              "publicationDate": "2025-12-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "value": 20535000000
+            },
+            "prior": {
+              "accession": "0001193125-25-199175",
+              "publicationDate": "2025-09-09",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-08-31",
+              "value": 8502000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001193125-26-100148",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526100148/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0001193125-26-100148",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "cash": 38455,
+          "ocf": 7151.0,
+          "capex": 18635.0,
+          "debt": 134605,
+          "shortTermInvestments": 677
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-26-100148",
+              "publicationDate": "2026-03-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "value": 17357000000
+            },
+            "prior": {
+              "accession": "0001193125-25-314207",
+              "publicationDate": "2025-12-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "value": 10206000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-26-100148",
+              "publicationDate": "2026-03-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "value": 39170000000
+            },
+            "prior": {
+              "accession": "0001193125-25-314207",
+              "publicationDate": "2025-12-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2025-11-30",
+              "value": 20535000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001193125-26-265848",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0001193125-26-265848",
+      "evidenceClass": "C",
+      "publicationDate": "2026-06-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "cash": 31289,
+          "ocf": 14620.0,
+          "capex": 16493.0,
+          "debt": 129541,
+          "shortTermInvestments": 605
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-26-265848",
+              "publicationDate": "2026-06-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-05-31",
+              "value": 31977000000
+            },
+            "prior": {
+              "accession": "0001193125-26-100148",
+              "publicationDate": "2026-03-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "value": 17357000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001193125-26-265848",
+              "publicationDate": "2026-06-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-05-31",
+              "value": 55663000000
+            },
+            "prior": {
+              "accession": "0001193125-26-100148",
+              "publicationDate": "2026-03-10",
+              "periodStart": "2025-06-01",
+              "periodEnd": "2026-02-28",
+              "value": 39170000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001193125-26-387905",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
+      "document": "Oracle quarterly earnings release, Form 8-K exhibit 99.1, accession 0001193125-26-387905",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
+        "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
+      }
+    },
+    "entityId": "ORCL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-06-01",
+        "periodEnd": "2026-08-31",
+        "values": {
+          "cash": 36369,
+          "debt": 125337,
+          "shortTermInvestments": 708
+        }
+      }
+    ]
+  }
+]

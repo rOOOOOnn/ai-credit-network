@@ -1,0 +1,473 @@
+[
+  {
+    "source": {
+      "id": "sec-0001878848-25-000081",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884825000081/iren-20250930.htm",
+      "document": "IREN Limited Form 10-Q accession 0001878848-25-000081",
+      "evidenceClass": "A",
+      "publicationDate": "2025-11-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, total revenue",
+        "operatingIncome": "Consolidated statements of operations, operating (loss) income",
+        "cash": "Cash and cash equivalents excluding separately disclosed restricted cash",
+        "ocf": "Consolidated statements of cash flows, net cash from (used in) operating activities",
+        "capex": "Consolidated statements of cash flows, payments for property, plant and equipment plus separately reported payments for computer hardware, as positive outflows",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, plant, equipment and computer hardware"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 240.295,
+          "operatingIncome": -76.405,
+          "cash": 1032.263,
+          "ocf": 142.353,
+          "capex": 280.611
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 52.764,
+          "operatingIncome": -47.086,
+          "cash": 98.589,
+          "ocf": -3.915,
+          "capex": 383.389
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001878848-26-000015",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000015/iren-20251231.htm",
+      "document": "IREN Limited Form 10-Q accession 0001878848-26-000015",
+      "evidenceClass": "A",
+      "publicationDate": "2026-02-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, total revenue",
+        "operatingIncome": "Consolidated statements of operations, operating (loss) income",
+        "cash": "Cash and cash equivalents excluding separately disclosed restricted cash",
+        "ocf": "Consolidated statements of cash flows, net cash from (used in) operating activities",
+        "capex": "Consolidated statements of cash flows, payments for property, plant and equipment plus separately reported payments for computer hardware, as positive outflows",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, plant, equipment and computer hardware"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 184.692,
+          "operatingIncome": -116.403,
+          "cash": 3260.589,
+          "ocf": 71.651,
+          "capex": 719.098
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "value": 214004000
+            },
+            "prior": {
+              "accession": "0001878848-25-000081",
+              "publicationDate": "2025-11-06",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-09-30",
+              "value": 142353000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "value": 999709000
+            },
+            "prior": {
+              "accession": "0001878848-25-000081",
+              "publicationDate": "2025-11-06",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-09-30",
+              "value": 280611000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 116.144,
+          "operatingIncome": 17.31,
+          "cash": 427.273,
+          "ocf": 53.556,
+          "capex": 187.562
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "value": 49641000
+            },
+            "prior": {
+              "accession": "0001878848-25-000081",
+              "publicationDate": "2025-11-06",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-09-30",
+              "value": -3915000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "value": 570951000
+            },
+            "prior": {
+              "accession": "0001878848-25-000081",
+              "publicationDate": "2025-11-06",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-09-30",
+              "value": 383389000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001878848-26-000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm",
+      "document": "IREN Limited Form 10-Q accession 0001878848-26-000026",
+      "evidenceClass": "A",
+      "publicationDate": "2026-05-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, total revenue",
+        "operatingIncome": "Consolidated statements of operations, operating (loss) income",
+        "cash": "Cash and cash equivalents excluding separately disclosed restricted cash",
+        "ocf": "Consolidated statements of cash flows, net cash from (used in) operating activities",
+        "capex": "Consolidated statements of cash flows, payments for property, plant and equipment plus separately reported payments for computer hardware, as positive outflows",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, plant, equipment and computer hardware"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 144.795,
+          "operatingIncome": -233.523,
+          "cash": 2213.274,
+          "ocf": 75.322,
+          "capex": 1355.225
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "value": 289326000
+            },
+            "prior": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "value": 214004000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "value": 2354934000
+            },
+            "prior": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2025-12-31",
+              "value": 999709000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 144.823,
+          "operatingIncome": 29.215,
+          "cash": 184.333,
+          "ocf": 93.104,
+          "capex": 443.804
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "value": 142745000
+            },
+            "prior": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "value": 49641000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "value": 1014755000
+            },
+            "prior": {
+              "accession": "0001878848-26-000015",
+              "publicationDate": "2026-02-05",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2024-12-31",
+              "value": 570951000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001878848-26-000052",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+      "document": "IREN Limited Form 10-K accession 0001878848-26-000052",
+      "evidenceClass": "A",
+      "publicationDate": "2026-08-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, total revenue, full fiscal year less nine-month amount from accession 0001878848-26-000026",
+        "operatingIncome": "Consolidated statements of operations, operating (loss) income, full fiscal year less nine-month amount from accession 0001878848-26-000026",
+        "cash": "Cash and cash equivalents excluding separately disclosed restricted cash",
+        "ocf": "Consolidated statements of cash flows, net cash from (used in) operating activities",
+        "capex": "Consolidated statements of cash flows, payments for property, plant and equipment plus separately reported payments for computer hardware, as positive outflows",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, plant, equipment and computer hardware"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 137.225,
+          "operatingIncome": -620.383,
+          "ocf": 1811.092,
+          "capex": 1978.153
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000052",
+              "publicationDate": "2026-08-27",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-06-30",
+              "value": 2100418000
+            },
+            "prior": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "value": 289326000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000052",
+              "publicationDate": "2026-08-27",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-06-30",
+              "value": 4333087000
+            },
+            "prior": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-07-01",
+              "periodEnd": "2026-03-31",
+              "value": 2354934000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 187.292,
+          "operatingIncome": 17.888,
+          "cash": 564.526,
+          "ocf": 103.141,
+          "capex": 357.872
+        },
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000052",
+              "publicationDate": "2026-08-27",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-06-30",
+              "value": 245886000
+            },
+            "prior": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "value": 142745000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001878848-26-000052",
+              "publicationDate": "2026-08-27",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-06-30",
+              "value": 1372627000
+            },
+            "prior": {
+              "accession": "0001878848-26-000026",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2024-07-01",
+              "periodEnd": "2025-03-31",
+              "value": 1014755000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001878848-26-000066",
+      "url": "https://iren.gcs-web.com/static-files/67ed720a-021d-471a-8d9c-ea109edec817",
+      "document": "IREN Limited Form 10-Q accession 0001878848-26-000066",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, total revenue",
+        "operatingIncome": "Consolidated statements of operations, operating (loss) income",
+        "cash": "Cash and cash equivalents excluding separately disclosed restricted cash",
+        "ocf": "Consolidated statements of cash flows, net cash from (used in) operating activities",
+        "capex": "Consolidated statements of cash flows, payments for property, plant and equipment plus separately reported payments for computer hardware, as positive outflows",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, plant, equipment and computer hardware"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "revenue": 228.0,
+          "operatingIncome": -186.0,
+          "cash": 3522.0,
+          "ocf": 529.0,
+          "capex": 4824.0
+        }
+      }
+    ]
+  }
+]

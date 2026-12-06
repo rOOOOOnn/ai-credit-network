@@ -1,0 +1,266 @@
+[
+  {
+    "source": {
+      "id": "amzn-2023q4-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Fourth-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-02-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 169961,
+          "operatingIncome": 13209,
+          "ocf": 42465,
+          "capex": 14588
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2024q1-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-First-Quarter-Results-68b9258cd/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-04-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 143313,
+          "operatingIncome": 15307,
+          "ocf": 18989,
+          "capex": 14925
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2024q3-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-10-31",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 158877,
+          "operatingIncome": 17411,
+          "ocf": 25971,
+          "capex": 22620
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2024q4-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 187792,
+          "operatingIncome": 21203,
+          "ocf": 45636,
+          "capex": 27834
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2025q1-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-05-01",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 155667,
+          "operatingIncome": 18405,
+          "ocf": 17015,
+          "capex": 25019
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2025q4-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 213386,
+          "operatingIncome": 24977,
+          "ocf": 54459,
+          "capex": 39522
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2026q1-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 181519,
+          "operatingIncome": 23852,
+          "ocf": 26032,
+          "capex": 44203
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "amzn-2026q2-release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/",
+      "document": "Amazon.com quarterly earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total net sales",
+        "operatingIncome": "Consolidated Statements of Operations, Operating income",
+        "ocf": "Consolidated Statements of Cash Flows, Three Months Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment (gross)"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 200606,
+          "operatingIncome": 27461,
+          "ocf": 45387,
+          "capex": 54208
+        }
+      }
+    ]
+  }
+]

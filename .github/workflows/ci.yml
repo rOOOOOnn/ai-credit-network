@@ -1,8 +1,8 @@
-name: AI Credit Network v3.0 CI
+name: AI Credit Network CI
 
 on:
   push:
-    branches: [ main, "fix/**", audit4-financing-gpu-remediation, contract-rigidity-systemic-risk ]
+    branches: [ main, "fix/**", "release/ai-credit-network-v1.0", audit4-financing-gpu-remediation, contract-rigidity-systemic-risk ]
   pull_request:
     branches: [ main ]
 
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
         node-version: [20.x]
 
     runs-on: ${{ matrix.os }}
@@ -48,8 +48,111 @@ jobs:
       - name: Verify contract cash and CapEx rigidity
         run: node tests/contract_risk.cjs
 
-  browser:
+      - name: Verify Round 5 model integrity
+        run: node tests/round5_integrity.cjs
+
+      - name: Verify Audit 5 remediation
+        run: node tests/audit5_remediation.cjs
+
+      - name: Verify Audit 6 behavior and mutation detection
+        shell: bash
+        run: |
+          node tests/audit6_remediation.cjs
+          node tests/audit6_mutations.cjs
+
+      - name: Verify Audit 7 behavior and mutation detection
+        shell: bash
+        run: |
+          node tests/audit7_remediation.cjs
+          node tests/audit7_mutations.cjs
+
+      - name: Verify Audit 7.1 independent reference, mutations and scenario evidence
+        shell: bash
+        run: |
+          node tests/audit7_1_independent.cjs
+          node tests/audit7_1_mutations.cjs
+          node tests/audit7_1_replay.cjs
+
+      - name: Verify Audit 7.2 economic controls and scenario replay
+        shell: bash
+        run: |
+          node tests/audit7_2_economic.cjs
+          node scripts/replay_audit7_2.cjs --check
+
+      - name: Replay Round 5 and later audit and contract scenarios
+        shell: bash
+        run: |
+          node scripts/replay_contract_risk.cjs > contract-scenarios.txt
+          node scripts/replay_round5.cjs > round5-scenarios.json
+          node scripts/replay_audit5.cjs > audit5-scenarios.json
+          node scripts/replay_audit6.cjs > audit6-scenarios.json
+          node scripts/replay_audit7.cjs > audit7-scenarios.json
+
+      - name: Validate normalized observations
+        run: node tests/v1_financial_observations.cjs
+
+      - name: Validate the full source catalog and coverage
+        shell: bash
+        run: node scripts/build_v1_coverage.cjs --as-of 2026-12-06 > v1-coverage.json
+
+      - name: Independently verify capacity disruptions
+        run: node tests/v1_capacity_disruption.cjs
+
+      - name: Reconcile an integrated four-layer contagion fixture
+        run: node tests/v1_integrated_contagion.cjs
+
+      - name: Replay V1 stress scenarios
+        run: node scripts/replay_v1_stress.cjs
+
+      - name: Archive coverage and replay evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-evidence-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            v1-coverage.json
+            contract-scenarios.txt
+            round5-scenarios.json
+            audit5-scenarios.json
+            audit6-scenarios.json
+            audit7-scenarios.json
+            docs/V1_STRESS_RESULTS.json
+
+  compare-evidence:
+    needs: verify
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v1-evidence-*
+          path: evidence
+      - name: Compare release coverage and stress results across platforms
+        shell: bash
+        run: |
+          node <<'JS'
+          const assert = require("node:assert/strict");
+          const { createHash } = require("node:crypto");
+          const { readFileSync } = require("node:fs");
+          const { join } = require("node:path");
+          const platforms = ["ubuntu-latest", "windows-latest", "macos-15-intel"];
+          for (const file of ["v1-coverage.json", "docs/V1_STRESS_RESULTS.json"]) {
+            const hashes = platforms.map(platform => {
+              const path = join("evidence", "v1-evidence-" + platform, file);
+              const content = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+              return createHash("sha256").update(content).digest("hex");
+            });
+            assert.equal(new Set(hashes).size, 1, file + " differs across the verification platforms");
+            console.log(file + " " + hashes[0]);
+          }
+          JS
+
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Match the supported OS releases for the pinned Playwright package.
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -58,5 +161,9 @@ jobs:
           node-version: 20.x
       - name: Install the pinned browser test runner
         run: npm install --no-save --no-package-lock playwright@1.55.1
+      - name: Install Chromium
+        run: npx playwright install chromium
       - name: Exercise all three simulator pages
+        env:
+          AI_CREDIT_BROWSER_CHANNEL: chromium
         run: node tests/audit4_browser.cjs
