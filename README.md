@@ -4,15 +4,15 @@
 
 An exploratory research model and interactive network platform mapping capital flows, financing structures, operational dependencies, and 4-layer credit contagion across the global AI infrastructure value chain (**50 entities**, **82 directed transaction records**).
 
-## V1 research release candidate
+## V1.0 research release
 
 Open [the default page](index.html), [English](index_en.html), or [简体中文](index_zh.html) in a modern browser. The simulator uses locally vendored assets. The Financials tab displays the normalized source profile as of the selected historical quarter where available.
 
-Use Node.js 20 or later. Generate the source, coverage and facility inventory with `node scripts/build_v1_coverage.cjs`. After editing the reviewed data in `data/research/`, run `node tests/v1_financial_observations.cjs` and rebuild the three pages with `python3 scripts/sync_frontend_and_docs.py --html-only`. Run `node scripts/replay_v1_stress.cjs` and `node scripts/replay_audit7_2.cjs --check` for deterministic stress replays.
+Use Node.js 20 or later. Generate the release evidence with `node scripts/build_v1_coverage.cjs --as-of 2026-12-06`. The export includes dated financial, financing and contract disclosures alongside the modeled facility and relationship inventories. After editing the reviewed data in `data/research/`, run `node tests/v1_financial_observations.cjs` and rebuild the three pages with `python3 scripts/sync_frontend_and_docs.py --html-only`. Run `node scripts/replay_v1_stress.cjs` and `node scripts/replay_audit7_2.cjs --check` for deterministic stress replays.
 
 To stage a public issuer's SEC Company Facts snapshot, run `node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END > candidate.json`. Review the filing accessions, metric definitions and reported conflicts before placing the catalog in `data/research/`. The loader accepts one source record or an array of source records per file. For multiple issuers, use `node scripts/import_sec_companyfacts.cjs --batch SNAPSHOT_DIR RETRIEVAL_DATE FIRST_PERIOD_END MSFT AMZN GOOGL META CRWV NBIS APLD CORZ NVDA`. The directory uses the SEC filename format `CIK0000789019.json`.
 
-The [release status](docs/V1_FINAL_RELEASE_REPORT.md) links to the financial and network methodologies, data limitations, validation evidence and scenario results.
+The [release report](docs/V1_FINAL_RELEASE_REPORT.md) links to the financial and network methodologies, independent checks and reproducible scenarios. Unavailable private balances, bilateral lender allocations and settlement terms limit the results to conditional research use.
 
 ## Model capabilities
 
@@ -84,7 +84,7 @@ AI Credit Network 是一个交互式信用风险模拟器，覆盖 **50 个主�
 
 下载或克隆仓库后，用现代浏览器打开 [默认入口](index.html)、[中文版](index_zh.html) 或 [英文版](index_en.html)。页面内嵌数据与引擎，并使用本地静态资源。财务页可查看有来源的历史披露以及预测情景中的债务到期情况。
 
-### V1 研究候选版本
+### V1.0 研究版
 
 [发布状态](docs/V1_FINAL_RELEASE_REPORT.md)汇总了数据覆盖、模型方法、独立验证与压力测试。部分公司的历史数据和私募合同条款仍然缺失。模拟结果用于研究情景比较。
 

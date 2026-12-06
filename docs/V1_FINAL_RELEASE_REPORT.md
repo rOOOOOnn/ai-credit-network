@@ -1,6 +1,6 @@
-# V1 release candidate status
+# AI Credit Network V1.0 research release
 
-This is an incomplete release candidate based on verified Audit 7.2 commit `12feaaf5b6fc36f98c062b5a21ee47385ddf25cb`. Historical audit files are preserved. The scenario opening conventions retain Audit 7.2 comparability. The source profiles use the information date of each disclosure.
+V1.0 is scoped to conditional research use under section 13 of the release specification. It reproduces the modeled network and shows where published evidence supports the inputs. It is based on Audit 7.2 commit `12feaaf5b6fc36f98c062b5a21ee47385ddf25cb`. The historical audit documents and prior scenario artifacts are retained. Source profiles use each disclosure’s information date.
 
 - [Historical findings register](V1_HISTORICAL_FINDINGS.md)
 - [Financial model methodology](V1_FINANCIAL_MODEL_METHODOLOGY.md)
@@ -14,25 +14,31 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Release acceptance evidence
 
+Publication is tied to the exact commit on `release/ai-credit-network-v1.0`. The release check requires successful verification and browser jobs on Ubuntu, Windows and macOS and the cross-platform evidence comparison. [Branch CI](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0)
+
 | Acceptance item | Evidence | Remaining work or boundary |
 | --- | --- | --- |
-| Historical material findings and preserved fixes | [Finding-by-finding register](V1_HISTORICAL_FINDINGS.md) and archived and current regression replays | Some original findings remain partially verified. The register identifies missing lender allocations, settlement details and other evidence by finding. |
+| Historical material findings and preserved fixes | [Finding-by-finding register](V1_HISTORICAL_FINDINGS.md) and archived and current regression replays | The register identifies partially verified findings and links each unresolved institutional use to the missing lender allocations, settlement details, or other external evidence. |
 | Financial reconciliation and invariants | [Independent calculations](V1_INDEPENDENT_VALIDATION_REPORT.md), 756 default-event rows, 6,480 entity-quarter rows and 12,912 facility-quarter rows reconciled across 24 scenarios | The full network has yet to be independently reconciled against a complete historical input panel. |
 | Sources, assumptions and private-company missingness | [Source and evidence rules](V1_DATA_PROVENANCE_REPORT.md) and [entity coverage](V1_DATA_COVERAGE_REPORT.md) | Several public company histories are partial. Private financial statements, facility allocations, covenant terms and GPU collateral inventories remain incomplete. |
-| Point-in-time integrity | [Observation and importer regression](../tests/v1_financial_observations.cjs) checks publication dates and earlier filing inputs for derived quarters | The normalized catalog, financing disclosures and the contract disclosure view honor dated queries. Legacy facility, relationship and asset inventories remain repository snapshots. |
-| Operational data pipeline and normalized model inputs | [Snapshot importer](../scripts/import_sec_companyfacts.cjs), [coverage export](../scripts/build_v1_coverage.cjs) and the source-calibrated browser and replay scenarios | Live SEC batch acquisition is blocked in the current environment. The explicit calibration covers eligible cash, revenue and operating cash flow. |
+| Point-in-time integrity | [Observation and importer regression](../tests/v1_financial_observations.cjs) checks publication dates and earlier filing inputs for derived quarters | The normalized catalog, financing disclosures and the contract disclosure view honor dated queries. Legacy facility, relationship and asset inventories are repository snapshots. Point-in-time issuer coverage is limited to records with dated evidence. |
+| Operational data pipeline and normalized model inputs | [Snapshot importer](../scripts/import_sec_companyfacts.cjs), [coverage export](../scripts/build_v1_coverage.cjs) and the source-calibrated browser and replay scenarios | The release uses checked-in evidence and offline SEC snapshots. The SEC endpoint returned HTTP 403 in the release environment. The explicit calibration covers eligible cash, revenue and operating cash flow. |
 | Independent L1–L4 validation | [Four-layer fixture](../tests/v1_integrated_contagion.cjs) independently reconciles an endogenous default and checks input order invariance | The passing fixture establishes the modeled transmission mechanism under controlled inputs. |
 | Historical and V1 scenario reproducibility | [Stress report](V1_STRESS_TEST_REPORT.md) links V1 results, historical cases, reverse stresses and liquidation controls | The V1 reverse stress compares 63 tested points and identifies the first tested shock that meets the documented severity thresholds. Values between tested points remain unresolved. |
 | Cross-platform and browser CI | [GitHub Actions workflow](../.github/workflows/ci.yml), including comparison of coverage and stress artifact hashes | Verify all jobs and the evidence comparison at the final commit. |
 | Release documentation and remote branch | The nine documents above and the [GitHub release branch](https://github.com/rOOOOOnn/ai-credit-network/tree/release/ai-credit-network-v1.0) | Verify the remote ref again after final acceptance. |
 
+## Evidence boundaries
+
+Unknown contracted balances, lender shares, collateral schedules and private-company financial fields remain unknown. These gaps can change the timing of defaults, private-credit capacity, and the amount and allocation of losses. Contract values and financing commitments retain their reported basis and do not imply receipts. The deterministic scenarios use documented assumptions for these exposures. The research release supports sensitivity analysis and reconciliation of the modeled ledgers. Institutional underwriting or forecasts validated against actual workouts require the missing evidence described in the [readiness assessment](V1_RESEARCH_READINESS_ASSESSMENT.md) and [historical findings register](V1_HISTORICAL_FINDINGS.md).
+
 ## Data and model status
 
-The working source catalog has 1,465 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The release source catalog has 1,465 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
-Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the candidate engine.
+Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the release engine.
 
 A source-calibrated replay uses same-period cash, revenue and operating cash flow published by December 6, 2026 where the catalog has a coherent set. The remaining opening fields and issuers without a coherent set retain documented baseline inputs. All three simulator pages expose this scenario and link to each applied opening source in the 2026Q4 financial profile.
 
