@@ -139,3 +139,5 @@ Open any of the three HTML pages with the adjacent `vendor/` directory in place.
 - [Baseline and stress outputs](docs/audit5_model_results.json)
 
 Run `node tests/audit5_remediation.cjs` for the independent accounting and contagion checks and `node scripts/replay_audit5.cjs` to regenerate the model outputs. Prior report tables document historical model revisions.
+
+The [V1 release specification](V1_RELEASE_SPEC.md) records the original acceptance criteria. Use `node scripts/build_v1_coverage.cjs --as-of YYYY-MM-DD` to check which normalized financial observations had been published by a given date. Baseline network and financing inventory fields retain their own disclosure dates.

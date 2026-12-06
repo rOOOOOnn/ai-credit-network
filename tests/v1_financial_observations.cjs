@@ -145,3 +145,12 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
 }
 assert.equal(observations.atDate(msftPanel, "MSFT", "2024-01-30").revenue.value, 62020);
 console.log("Microsoft primary disclosures cover 12 consecutive quarters for six core metrics");
+
+const { execFileSync } = require("node:child_process");
+const coverageScript = path.join(__dirname, "../scripts/build_v1_coverage.cjs");
+const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-of", "2024-01-30"], { encoding: "utf8" }));
+assert.equal(dated.normalizedCatalogAsOf, "2024-01-30");
+assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalizedCatalogAsOf));
+assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
+assert.deepEqual(dated.coverage.find(row => row.entityId === "ANTHROPIC").metrics.revenue.observedPeriods, []);
+console.log("Coverage exports exclude observations published after the requested information date");

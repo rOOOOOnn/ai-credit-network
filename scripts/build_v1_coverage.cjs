@@ -10,7 +10,15 @@ const { normalize, validate, definitions, isDate } = require("../engine/financia
 const { DEBT_TX_TYPES, OPERATIONAL_TX_TYPES, QUARTERS_HIST } = require("../engine/contagion_engine");
 
 const rows = raw.flatMap(normalize);
-validate(rows, new Set(entities.map(entity => entity.id)), new Date().toISOString().slice(0, 10));
+const today = new Date().toISOString().slice(0, 10);
+validate(rows, new Set(entities.map(entity => entity.id)), today);
+const [option, cutoff, ...extra] = process.argv.slice(2);
+if (option != null && (option !== "--as-of" || !isDate(cutoff) || cutoff > today || extra.length)) {
+  throw new Error("Usage: node scripts/build_v1_coverage.cjs [--as-of YYYY-MM-DD]");
+}
+const asOf = cutoff ?? today;
+const availableRows = rows.filter(row => row.publicationDate <= asOf);
+const periods = observations => [...new Set(observations.map(row => row.quarter))].sort();
 const metrics = [...Object.keys(definitions), "ebitda", "depreciation", "debt", "liquidity", "debtMaturity"];
 const target = QUARTERS_HIST.slice(-12);
 const coverage = entities.map(entity => ({
@@ -21,9 +29,11 @@ const coverage = entities.map(entity => ({
     return counts;
   }, {}),
   metrics: Object.fromEntries(metrics.map(metricId => {
-    const observed = rows.filter(row => row.entityId === entity.id && row.metricId === metricId);
+    const matching = availableRows.filter(row => row.entityId === entity.id && row.metricId === metricId);
+    const observed = matching.filter(row => row.evidenceClass !== "E");
     return [metricId, {
-      observedPeriods: [...new Set(observed.map(row => row.quarter))].sort(),
+      observedPeriods: periods(observed),
+      scenarioPeriods: periods(matching.filter(row => row.evidenceClass === "E")),
       missingTargetPeriods: target.filter(quarter => !observed.some(row => row.quarter === quarter)),
       evidenceClasses: [...new Set(observed.map(row => row.evidenceClass))],
       baselineEstimatedPeriods: Object.entries(entity.financials ?? {}).filter(([, snapshot]) =>
@@ -91,7 +101,9 @@ const finance = financingDisclosures.map(row => {
   return { ...row, grossIssuerProceeds };
 });
 const output = {
-  targetQuarters: target, sources: raw.map(record => record.source), observations: rows,
+  normalizedCatalogAsOf: asOf, targetQuarters: target,
+  sources: raw.filter(record => record.source.publicationDate <= asOf).map(record => record.source),
+  observations: availableRows,
   coverage, facilities, fundingNodes, relationships, hardwareDisclosures, financingDisclosures: finance
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");
