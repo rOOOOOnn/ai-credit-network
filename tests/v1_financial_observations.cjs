@@ -154,3 +154,15 @@ assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalize
 assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "ANTHROPIC").metrics.revenue.observedPeriods, []);
 console.log("Coverage exports exclude observations published after the requested information date");
+
+const amazonPanel = [require("../data/research/amazon.json"),
+  require("../data/research/amzn-2026-q3.json"),
+  ...require("../data/research/amazon-history.json")].flatMap(observations.normalize);
+observations.validate(amazonPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const latest = observations.atDate(amazonPanel.filter(row => row.quarter === quarter), "AMZN", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf", "capex", "fcf"]) {
+    assert.ok(latest[metric], `Amazon ${quarter}: ${metric} missing`);
+  }
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
+}
