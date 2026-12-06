@@ -14,7 +14,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 469 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 508 normalized observations from eleven issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
 
@@ -37,3 +37,5 @@ Nebius has nine consecutive quarters of reported revenue, operating income or lo
 Applied Digital GAAP revenue and operating income or loss cover eight consecutive calendar-quarter buckets through Q3 2026. The records retain off-cycle fiscal close dates and the source’s reporting scope. Quarterly operating cash flow is included for both August comparative periods. Reported equipment and other asset purchases were not split into a standalone cash CapEx value.
 
 Core Scientific covers ten consecutive quarters for GAAP revenue and operating income or loss from Q2 2024 through Q3 2026. The series starts after its January 2024 emergence from Chapter 11. Comparative and amended figures retain the disclosure date used.
+
+Oracle covers twelve consecutive quarter buckets for GAAP revenue and operating income. Five quarters also have explicit quarterly operating cash flow and gross cash CapEx, before financing offsets. The cash-flow series retains the September 2026 publication date for all five columns.

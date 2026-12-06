@@ -243,3 +243,13 @@ for (const quarter of engine.QUARTERS_HIST.slice(-10)) {
   assert.ok(latest.operatingIncome, `Core Scientific ${quarter}: missing operating income`);
 }
 assert.equal(observations.atDate(coreScientificPanel, "CORZ", "2026-11-05").operatingIncome.value, 72.35);
+
+const oraclePanel = require("../data/research/oracle-history.json").flatMap(observations.normalize);
+observations.validate(oraclePanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const latest = observations.atDate(oraclePanel.filter(row => row.quarter === quarter), "ORCL", cutoff);
+  assert.ok(latest.revenue, `Oracle ${quarter}: missing GAAP revenue`);
+  assert.ok(latest.operatingIncome, `Oracle ${quarter}: missing GAAP operating income`);
+}
+assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-09").ocf, undefined);
+assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-10").fcf.value, -5396);
