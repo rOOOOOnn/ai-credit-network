@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 618 normalized observations from thirteen issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 656 normalized observations from thirteen issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -56,4 +56,4 @@ Oracle covers twelve consecutive quarter buckets for GAAP revenue and operating 
 
 AMD covers twelve consecutive quarters for GAAP revenue, gross profit, operating income, operating cash flow and cash CapEx, with calculated free cash flow. The source references identify periods that use operating cash flow from continuing operations. Comparative columns retain the dates of the releases used. Cash and short-term investments are included for September 2026.
 
-Micron covers twelve consecutive calendar-quarter buckets for GAAP revenue, gross profit and operating income. The panel preserves the fiscal reporting dates, including the September 3 close of fiscal Q4 2026.
+Micron covers twelve consecutive calendar-quarter buckets for GAAP revenue, gross profit, operating income, quarterly operating cash flow and gross cash CapEx. Calculated FCF deducts gross property, plant and equipment purchases before government incentives and sale proceeds. The panel preserves the fiscal reporting dates, including the September 3 close of fiscal Q4 2026.

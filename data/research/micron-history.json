@@ -10,7 +10,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -25,7 +28,9 @@
         "values": {
           "revenue": 5824,
           "grossProfit": 1079,
-          "operatingIncome": 191
+          "operatingIncome": 191,
+          "ocf": 1219,
+          "capex": 1384
         }
       }
     ]
@@ -41,7 +46,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -56,7 +64,9 @@
         "values": {
           "revenue": 4726,
           "grossProfit": -35,
-          "operatingIncome": -1128
+          "operatingIncome": -1128,
+          "ocf": 1401,
+          "capex": 1796
         }
       },
       {
@@ -67,7 +77,9 @@
         "values": {
           "revenue": 8709,
           "grossProfit": 3348,
-          "operatingIncome": 2174
+          "operatingIncome": 2174,
+          "ocf": 3244,
+          "capex": 3206
         }
       }
     ]
@@ -83,7 +95,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -98,7 +113,9 @@
         "values": {
           "revenue": 6811,
           "grossProfit": 1832,
-          "operatingIncome": 719
+          "operatingIncome": 719,
+          "ocf": 2482,
+          "capex": 2086
         }
       },
       {
@@ -109,7 +126,9 @@
         "values": {
           "revenue": 9301,
           "grossProfit": 3508,
-          "operatingIncome": 2169
+          "operatingIncome": 2169,
+          "ocf": 4609,
+          "capex": 2938
         }
       }
     ]
@@ -125,7 +144,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -140,7 +162,9 @@
         "values": {
           "revenue": 7750,
           "grossProfit": 2737,
-          "operatingIncome": 1522
+          "operatingIncome": 1522,
+          "ocf": 3405,
+          "capex": 3120
         }
       },
       {
@@ -151,7 +175,9 @@
         "values": {
           "revenue": 11315,
           "grossProfit": 5054,
-          "operatingIncome": 3654
+          "operatingIncome": 3654,
+          "ocf": 5730,
+          "capex": 5658
         }
       }
     ]
@@ -167,7 +193,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -182,7 +211,9 @@
         "values": {
           "revenue": 8053,
           "grossProfit": 2963,
-          "operatingIncome": 1773
+          "operatingIncome": 1773,
+          "ocf": 3942,
+          "capex": 4055
         }
       },
       {
@@ -193,7 +224,9 @@
         "values": {
           "revenue": 13643,
           "grossProfit": 7646,
-          "operatingIncome": 6136
+          "operatingIncome": 6136,
+          "ocf": 8411,
+          "capex": 5389
         }
       },
       {
@@ -204,7 +237,9 @@
         "values": {
           "revenue": 23860,
           "grossProfit": 17755,
-          "operatingIncome": 16135
+          "operatingIncome": 16135,
+          "ocf": 11903,
+          "capex": 6387
         }
       }
     ]
@@ -220,7 +255,10 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment"
       }
     },
     "entityId": "MU",
@@ -235,7 +273,9 @@
         "values": {
           "revenue": 41456,
           "grossProfit": 35056,
-          "operatingIncome": 33318
+          "operatingIncome": 33318,
+          "ocf": 25388,
+          "capex": 7826
         }
       }
     ]
@@ -251,7 +291,12 @@
       "tableReferences": {
         "revenue": "Consolidated statements of operations, revenue",
         "grossProfit": "Consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+        "operatingIncome": "Consolidated statements of operations, operating income or loss",
+        "ocf": "Adjusted free cash flow reconciliation, GAAP net cash provided by operating activities",
+        "capex": "Adjusted free cash flow reconciliation, gross expenditures for property, plant, and equipment",
+        "fcf": "GAAP operating cash flow less gross purchases of property, plant, and equipment",
+        "cash": "Consolidated balance sheets, cash and equivalents",
+        "shortTermInvestments": "Consolidated balance sheets, short-term investments"
       }
     },
     "entityId": "MU",
@@ -266,7 +311,11 @@
         "values": {
           "revenue": 54229,
           "grossProfit": 47047,
-          "operatingIncome": 43751
+          "operatingIncome": 43751,
+          "ocf": 43973,
+          "capex": 11110,
+          "cash": 38364,
+          "shortTermInvestments": 5070
         }
       }
     ]
