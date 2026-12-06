@@ -118,10 +118,49 @@ const finance = financingDisclosures.map(row => {
   const grossIssuerProceeds = (row.sharesIssuedByCompany + row.concurrentPrivatePlacementShares) * row.pricePerShareUsd / 1e6;
   return { ...row, grossIssuerProceeds };
 });
+// Keep historical disclosures distinct from the modeled relationship inventory.
+const contractDisclosures = relationships.flatMap(relationship => {
+  const terms = relationship.contractTerms;
+  if (terms?.evidenceStatus !== "Disclosed" || !isDate(terms.disclosedAt) ||
+      terms.disclosedAt > asOf || !terms.sourceUrl?.startsWith("https://")) return [];
+  return [{
+    id: relationship.id, customerId: relationship.customerId, supplierId: relationship.supplierId,
+    relationshipType: relationship.relationshipType, publicationDate: terms.disclosedAt, sourceUrl: terms.sourceUrl,
+    legalStatus: terms.legalStatus, obligationClass: terms.obligationClass,
+    minimumPayment: terms.minimumPayment, minimumPaymentPeriod: terms.minimumPaymentPeriod ?? null,
+    amountUnit: relationship.currency === "USD" ? "billions" : null, currency: relationship.currency,
+    terminationAllowed: terms.cancellationAllowed, terminationPenalty: terms.cancellationPenalty,
+    cancellationException: terms.cancellationException ?? null,
+    fieldEvidence: {
+      legalStatus: terms.fieldEvidence?.legalStatus ?? null,
+      obligationClass: terms.fieldEvidence?.obligationClass ?? null,
+      minimumPayment: terms.fieldEvidence?.minimumPayment ?? null
+    }
+  }];
+});
+const underlyingContracts = new Map();
+for (const row of finance) {
+  const contract = row.underlyingContract;
+  if (!contract) continue;
+  if (!knownEntities.has(contract.customerId) || !isDate(contract.agreementDate) ||
+      !isDate(contract.publicationDate) || contract.agreementDate > contract.publicationDate ||
+      contract.publicationDate > row.publicationDate || !contract.sourceUrl?.startsWith("https://")) {
+    throw new Error("Invalid underlying contract disclosure: " + row.id);
+  }
+  if (contract.publicationDate > asOf) continue;
+  const id = [contract.customerId, row.entityId, contract.agreementDate].join("-");
+  const record = { id, supplierId: row.entityId, currency: row.currency, amountUnit: row.unit, ...contract };
+  if (underlyingContracts.has(id) && JSON.stringify(underlyingContracts.get(id)) !== JSON.stringify(record)) {
+    throw new Error("Conflicting underlying contract disclosure: " + id);
+  }
+  underlyingContracts.set(id, record);
+}
+contractDisclosures.push(...underlyingContracts.values());
+contractDisclosures.sort((left, right) => left.publicationDate.localeCompare(right.publicationDate) || left.id.localeCompare(right.id));
 const output = {
   normalizedCatalogAsOf: asOf, targetQuarters: target,
   inventoryBasis: {
-    pointInTime: ["sources", "observations", "financingDisclosures", "coverage.metrics.observedPeriods",
+    pointInTime: ["sources", "observations", "financingDisclosures", "contractDisclosures", "coverage.metrics.observedPeriods",
       "coverage.metrics.scenarioPeriods", "coverage.metrics.evidenceClasses", "coverage.metrics.missingTargetPeriods"],
     repositoryBaseline: ["facilities", "fundingNodes", "relationships", "hardwareDisclosures",
       "customerCashDisclosures", "coverage.baselineSnapshotCounts", "coverage.metrics.baselineEstimatedPeriods"]
@@ -129,6 +168,7 @@ const output = {
   sources: raw.filter(record => record.source.publicationDate <= asOf).map(record => record.source),
   observations: availableRows,
   coverage, facilities, fundingNodes, relationships, customerCashDisclosures, hardwareDisclosures,
+  contractDisclosures,
   financingDisclosures: finance.filter(row => row.publicationDate <= asOf)
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");

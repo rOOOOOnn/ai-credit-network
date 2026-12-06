@@ -162,6 +162,7 @@ const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-o
 assert.equal(dated.normalizedCatalogAsOf, "2024-01-30");
 assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalizedCatalogAsOf));
 assert.deepEqual(dated.financingDisclosures, []);
+assert.deepEqual(dated.contractDisclosures, []);
 assert.ok(dated.fundingNodes.every(row => entityIds.has(row.entityId)));
 const unallocated = dated.facilities.find(row => row.id === "CRWV_DDTL20");
 assert.equal(unallocated.modeledFundingNode, null);
@@ -181,6 +182,16 @@ assert.equal(vistraPpa.contractedCapacityMW,
 assert.ok(dated.customerCashDisclosures.some(row => row.supplierId === "NBIS"));
 const onFinancingDate = JSON.parse(execFileSync(process.execPath,
   [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+const beforeFinancing = JSON.parse(execFileSync(process.execPath,
+  [coverageScript, "--as-of", "2025-11-03"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+assert.equal(beforeFinancing.contractDisclosures.filter(row => row.id === "MSFT-IREN-2025-11-02").length, 1);
+assert.equal(beforeFinancing.financingDisclosures.some(row => row.entityId === "IREN"), false);
+assert.equal(beforeFinancing.contractDisclosures.some(row => row.id === "TX13"), false);
+const disclosedMinimum = onFinancingDate.contractDisclosures.find(row => row.id === "TX13");
+assert.equal(disclosedMinimum.minimumPayment, 110);
+assert.equal(disclosedMinimum.cancellationException, "Amazon uncured material breach");
+assert.equal(Object.hasOwn(disclosedMinimum, "modeledStartQuarter"), false);
+assert.ok(onFinancingDate.contractDisclosures.every(row => row.publicationDate <= onFinancingDate.normalizedCatalogAsOf));
 const disclosedFinancing = Object.fromEntries(onFinancingDate.financingDisclosures.map(row => [row.id, row]));
 assert.equal(disclosedFinancing["OPENAI-2026-03-31-round"].committedCapital, 122000);
 assert.equal(disclosedFinancing["APLD-2026-11-23-bridge"].commitment, 300);
