@@ -1,0 +1,180 @@
+[
+  {
+    "source": {
+      "id": "avgo-fy25q4-results",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025",
+      "document": "Broadcom FY25Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-12-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net revenue",
+        "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of operations, operating income",
+        "ocf": "Quarterly financial highlights, cash from operations",
+        "capex": "Quarterly financial highlights, cash capital expenditures",
+        "fcf": "Quarterly cash from operations less cash capital expenditures"
+      }
+    },
+    "entityId": "AVGO",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-08-05",
+        "periodEnd": "2024-11-03",
+        "values": {
+          "revenue": 14054,
+          "grossProfit": 9002,
+          "operatingIncome": 4627
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-08-04",
+        "periodEnd": "2025-11-02",
+        "values": {
+          "revenue": 18015,
+          "grossProfit": 12249,
+          "operatingIncome": 7508,
+          "ocf": 7703,
+          "capex": 237
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "avgo-fy26q1-results",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-first-quarter-fiscal-year-2026-financial",
+      "document": "Broadcom FY26Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-04",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net revenue",
+        "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of operations, operating income",
+        "ocf": "Quarterly financial highlights, cash from operations",
+        "capex": "Quarterly financial highlights, cash capital expenditures",
+        "fcf": "Quarterly cash from operations less cash capital expenditures"
+      }
+    },
+    "entityId": "AVGO",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-11-04",
+        "periodEnd": "2025-02-02",
+        "values": {
+          "revenue": 14916,
+          "grossProfit": 10145,
+          "operatingIncome": 6260
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-11-03",
+        "periodEnd": "2026-02-01",
+        "values": {
+          "revenue": 19311,
+          "grossProfit": 13157,
+          "operatingIncome": 8563,
+          "ocf": 8260,
+          "capex": 250
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "avgo-fy26q2-results",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-second-quarter-fiscal-year-2026-financial",
+      "document": "Broadcom FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-06-03",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net revenue",
+        "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of operations, operating income"
+      }
+    },
+    "entityId": "AVGO",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2025-02-03",
+        "periodEnd": "2025-05-04",
+        "values": {
+          "revenue": 15004,
+          "grossProfit": 10197,
+          "operatingIncome": 5829
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2026-02-02",
+        "periodEnd": "2026-05-03",
+        "values": {
+          "revenue": 22187,
+          "grossProfit": 15415,
+          "operatingIncome": 10788
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "avgo-fy26q3-results",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+      "document": "Broadcom FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-02",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed consolidated statements of operations, net revenue",
+        "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Condensed consolidated statements of operations, operating income"
+      }
+    },
+    "entityId": "AVGO",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-05-05",
+        "periodEnd": "2025-08-03",
+        "values": {
+          "revenue": 15952,
+          "grossProfit": 10703,
+          "operatingIncome": 5887
+        }
+      },
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-05-04",
+        "periodEnd": "2026-08-02",
+        "values": {
+          "revenue": 29591,
+          "grossProfit": 20456,
+          "operatingIncome": 15955
+        }
+      }
+    ]
+  }
+]
