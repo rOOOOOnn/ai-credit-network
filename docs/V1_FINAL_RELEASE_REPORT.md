@@ -12,7 +12,21 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 - [Stress results](V1_STRESS_TEST_REPORT.md)
 - [Research readiness](V1_RESEARCH_READINESS_ASSESSMENT.md)
 
-The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
+## Release acceptance evidence
+
+| Acceptance item | Evidence | Remaining work or boundary |
+| --- | --- | --- |
+| Historical material findings and preserved fixes | [Finding-by-finding register](V1_HISTORICAL_FINDINGS.md) and archived and current regression replays | Some original findings remain partially verified. The register identifies missing lender allocations, settlement details and other evidence by finding. |
+| Financial reconciliation and invariants | [Independent calculations](V1_INDEPENDENT_VALIDATION_REPORT.md), 757 default-event rows and quarterly funding-pool reconciliations across 24 scenarios | The full network has yet to be independently reconciled against a complete historical input panel. |
+| Sources, assumptions and private-company missingness | [Source and evidence rules](V1_DATA_PROVENANCE_REPORT.md) and [entity coverage](V1_DATA_COVERAGE_REPORT.md) | Several public company histories are partial. Private financial statements, facility allocations, covenant terms and GPU collateral inventories remain incomplete. |
+| Point-in-time integrity | [Observation and importer regression](../tests/v1_financial_observations.cjs) checks publication dates and earlier filing inputs for derived quarters | The normalized catalog and financing disclosures honor dated queries. Legacy facility, relationship and asset inventories remain repository snapshots. |
+| Operational data pipeline and normalized model inputs | [Snapshot importer](../scripts/import_sec_companyfacts.cjs), [coverage export](../scripts/build_v1_coverage.cjs) and the source-calibrated browser and replay scenarios | Live SEC batch acquisition is blocked in the current environment. The explicit calibration covers eligible cash, revenue and operating cash flow. |
+| Independent L1–L4 validation | [Four-layer fixture](../tests/v1_integrated_contagion.cjs) independently reconciles an endogenous default and checks input order invariance | The passing fixture establishes the modeled transmission mechanism under controlled inputs. |
+| Historical and V1 scenario reproducibility | [Stress report](V1_STRESS_TEST_REPORT.md) links V1 results, historical cases, reverse stresses and liquidation controls | The stress grid demonstrates modeled outcomes at the tested points. It leaves the exact systemic tipping point unresolved. |
+| Cross-platform and browser CI | [GitHub Actions workflow](../.github/workflows/ci.yml), including comparison of coverage and stress artifact hashes | Verify all jobs and the evidence comparison at the final commit. |
+| Release documentation and remote branch | The nine documents above and the [GitHub release branch](https://github.com/rOOOOOnn/ai-credit-network/tree/release/ai-credit-network-v1.0) | Verify the remote ref again after final acceptance. |
+
+## Data and model status
 
 The working source catalog has 508 normalized observations from eleven issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
