@@ -1,0 +1,274 @@
+[
+  {
+    "source": {
+      "id": "mu-fy24q2-results",
+      "url": "https://investors.micron.com/news/press-release/2024/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2024-03-20-2024/default.aspx",
+      "document": "Micron FY24Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-03-20",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2023-12-01",
+        "periodEnd": "2024-02-29",
+        "values": {
+          "revenue": 5824,
+          "grossProfit": 1079,
+          "operatingIncome": 191
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy25q1-results",
+      "url": "https://investors.micron.com/news/press-release/2024/Micron-Technology-Inc--Reports-Results-for-the-First-Quarter-of-Fiscal-2025-12-18-2024/default.aspx",
+      "document": "Micron FY25Q1 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-12-18",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q1",
+        "periodStart": "2023-09-01",
+        "periodEnd": "2023-11-30",
+        "values": {
+          "revenue": 4726,
+          "grossProfit": -35,
+          "operatingIncome": -1128
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-08-30",
+        "periodEnd": "2024-11-28",
+        "values": {
+          "revenue": 8709,
+          "grossProfit": 3348,
+          "operatingIncome": 2174
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy25q3-results",
+      "url": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "document": "Micron FY25Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-06-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-03-01",
+        "periodEnd": "2024-05-30",
+        "values": {
+          "revenue": 6811,
+          "grossProfit": 1832,
+          "operatingIncome": 719
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-02-28",
+        "periodEnd": "2025-05-29",
+        "values": {
+          "revenue": 9301,
+          "grossProfit": 3508,
+          "operatingIncome": 2169
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy25q4-results",
+      "url": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx",
+      "document": "Micron FY25Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-09-23",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-05-31",
+        "periodEnd": "2024-08-29",
+        "values": {
+          "revenue": 7750,
+          "grossProfit": 2737,
+          "operatingIncome": 1522
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-05-30",
+        "periodEnd": "2025-08-28",
+        "values": {
+          "revenue": 11315,
+          "grossProfit": 5054,
+          "operatingIncome": 3654
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy26q2-results",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2026-03-18-2026/default.aspx",
+      "document": "Micron FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-18",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-11-29",
+        "periodEnd": "2025-02-27",
+        "values": {
+          "revenue": 8053,
+          "grossProfit": 2963,
+          "operatingIncome": 1773
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-08-29",
+        "periodEnd": "2025-11-27",
+        "values": {
+          "revenue": 13643,
+          "grossProfit": 7646,
+          "operatingIncome": 6136
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-11-28",
+        "periodEnd": "2026-02-26",
+        "values": {
+          "revenue": 23860,
+          "grossProfit": 17755,
+          "operatingIncome": 16135
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy26q3-results",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
+      "document": "Micron FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-06-24",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-02-27",
+        "periodEnd": "2026-05-28",
+        "values": {
+          "revenue": 41456,
+          "grossProfit": 35056,
+          "operatingIncome": 33318
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "mu-fy26q4-results",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+      "document": "Micron FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-09-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, revenue",
+        "grossProfit": "Consolidated statements of operations, gross margin in dollars",
+        "operatingIncome": "Consolidated statements of operations, operating income or loss"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-05-29",
+        "periodEnd": "2026-09-03",
+        "values": {
+          "revenue": 54229,
+          "grossProfit": 47047,
+          "operatingIncome": 43751
+        }
+      }
+    ]
+  }
+]
