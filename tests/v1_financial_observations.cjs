@@ -158,7 +158,7 @@ console.log("Microsoft primary disclosures cover 12 consecutive quarters for six
 
 const { execFileSync } = require("node:child_process");
 const coverageScript = path.join(__dirname, "../scripts/build_v1_coverage.cjs");
-const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-of", "2024-01-30"], { encoding: "utf8" }));
+const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-of", "2024-01-30"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
 assert.equal(dated.normalizedCatalogAsOf, "2024-01-30");
 assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalizedCatalogAsOf));
 assert.deepEqual(dated.financingDisclosures, []);
@@ -180,7 +180,7 @@ assert.equal(vistraPpa.contractedCapacityMW,
   vistraPpa.contractTerms.operatingCapacityMW + vistraPpa.contractTerms.uprateCapacityMW);
 assert.ok(dated.customerCashDisclosures.some(row => row.supplierId === "NBIS"));
 const onFinancingDate = JSON.parse(execFileSync(process.execPath,
-  [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8" }));
+  [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
 assert.deepEqual(onFinancingDate.financingDisclosures.map(row => row.id),
   ["OPENAI-2026-03-31-round", "APLD-2026-11-23-bridge"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
@@ -285,3 +285,14 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
 }
 assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-09").ocf, undefined);
 assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-10").fcf.value, -5396);
+
+const amdPanel = require("../data/research/amd-history.json").flatMap(observations.normalize);
+observations.validate(amdPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const facts = observations.atDate(amdPanel.filter(row => row.quarter === quarter), "AMD", cutoff);
+  assert.equal(facts.fcf.value, facts.ocf.value - facts.capex.value, `AMD ${quarter} cash flow`);
+}
+const amdOpening = observations.openingAtDate(amdPanel, "AMD", "2026Q3", "2026-11-03");
+assert.equal(amdOpening.cash.value, 7404);
+assert.equal(amdOpening.ocf.value, 1202);
+assert.equal(observations.openingAtDate(amdPanel, "AMD", "2026Q3", "2026-11-02"), null);

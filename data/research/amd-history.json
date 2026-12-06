@@ -10,7 +10,10 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
       }
     },
     "entityId": "AMD",
@@ -25,7 +28,9 @@
         "values": {
           "revenue": 6168,
           "grossProfit": 2911,
-          "operatingIncome": 342
+          "operatingIncome": 342,
+          "ocf": 628,
+          "capex": 132
         }
       },
       {
@@ -36,7 +41,9 @@
         "values": {
           "revenue": 6819,
           "grossProfit": 3419,
-          "operatingIncome": 724
+          "operatingIncome": 724,
+          "ocf": 381,
+          "capex": 139
         }
       },
       {
@@ -47,7 +54,9 @@
         "values": {
           "revenue": 7658,
           "grossProfit": 3882,
-          "operatingIncome": 871
+          "operatingIncome": 871,
+          "ocf": 1299,
+          "capex": 208
         }
       }
     ]
@@ -63,7 +72,10 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
       }
     },
     "entityId": "AMD",
@@ -78,7 +90,9 @@
         "values": {
           "revenue": 5473,
           "grossProfit": 2560,
-          "operatingIncome": 36
+          "operatingIncome": 36,
+          "ocf": 521,
+          "capex": 142
         }
       },
       {
@@ -89,7 +103,9 @@
         "values": {
           "revenue": 7438,
           "grossProfit": 3736,
-          "operatingIncome": 806
+          "operatingIncome": 806,
+          "ocf": 939,
+          "capex": 212
         }
       }
     ]
@@ -105,7 +121,10 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
       }
     },
     "entityId": "AMD",
@@ -120,7 +139,9 @@
         "values": {
           "revenue": 5835,
           "grossProfit": 2864,
-          "operatingIncome": 269
+          "operatingIncome": 269,
+          "ocf": 593,
+          "capex": 154
         }
       },
       {
@@ -131,7 +152,9 @@
         "values": {
           "revenue": 7685,
           "grossProfit": 3059,
-          "operatingIncome": -134
+          "operatingIncome": -134,
+          "ocf": 1462,
+          "capex": 282
         }
       }
     ]
@@ -147,7 +170,10 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
       }
     },
     "entityId": "AMD",
@@ -162,7 +188,9 @@
         "values": {
           "revenue": 9246,
           "grossProfit": 4780,
-          "operatingIncome": 1270
+          "operatingIncome": 1270,
+          "ocf": 1788,
+          "capex": 258
         }
       },
       {
@@ -173,7 +201,9 @@
         "values": {
           "revenue": 10270,
           "grossProfit": 5577,
-          "operatingIncome": 1752
+          "operatingIncome": 1752,
+          "ocf": 2304,
+          "capex": 222
         }
       }
     ]
@@ -189,7 +219,10 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation"
       }
     },
     "entityId": "AMD",
@@ -204,7 +237,9 @@
         "values": {
           "revenue": 10253,
           "grossProfit": 5416,
-          "operatingIncome": 1476
+          "operatingIncome": 1476,
+          "ocf": 2955,
+          "capex": 389
         }
       }
     ]
@@ -220,7 +255,12 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results",
         "grossProfit": "GAAP quarterly financial results",
-        "operatingIncome": "GAAP quarterly financial results"
+        "operatingIncome": "GAAP quarterly financial results",
+        "ocf": "Free cash flow reconciliation, GAAP operating cash flow from continuing operations",
+        "capex": "Free cash flow reconciliation, capital expenditures",
+        "fcf": "Operating cash flow less capital expenditures from the same quarterly reconciliation",
+        "cash": "Consolidated balance sheets, cash and cash equivalents",
+        "shortTermInvestments": "Consolidated balance sheets, short-term investments"
       }
     },
     "entityId": "AMD",
@@ -235,7 +275,9 @@
         "values": {
           "revenue": 11536,
           "grossProfit": 6203,
-          "operatingIncome": 1990
+          "operatingIncome": 1990,
+          "ocf": 2366,
+          "capex": 808
         }
       },
       {
@@ -246,7 +288,11 @@
         "values": {
           "revenue": 13377,
           "grossProfit": 7210,
-          "operatingIncome": 2832
+          "operatingIncome": 2832,
+          "ocf": 1202,
+          "capex": 648,
+          "cash": 7404,
+          "shortTermInvestments": 8372
         }
       }
     ]
