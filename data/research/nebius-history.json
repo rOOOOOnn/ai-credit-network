@@ -10,7 +10,9 @@
       "tableReferences": {
         "revenue": "Unaudited consolidated statements of operations, Revenues",
         "operatingIncome": "Unaudited consolidated statements of operations, Income / loss from operations",
-        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported"
+        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported",
+        "capex": "Unaudited consolidated statements of cash flows, three-month cash purchases of property, equipment and intangible assets as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, equipment and intangible assets"
       }
     },
     "entityId": "NBIS",
@@ -25,7 +27,8 @@
         "values": {
           "revenue": 32.1,
           "operatingIncome": -80.6,
-          "ocf": -55.8
+          "ocf": -55.8,
+          "capex": 172.1
         }
       }
     ]
@@ -41,7 +44,9 @@
       "tableReferences": {
         "revenue": "Unaudited consolidated statements of operations, Revenues",
         "operatingIncome": "Unaudited consolidated statements of operations, Income / loss from operations",
-        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported"
+        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported",
+        "capex": "Unaudited consolidated statements of cash flows, three-month cash purchases of property, equipment and intangible assets as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, equipment and intangible assets"
       }
     },
     "entityId": "NBIS",
@@ -56,7 +61,8 @@
         "values": {
           "revenue": 35.2,
           "operatingIncome": -136.5,
-          "ocf": -74.6
+          "ocf": -74.6,
+          "capex": 417.5
         }
       },
       {
@@ -67,7 +73,8 @@
         "values": {
           "revenue": 227.7,
           "operatingIncome": -234.5,
-          "ocf": 834.3
+          "ocf": 834.3,
+          "capex": 2056
         }
       }
     ]
@@ -83,7 +90,9 @@
       "tableReferences": {
         "revenue": "Unaudited consolidated statements of operations, Revenues",
         "operatingIncome": "Unaudited consolidated statements of operations, Income / loss from operations",
-        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported"
+        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported",
+        "capex": "Unaudited consolidated statements of cash flows, three-month cash purchases of property, equipment and intangible assets as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, equipment and intangible assets"
       }
     },
     "entityId": "NBIS",
@@ -98,7 +107,8 @@
         "values": {
           "revenue": 50.9,
           "operatingIncome": -120.3,
-          "ocf": -197.5
+          "ocf": -197.5,
+          "capex": 543.9
         }
       },
       {
@@ -109,7 +119,8 @@
         "values": {
           "revenue": 399.0,
           "operatingIncome": -128.0,
-          "ocf": 2258.0
+          "ocf": 2258.0,
+          "capex": 2472.9
         }
       }
     ]
@@ -125,7 +136,9 @@
       "tableReferences": {
         "revenue": "Unaudited consolidated statements of operations, Revenues",
         "operatingIncome": "Unaudited consolidated statements of operations, Income / loss from operations",
-        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported"
+        "ocf": "Unaudited consolidated statements of cash flows, three months, total operating activities including discontinued operations where reported",
+        "capex": "Unaudited consolidated statements of cash flows, three-month cash purchases of property, equipment and intangible assets as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash purchases of property, equipment and intangible assets"
       }
     },
     "entityId": "NBIS",
@@ -140,7 +153,8 @@
         "values": {
           "revenue": 105.1,
           "operatingIncome": -111.2,
-          "ocf": -171.6
+          "ocf": -171.6,
+          "capex": 510.6
         }
       },
       {
@@ -151,7 +165,8 @@
         "values": {
           "revenue": 582.3,
           "operatingIncome": -175.9,
-          "ocf": 2246.1
+          "ocf": 2246.1,
+          "capex": 5657.4
         }
       }
     ]
