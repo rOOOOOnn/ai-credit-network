@@ -1,0 +1,9 @@
+# V1 independent validation
+
+Audit 7.1 preserves independent worksheet-style results, tolerances and pass/fail evidence in its [validation report](audit7_1_independent_validation_report.md) and [machine-readable evidence](audit7_1_independent_evidence.json). Run `node tests/audit7_1_independent.cjs` and the Audit 6, 7 and 7.1 mutation suites.
+
+The V1 source regression hand-checks Microsoft FY25 Q4 cash CapEx and operating cash flow. USD 42,647 million less USD 17,079 million equals USD 25,568 million. The fixture compares this expected result with the normalized calculation at zero tolerance in USD millions. It also checks publication-date gating, invalid and missing dates, revision selection and separation of forecasts from observed results. Run `node tests/v1_financial_observations.cjs`.
+
+The new capacity fixture starts from USD 20 billion in quarterly revenue and applies a 25% outage. Revenue falls to USD 15 billion and operating cash flow falls to USD 7.5 billion at a 50% cash margin. The next quarter recovers the previous revenue base while the cash shortfall remains. Run `node tests/v1_capacity_disruption.cjs`.
+
+The retained fixtures cover individual accounting mechanisms. Independent end-to-end validation of the full network on a complete normalized financial panel remains outstanding.

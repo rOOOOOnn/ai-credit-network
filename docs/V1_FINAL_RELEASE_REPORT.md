@@ -1,0 +1,19 @@
+# V1 release candidate status
+
+This is an incomplete release candidate based on verified Audit 7.2 commit `12feaaf5b6fc36f98c062b5a21ee47385ddf25cb`. Historical audit files are preserved. The scenario opening conventions retain Audit 7.2 comparability. The source profiles use the information date of each disclosure.
+
+- [Historical findings register](V1_HISTORICAL_FINDINGS.md)
+- [Financial model methodology](V1_FINANCIAL_MODEL_METHODOLOGY.md)
+- [Credit network methodology](V1_CREDIT_NETWORK_METHODOLOGY.md)
+- [Data dictionary](V1_DATA_DICTIONARY.md)
+- [Data provenance](V1_DATA_PROVENANCE_REPORT.md)
+- [Data coverage](V1_DATA_COVERAGE_REPORT.md)
+- [Independent validation](V1_INDEPENDENT_VALIDATION_REPORT.md)
+- [Stress results](V1_STRESS_TEST_REPORT.md)
+- [Research readiness](V1_RESEARCH_READINESS_ASSESSMENT.md)
+
+The main open acceptance items are company histories, facility and asset provenance, complete source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
+
+The working source catalog has 22 normalized observations from five issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+
+The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Windows and macOS verification is configured in GitHub Actions and remains pending for the candidate.

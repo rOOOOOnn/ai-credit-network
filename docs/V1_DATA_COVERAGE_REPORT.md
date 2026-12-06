@@ -1,0 +1,14 @@
+# V1 data coverage
+
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Coverage for the normalized Microsoft seed includes two fiscal quarters and six source facts per quarter, plus one derived FCF per quarter. The other four issuers add eight observations. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+
+| Priority | Data gap | Conclusions affected |
+|---|---|---|
+| 1 | Time-aligned cash flow, debt maturities and committed liquidity | Default timing and refinancing gaps |
+| 2 | Legal borrower, creditor allocations, covenant and seniority terms | Credit loss attribution and funding concentration |
+| 3 | Deployable fund capital and contractual leverage | Continued financing and systemic propagation |
+| 4 | Pledged GPU cohorts, lien priority and observable disposal outcomes | Recovery timing and loss severity |
+| 5 | Customer concentration, enforceable contracts and energized capacity | Commercial and operational contagion |
+| 6 | Realized exposure and default panels | Calibration and systemic probabilities |
+
+OpenAI and Anthropic lack a complete source-backed quarterly statement series. Undisclosed private bilateral credit allocations and contractual terms remain gaps. Public issuer histories also remain incomplete. Availability of these data is separate from the work needed to ingest and verify them.

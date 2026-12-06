@@ -1,0 +1,9 @@
+# V1 stress testing
+
+The machine-readable [V1 stress results](V1_STRESS_RESULTS.json) contain each case's inputs, the default outcomes, credit events and quarterly contagion events. Run `node scripts/replay_v1_stress.cjs` to reproduce them. All monetary outputs use USD billions.
+
+Eleven single-mechanism perturbations cover demand, hyperscaler CapEx, refinancing, GPU collateral, private credit, customer concentration, floating rates, lender capital, power shortages and data center delays. Nine joint cases vary demand and pool capacity alongside a 300 bp rate shock and a 35% collateral repricing input. No borrower default date is specified in those runs.
+
+The archived [Audit 7.2 cases](audit7_2_scenario_results.json) retain the 31 economic sensitivities, 27 joint stresses and 14 liquidation controls. The [Audit 7.1 cases](audit7_1_model_results.json) retain the 48 historical cases and 55 reverse-stress points. The power and construction-delay cases use explicit temporary revenue-capacity assumptions. They need site-level engineering and contract inputs before their outcomes can be attributed to individual projects. Simultaneous realized defaults and contractual liquidation sequences still need broader independent coverage.
+
+The baseline produced eight modeled borrower defaults. With a 300 bp rate shock, 35% GPU repricing and 25% refinancing success, the nine joint cases produced ten defaults at 20% demand loss and eleven at 40% and 60%. All four contagion layers appeared at those tested points. Changing the modeled pool size affected funding capacity even when the default count stayed constant. These grid results provide an observed comparison within the simulation. The grid does not identify an exact systemic tipping point.

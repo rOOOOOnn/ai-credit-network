@@ -1,0 +1,69 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const engine = require("../engine/contagion_engine");
+const entities = require("../data/entities.json");
+const transactions = require("../data/transactions.json");
+
+const demandExposure = Object.fromEntries(["MSFT", "AMZN", "GOOGL", "META", "CRWV", "NBIS", "APLD", "CORZ"]
+  .map(id => [id, 1]));
+const assumptions = {
+  baseline: {},
+  hyperscalerCapexReduction: { overrides: {
+    AMZN: { capexByQuarter: { "2027Q1": 45, "2027Q2": 45, "2027Q3": 45, "2027Q4": 45 } }
+  } },
+  concentratedCustomerLoss: { contractRisk: { demandShock: .8, demandExposure: { CRWV: .5 } } },
+  neocloudRefinancingFailure: { overrides: { CRWV: { refiSuccess: 0 }, NBIS: { refiSuccess: 0 } } },
+  powerShortage: { overrides: { CORZ: { capacityDisruptions: {
+    "2027Q1": { category: "Power shortage", revenueShareUnavailable: .3 }
+  } } } },
+  dataCenterDelay: { overrides: { CRWV: { capacityDisruptions: {
+    "2027Q1": { category: "Data center delay", revenueShareUnavailable: .25 },
+    "2027Q2": { category: "Data center delay", revenueShareUnavailable: .25 }
+  } } } },
+  demandDecline: { contractRisk: { demandShock: .35, demandExposure } },
+  refinancingContraction: { ocean: { refiSuccessRate: 0, fundingAvailability: 0 } },
+  lenderCapitalConstraint: { ocean: { originationCapitalBudget: 10 } },
+  collateralRepricing: { gpuCollateralHaircut: .45 },
+  floatingRateIncrease: { floatingRateShockBps: 350 },
+  privateCreditContraction: { ocean: { cumulativeCapacity: 25, maxCapacity: 25, fundingAvailability: 25 } }
+};
+for (const demandShock of [.2, .4, .6]) {
+  for (const cumulativeCapacity of [15, 50, 150]) {
+    assumptions[`jointDemand${demandShock}Capacity${cumulativeCapacity}`] = {
+      contractRisk: { demandShock, demandExposure }, gpuCollateralHaircut: .35, floatingRateShockBps: 300,
+      ocean: { cumulativeCapacity, maxCapacity: cumulativeCapacity, refiSuccessRate: 25 }
+    };
+  }
+}
+
+const cases = {};
+for (const [id, assumption] of Object.entries(assumptions)) {
+  const inputs = { forecastQuarters: 9, ...assumption };
+  const result = engine.runSimulation(entities, transactions, inputs);
+  const defaults = Object.entries(result.scenarioSummary)
+    .filter(([, row]) => row.defaultQuarter).map(([entityId, row]) => ({ entityId, quarter: row.defaultQuarter }));
+  const eventLedger = result.creditEvents;
+  const contagionByQuarter = Object.fromEntries(result.allQuarters
+    .filter(quarter => result.timeline[quarter].financingLedger)
+    .map(quarter => [quarter, result.timeline[quarter].contagionLog]));
+  const horizons = Object.keys(contagionByQuarter);
+  const terminal = result.timeline[horizons.at(-1)];
+  const selectedEntities = ["AMZN", "CRWV", "NBIS", "CORZ"].map(entityId => {
+    const quarters = horizons.map(quarter => {
+      const state = result.timeline[quarter].entities[entityId];
+      return { quarter, revenue: state.revenue, capex: state.capex, fcf: state.fcf,
+        cashOnHand: state.cashOnHand, netFundingRequirement: state.requiredFinancing };
+    });
+    return { entityId, quarters };
+  });
+  cases[id] = { inputs, defaults, terminalPool: terminal.scenarioFundingPools.PRIVATE_CREDIT_OCEAN,
+    selectedEntities, eventLedger, contagionByQuarter };
+}
+const file = path.join(__dirname, "../docs/V1_STRESS_RESULTS.json");
+const output = JSON.stringify({ currency: "USD billions", cases }, null, 2) + "\n";
+if (process.argv.includes("--write")) fs.writeFileSync(file, output);
+else {
+  assert.equal(output, fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n"));
+  console.log(`${Object.keys(cases).length} unforced research cases reproduced`);
+}

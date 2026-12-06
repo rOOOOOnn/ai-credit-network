@@ -2,15 +2,17 @@
 
 [简体中文](#chinese)
 
-An institutional research model and interactive network platform mapping capital flows, financing structures, operational dependencies, and 4-layer credit contagion across the global AI infrastructure value chain (**50 entities**, **82 directed transaction records**).
+An exploratory research model and interactive network platform mapping capital flows, financing structures, operational dependencies, and 4-layer credit contagion across the global AI infrastructure value chain (**50 entities**, **82 directed transaction records**).
 
-## Audit 4 research branch
+## V1 research release candidate
 
-Open [the default page](index.html), [English](index_en.html), or [简体中文](index_zh.html) in a modern browser. Each page embeds the model and data and uses CDN resources.
+Open [the default page](index.html), [English](index_en.html), or [简体中文](index_zh.html) in a modern browser. The simulator uses locally vendored assets. The Financials tab displays the normalized source profile as of the selected historical quarter where available.
 
-The company forecast panel supports source-by-source manual financing and linear, exponential, logistic, or historical curves. Financing eligibility and limits feed cash and debt. The audit JSON includes the loan ledger, GPU cohorts, lease and guarantee schedules, and the inputs needed to replay the simulation.
+Use Node.js 20 or later. Generate the source, coverage and facility inventory with `node scripts/build_v1_coverage.cjs`. After editing the reviewed data in `data/research/`, run `node tests/v1_financial_observations.cjs` and rebuild the three pages with `python3 scripts/sync_frontend_and_docs.py --html-only`. Run `node scripts/replay_v1_stress.cjs` and `node scripts/replay_audit7_2.cjs --check` for deterministic stress replays.
 
-Audit 4 acceptance remains open for the data and verification gaps listed in the [audit report](docs/audit4_remediation_report.md) and [historical field coverage](docs/audit4_field_coverage.md).
+To stage a public issuer's SEC Company Facts snapshot, run `node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END > candidate.json`. Review the filing accessions, metric definitions and reported conflicts before placing the catalog in `data/research/`. The loader accepts one source record or an array of source records per file.
+
+The [release status](docs/V1_FINAL_RELEASE_REPORT.md) links to the financial and network methodologies, data limitations, validation evidence and scenario results.
 
 ## Model capabilities
 
@@ -32,7 +34,7 @@ Audit 4 acceptance remains open for the data and verification gaps listed in the
 .
 ├── .github/workflows/ci.yml              # Cross-platform CI (Ubuntu, Windows, macOS)
 ├── data/
-│   ├── entities.json / entities.csv      # 50 entities with verified SEC/official financials
+│   ├── entities.json / entities.csv      # 50 network entities with mixed historical data coverage
 │   ├── transactions.json / .csv          # 82 directed transactions with source URLs
 │   └── schema.json                       # Schema metadata & anti-double-counting rules
 ├── docs/
