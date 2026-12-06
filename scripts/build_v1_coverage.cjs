@@ -102,8 +102,15 @@ const finance = financingDisclosures.map(row => {
 });
 const output = {
   normalizedCatalogAsOf: asOf, targetQuarters: target,
+  inventoryBasis: {
+    pointInTime: ["sources", "observations", "financingDisclosures", "coverage.metrics.observedPeriods",
+      "coverage.metrics.scenarioPeriods", "coverage.metrics.evidenceClasses", "coverage.metrics.missingTargetPeriods"],
+    repositoryBaseline: ["facilities", "fundingNodes", "relationships", "hardwareDisclosures",
+      "coverage.baselineSnapshotCounts", "coverage.metrics.baselineEstimatedPeriods"]
+  },
   sources: raw.filter(record => record.source.publicationDate <= asOf).map(record => record.source),
   observations: availableRows,
-  coverage, facilities, fundingNodes, relationships, hardwareDisclosures, financingDisclosures: finance
+  coverage, facilities, fundingNodes, relationships, hardwareDisclosures,
+  financingDisclosures: finance.filter(row => row.publicationDate <= asOf)
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");

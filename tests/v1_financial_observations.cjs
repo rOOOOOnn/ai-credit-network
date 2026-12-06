@@ -151,6 +151,11 @@ const coverageScript = path.join(__dirname, "../scripts/build_v1_coverage.cjs");
 const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-of", "2024-01-30"], { encoding: "utf8" }));
 assert.equal(dated.normalizedCatalogAsOf, "2024-01-30");
 assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalizedCatalogAsOf));
+assert.deepEqual(dated.financingDisclosures, []);
+const onFinancingDate = JSON.parse(execFileSync(process.execPath,
+  [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8" }));
+assert.deepEqual(onFinancingDate.financingDisclosures.map(row => row.id),
+  ["OPENAI-2026-03-31-round", "APLD-2026-11-23-bridge"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "ANTHROPIC").metrics.revenue.observedPeriods, []);
 console.log("Coverage exports exclude observations published after the requested information date");

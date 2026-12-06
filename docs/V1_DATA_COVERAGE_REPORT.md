@@ -2,6 +2,8 @@
 
 The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 508 observations across eleven issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
+Run `node scripts/build_v1_coverage.cjs --as-of YYYY-MM-DD` for a dated export. The cutoff applies to source publications, normalized financial observations, financing disclosures and their coverage entries. The facility, funding node, relationship and hardware inventories and the baseline estimate counts describe the repository snapshot. The export lists each section's date basis in `inventoryBasis`.
+
 | Priority | Data gap | Conclusions affected |
 |---|---|---|
 | 1 | Time-aligned cash flow, debt maturities and committed liquidity | Default timing and refinancing gaps |
