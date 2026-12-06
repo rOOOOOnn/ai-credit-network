@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 508 normalized observations from eleven issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 544 normalized observations from twelve issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -53,3 +53,5 @@ Applied Digital GAAP revenue and operating income or loss cover eight consecutiv
 Core Scientific covers ten consecutive quarters for GAAP revenue and operating income or loss from Q2 2024 through Q3 2026. The series starts after its January 2024 emergence from Chapter 11. Comparative and amended figures retain the disclosure date used.
 
 Oracle covers twelve consecutive quarter buckets for GAAP revenue and operating income. Five quarters also have explicit quarterly operating cash flow and gross cash CapEx, before financing offsets. The cash-flow series retains the September 2026 publication date for all five columns.
+
+AMD covers twelve consecutive quarters for GAAP revenue, gross profit and operating income. Comparative columns retain the dates of the releases used. Quarterly cash flow and cash CapEx are outside this panel.
