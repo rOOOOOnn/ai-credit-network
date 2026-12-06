@@ -97,3 +97,81 @@
     });
     observer.observe(container);
   }
+
+function renderResearchObservations(observations) {
+  const table = document.getElementById("financialsTable");
+  const rows = Object.values(observations ?? {});
+  if (!rows.length) return;
+  const zh = state.lang === "zh";
+  const labels = zh ? {
+    revenue: "\u8425\u6536", operatingIncome: "\u8425\u4e1a\u5229\u6da6", ocf: "\u7ecf\u8425\u73b0\u91d1\u6d41",
+    capex: "\u8d44\u672c\u5f00\u652f", cash: "\u73b0\u91d1", shortTermInvestments: "\u77ed\u671f\u6295\u8d44",
+    fcf: "\u81ea\u7531\u73b0\u91d1\u6d41", grossProfit: "\u6bdb\u5229", interestExp: "\u5229\u606f\u8d39\u7528"
+  } : {
+    revenue: "Revenue", operatingIncome: "Operating income", ocf: "Operating cash flow",
+    capex: "Cash CapEx", cash: "Cash and equivalents", shortTermInvestments: "Short-term investments",
+    fcf: "Free cash flow", grossProfit: "Gross profit", interestExp: "Interest expense"
+  };
+  const section = document.createElement("section");
+  section.dataset.researchObservations = "";
+  section.className = "py-2 text-xs text-slate-200";
+  const heading = document.createElement("h3");
+  heading.textContent = zh ? "\u622a\u81f3\u6240\u9009\u65f6\u70b9\u5df2\u62ab\u9732\u7684\u8d22\u52a1\u6570\u636e" : "Financial disclosures available by this quarter";
+  section.append(heading);
+  for (const row of rows) {
+    const line = document.createElement("p");
+    line.className = "py-1";
+    const amount = new Intl.NumberFormat(zh ? "zh-CN" : "en-US").format(row.value);
+    line.textContent = `${labels[row.metricId]} ${amount} ${zh ? "\u767e\u4e07\u7f8e\u5143" : "USD million"} · ${row.periodEnd} · `;
+    const source = document.createElement("a");
+    source.href = row.sourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.className = "underline";
+    source.textContent = `${row.sourceDocument} (${row.evidenceClass}, ${row.publicationDate})`;
+    source.title = `${row.tableReference} · ${row.definition}`;
+    line.append(source);
+    section.append(line);
+  }
+  table.append(section);
+}
+
+function renderFacilityMaturities(ledger, entityId) {
+  const facilities = Object.values(ledger ?? {}).filter(row => row.borrower === entityId)
+    .sort((left, right) => (left.maturityDate ?? "9999").localeCompare(right.maturityDate ?? "9999") ||
+      left.txId.localeCompare(right.txId));
+  if (!facilities.length) return;
+  const labels = state.lang === "zh"
+    ? ["\u60c5\u666f\u503a\u52a1\u5230\u671f\u4e0e\u655e\u53e3", "\u878d\u8d44\u5de5\u5177", "\u5230\u671f\u65e5", "\u672a\u507f\u672c\u91d1", "\u5230\u671f\u672a\u4ed8"]
+    : ["Scenario debt maturities and exposures", "Facility", "Maturity", "Principal outstanding", "Unpaid at maturity"];
+  const fmt = value => value == null ? "\u2014" : fmtB(value);
+  const section = document.createElement("section");
+  section.dataset.facilityMaturities = "";
+  section.className = "overflow-x-auto py-2 text-xs text-slate-200";
+  const heading = document.createElement("h3");
+  heading.textContent = labels[0];
+  const table = document.createElement("table");
+  table.className = "mt-1 w-full text-left";
+  table.setAttribute("aria-label", labels[0]);
+  const header = table.createTHead().insertRow();
+  for (const label of labels.slice(1)) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.className = "py-1 pr-2";
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const facility of facilities) {
+    const row = body.insertRow();
+    const values = [facility.txId, facility.maturityDate ?? "\u2014",
+      fmt(facility.endingOutstanding), fmt(facility.unpaidMaturityPrincipal)];
+    for (const value of values) {
+      const cell = row.insertCell();
+      cell.className = "py-1 pr-2";
+      cell.textContent = value;
+    }
+  }
+  section.append(heading, table);
+  document.getElementById("financialsTable").append(section);
+}

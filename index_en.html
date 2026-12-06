@@ -333,6 +333,99 @@ body { height: 100dvh; width: 100%; }
 </div>
 
 <script>
+// BEGIN RESEARCH DATA
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.AICreditObservations = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  const definitions = {
+    revenue: ["quarterly", "Income statements", "Total revenue"],
+    grossProfit: ["quarterly", "Income statements", "Revenue less cost of revenue"],
+    interestExp: ["quarterly", "Income statements", "Reported interest expense"],
+    operatingIncome: ["quarterly", "Income statements", "Operating income"],
+    ocf: ["quarterly", "Cash flow statements", "Net cash from operations"],
+    capex: ["quarterly", "Cash flow statements", "Additions to property and equipment (positive cash spending)"],
+    cash: ["instant", "Balance sheets", "Cash and cash equivalents"],
+    shortTermInvestments: ["instant", "Balance sheets", "Short-term investments"],
+    fcf: ["quarterly", "Cash flow statements", "Net cash from operations less cash additions to property and equipment"]
+  };
+
+  function isDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value);
+    return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value;
+  }
+
+  function normalize({ source, entityId, currency, unit, periods }) {
+    return periods.flatMap(({ quarter, fiscalPeriod, periodStart, periodEnd, values }) => {
+      const metrics = { ...values };
+      if (Number.isFinite(values.ocf) && Number.isFinite(values.capex)) {
+        metrics.fcf = Math.round((values.ocf - values.capex) * 1e6) / 1e6;
+      }
+      return Object.entries(metrics).map(([metricId, value]) => {
+        if (!Object.hasOwn(definitions, metricId)) throw new Error("Unknown metric: " + metricId);
+        const [frequency, defaultTable, definition] = definitions[metricId];
+        const tableReference = source.tableReferences?.[metricId] ?? defaultTable;
+        return {
+          entityId, metricId, value, currency, unit, quarter, fiscalPeriod,
+          periodStart: frequency === "instant" ? null : periodStart, periodEnd, frequency,
+          publicationDate: source.publicationDate, retrievalDate: source.retrievalDate,
+          sourceId: source.id, sourceUrl: source.url, sourceDocument: source.document,
+          tableReference, evidenceClass: source.evidenceClass, extractionConfidence: "high",
+          consolidation: "consolidated", definition, derivedFrom: metricId === "fcf" ? ["ocf", "capex"] : []
+        };
+      });
+    });
+  }
+
+  function validate(rows, entityIds, cutoff) {
+    if (!isDate(cutoff)) throw new Error("Invalid validation cutoff");
+    const seen = new Set();
+    for (const row of rows) {
+      const fail = reason => { throw new Error([row.entityId, row.metricId, row.quarter, reason].join(" ")); };
+      if (!entityIds.has(row.entityId) || !Object.hasOwn(definitions, row.metricId)) fail("unknown entity or metric");
+      if (!Number.isFinite(row.value) || row.currency !== "USD" || row.unit !== "millions") fail("invalid value, currency or unit");
+      if (row.metricId === "capex" && row.value < 0) fail("CapEx must be a positive outflow");
+      if (![row.periodEnd, row.publicationDate, row.retrievalDate].every(isDate) ||
+          row.periodEnd > row.publicationDate || row.publicationDate > row.retrievalDate ||
+          row.retrievalDate > cutoff) fail("invalid disclosure dates");
+      const calendarQuarter = row.periodEnd.slice(0, 4) + "Q" + Math.ceil(Number(row.periodEnd.slice(5, 7)) / 3);
+      const [frequency, , definition] = definitions[row.metricId];
+      if (row.quarter !== calendarQuarter || row.frequency !== frequency) fail("invalid reporting period");
+      if (frequency === "instant") {
+        if (row.periodStart !== null) fail("balance must be an instant");
+      } else {
+        const days = (Date.parse(row.periodEnd) - Date.parse(row.periodStart)) / 86400000 + 1;
+        if (!isDate(row.periodStart) || days < 77 || days > 105) fail("expected a discrete fiscal quarter");
+      }
+      if (row.consolidation !== "consolidated" || row.definition !== definition ||
+          typeof row.tableReference !== "string" || !row.tableReference.trim()) fail("inconsistent accounting definition");
+      if (!row.sourceId || !row.sourceDocument || !/^[A-E]$/.test(row.evidenceClass) ||
+          !["high", "medium", "low"].includes(row.extractionConfidence) ||
+          !/^https:\/\//.test(row.sourceUrl ?? "")) fail("invalid source reference");
+      const key = JSON.stringify([row.entityId, row.metricId, row.periodEnd, row.publicationDate]);
+      if (seen.has(key)) fail("duplicate observation");
+      seen.add(key);
+    }
+  }
+
+  function atDate(rows, entityId, cutoff) {
+    if (!isDate(cutoff)) throw new Error("Invalid observation date");
+    const latest = {};
+    for (const row of rows) {
+      if (row.entityId !== entityId || !/^[A-D]$/.test(row.evidenceClass) ||
+          row.publicationDate > cutoff || row.periodEnd > cutoff) continue;
+      const prior = latest[row.metricId];
+      if (!prior || row.periodEnd > prior.periodEnd ||
+          (row.periodEnd === prior.periodEnd && row.publicationDate > prior.publicationDate)) latest[row.metricId] = row;
+    }
+    return latest;
+  }
+
+  return { normalize, validate, atDate, definitions, isDate };
+});
+const RESEARCH_OBSERVATIONS = [{"source": {"id": "googl-2025-q2", "url": "https://abc.xyz/assets/cc/27/3ada14014efbadd7a58472f1f3f4/2025q2-alphabet-earnings-release.pdf#page=5", "document": "Alphabet Announces Second Quarter 2025 Results", "evidenceClass": "C", "publicationDate": "2025-07-23", "retrievalDate": "2026-12-06", "tableReferences": {"revenue": "Consolidated Statements of Income, Revenues"}}, "entityId": "GOOGL", "currency": "USD", "unit": "millions", "periods": [{"quarter": "2025Q2", "fiscalPeriod": "Q2 2025", "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "values": {"revenue": 96428}}]}, {"source": {"id": "amzn-2025-q2", "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/", "document": "Amazon.com Announces Second Quarter Results", "evidenceClass": "C", "publicationDate": "2025-07-31", "retrievalDate": "2026-12-06", "tableReferences": {"revenue": "Consolidated Statements of Operations, Total net sales", "operatingIncome": "Consolidated Statements of Operations, Operating income"}}, "entityId": "AMZN", "currency": "USD", "unit": "millions", "periods": [{"quarter": "2024Q2", "fiscalPeriod": "Q2 2024", "periodStart": "2024-04-01", "periodEnd": "2024-06-30", "values": {"revenue": 147977, "operatingIncome": 14672}}, {"quarter": "2025Q2", "fiscalPeriod": "Q2 2025", "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "values": {"revenue": 167702, "operatingIncome": 19171}}]}, {"source": {"id": "crwv-2025-q2", "url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Reports-Strong-Second-Quarter-2025-Results/", "document": "CoreWeave Reports Strong Second Quarter 2025 Results", "evidenceClass": "C", "publicationDate": "2025-08-12", "retrievalDate": "2026-12-06", "tableReferences": {"revenue": "Condensed Consolidated Statements of Operations, Revenue"}}, "entityId": "CRWV", "currency": "USD", "unit": "millions", "periods": [{"quarter": "2024Q2", "fiscalPeriod": "Q2 2024", "periodStart": "2024-04-01", "periodEnd": "2024-06-30", "values": {"revenue": 395.371}}, {"quarter": "2025Q2", "fiscalPeriod": "Q2 2025", "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "values": {"revenue": 1212.788}}]}, {"source": {"id": "meta-2025-q2", "url": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Second-Quarter-2025-Results/", "document": "Meta Reports Second Quarter 2025 Results", "evidenceClass": "C", "publicationDate": "2025-07-30", "retrievalDate": "2026-12-06", "tableReferences": {"revenue": "Condensed Consolidated Statements of Income, Revenue"}}, "entityId": "META", "currency": "USD", "unit": "millions", "periods": [{"quarter": "2025Q2", "fiscalPeriod": "Q2 2025", "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "values": {"revenue": 47516}}]}, {"source": {"id": "msft-fy25-q4", "url": "https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast", "document": "Microsoft FY25 Q4 Earnings Release", "evidenceClass": "C", "publicationDate": "2025-07-30", "retrievalDate": "2026-12-06"}, "entityId": "MSFT", "currency": "USD", "unit": "millions", "periods": [{"quarter": "2024Q2", "fiscalPeriod": "FY24 Q4", "periodStart": "2024-04-01", "periodEnd": "2024-06-30", "values": {"revenue": 64727, "operatingIncome": 27925, "ocf": 37195, "capex": 13873, "cash": 18315, "shortTermInvestments": 57228}}, {"quarter": "2025Q2", "fiscalPeriod": "FY25 Q4", "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "values": {"revenue": 76441, "operatingIncome": 34323, "ocf": 42647, "capex": 17079, "cash": 30242, "shortTermInvestments": 64323}}]}].flatMap(AICreditObservations.normalize);
+// END RESEARCH DATA
 /**
  * AI Credit Network — v3.0 Full Audit Remediated Cash Flow, Supply Chain & 4-Layer Contagion Engine
  * Remediations implemented on branch fix/audit-v3-remediation:
@@ -347,11 +440,11 @@ body { height: 100dvh; width: 100%; }
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(() => require("./financial_observations"));
   } else {
-    root.AICreditEngine = factory();
+    root.AICreditEngine = factory(() => root.AICreditObservations);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (getFinancialObservations) {
   const QUARTERS_HIST = [
     "2022Q1","2022Q2","2022Q3","2022Q4",
     "2023Q1","2023Q2","2023Q3","2023Q4",
@@ -659,6 +752,12 @@ body { height: 100dvh; width: 100%; }
       (tx.facilityKind != null ? tx.facilityKind === "Revolver" : /\bRCF\b/i.test(tx.collateral ?? ""));
   }
 
+  function isKnownAt(date, cutoff) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date > cutoff) return false;
+    const parsed = new Date(date);
+    return Number.isFinite(+parsed) && parsed.toISOString().slice(0, 10) === date;
+  }
+
   function getHistoricalSnapshot(entity, q, pointInTimeBacktest = false) {
     const targetNum = parseQuarterNumber(q);
     const qEnd = quarterEndDate(q);
@@ -670,8 +769,11 @@ body { height: 100dvh; width: 100%; }
         if (!vals || typeof vals !== "object") continue;
         const fqNum = parseQuarterNumber(fq);
         if (fqNum < 0 || fqNum > targetNum) continue;
-        if (pointInTimeBacktest && vals.disclosedDate && vals.disclosedDate > qEnd) {
-          continue; // Strict PIT guard on BOTH exact match and fallback!
+        if (pointInTimeBacktest) {
+          const disclosure = vals.disclosedDate ?? vals.publicationDate;
+          if (!isKnownAt(disclosure, qEnd) ||
+              (vals.publicationDate != null && !isKnownAt(vals.publicationDate, qEnd)) ||
+              (vals.periodEnd != null && !isKnownAt(vals.periodEnd, disclosure))) continue;
         }
         eligible.push({ fq, fqNum, vals });
       }
@@ -1657,6 +1759,7 @@ body { height: 100dvh; width: 100%; }
     const maxCapexCutShare = options.maxCapexCutShare ?? 0.65;
     const gpuCollateralHaircut = options.gpuCollateralHaircut ?? 0.0;
     const pointInTimeBacktest = Boolean(options.pointInTimeBacktest);
+    const financialObservations = options.researchObservations ? getFinancialObservations() : null;
     const enableSecondaryContagion = options.enableSecondaryContagion !== false;
 
     const entityById = Object.fromEntries(entities.map(e => [e.id, e]));
@@ -1730,10 +1833,19 @@ body { height: 100dvh; width: 100%; }
 
     // 1. Historical Quarters (strict P0-1 PIT)
     QUARTERS_HIST.forEach(q => {
-      const visTxs = getVisibleTransactions(transactions, q);
+      const visible = getVisibleTransactions(transactions, q);
+      const cutoff = quarterEndDate(q);
+      const visTxs = pointInTimeBacktest ? visible.filter(tx => isKnownAt(tx.announcedDate, cutoff)).map(tx => ({
+        ...tx,
+        secondaryPriceCents: isKnownAt(tx.secondaryPriceDate, cutoff) ? tx.secondaryPriceCents : null,
+        forceMajeureActive: isKnownAt(tx.forceMajeureDate, cutoff) && tx.forceMajeureActive
+      })) : visible;
       const states = {};
       entities.forEach(e => {
         const snap = getHistoricalSnapshot(e, q, pointInTimeBacktest);
+        if (options.researchObservations) {
+          snap.researchObservations = financialObservations.atDate(options.researchObservations, e.id, quarterEndDate(q));
+        }
         snap.distressLevel = 0;
         snap.distressLabel = e.isOcean ? "External Pool (Non-Defaulting)" : (snap.insufficientData ? "Insufficient Data" : "Normal");
         snap.creditLoss = 0;
@@ -2024,7 +2136,7 @@ body { height: 100dvh; width: 100%; }
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
         const prevRev = Math.max(0, (prev.commercialNeutralRevenue ?? priorQuarterRevenue) - (prev.gpuUtilizationRevenueAdjustment ?? 0) -
           (prev.workoutInvestment?.revenueAdjustment ?? 0) +
-          (prev.contractDemandRevenueLoss ?? 0));
+          (prev.contractDemandRevenueLoss ?? 0) + (prev.scenarioCapacityRevenueLoss ?? 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
         const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
@@ -2655,6 +2767,18 @@ body { height: 100dvh; width: 100%; }
         const contractDemandRevenueLoss = money(projRev * Math.min(1, nonnegative(demandExposure)) *
           Math.min(1, nonnegative(contractPolicy?.demandShock)));
         projRev = money(projRev - contractDemandRevenueLoss);
+        const disruption = ov?.capacityDisruptions?.[q];
+        const scenarioCapacityRevenueLoss = disruption
+          ? money(projRev * Math.min(1, nonnegative(disruption.revenueShareUnavailable))) : 0;
+        if (scenarioCapacityRevenueLoss > 0) {
+          projRev = money(projRev - scenarioCapacityRevenueLoss);
+          contagionLog.push({
+            hop: 0, layer: "L3_OPERATIONAL", from: disruption.sourceEntityId ?? null, to: e.id,
+            txId: null, channel: "Scenario capacity disruption", operationalCategory: disruption.category,
+            revenueImpact: scenarioCapacityRevenueLoss, impactB: scenarioCapacityRevenueLoss,
+            evidenceStatus: "Assumption"
+          });
+        }
         const gpuRevenueShare = fleetOriginalCost > 0 ? Math.min(1, nonnegative(fleetConfig?.utilizationRevenueShare)) : 0;
         const referenceUtilization = fleetConfig?.referenceUtilizationRate ?? 1;
         const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
@@ -2748,6 +2872,7 @@ body { height: 100dvh; width: 100%; }
           quarter: q,
           mode: p.mode || "B",
           revenue: projRev,
+          ...(scenarioCapacityRevenueLoss > 0 ? { scenarioCapacityRevenueLoss } : {}),
           requiredRevenue: requiredRev === null ? null : Number(requiredRev.toFixed(2)),
           ...(contractPolicy ? { contractRevenueBridge: {
             openingCashNeed: marginOverride === null ? revenueCashNeed : marginCashNeed,
@@ -12141,6 +12266,7 @@ const I18N = {
 
   function recompute() {
     state.simResult = Engine.runSimulation(state.entities, state.transactions, {
+      researchObservations: RESEARCH_OBSERVATIONS,
       ocean: state.ocean,
       overrides: state.overrides,
       forecastThrough: Math.max(2033, ...Object.values(state.overrides).map(override => {
@@ -13253,6 +13379,9 @@ const I18N = {
       return `<div class="flex justify-between py-2 text-xs" data-financial-field="${field || "contagionLoss"}"><span class="text-slate-400">${lbl}</span><span class="mono text-slate-200">${fmtB(value)}${classification}</span></div>`;
     }).join("");
 
+    renderResearchObservations(st.researchObservations);
+    renderFacilityMaturities(state.simResult.timeline[state.currentQuarter].financingLedger, entity.id);
+
     document.getElementById("txCountBadge").textContent = t.txCount(visibleTxs.length);
     document.getElementById("detailTxList").innerHTML = visibleTxs.length === 0
       ? `<div class="text-slate-500">${t.noTx}</div>`
@@ -13434,6 +13563,84 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
     });
     observer.observe(container);
   }
+
+function renderResearchObservations(observations) {
+  const table = document.getElementById("financialsTable");
+  const rows = Object.values(observations ?? {});
+  if (!rows.length) return;
+  const zh = state.lang === "zh";
+  const labels = zh ? {
+    revenue: "\u8425\u6536", operatingIncome: "\u8425\u4e1a\u5229\u6da6", ocf: "\u7ecf\u8425\u73b0\u91d1\u6d41",
+    capex: "\u8d44\u672c\u5f00\u652f", cash: "\u73b0\u91d1", shortTermInvestments: "\u77ed\u671f\u6295\u8d44",
+    fcf: "\u81ea\u7531\u73b0\u91d1\u6d41", grossProfit: "\u6bdb\u5229", interestExp: "\u5229\u606f\u8d39\u7528"
+  } : {
+    revenue: "Revenue", operatingIncome: "Operating income", ocf: "Operating cash flow",
+    capex: "Cash CapEx", cash: "Cash and equivalents", shortTermInvestments: "Short-term investments",
+    fcf: "Free cash flow", grossProfit: "Gross profit", interestExp: "Interest expense"
+  };
+  const section = document.createElement("section");
+  section.dataset.researchObservations = "";
+  section.className = "py-2 text-xs text-slate-200";
+  const heading = document.createElement("h3");
+  heading.textContent = zh ? "\u622a\u81f3\u6240\u9009\u65f6\u70b9\u5df2\u62ab\u9732\u7684\u8d22\u52a1\u6570\u636e" : "Financial disclosures available by this quarter";
+  section.append(heading);
+  for (const row of rows) {
+    const line = document.createElement("p");
+    line.className = "py-1";
+    const amount = new Intl.NumberFormat(zh ? "zh-CN" : "en-US").format(row.value);
+    line.textContent = `${labels[row.metricId]} ${amount} ${zh ? "\u767e\u4e07\u7f8e\u5143" : "USD million"} · ${row.periodEnd} · `;
+    const source = document.createElement("a");
+    source.href = row.sourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.className = "underline";
+    source.textContent = `${row.sourceDocument} (${row.evidenceClass}, ${row.publicationDate})`;
+    source.title = `${row.tableReference} · ${row.definition}`;
+    line.append(source);
+    section.append(line);
+  }
+  table.append(section);
+}
+
+function renderFacilityMaturities(ledger, entityId) {
+  const facilities = Object.values(ledger ?? {}).filter(row => row.borrower === entityId)
+    .sort((left, right) => (left.maturityDate ?? "9999").localeCompare(right.maturityDate ?? "9999") ||
+      left.txId.localeCompare(right.txId));
+  if (!facilities.length) return;
+  const labels = state.lang === "zh"
+    ? ["\u60c5\u666f\u503a\u52a1\u5230\u671f\u4e0e\u655e\u53e3", "\u878d\u8d44\u5de5\u5177", "\u5230\u671f\u65e5", "\u672a\u507f\u672c\u91d1", "\u5230\u671f\u672a\u4ed8"]
+    : ["Scenario debt maturities and exposures", "Facility", "Maturity", "Principal outstanding", "Unpaid at maturity"];
+  const fmt = value => value == null ? "\u2014" : fmtB(value);
+  const section = document.createElement("section");
+  section.dataset.facilityMaturities = "";
+  section.className = "overflow-x-auto py-2 text-xs text-slate-200";
+  const heading = document.createElement("h3");
+  heading.textContent = labels[0];
+  const table = document.createElement("table");
+  table.className = "mt-1 w-full text-left";
+  table.setAttribute("aria-label", labels[0]);
+  const header = table.createTHead().insertRow();
+  for (const label of labels.slice(1)) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.className = "py-1 pr-2";
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const facility of facilities) {
+    const row = body.insertRow();
+    const values = [facility.txId, facility.maturityDate ?? "\u2014",
+      fmt(facility.endingOutstanding), fmt(facility.unpaidMaturityPrincipal)];
+    for (const value of values) {
+      const cell = row.insertCell();
+      cell.className = "py-1 pr-2";
+      cell.textContent = value;
+    }
+  }
+  section.append(heading, table);
+  document.getElementById("financialsTable").append(section);
+}
 // END NETWORK UI
   function bindEvents() {
     bindFinancingScenario();

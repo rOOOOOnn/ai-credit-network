@@ -1,0 +1,88 @@
+const assert = require("node:assert/strict");
+const data = require("../data/research/microsoft.json");
+const entities = require("../data/entities.json");
+const engine = require("../engine/contagion_engine");
+const observations = require("../engine/financial_observations");
+
+const rows = observations.normalize(data);
+const entityIds = new Set(entities.map(entity => entity.id));
+const cutoff = data.source.retrievalDate;
+observations.validate(rows, entityIds, cutoff);
+assert.equal(rows.length, 14);
+assert.deepEqual(observations.atDate(rows, "MSFT", "2025-07-29"), {});
+const known = observations.atDate(rows, "MSFT", "2025-07-30");
+assert.equal(known.revenue.value, 76441);
+assert.equal(known.fcf.value, 25568, "42,647 cash from operations less 17,079 in cash CapEx");
+assert.equal(known.cash.periodStart, null);
+assert.deepEqual(known.fcf.derivedFrom, ["ocf", "capex"]);
+assert.equal(observations.atDate([...rows].reverse(), "MSFT", "2025-07-30").revenue.value, 76441);
+const revision = { ...known.revenue, publicationDate: "2025-08-01", value: 76442 };
+assert.equal(observations.atDate([revision, ...rows], "MSFT", "2025-07-30").revenue.value, 76441);
+assert.equal(observations.atDate([...rows, revision], "MSFT", "2025-08-01").revenue.value, 76442);
+assert.equal(observations.atDate([...rows, { ...revision, evidenceClass: "E" }], "MSFT", "2025-08-01").revenue.value, 76441);
+assert.throws(() => observations.validate([...rows, rows[0]], entityIds, cutoff), /duplicate/);
+for (const [change, error] of [
+  [{ currency: "EUR" }, /currency/],
+  [{ unit: "billions" }, /unit/],
+  [{ quarter: "2024Q1" }, /period/],
+  [{ periodStart: "2023-07-01" }, /fiscal quarter/],
+  [{ retrievalDate: "2026-12-07" }, /disclosure/],
+  [{ publicationDate: "2025-06-31" }, /disclosure/],
+  [{ consolidation: "segment" }, /definition/],
+  [{ sourceUrl: "file:///attachment" }, /source/]
+]) {
+  assert.throws(() => observations.validate([{ ...rows[0], ...change }], entityIds, cutoff), error);
+}
+
+const msft = entities.find(entity => entity.id === "MSFT");
+const historical = engine.runSimulation([msft], [], {
+  researchObservations: rows, pointInTimeBacktest: true, forecastThrough: 2026
+}).timeline;
+assert.deepEqual(historical["2025Q2"].entities.MSFT.researchObservations, {});
+assert.equal(historical["2025Q3"].entities.MSFT.researchObservations.ocf.value, 42647);
+assert.equal(historical["2026Q4"].entities.MSFT.researchObservations, undefined);
+
+const issuer = { id: "ISSUER", financials: {
+  "2025Q1": { disclosedDate: "2025-04-07", revenue: 10 },
+  "2025Q2": { revenue: 20 },
+  "2025Q3": { periodEnd: "2025-10-04", disclosedDate: "2025-09-30", revenue: 30 },
+  "2025Q4": { disclosedDate: "2025-11-31", revenue: 40 },
+  "2026Q1": { disclosedDate: "2026-03-01", publicationDate: "2026-04-01", revenue: 50 }
+} };
+for (const quarter of ["2025Q2", "2025Q3", "2025Q4", "2026Q1"]) {
+  assert.equal(engine.getHistoricalSnapshot(issuer, quarter, true).revenue, 10);
+}
+assert.equal(engine.getHistoricalSnapshot(issuer, "2026Q1").revenue, 50);
+console.log("Source normalization, fiscal checks, revision selection and PIT regression passed");
+
+const { importCompanyFacts } = require("../scripts/import_sec_companyfacts.cjs");
+const rawFact = { start: "2025-04-01", end: "2025-06-30", val: 10e6, accn: "0000789019-25-000001", filed: "2025-07-30", form: "10-K" };
+const companyFacts = { cik: 789019, facts: { "us-gaap": {
+  RevenueFromContractWithCustomerExcludingAssessedTax: { units: { USD: [
+    rawFact,
+    { ...rawFact, start: "2025-01-01", val: 22e6 },
+    { ...rawFact, accn: "0000789019-25-000002", filed: "2025-08-15", val: 12e6 }
+  ] } },
+  CashAndCashEquivalentsAtCarryingValue: { units: { USD: [{ ...rawFact, start: undefined, val: 31e6 }] } },
+  InterestExpense: { units: { USD: [rawFact, { ...rawFact, val: 2e6 }] } }
+} } };
+const imported = importCompanyFacts(companyFacts, msft, "2025-08-30", "2025-01-01");
+assert.equal(imported.conflicts.length, 1);
+const importedRows = imported.records.flatMap(observations.normalize);
+assert.equal(importedRows.length, 3);
+assert.equal(observations.atDate(importedRows, "MSFT", "2025-08-01").revenue.value, 10);
+assert.equal(observations.atDate(importedRows, "MSFT", "2025-08-30").revenue.value, 12);
+assert.equal(observations.atDate(importedRows, "MSFT", "2025-08-30").cash.value, 31);
+assert.match(importedRows[0].sourceUrl, /0000789019-25-000001-index.htm$/);
+assert.throws(() => importCompanyFacts({ ...companyFacts, cik: 1 }, msft, "2025-08-30", "2025-01-01"), /CIK/);
+console.log("SEC Company Facts fixture passed for units, period selection, conflicts and revisions");
+
+const before = engine.runSimulation([issuer], [], { pointInTimeBacktest: true }).timeline["2025Q2"].entities.ISSUER;
+const link = { id: "TEST", type: "Direct Loan", payer: "FUND", receiver: "ISSUER", startQ: "2024Q1",
+  announcedDate: "2024-02-01", secondaryPriceCents: 70, forceMajeureActive: true };
+const historicalScore = transaction => engine.runSimulation([issuer], [transaction], { pointInTimeBacktest: true })
+  .timeline["2025Q2"].entities.ISSUER.fragilityScore;
+assert.equal(historicalScore(link), before.fragilityScore, "Undated market observations are unavailable");
+assert.ok(historicalScore({ ...link, secondaryPriceDate: "2025-06-30" }) > before.fragilityScore);
+assert.equal(historicalScore({ ...link, secondaryPriceDate: "2025-07-01" }), before.fragilityScore);
+console.log("Historical fragility excludes undated and forward-dated market observations");

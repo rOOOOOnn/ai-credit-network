@@ -1,0 +1,82 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const entities = require("../data/entities.json");
+const transactions = require("../data/transactions.json");
+const researchDirectory = path.join(__dirname, "../data/research");
+const raw = fs.readdirSync(researchDirectory).filter(file => file.endsWith(".json")).sort()
+  .flatMap(file => JSON.parse(fs.readFileSync(path.join(researchDirectory, file), "utf8")));
+const { normalize, validate, definitions } = require("../engine/financial_observations");
+const { DEBT_TX_TYPES, OPERATIONAL_TX_TYPES, QUARTERS_HIST } = require("../engine/contagion_engine");
+
+const rows = raw.flatMap(normalize);
+validate(rows, new Set(entities.map(entity => entity.id)), new Date().toISOString().slice(0, 10));
+const metrics = [...Object.keys(definitions), "ebitda", "depreciation", "debt", "liquidity", "debtMaturity"];
+const target = QUARTERS_HIST.slice(-12);
+const coverage = entities.map(entity => ({
+  entityId: entity.id,
+  baselineSnapshotCounts: Object.values(entity.financials ?? {}).reduce((counts, snapshot) => {
+    const classification = snapshot.dataType ?? "Unclassified";
+    counts[classification] = (counts[classification] ?? 0) + 1;
+    return counts;
+  }, {}),
+  metrics: Object.fromEntries(metrics.map(metricId => {
+    const observed = rows.filter(row => row.entityId === entity.id && row.metricId === metricId);
+    return [metricId, {
+      observedPeriods: [...new Set(observed.map(row => row.quarter))].sort(),
+      missingTargetPeriods: target.filter(quarter => !observed.some(row => row.quarter === quarter)),
+      evidenceClasses: [...new Set(observed.map(row => row.evidenceClass))],
+      baselineEstimatedPeriods: Object.entries(entity.financials ?? {}).filter(([, snapshot]) =>
+        snapshot[metricId] != null && ["Estimated", "Assumption"].includes(snapshot[metricId + "DataType"] ?? snapshot.dataType))
+        .map(([quarter]) => quarter).sort()
+    }];
+  }))
+}));
+
+const facilities = [...transactions, ...entities.flatMap(entity => entity.audit4Facilities ?? [])]
+  .filter(tx => DEBT_TX_TYPES.includes(tx.type))
+  .map(tx => ({
+    id: tx.id, borrowerId: tx.receiver, modeledFundingNode: tx.payer, lenderDescription: tx.actualLender ?? null,
+    bilateralAllocationVerified: tx.lenderAllocationVerified === true,
+    currency: tx.currency ?? null, amountUnit: tx.currency === "USD" ? "billions" : null,
+    facilityType: tx.facilityKind ?? tx.type, commitment: tx.totalCommitment ?? null,
+    drawnToDate: tx.amountDrawn ?? null, principalOutstanding: tx.principalOutstanding ?? null,
+    principalAsOfQuarter: tx.principalAsOfQuarter ?? null, undrawnCommitment: tx.remainingCommitment ?? null,
+    rateDescription: tx.interestRate ?? null, floatingRate: tx.isFloatingRate ?? null,
+    maturityDate: tx.maturityDate ?? null, amortization: tx.reportedAmortizationTerms ?? null,
+    seniority: tx.seniority ?? null, collateral: tx.collateral ?? null, guarantees: tx.guarantor ?? null,
+    covenants: tx.covenants ?? null, refinancingStatus: tx.refinancingStatus ?? null,
+    sourceUrl: tx.sourceUrl ?? null, sourceDocument: tx.sourceDoc ?? null,
+    baselineStatus: tx.status ?? null, baselineConfidence: tx.confidence ?? null,
+    supersedesFacilityIds: tx.supersedesFacilityIds ?? []
+  }));
+const fundingNodes = [...new Set(facilities.map(facility => facility.modeledFundingNode))].sort().map(entityId => {
+  const entity = entities.find(entry => entry.id === entityId);
+  const exposures = facilities.filter(facility => facility.modeledFundingNode === entityId);
+  return {
+    entityId, sector: entity?.sector ?? null, modeledFacilityIds: exposures.map(facility => facility.id),
+    verifiedBilateralFacilityIds: exposures.filter(facility => facility.bilateralAllocationVerified).map(facility => facility.id),
+    fundLeverage: null, availableCapital: null, fundingSources: null
+  };
+});
+const relationships = transactions.filter(tx => OPERATIONAL_TX_TYPES.includes(tx.type)).map(tx => ({
+  id: tx.id, customerId: tx.payer, supplierId: tx.receiver, relationshipType: tx.type,
+  announcedDate: tx.announcedDate ?? null, modeledStartQuarter: tx.startQ ?? null, modeledEndQuarter: tx.endQ ?? null,
+  legalStatus: tx.contractTerms?.legalStatus ?? null, obligationClass: tx.contractTerms?.obligationClass ?? null,
+  minimumPayment: tx.contractTerms?.minimumPayment ?? null, currency: tx.currency ?? null,
+  terminationAllowed: tx.contractTerms?.cancellationAllowed ?? null,
+  terminationPenalty: tx.contractTerms?.cancellationPenalty ?? null,
+  contractedCapacityMW: tx.type === "Power Purchase Agreement" && tx.contractTerms?.legalStatus === "executed"
+    ? tx.capacityMW ?? null : null,
+  sourceUrl: tx.contractTerms?.sourceUrl ?? tx.sourceUrl ?? null,
+  evidenceStatus: tx.contractTerms?.evidenceStatus ?? null
+}));
+const hardwareDisclosures = entities.filter(entity => entity.audit4HardwareDisclosure).map(entity => ({
+  entityId: entity.id, accountingAndFleetDisclosures: entity.audit4HardwareDisclosure,
+  perModelDeployedUnits: null, perModelAcquisitionCost: null, site: null,
+  facilityId: null, utilization: null, energizedCapacityMW: null
+}));
+const output = {
+  targetQuarters: target, sources: raw.map(record => record.source), observations: rows,
+  coverage, facilities, fundingNodes, relationships, hardwareDisclosures
+};
+process.stdout.write(JSON.stringify(output, null, 2) + "\n");

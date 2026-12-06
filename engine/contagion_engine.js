@@ -12,11 +12,11 @@
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(() => require("./financial_observations"));
   } else {
-    root.AICreditEngine = factory();
+    root.AICreditEngine = factory(() => root.AICreditObservations);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (getFinancialObservations) {
   const QUARTERS_HIST = [
     "2022Q1","2022Q2","2022Q3","2022Q4",
     "2023Q1","2023Q2","2023Q3","2023Q4",
@@ -324,6 +324,12 @@
       (tx.facilityKind != null ? tx.facilityKind === "Revolver" : /\bRCF\b/i.test(tx.collateral ?? ""));
   }
 
+  function isKnownAt(date, cutoff) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date > cutoff) return false;
+    const parsed = new Date(date);
+    return Number.isFinite(+parsed) && parsed.toISOString().slice(0, 10) === date;
+  }
+
   function getHistoricalSnapshot(entity, q, pointInTimeBacktest = false) {
     const targetNum = parseQuarterNumber(q);
     const qEnd = quarterEndDate(q);
@@ -335,8 +341,11 @@
         if (!vals || typeof vals !== "object") continue;
         const fqNum = parseQuarterNumber(fq);
         if (fqNum < 0 || fqNum > targetNum) continue;
-        if (pointInTimeBacktest && vals.disclosedDate && vals.disclosedDate > qEnd) {
-          continue; // Strict PIT guard on BOTH exact match and fallback!
+        if (pointInTimeBacktest) {
+          const disclosure = vals.disclosedDate ?? vals.publicationDate;
+          if (!isKnownAt(disclosure, qEnd) ||
+              (vals.publicationDate != null && !isKnownAt(vals.publicationDate, qEnd)) ||
+              (vals.periodEnd != null && !isKnownAt(vals.periodEnd, disclosure))) continue;
         }
         eligible.push({ fq, fqNum, vals });
       }
@@ -1322,6 +1331,7 @@
     const maxCapexCutShare = options.maxCapexCutShare ?? 0.65;
     const gpuCollateralHaircut = options.gpuCollateralHaircut ?? 0.0;
     const pointInTimeBacktest = Boolean(options.pointInTimeBacktest);
+    const financialObservations = options.researchObservations ? getFinancialObservations() : null;
     const enableSecondaryContagion = options.enableSecondaryContagion !== false;
 
     const entityById = Object.fromEntries(entities.map(e => [e.id, e]));
@@ -1395,10 +1405,19 @@
 
     // 1. Historical Quarters (strict P0-1 PIT)
     QUARTERS_HIST.forEach(q => {
-      const visTxs = getVisibleTransactions(transactions, q);
+      const visible = getVisibleTransactions(transactions, q);
+      const cutoff = quarterEndDate(q);
+      const visTxs = pointInTimeBacktest ? visible.filter(tx => isKnownAt(tx.announcedDate, cutoff)).map(tx => ({
+        ...tx,
+        secondaryPriceCents: isKnownAt(tx.secondaryPriceDate, cutoff) ? tx.secondaryPriceCents : null,
+        forceMajeureActive: isKnownAt(tx.forceMajeureDate, cutoff) && tx.forceMajeureActive
+      })) : visible;
       const states = {};
       entities.forEach(e => {
         const snap = getHistoricalSnapshot(e, q, pointInTimeBacktest);
+        if (options.researchObservations) {
+          snap.researchObservations = financialObservations.atDate(options.researchObservations, e.id, quarterEndDate(q));
+        }
         snap.distressLevel = 0;
         snap.distressLabel = e.isOcean ? "External Pool (Non-Defaulting)" : (snap.insufficientData ? "Insufficient Data" : "Normal");
         snap.creditLoss = 0;
@@ -1689,7 +1708,7 @@
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
         const prevRev = Math.max(0, (prev.commercialNeutralRevenue ?? priorQuarterRevenue) - (prev.gpuUtilizationRevenueAdjustment ?? 0) -
           (prev.workoutInvestment?.revenueAdjustment ?? 0) +
-          (prev.contractDemandRevenueLoss ?? 0));
+          (prev.contractDemandRevenueLoss ?? 0) + (prev.scenarioCapacityRevenueLoss ?? 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
         const hasNamedFacility = revolving.some(tx => tx.receiver === e.id && compareQuarter(q, tx.startQ) >= 0);
@@ -2320,6 +2339,18 @@
         const contractDemandRevenueLoss = money(projRev * Math.min(1, nonnegative(demandExposure)) *
           Math.min(1, nonnegative(contractPolicy?.demandShock)));
         projRev = money(projRev - contractDemandRevenueLoss);
+        const disruption = ov?.capacityDisruptions?.[q];
+        const scenarioCapacityRevenueLoss = disruption
+          ? money(projRev * Math.min(1, nonnegative(disruption.revenueShareUnavailable))) : 0;
+        if (scenarioCapacityRevenueLoss > 0) {
+          projRev = money(projRev - scenarioCapacityRevenueLoss);
+          contagionLog.push({
+            hop: 0, layer: "L3_OPERATIONAL", from: disruption.sourceEntityId ?? null, to: e.id,
+            txId: null, channel: "Scenario capacity disruption", operationalCategory: disruption.category,
+            revenueImpact: scenarioCapacityRevenueLoss, impactB: scenarioCapacityRevenueLoss,
+            evidenceStatus: "Assumption"
+          });
+        }
         const gpuRevenueShare = fleetOriginalCost > 0 ? Math.min(1, nonnegative(fleetConfig?.utilizationRevenueShare)) : 0;
         const referenceUtilization = fleetConfig?.referenceUtilizationRate ?? 1;
         const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
@@ -2413,6 +2444,7 @@
           quarter: q,
           mode: p.mode || "B",
           revenue: projRev,
+          ...(scenarioCapacityRevenueLoss > 0 ? { scenarioCapacityRevenueLoss } : {}),
           requiredRevenue: requiredRev === null ? null : Number(requiredRev.toFixed(2)),
           ...(contractPolicy ? { contractRevenueBridge: {
             openingCashNeed: marginOverride === null ? revenueCashNeed : marginCashNeed,

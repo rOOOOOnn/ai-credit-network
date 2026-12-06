@@ -1,0 +1,17 @@
+{
+  "source": {
+    "id": "msft-fy25-q4",
+    "url": "https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast",
+    "document": "Microsoft FY25 Q4 Earnings Release",
+    "evidenceClass": "C",
+    "publicationDate": "2025-07-30",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "MSFT",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {"quarter":"2024Q2","fiscalPeriod":"FY24 Q4","periodStart":"2024-04-01","periodEnd":"2024-06-30","values":{"revenue":64727,"operatingIncome":27925,"ocf":37195,"capex":13873,"cash":18315,"shortTermInvestments":57228}},
+    {"quarter":"2025Q2","fiscalPeriod":"FY25 Q4","periodStart":"2025-04-01","periodEnd":"2025-06-30","values":{"revenue":76441,"operatingIncome":34323,"ocf":42647,"capex":17079,"cash":30242,"shortTermInvestments":64323}}
+  ]
+}

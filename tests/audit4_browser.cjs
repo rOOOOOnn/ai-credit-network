@@ -82,6 +82,13 @@ async function checkPage(browser, url) {
     await page.locator("#toggleLeftBtn").click();
     await networkFits();
 
+    await page.locator('[data-network-entity="MSFT"]').dispatchEvent("click");
+    await page.locator("#tabBtnFinancials").click();
+    const observed = page.locator("[data-research-observations]");
+    assert.match(await observed.innerText(), /76,441/);
+    assert.equal(await observed.getByRole("link").first().getAttribute("href"),
+      "https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast");
+
     await page.locator('[data-network-entity="AMZN"]').dispatchEvent("click");
     await page.locator("#tabBtnFinancials").click();
     const historicalRpo = page.locator('[data-financial-field="rpo"]');
@@ -95,6 +102,9 @@ async function checkPage(browser, url) {
     await page.locator("#stepFwdBtn").click();
     await page.locator("#stepFwdBtn").click();
     await page.locator('.wl-row[data-entity="DLR"]').click();
+    await page.locator("#tabBtnFinancials").click();
+    const maturities = page.locator("[data-facility-maturities]");
+    assert.match(await maturities.innerText(), /DLR_GLOBAL_RCF/);
     await page.locator("#tabBtnForecast").click();
     const panel = page.locator("#financingScenario");
     await panel.locator("summary").click();
@@ -812,7 +822,9 @@ async function checkPage(browser, url) {
 async function main() {
   let browser;
   try {
-    browser = await chromium.launch({ channel: process.env.AI_CREDIT_BROWSER_CHANNEL || "chrome" });
+    const executablePath = process.env.AI_CREDIT_BROWSER_EXECUTABLE;
+    browser = await chromium.launch(executablePath ? { executablePath } :
+      { channel: process.env.AI_CREDIT_BROWSER_CHANNEL || "chrome" });
     for (const page of pages) await checkPage(browser, "http://audit7.test/" + page);
   } finally {
     await browser?.close();
