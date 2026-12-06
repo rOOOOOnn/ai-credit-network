@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 753 observations across fifteen issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 772 observations across fifteen issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 Run `node scripts/build_v1_coverage.cjs --as-of YYYY-MM-DD` for a dated export. The cutoff applies to source publications, normalized financial observations, financing disclosures and their coverage entries. The facility, funding node, relationship and hardware inventories and the baseline estimate counts describe the repository snapshot. The export lists each section's date basis in `inventoryBasis`.
 
@@ -44,3 +44,5 @@ Micron covers twelve consecutive calendar-quarter buckets for GAAP revenue, gros
 Broadcom covers twelve consecutive calendar-quarter buckets for GAAP revenue, gross profit, operating income, quarterly operating cash flow and cash CapEx. The issuer disclosures also supply cash and cash equivalents for the August 2, 2026 fiscal close.
 
 Digital Realty covers twelve consecutive quarters for consolidated operating revenues and operating income as presented in the cited releases. Later comparative presentations retain their publication dates and include property gains in operating income where the issuer presents them there.
+
+Digital Realty operating cash flow and cash improvements to real estate cover the first three quarters of 2025 and 2026. The second and third quarters retain both SEC filing inputs used to derive the quarter. Calculated FCF deducts improvements to real estate and excludes separately reported acquisitions.
