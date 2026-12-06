@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 1,094 normalized observations from nineteen issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 1,167 normalized observations from twenty issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -73,3 +73,5 @@ Dell covers thirteen consecutive fiscal quarters, including all twelve target hi
 Hewlett Packard Enterprise covers thirteen consecutive fiscal quarters, including all twelve target historical calendar-quarter buckets, of GAAP revenue, gross profit, operating income and operating cash flow plus cash investments in property, plant and equipment and software assets. Calculated FCF uses gross cash spending before sale proceeds and exchange-rate effects.
 
 Supermicro covers twelve consecutive target quarters for GAAP revenue, gross profit, operating income, operating cash flow and cash purchases of property, plant and equipment. The cash flow rows preserve filing inputs for derived quarters. The September 2026 balance sheet supplies cash and cash equivalents.
+
+Vertiv covers twelve consecutive quarters for GAAP net sales, operating profit, operating cash flow and cash capital expenditures. Gross profit deducts the reported cost of sales from net sales. The September 2026 balance sheet supplies cash and cash equivalents.
