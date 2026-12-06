@@ -9,7 +9,9 @@
     "tableReferences": {
       "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
       "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
-      "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities",
+      "capex": "Consolidated statements of cash flows, purchases of property and equipment and other assets as a positive outflow",
+      "fcf": "Quarterly consolidated operating cash flow less purchases of property and equipment and other assets"
     }
   },
   "entityId": "APLD",
@@ -25,7 +27,8 @@
         "revenue": 341.875,
         "cash": 2949.909,
         "operatingIncome": -62.379,
-        "ocf": 63.921
+        "ocf": 63.921,
+        "capex": 2074.698
       }
     },
     {
@@ -36,7 +39,8 @@
       "values": {
         "revenue": 80.934,
         "operatingIncome": -9.762,
-        "ocf": -81.531
+        "ocf": -81.531,
+        "capex": 249.914
       }
     }
   ]
