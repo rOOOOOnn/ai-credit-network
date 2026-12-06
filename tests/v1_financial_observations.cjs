@@ -131,3 +131,17 @@ try {
   fs.rmSync(directory, { recursive: true, force: true });
 }
 console.log("Batch SEC import retains per-issuer failures and reproducible observations");
+
+const msftPanel = [data, require("../data/research/msft-fy27-q1.json"),
+  ...require("../data/research/microsoft-history.json")].flatMap(observations.normalize);
+observations.validate(msftPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const rowsInQuarter = msftPanel.filter(row => row.quarter === quarter);
+  const latest = observations.atDate(rowsInQuarter, "MSFT", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf", "capex", "cash", "fcf"]) {
+    assert.ok(latest[metric], `Microsoft ${quarter}: ${metric} missing`);
+  }
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
+}
+assert.equal(observations.atDate(msftPanel, "MSFT", "2024-01-30").revenue.value, 62020);
+console.log("Microsoft primary disclosures cover 12 consecutive quarters for six core metrics");

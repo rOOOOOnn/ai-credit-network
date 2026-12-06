@@ -1,0 +1,332 @@
+[
+  {
+    "source": {
+      "id": "msft-fy24-q2",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2024-q2/press-release-webcast",
+      "document": "Microsoft FY24 Q2 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-01-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 62020,
+          "grossProfit": 42397,
+          "operatingIncome": 27032,
+          "ocf": 18853,
+          "capex": 9735,
+          "cash": 17305
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy24-q3",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2024-q3/press-release-webcast",
+      "document": "Microsoft FY24 Q3 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-04-25",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 61858,
+          "grossProfit": 43353,
+          "operatingIncome": 27581,
+          "ocf": 31917,
+          "capex": 10952,
+          "cash": 19634
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy24-q4",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2024-q4/press-release-webcast",
+      "document": "Microsoft FY24 Q4 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-07-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 64727,
+          "grossProfit": 45043,
+          "operatingIncome": 27925,
+          "ocf": 37195,
+          "capex": 13873,
+          "cash": 18315
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy25-q1",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q1/press-release-webcast",
+      "document": "Microsoft FY25 Q1 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2024-10-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY25 Q1",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 65585,
+          "grossProfit": 45486,
+          "operatingIncome": 30552,
+          "ocf": 34180,
+          "capex": 14923,
+          "cash": 20840
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy25-q2",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q2/press-release-webcast",
+      "document": "Microsoft FY25 Q2 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-01-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 69632,
+          "grossProfit": 47833,
+          "operatingIncome": 31653,
+          "ocf": 22291,
+          "capex": 15804,
+          "cash": 17482
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy25-q3",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/press-release-webcast",
+      "document": "Microsoft FY25 Q3 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-04-30",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 70066,
+          "grossProfit": 48147,
+          "operatingIncome": 32000,
+          "ocf": 37044,
+          "capex": 16745,
+          "cash": 28828
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy26-q1",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q1/press-release-webcast",
+      "document": "Microsoft FY26 Q1 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2025-10-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "FY26 Q1",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 77673,
+          "grossProfit": 53630,
+          "operatingIncome": 37961,
+          "ocf": 45057,
+          "capex": 19394,
+          "cash": 28849
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy26-q2",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast",
+      "document": "Microsoft FY26 Q2 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-01-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 81273,
+          "grossProfit": 55295,
+          "operatingIncome": 38275,
+          "ocf": 35758,
+          "capex": 29876,
+          "cash": 24296
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy26-q3",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast",
+      "document": "Microsoft FY26 Q3 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 82886,
+          "grossProfit": 56058,
+          "operatingIncome": 38398,
+          "ocf": 46679,
+          "capex": 30876,
+          "cash": 32105
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-fy26-q4",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast",
+      "document": "Microsoft FY26 Q4 Earnings Release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "grossProfit": "Income statements, Gross margin",
+        "cash": "Cash flow statements, Cash and cash equivalents at end of period"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 90007,
+          "grossProfit": 60482,
+          "operatingIncome": 40603,
+          "ocf": 55441,
+          "capex": 35802,
+          "cash": 20935
+        }
+      }
+    ]
+  }
+]

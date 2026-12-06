@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Coverage for the normalized Microsoft seed includes two fiscal quarters and six source facts per quarter, plus one derived FCF per quarter. The complete catalog contains 110 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 180 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 | Priority | Data gap | Conclusions affected |
 |---|---|---|

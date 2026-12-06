@@ -85,9 +85,9 @@ async function checkPage(browser, url) {
     await page.locator('[data-network-entity="MSFT"]').dispatchEvent("click");
     await page.locator("#tabBtnFinancials").click();
     const observed = page.locator("[data-research-observations]");
-    assert.match(await observed.innerText(), /76,441/);
+    assert.match(await observed.innerText(), /90,007/);
     assert.equal(await observed.getByRole("link").first().getAttribute("href"),
-      "https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast");
+      "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast");
 
     await page.locator('[data-network-entity="AMZN"]').dispatchEvent("click");
     await page.locator("#tabBtnFinancials").click();
