@@ -1,0 +1,37 @@
+{
+  "source": {
+    "id": "crwv-2026-q3",
+    "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/",
+    "document": "CoreWeave Reports Strong Third Quarter 2026 Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-11-10",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "CRWV",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "Q3 2026",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 3661,
+        "operatingIncome": 207,
+        "cash": 4122,
+        "shortTermInvestments": 62
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "Q3 2025",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "revenue": 1365,
+        "operatingIncome": 52
+      }
+    }
+  ]
+}

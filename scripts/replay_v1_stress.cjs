@@ -4,11 +4,16 @@ const path = require("node:path");
 const engine = require("../engine/contagion_engine");
 const entities = require("../data/entities.json");
 const transactions = require("../data/transactions.json");
+const { normalize } = require("../engine/financial_observations");
+const catalog = path.join(__dirname, "../data/research");
+const researchObservations = fs.readdirSync(catalog).filter(file => file.endsWith(".json")).sort()
+  .flatMap(file => JSON.parse(fs.readFileSync(path.join(catalog, file), "utf8"))).flatMap(normalize);
 
 const demandExposure = Object.fromEntries(["MSFT", "AMZN", "GOOGL", "META", "CRWV", "NBIS", "APLD", "CORZ"]
   .map(id => [id, 1]));
 const assumptions = {
   baseline: {},
+  sourceCalibratedOpening: { researchOpeningAsOf: "2026-12-06", researchObservations },
   hyperscalerCapexReduction: { overrides: {
     AMZN: { capexByQuarter: { "2027Q1": 45, "2027Q2": 45, "2027Q3": 45, "2027Q4": 45 } }
   } },
@@ -49,11 +54,11 @@ for (const [id, assumption] of Object.entries(assumptions)) {
     .map(quarter => [quarter, result.timeline[quarter].contagionLog]));
   const horizons = Object.keys(contagionByQuarter);
   const terminal = result.timeline[horizons.at(-1)];
-  const selectedEntities = ["AMZN", "CRWV", "NBIS", "CORZ"].map(entityId => {
+  const selectedEntities = ["AMZN", "CRWV", "NBIS", "CORZ", "META", "MSFT"].map(entityId => {
     const quarters = horizons.map(quarter => {
       const state = result.timeline[quarter].entities[entityId];
       return { quarter, revenue: state.revenue, capex: state.capex, fcf: state.fcf,
-        cashOnHand: state.cashOnHand, netFundingRequirement: state.requiredFinancing };
+        cashOnHand: state.cashOnHand, researchOpening: state.researchOpening, netFundingRequirement: state.requiredFinancing };
     });
     return { entityId, quarters };
   });

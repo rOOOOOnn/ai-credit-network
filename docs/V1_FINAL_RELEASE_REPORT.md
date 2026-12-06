@@ -12,10 +12,12 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 - [Stress results](V1_STRESS_TEST_REPORT.md)
 - [Research readiness](V1_RESEARCH_READINESS_ASSESSMENT.md)
 
-The main open acceptance items are company histories, facility and asset provenance, complete source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
+The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 22 normalized observations from five issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 53 normalized observations from six issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Windows and macOS verification is configured in GitHub Actions and remains pending for the candidate.
 
 Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the candidate engine.
+
+A source-calibrated replay uses same-period cash, revenue and operating cash flow published by December 6, 2026 where the catalog has a coherent set. The remaining opening fields and eligible issuers retain documented baseline inputs.

@@ -86,3 +86,16 @@ assert.equal(historicalScore(link), before.fragilityScore, "Undated market obser
 assert.ok(historicalScore({ ...link, secondaryPriceDate: "2025-06-30" }) > before.fragilityScore);
 assert.equal(historicalScore({ ...link, secondaryPriceDate: "2025-07-01" }), before.fragilityScore);
 console.log("Historical fragility excludes undated and forward-dated market observations");
+
+const current = observations.normalize(require("../data/research/msft-fy27-q1.json"));
+const openingInput = { researchObservations: current, researchOpeningAsOf: "2026-12-06", forecastQuarters: 1 };
+const anchored = engine.runSimulation([msft], [], openingInput).timeline["2026Q4"].entities.MSFT;
+assert.equal(anchored.begCash, 20.281);
+assert.equal(anchored.priorQuarterRevenue, 92.279);
+assert.equal(anchored.researchOpening.inputs.ocf.value, 58000);
+const beforePublication = engine.runSimulation([msft], [], { ...openingInput, researchOpeningAsOf: "2026-10-27" });
+assert.equal(beforePublication.timeline["2026Q4"].entities.MSFT.researchOpening, undefined);
+const mismatched = current.map(row => row.metricId === "ocf" ? { ...row, periodStart: "2026-07-02" } : row);
+assert.equal(observations.openingAtDate(mismatched, "MSFT", "2026Q3", "2026-12-06"), null);
+assert.throws(() => engine.runSimulation([msft], [], { ...openingInput, researchOpeningAsOf: "2027-01-01" }), /opening window/);
+console.log("Published coherent observations feed the forecast opening without forward disclosure leakage");

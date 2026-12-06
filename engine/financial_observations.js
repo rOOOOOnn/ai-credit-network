@@ -86,5 +86,18 @@
     return latest;
   }
 
-  return { normalize, validate, atDate, definitions, isDate };
+  function openingAtDate(rows, entityId, quarter, cutoff) {
+    const eligible = rows.filter(row => row.quarter === quarter && /^[AC]$/.test(row.evidenceClass));
+    const dates = [...new Set(eligible.filter(row => row.entityId === entityId).map(row => row.periodEnd))].sort().reverse();
+    for (const periodEnd of dates) {
+      const snapshot = atDate(eligible.filter(row => row.periodEnd === periodEnd), entityId, cutoff);
+      const { cash, revenue, ocf } = snapshot;
+      if (!cash || !revenue || !ocf || revenue.periodStart !== ocf.periodStart ||
+          cash.value < 0 || revenue.value <= 0) continue;
+      return { cash, revenue, ocf };
+    }
+    return null;
+  }
+
+  return { normalize, validate, atDate, openingAtDate, definitions, isDate };
 });

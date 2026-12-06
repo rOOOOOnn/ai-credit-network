@@ -1359,6 +1359,19 @@
       const observedEnd = entity.financials?.["2026Q3"]?.periodEnd;
       return [entity.id, (useAudit4Contracts || entity.id === "ANTHROPIC") && liquidity && (!observedEnd || liquidity.asOf >= observedEnd) ? liquidity : null];
     }));
+    const researchOpening = new Map();
+    if (options.researchOpeningAsOf != null) {
+      const date = options.researchOpeningAsOf;
+      const openingQuarter = QUARTERS_HIST.at(-1);
+      if (!financialObservations || !financialObservations.isDate(date) ||
+          date < quarterEndDate(openingQuarter) || date > quarterEndDate(QUARTER_PARTIAL)) {
+        throw new RangeError("Research opening requires observations and a date within the forecast opening window");
+      }
+      for (const entity of entities) {
+        const anchor = financialObservations.openingAtDate(options.researchObservations, entity.id, openingQuarter, date);
+        if (anchor) researchOpening.set(entity.id, anchor);
+      }
+    }
     const ocfCalibById = {};
     const hasCoreFinancials = {};
     entities.forEach(e => {
@@ -1373,9 +1386,13 @@
         : originalQ3;
       const bridge = useAudit4Contracts ? e.audit4CashFlowBridge : null;
       const quarterlyCash = auditCashFlowObservation(bridge);
-      const q3 = existingQ3 && quarterlyCash
+      const baselineQ3 = existingQ3 && quarterlyCash
         ? { ...existingQ3, ocf: quarterlyCash.ocf, ...e.audit4ForecastCalibration }
         : existingQ3;
+      const anchor = researchOpening.get(e.id);
+      const q3 = anchor ? { ...baselineQ3,
+        cash: anchor.cash.value / 1000, revenue: anchor.revenue.value / 1000, ocf: anchor.ocf.value / 1000
+      } : baselineQ3;
       const p = e.defaults || {};
       const hasCashAndRev = Boolean(q3 && q3.cash !== null && q3.cash !== undefined && q3.revenue !== null && q3.revenue !== undefined);
       hasCoreFinancials[e.id] = hasCashAndRev;
@@ -1698,14 +1715,15 @@
         const investmentSale = money(eligibleInvestments * Math.min(1,
           nonnegative(ov?.openingInvestmentSaleFraction ?? options.openingInvestmentSaleFraction)));
         const legacyOpening = !useAudit4Contracts && q === QUARTER_PARTIAL ? e.legacyForecastOpening : null;
-        const begCash = legacyOpening?.cash ?? (liquidityOpening ? liquidityOpening.cashAndEquivalents : disclosedOpening ? disclosedOpening.cashAtQ3 : prev.cash !== null && prev.cash !== undefined ? prev.cash : (ov && ov.cash !== undefined ? Number(ov.cash) : (p.minCash ? p.minCash * 2 : 1.0)));
+        const researchAnchor = q === QUARTER_PARTIAL ? researchOpening.get(e.id) : null;
+        const begCash = (researchAnchor ? researchAnchor.cash.value / 1000 : null) ?? legacyOpening?.cash ?? (liquidityOpening ? liquidityOpening.cashAndEquivalents : disclosedOpening ? disclosedOpening.cashAtQ3 : prev.cash !== null && prev.cash !== undefined ? prev.cash : (ov && ov.cash !== undefined ? Number(ov.cash) : (p.minCash ? p.minCash * 2 : 1.0)));
         const fiscalOpening = q === QUARTER_PARTIAL ? openingFiscal.get(e.id) : null;
         const verifiedOpeningPrincipal = useAudit4Contracts && q === QUARTER_PARTIAL &&
           e.audit4BalanceSheetEvidence?.asOf === "2026-09-30" ? e.audit4BalanceSheetEvidence.borrowingsPrincipal : null;
         const begDebt = legacyOpening?.debt ?? verifiedOpeningPrincipal ?? (fiscalOpening ? money(fiscalOpening.borrowingsPrincipal ?? (fiscalOpening.currentBorrowings + fiscalOpening.nonCurrentBorrowings))
           : disclosedOpening ? disclosedOpening.principalAtQ3 : prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0));
         const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
-        const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
+        const priorQuarterRevenue = (researchAnchor ? researchAnchor.revenue.value / 1000 : null) ?? fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
         const prevRev = Math.max(0, (prev.commercialNeutralRevenue ?? priorQuarterRevenue) - (prev.gpuUtilizationRevenueAdjustment ?? 0) -
           (prev.workoutInvestment?.revenueAdjustment ?? 0) +
           (prev.contractDemandRevenueLoss ?? 0) + (prev.scenarioCapacityRevenueLoss ?? 0));
@@ -2518,6 +2536,7 @@
           gpuUtilizationRevenueAdjustment,
           gpuUtilizationRate: closingFleetCost > 0 ? gpuUtilization : null,
           openingInvestmentSale: investmentSale,
+          ...(researchAnchor ? { researchOpening: { asOf: options.researchOpeningAsOf, inputs: researchAnchor } } : {}),
           openingLiquidityDisclosure: liquidityOpening || null,
           openingFiscalCashFlowDisclosure: fiscalOpening || null,
           laterFiscalDisclosure: useAudit4Contracts && e.audit4LaterFiscalDisclosure?.disclosedDate <= quarterEndDate(q) ? e.audit4LaterFiscalDisclosure : null,

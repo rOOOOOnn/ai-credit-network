@@ -1,0 +1,34 @@
+{
+  "source": {
+    "id": "apld-fy27-q1",
+    "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000057/apldq127earningsrelease.htm",
+    "document": "Applied Digital Reports Fiscal First Quarter 2027 Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-10-07",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "APLD",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "FY27 Q1",
+      "periodStart": "2026-06-01",
+      "periodEnd": "2026-08-31",
+      "values": {
+        "revenue": 341.875,
+        "cash": 2949.909
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "FY26 Q1",
+      "periodStart": "2025-06-01",
+      "periodEnd": "2025-08-31",
+      "values": {
+        "revenue": 80.934
+      }
+    }
+  ]
+}
