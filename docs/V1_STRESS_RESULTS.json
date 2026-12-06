@@ -46753,6 +46753,5297 @@
         ]
       }
     },
+    "coreWeaveCollateralSaleDelay0": {
+      "inputs": {
+        "forecastQuarters": 9,
+        "gpuCollateralHaircut": 0.35,
+        "collateralTerms": {
+          "CRWV_DDTL20": {
+            "eligibleCollateralValue": 4,
+            "maintenanceLtv": 0.8,
+            "liquidationHaircut": 0.25,
+            "recoveryDelayQuarters": 0,
+            "recoveryDiscountRate": 0.2
+          }
+        }
+      },
+      "defaults": [
+        {
+          "entityId": "AMZN",
+          "quarter": "2027Q2"
+        },
+        {
+          "entityId": "APLD",
+          "quarter": "2028Q1"
+        },
+        {
+          "entityId": "CORZ",
+          "quarter": "2028Q2"
+        },
+        {
+          "entityId": "CRWV",
+          "quarter": "2027Q1"
+        },
+        {
+          "entityId": "DLR",
+          "quarter": "2027Q3"
+        },
+        {
+          "entityId": "NBIS",
+          "quarter": "2027Q1"
+        },
+        {
+          "entityId": "OPENAI",
+          "quarter": "2027Q4"
+        },
+        {
+          "entityId": "ORCL",
+          "quarter": "2028Q1"
+        }
+      ],
+      "terminalPool": {
+        "openingCapacity": 250,
+        "issuanceThisQuarter": 0,
+        "committedDrawsThisQuarter": 0,
+        "repaymentsThisQuarter": 0.3711,
+        "interestReceivedThisQuarter": 0.6765,
+        "trackedFundedLoanAssets": 55.3392,
+        "unattributedPoolAssets": 0,
+        "modeledNav": 312.5567,
+        "loanAllowance": 1.148,
+        "cumulativeDrawdowns": 2.5512,
+        "cumulativeRepayments": 3.514,
+        "cumulativeInterest": 6.2547,
+        "reservedUndrawn": 0.12,
+        "remainingScenarioCapacity": 257.2175,
+        "originationCapitalHeadroom": null,
+        "availableForNewIssuance": 257.0975
+      },
+      "selectedEntities": [
+        {
+          "entityId": "AMZN",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 208.9665,
+              "capex": 72,
+              "fcf": -26.8665,
+              "cashOnHand": 25.9165,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 215.1167,
+              "capex": 70.25,
+              "fcf": -22.7356,
+              "cashOnHand": 0.1809,
+              "netFundingRequirement": 14.8191
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 220.4406,
+              "capex": 68.5,
+              "fcf": -18.7144,
+              "cashOnHand": 0,
+              "netFundingRequirement": 36.5335
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 225.0282,
+              "capex": 0,
+              "fcf": 51.6006,
+              "cashOnHand": 47.0671,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 225.6287,
+              "capex": 0,
+              "fcf": 51.632,
+              "cashOnHand": 90.6991,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 228.9981,
+              "capex": 0,
+              "fcf": 52.9394,
+              "cashOnHand": 140.6385,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 231.8731,
+              "capex": 0,
+              "fcf": 54.066,
+              "cashOnHand": 191.7045,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 234.3206,
+              "capex": 0,
+              "fcf": 55.0291,
+              "cashOnHand": 243.7336,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 236.4001,
+              "capex": 0,
+              "fcf": 55.8515,
+              "cashOnHand": 296.5851,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "CRWV",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 4.0992,
+              "capex": 5.2,
+              "fcf": -3.043,
+              "cashOnHand": 0.279,
+              "netFundingRequirement": 0.967
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 4.5128,
+              "capex": 5.2,
+              "fcf": -2.5548,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.3218
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 4.8957,
+              "capex": 0,
+              "fcf": 2.8643,
+              "cashOnHand": 0,
+              "netFundingRequirement": 2.2575
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 5.245,
+              "capex": 0,
+              "fcf": 2.9434,
+              "cashOnHand": 1.8859,
+              "netFundingRequirement": 0.1141
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 4.7235,
+              "capex": 0,
+              "fcf": 2.6752,
+              "cashOnHand": 3.7611,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 4.9643,
+              "capex": 0,
+              "fcf": 2.6982,
+              "cashOnHand": 4.5203,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 5.1579,
+              "capex": 0,
+              "fcf": 2.8229,
+              "cashOnHand": 6.5432,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 5.4495,
+              "capex": 0,
+              "fcf": 3.0137,
+              "cashOnHand": 8.7569,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 5.6883,
+              "capex": 0,
+              "fcf": 3.1304,
+              "cashOnHand": 11.0873,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "NBIS",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 1.2554,
+              "capex": 5.8,
+              "fcf": -6.0461,
+              "cashOnHand": 1.3335,
+              "netFundingRequirement": 0.1665
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 1.551,
+              "capex": 5.8,
+              "fcf": -5.6953,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.9078
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 1.8581,
+              "capex": 0,
+              "fcf": 0.2502,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.6576
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 2.1675,
+              "capex": 0,
+              "fcf": 0.395,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.2626
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 2.471,
+              "capex": 0,
+              "fcf": 0.5084,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.7542
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 2.7619,
+              "capex": 0,
+              "fcf": 0.6025,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.1517
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 3.0353,
+              "capex": 0,
+              "fcf": 0.7129,
+              "cashOnHand": 0,
+              "netFundingRequirement": 3.4388
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 3.288,
+              "capex": 0,
+              "fcf": 0.8134,
+              "cashOnHand": 0,
+              "netFundingRequirement": 2.6254
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 3.5182,
+              "capex": 0,
+              "fcf": 0.9049,
+              "cashOnHand": 0,
+              "netFundingRequirement": 1.7205
+            }
+          ]
+        },
+        {
+          "entityId": "CORZ",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 0.2445,
+              "capex": 0.2,
+              "fcf": -0.1304,
+              "cashOnHand": 0.6735,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 0.2187,
+              "capex": 0.2,
+              "fcf": -0.1409,
+              "cashOnHand": 0.5326,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 0.2277,
+              "capex": 0.2,
+              "fcf": -0.138,
+              "cashOnHand": 0.3946,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 0.2355,
+              "capex": 0.2,
+              "fcf": -0.1354,
+              "cashOnHand": 0.2592,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 0.2423,
+              "capex": 0.2,
+              "fcf": -0.1332,
+              "cashOnHand": 0.126,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 0.2482,
+              "capex": 0.2,
+              "fcf": -0.1313,
+              "cashOnHand": 0,
+              "netFundingRequirement": 0.1053
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 0.2532,
+              "capex": 0.2,
+              "fcf": -0.0947,
+              "cashOnHand": 0,
+              "netFundingRequirement": 0.2
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 0.2575,
+              "capex": 0,
+              "fcf": 0.1393,
+              "cashOnHand": 0.1393,
+              "netFundingRequirement": 0.0607
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 0.2612,
+              "capex": 0,
+              "fcf": 0.1405,
+              "cashOnHand": 0.2798,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "META",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 68.1541,
+              "capex": 34,
+              "fcf": 0.9111,
+              "cashOnHand": 11.3331,
+              "netFundingRequirement": 6.6669
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 71.3062,
+              "capex": 34,
+              "fcf": 2.8919,
+              "cashOnHand": 13.425,
+              "netFundingRequirement": 4.575
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 74.0794,
+              "capex": 34,
+              "fcf": 4.6356,
+              "cashOnHand": 17.2606,
+              "netFundingRequirement": 0.7394
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 76.502,
+              "capex": 34,
+              "fcf": 6.16,
+              "cashOnHand": 22.6206,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 78.6058,
+              "capex": 34,
+              "fcf": 7.485,
+              "cashOnHand": 29.3056,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 80.4235,
+              "capex": 34,
+              "fcf": 8.6311,
+              "cashOnHand": 37.1367,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 81.9874,
+              "capex": 34,
+              "fcf": 9.6183,
+              "cashOnHand": 45.955,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 83.328,
+              "capex": 34,
+              "fcf": 10.4658,
+              "cashOnHand": 55.6208,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 84.4738,
+              "capex": 34,
+              "fcf": 11.1914,
+              "cashOnHand": 66.0122,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "MSFT",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 96.4316,
+              "capex": 44,
+              "fcf": 16.6472,
+              "cashOnHand": 34.7115,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 100.0417,
+              "capex": 44,
+              "fcf": 18.5656,
+              "cashOnHand": 51.047,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 103.2843,
+              "capex": 44,
+              "fcf": 20.3924,
+              "cashOnHand": 69.1956,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 106.0179,
+              "capex": 44,
+              "fcf": 21.8874,
+              "cashOnHand": 88.7867,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 102.4033,
+              "capex": 44,
+              "fcf": 19.3889,
+              "cashOnHand": 105.8649,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 104.4543,
+              "capex": 44,
+              "fcf": 20.5191,
+              "cashOnHand": 124.0589,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 106.2116,
+              "capex": 44,
+              "fcf": 21.4908,
+              "cashOnHand": 143.21,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 107.7128,
+              "capex": 44,
+              "fcf": 22.3246,
+              "cashOnHand": 163.3624,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 108.9921,
+              "capex": 44,
+              "fcf": 23.0368,
+              "cashOnHand": 184.2141,
+              "netFundingRequirement": 0
+            }
+          ]
+        }
+      ],
+      "eventLedger": [
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL10",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL10",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 1.139,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.139,
+          "lgd": 0.45,
+          "recognizedLoss": 0.5126,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.6264,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL20",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL20",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.796,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.796,
+          "lgd": 0.45,
+          "recognizedLoss": 0.3807,
+          "collateralRecovery": 1.95,
+          "expectedRecovery": 2.4153,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL21",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL21",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.494,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.494,
+          "lgd": 0.45,
+          "recognizedLoss": 1.1223,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.3717,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL30",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL30",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.323,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.323,
+          "lgd": 0.45,
+          "recognizedLoss": 1.0454,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.2776,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL50",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL50",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 2.749,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.749,
+          "lgd": 0.45,
+          "recognizedLoss": 1.237,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.512,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL55",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL55",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 1.555,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.555,
+          "lgd": 0.45,
+          "recognizedLoss": 0.6997,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.8553,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_RCF_DISCLOSED",
+          "quarter": "2027Q1",
+          "txId": "CRWV_RCF_DISCLOSED",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 1.954,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.954,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8793,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0747,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_FEB30",
+          "quarter": "2027Q1",
+          "txId": "NBIS_FEB30",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 3.795,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.795,
+          "lgd": 0.45,
+          "recognizedLoss": 1.7078,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.0872,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_FEB34",
+          "quarter": "2027Q1",
+          "txId": "NBIS_FEB34",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 2.875,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.875,
+          "lgd": 0.45,
+          "recognizedLoss": 1.2937,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.5813,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_JUN29",
+          "quarter": "2027Q1",
+          "txId": "NBIS_JUN29",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.105,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.105,
+          "lgd": 0.45,
+          "recognizedLoss": 0.0473,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.0577,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_JUN31",
+          "quarter": "2027Q1",
+          "txId": "NBIS_JUN31",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.1094,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.1094,
+          "lgd": 0.45,
+          "recognizedLoss": 0.0492,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.0602,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_MAR31",
+          "quarter": "2027Q1",
+          "txId": "NBIS_MAR31",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 3.105,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.105,
+          "lgd": 0.45,
+          "recognizedLoss": 1.3973,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.7077,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_MAR33",
+          "quarter": "2027Q1",
+          "txId": "NBIS_MAR33",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 2.1,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.1,
+          "lgd": 0.45,
+          "recognizedLoss": 0.945,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.155,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_SEP30",
+          "quarter": "2027Q1",
+          "txId": "NBIS_SEP30",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 1.8184,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.8184,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8183,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0001,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_SEP32",
+          "quarter": "2027Q1",
+          "txId": "NBIS_SEP32",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 1.8184,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.8184,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8183,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0001,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_TERM",
+          "quarter": "2027Q1",
+          "txId": "NBIS_TERM",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 0.6598,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.6598,
+          "lgd": 0.45,
+          "recognizedLoss": 0.2969,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.3629,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_RCF_2023",
+          "quarter": "2027Q2",
+          "txId": "AMZN_RCF_2023",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 15,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 15,
+          "lgd": 0.45,
+          "recognizedLoss": 6.75,
+          "collateralRecovery": null,
+          "expectedRecovery": 8.25,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_RCF_2026",
+          "quarter": "2027Q2",
+          "txId": "AMZN_RCF_2026",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 5,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 5,
+          "lgd": 0.45,
+          "recognizedLoss": 2.25,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.75,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_TERM_2026",
+          "quarter": "2027Q2",
+          "txId": "AMZN_TERM_2026",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 17.5,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 17.5,
+          "lgd": 0.45,
+          "recognizedLoss": 7.875,
+          "collateralRecovery": null,
+          "expectedRecovery": 9.625,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q3-DLR_GLOBAL_RCF",
+          "quarter": "2027Q3",
+          "txId": "DLR_GLOBAL_RCF",
+          "borrower": "DLR",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 4.3692,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 4.3692,
+          "lgd": 0.45,
+          "recognizedLoss": 1.9661,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.4031,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q4-TX06A",
+          "quarter": "2027Q4",
+          "txId": "TX06A",
+          "borrower": "OPENAI",
+          "lender": "JPM",
+          "type": "Direct Loan",
+          "fundedEAD": 0.3733,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.3733,
+          "lgd": 0.45,
+          "recognizedLoss": 0.168,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.2053,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q4-TX06B",
+          "quarter": "2027Q4",
+          "txId": "TX06B",
+          "borrower": "OPENAI",
+          "lender": "PRIVATE_CREDIT_OCEAN",
+          "type": "Direct Loan",
+          "fundedEAD": 2.5512,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.5512,
+          "lgd": 0.45,
+          "recognizedLoss": 1.148,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.4032,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q1-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 0,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q1",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6666,
+          "totalEAD": 11.6666,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.7499,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q1"
+        },
+        {
+          "defaultEventId": "DEF-2028Q1-ORCL_RCF_2026",
+          "quarter": "2028Q1",
+          "txId": "ORCL_RCF_2026",
+          "borrower": "ORCL",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 10,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 10,
+          "lgd": 0.45,
+          "recognizedLoss": 4.5,
+          "collateralRecovery": null,
+          "expectedRecovery": 5.5,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_CONVERTIBLE_2029",
+          "quarter": "2028Q2",
+          "txId": "CORZ_CONVERTIBLE_2029",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.46,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.46,
+          "lgd": 0.45,
+          "recognizedLoss": 0.207,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.253,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_CONVERTIBLE_2031",
+          "quarter": "2028Q2",
+          "txId": "CORZ_CONVERTIBLE_2031",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.625,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.625,
+          "lgd": 0.45,
+          "recognizedLoss": 0.2813,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.3437,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_RCF_2026",
+          "quarter": "2028Q2",
+          "txId": "CORZ_RCF_2026",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 0.1,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.1,
+          "lgd": 0.45,
+          "recognizedLoss": 0.045,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.055,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_SECURED_2031",
+          "quarter": "2028Q2",
+          "txId": "CORZ_SECURED_2031",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Corporate Bond",
+          "fundedEAD": 3.3,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.3,
+          "lgd": 0.45,
+          "recognizedLoss": 1.485,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.815,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q2-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 1,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q2",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6667,
+          "totalEAD": 11.6667,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.75,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q2"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q3-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 2,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q3",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6667,
+          "totalEAD": 11.6667,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.75,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q3"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q4-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 3,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q4",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6666,
+          "totalEAD": 11.6666,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.7499,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q4"
+        }
+      ],
+      "contagionByQuarter": {
+        "2026Q4": [],
+        "2027Q1": [
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL10",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $1.14B with 45% residual LGD)",
+            "impactB": 0.5126
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL20",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.80B with 45% residual LGD)",
+            "impactB": 0.3807
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL21",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.49B with 45% residual LGD)",
+            "impactB": 1.1223
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL30",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.32B with 45% residual LGD)",
+            "impactB": 1.0454
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL50",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $2.75B with 45% residual LGD)",
+            "impactB": 1.237
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL55",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $1.55B with 45% residual LGD)",
+            "impactB": 0.6997
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_RCF_DISCLOSED",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $1.95B with 45% residual LGD)",
+            "impactB": 0.8793
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05A",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0803,
+            "impactB": 0.0803
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05A",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0487,
+            "permanentRevenueLoss": 0.0162,
+            "impactB": 0.0649
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05B",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.027,
+            "impactB": 0.027
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05B",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0163,
+            "permanentRevenueLoss": 0.0055,
+            "impactB": 0.0218
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05C",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0432,
+            "impactB": 0.0432
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05C",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0262,
+            "permanentRevenueLoss": 0.0087,
+            "impactB": 0.0349
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX22",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 1.6
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX23",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0315,
+            "impactB": 0.0315
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX23",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.019,
+            "permanentRevenueLoss": 0.0064,
+            "impactB": 0.0254
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "CRWV",
+            "to": "MSFT",
+            "txId": "TX25",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0482,
+            "impactB": 0.0482
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "CRWV",
+            "to": "MSFT",
+            "txId": "TX25",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0292,
+            "permanentRevenueLoss": 0.0097,
+            "impactB": 0.0389
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.4075
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "NBIS",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0018,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.7058
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_FEB30",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $3.79B with 45% residual LGD)",
+            "impactB": 1.7078
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_FEB34",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $2.88B with 45% residual LGD)",
+            "impactB": 1.2937
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_JUN29",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.10B with 45% residual LGD)",
+            "impactB": 0.0473
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_JUN31",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.11B with 45% residual LGD)",
+            "impactB": 0.0492
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_MAR31",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $3.10B with 45% residual LGD)",
+            "impactB": 1.3973
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_MAR33",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $2.10B with 45% residual LGD)",
+            "impactB": 0.945
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_SEP30",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $1.82B with 45% residual LGD)",
+            "impactB": 0.8183
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_SEP32",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $1.82B with 45% residual LGD)",
+            "impactB": 0.8183
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_TERM",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.66B with 45% residual LGD)",
+            "impactB": 0.2969
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NVDA",
+            "txId": "TX49",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 1.6
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "APLD",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "CRWV",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0411,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 16.4479
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.4075
+          }
+        ],
+        "2027Q2": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_RCF_2023",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $15.00B with 45% residual LGD)",
+            "impactB": 6.75
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $5.00B with 45% residual LGD)",
+            "impactB": 2.25
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_TERM_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $17.50B with 45% residual LGD)",
+            "impactB": 7.875
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04A",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.1417,
+            "impactB": 0.1417
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04A",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.1031,
+            "permanentRevenueLoss": 0.0343,
+            "impactB": 0.1374
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04B",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.3255,
+            "impactB": 0.3255
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04B",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.2366,
+            "permanentRevenueLoss": 0.0789,
+            "impactB": 0.3155
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "AMZN",
+            "to": "ANTHROPIC",
+            "txId": "TX13",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.2817,
+            "impactB": 0.2817
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "AMZN",
+            "to": "ANTHROPIC",
+            "txId": "TX13",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.2048,
+            "permanentRevenueLoss": 0.0682,
+            "impactB": 0.273
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "GOOGL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "META",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "ORCL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2027Q3": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "DLR",
+            "to": "DLR",
+            "txId": "DLR_GLOBAL_RCF",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $4.37B with 45% residual LGD)",
+            "impactB": 1.9661
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "DLR",
+            "to": "EQIX",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2027Q4": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX01",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 9.6
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "JPM",
+            "txId": "TX06A",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.37B with 45% residual LGD)",
+            "impactB": 0.168
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "PRIVATE_CREDIT_OCEAN",
+            "txId": "TX06B",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $2.55B with 45% residual LGD)",
+            "impactB": 1.148
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "SOFTBANK",
+            "txId": "TX07",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 32
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX08",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 24
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX09",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 40
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "OPENAI",
+            "to": "SPCX_XAI",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0125,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 5
+          },
+          {
+            "hop": 2,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: Crisis Hardware Cut (-40%)",
+            "impactB": 0.8444
+          }
+        ],
+        "2028Q1": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Switching/Migration Cost (Sub 30%)",
+            "migrationCashCost": 0.0441,
+            "impactB": 0.0441
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0298,
+            "permanentRevenueLoss": 0.0099,
+            "impactB": 0.0397
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.043,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 17.2019
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.3991
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "NBIS",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0016,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.6598
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "ORCL",
+            "to": "ORCL",
+            "txId": "ORCL_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $10.00B with 45% residual LGD)",
+            "impactB": 4.5
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "ORCL",
+            "to": "OPENAI",
+            "txId": "TX03",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 1.26,
+            "impactB": 1.26
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "ORCL",
+            "to": "OPENAI",
+            "txId": "TX03",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.9159,
+            "permanentRevenueLoss": 0.3053,
+            "impactB": 1.2212
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "ORCL",
+            "to": "GOOGL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "ORCL",
+            "to": "META",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2028Q2": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0149,
+            "permanentRevenueLoss": 0.0049,
+            "impactB": 0.0198
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_CONVERTIBLE_2029",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.46B with 45% residual LGD)",
+            "impactB": 0.207
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_CONVERTIBLE_2031",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.63B with 45% residual LGD)",
+            "impactB": 0.2813
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.10B with 45% residual LGD)",
+            "impactB": 0.045
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_SECURED_2031",
+            "channel": "L1 Direct Financial: Corporate Bond Credit Loss (EAD $3.30B with 45% residual LGD)",
+            "impactB": 1.485
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Switching/Migration Cost (Sub 25%)",
+            "migrationCashCost": 0.0496,
+            "impactB": 0.0496
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0478,
+            "permanentRevenueLoss": 0.016,
+            "impactB": 0.0638
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ],
+        "2028Q3": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0239,
+            "permanentRevenueLoss": 0.008,
+            "impactB": 0.0319
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ],
+        "2028Q4": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ]
+      }
+    },
+    "coreWeaveCollateralSaleDelay4": {
+      "inputs": {
+        "forecastQuarters": 9,
+        "gpuCollateralHaircut": 0.35,
+        "collateralTerms": {
+          "CRWV_DDTL20": {
+            "eligibleCollateralValue": 4,
+            "maintenanceLtv": 0.8,
+            "liquidationHaircut": 0.25,
+            "recoveryDelayQuarters": 4,
+            "recoveryDiscountRate": 0.2
+          }
+        }
+      },
+      "defaults": [
+        {
+          "entityId": "AMZN",
+          "quarter": "2027Q2"
+        },
+        {
+          "entityId": "APLD",
+          "quarter": "2028Q1"
+        },
+        {
+          "entityId": "CORZ",
+          "quarter": "2028Q2"
+        },
+        {
+          "entityId": "CRWV",
+          "quarter": "2027Q1"
+        },
+        {
+          "entityId": "DLR",
+          "quarter": "2027Q3"
+        },
+        {
+          "entityId": "NBIS",
+          "quarter": "2027Q1"
+        },
+        {
+          "entityId": "OPENAI",
+          "quarter": "2027Q4"
+        },
+        {
+          "entityId": "ORCL",
+          "quarter": "2028Q1"
+        }
+      ],
+      "terminalPool": {
+        "openingCapacity": 250,
+        "issuanceThisQuarter": 0,
+        "committedDrawsThisQuarter": 0,
+        "repaymentsThisQuarter": 0.3711,
+        "interestReceivedThisQuarter": 0.6765,
+        "trackedFundedLoanAssets": 55.3392,
+        "unattributedPoolAssets": 0,
+        "modeledNav": 312.5567,
+        "loanAllowance": 1.148,
+        "cumulativeDrawdowns": 2.5512,
+        "cumulativeRepayments": 3.514,
+        "cumulativeInterest": 6.2547,
+        "reservedUndrawn": 0.12,
+        "remainingScenarioCapacity": 257.2175,
+        "originationCapitalHeadroom": null,
+        "availableForNewIssuance": 257.0975
+      },
+      "selectedEntities": [
+        {
+          "entityId": "AMZN",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 208.9665,
+              "capex": 72,
+              "fcf": -26.8665,
+              "cashOnHand": 25.9165,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 215.1167,
+              "capex": 70.25,
+              "fcf": -22.7356,
+              "cashOnHand": 0.1809,
+              "netFundingRequirement": 14.8191
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 220.4406,
+              "capex": 68.5,
+              "fcf": -18.7144,
+              "cashOnHand": 0,
+              "netFundingRequirement": 36.5335
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 225.0282,
+              "capex": 0,
+              "fcf": 51.6006,
+              "cashOnHand": 47.0671,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 225.6287,
+              "capex": 0,
+              "fcf": 51.632,
+              "cashOnHand": 90.6991,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 228.9981,
+              "capex": 0,
+              "fcf": 52.9394,
+              "cashOnHand": 140.6385,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 231.8731,
+              "capex": 0,
+              "fcf": 54.066,
+              "cashOnHand": 191.7045,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 234.3206,
+              "capex": 0,
+              "fcf": 55.0291,
+              "cashOnHand": 243.7336,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 236.4001,
+              "capex": 0,
+              "fcf": 55.8515,
+              "cashOnHand": 296.5851,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "CRWV",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 4.0992,
+              "capex": 5.2,
+              "fcf": -3.043,
+              "cashOnHand": 0.279,
+              "netFundingRequirement": 0.967
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 4.5128,
+              "capex": 5.2,
+              "fcf": -2.5548,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.3218
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 4.8957,
+              "capex": 0,
+              "fcf": 2.8643,
+              "cashOnHand": 0,
+              "netFundingRequirement": 2.2575
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 5.245,
+              "capex": 0,
+              "fcf": 2.9434,
+              "cashOnHand": 1.8859,
+              "netFundingRequirement": 0.1141
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 4.7235,
+              "capex": 0,
+              "fcf": 2.6752,
+              "cashOnHand": 3.7611,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 4.9643,
+              "capex": 0,
+              "fcf": 2.6982,
+              "cashOnHand": 4.5203,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 5.1579,
+              "capex": 0,
+              "fcf": 2.8229,
+              "cashOnHand": 6.5432,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 5.4495,
+              "capex": 0,
+              "fcf": 3.0137,
+              "cashOnHand": 8.7569,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 5.6883,
+              "capex": 0,
+              "fcf": 3.1304,
+              "cashOnHand": 11.0873,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "NBIS",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 1.2554,
+              "capex": 5.8,
+              "fcf": -6.0461,
+              "cashOnHand": 1.3335,
+              "netFundingRequirement": 0.1665
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 1.551,
+              "capex": 5.8,
+              "fcf": -5.6953,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.9078
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 1.8581,
+              "capex": 0,
+              "fcf": 0.2502,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.6576
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 2.1675,
+              "capex": 0,
+              "fcf": 0.395,
+              "cashOnHand": 0,
+              "netFundingRequirement": 5.2626
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 2.471,
+              "capex": 0,
+              "fcf": 0.5084,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.7542
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 2.7619,
+              "capex": 0,
+              "fcf": 0.6025,
+              "cashOnHand": 0,
+              "netFundingRequirement": 4.1517
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 3.0353,
+              "capex": 0,
+              "fcf": 0.7129,
+              "cashOnHand": 0,
+              "netFundingRequirement": 3.4388
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 3.288,
+              "capex": 0,
+              "fcf": 0.8134,
+              "cashOnHand": 0,
+              "netFundingRequirement": 2.6254
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 3.5182,
+              "capex": 0,
+              "fcf": 0.9049,
+              "cashOnHand": 0,
+              "netFundingRequirement": 1.7205
+            }
+          ]
+        },
+        {
+          "entityId": "CORZ",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 0.2445,
+              "capex": 0.2,
+              "fcf": -0.1304,
+              "cashOnHand": 0.6735,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 0.2187,
+              "capex": 0.2,
+              "fcf": -0.1409,
+              "cashOnHand": 0.5326,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 0.2277,
+              "capex": 0.2,
+              "fcf": -0.138,
+              "cashOnHand": 0.3946,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 0.2355,
+              "capex": 0.2,
+              "fcf": -0.1354,
+              "cashOnHand": 0.2592,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 0.2423,
+              "capex": 0.2,
+              "fcf": -0.1332,
+              "cashOnHand": 0.126,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 0.2482,
+              "capex": 0.2,
+              "fcf": -0.1313,
+              "cashOnHand": 0,
+              "netFundingRequirement": 0.1053
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 0.2532,
+              "capex": 0.2,
+              "fcf": -0.0947,
+              "cashOnHand": 0,
+              "netFundingRequirement": 0.2
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 0.2575,
+              "capex": 0,
+              "fcf": 0.1393,
+              "cashOnHand": 0.1393,
+              "netFundingRequirement": 0.0607
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 0.2612,
+              "capex": 0,
+              "fcf": 0.1405,
+              "cashOnHand": 0.2798,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "META",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 68.1541,
+              "capex": 34,
+              "fcf": 0.9111,
+              "cashOnHand": 11.3331,
+              "netFundingRequirement": 6.6669
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 71.3062,
+              "capex": 34,
+              "fcf": 2.8919,
+              "cashOnHand": 13.425,
+              "netFundingRequirement": 4.575
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 74.0794,
+              "capex": 34,
+              "fcf": 4.6356,
+              "cashOnHand": 17.2606,
+              "netFundingRequirement": 0.7394
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 76.502,
+              "capex": 34,
+              "fcf": 6.16,
+              "cashOnHand": 22.6206,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 78.6058,
+              "capex": 34,
+              "fcf": 7.485,
+              "cashOnHand": 29.3056,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 80.4235,
+              "capex": 34,
+              "fcf": 8.6311,
+              "cashOnHand": 37.1367,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 81.9874,
+              "capex": 34,
+              "fcf": 9.6183,
+              "cashOnHand": 45.955,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 83.328,
+              "capex": 34,
+              "fcf": 10.4658,
+              "cashOnHand": 55.6208,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 84.4738,
+              "capex": 34,
+              "fcf": 11.1914,
+              "cashOnHand": 66.0122,
+              "netFundingRequirement": 0
+            }
+          ]
+        },
+        {
+          "entityId": "MSFT",
+          "quarters": [
+            {
+              "quarter": "2026Q4",
+              "revenue": 96.4316,
+              "capex": 44,
+              "fcf": 16.6472,
+              "cashOnHand": 34.7115,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q1",
+              "revenue": 100.0417,
+              "capex": 44,
+              "fcf": 18.5656,
+              "cashOnHand": 51.047,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q2",
+              "revenue": 103.2843,
+              "capex": 44,
+              "fcf": 20.3924,
+              "cashOnHand": 69.1956,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q3",
+              "revenue": 106.0179,
+              "capex": 44,
+              "fcf": 21.8874,
+              "cashOnHand": 88.7867,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2027Q4",
+              "revenue": 102.4033,
+              "capex": 44,
+              "fcf": 19.3889,
+              "cashOnHand": 105.8649,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q1",
+              "revenue": 104.4543,
+              "capex": 44,
+              "fcf": 20.5191,
+              "cashOnHand": 124.0589,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q2",
+              "revenue": 106.2116,
+              "capex": 44,
+              "fcf": 21.4908,
+              "cashOnHand": 143.21,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q3",
+              "revenue": 107.7128,
+              "capex": 44,
+              "fcf": 22.3246,
+              "cashOnHand": 163.3624,
+              "netFundingRequirement": 0
+            },
+            {
+              "quarter": "2028Q4",
+              "revenue": 108.9921,
+              "capex": 44,
+              "fcf": 23.0368,
+              "cashOnHand": 184.2141,
+              "netFundingRequirement": 0
+            }
+          ]
+        }
+      ],
+      "eventLedger": [
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL10",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL10",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 1.139,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.139,
+          "lgd": 0.45,
+          "recognizedLoss": 0.5126,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.6264,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL20",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL20",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.796,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.796,
+          "lgd": 0.45,
+          "recognizedLoss": 0.5269,
+          "collateralRecovery": 1.625,
+          "collateralRecoveryAssumption": {
+            "netSaleValue": 1.95,
+            "recoveryDelayQuarters": 4,
+            "annualDiscountRate": 0.2
+          },
+          "expectedRecovery": 2.2691,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL21",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL21",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.494,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.494,
+          "lgd": 0.45,
+          "recognizedLoss": 1.1223,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.3717,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL30",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL30",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "GPU-backed Financing",
+          "fundedEAD": 2.323,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.323,
+          "lgd": 0.45,
+          "recognizedLoss": 1.0454,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.2776,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL50",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL50",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 2.749,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.749,
+          "lgd": 0.45,
+          "recognizedLoss": 1.237,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.512,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_DDTL55",
+          "quarter": "2027Q1",
+          "txId": "CRWV_DDTL55",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 1.555,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.555,
+          "lgd": 0.45,
+          "recognizedLoss": 0.6997,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.8553,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-CRWV_RCF_DISCLOSED",
+          "quarter": "2027Q1",
+          "txId": "CRWV_RCF_DISCLOSED",
+          "borrower": "CRWV",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 1.954,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.954,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8793,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0747,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_FEB30",
+          "quarter": "2027Q1",
+          "txId": "NBIS_FEB30",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 3.795,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.795,
+          "lgd": 0.45,
+          "recognizedLoss": 1.7078,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.0872,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_FEB34",
+          "quarter": "2027Q1",
+          "txId": "NBIS_FEB34",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 2.875,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.875,
+          "lgd": 0.45,
+          "recognizedLoss": 1.2937,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.5813,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_JUN29",
+          "quarter": "2027Q1",
+          "txId": "NBIS_JUN29",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.105,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.105,
+          "lgd": 0.45,
+          "recognizedLoss": 0.0473,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.0577,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_JUN31",
+          "quarter": "2027Q1",
+          "txId": "NBIS_JUN31",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.1094,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.1094,
+          "lgd": 0.45,
+          "recognizedLoss": 0.0492,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.0602,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_MAR31",
+          "quarter": "2027Q1",
+          "txId": "NBIS_MAR31",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 3.105,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.105,
+          "lgd": 0.45,
+          "recognizedLoss": 1.3973,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.7077,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_MAR33",
+          "quarter": "2027Q1",
+          "txId": "NBIS_MAR33",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 2.1,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.1,
+          "lgd": 0.45,
+          "recognizedLoss": 0.945,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.155,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_SEP30",
+          "quarter": "2027Q1",
+          "txId": "NBIS_SEP30",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 1.8184,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.8184,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8183,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0001,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_SEP32",
+          "quarter": "2027Q1",
+          "txId": "NBIS_SEP32",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 1.8184,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 1.8184,
+          "lgd": 0.45,
+          "recognizedLoss": 0.8183,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.0001,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q1-NBIS_TERM",
+          "quarter": "2027Q1",
+          "txId": "NBIS_TERM",
+          "borrower": "NBIS",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 0.6598,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.6598,
+          "lgd": 0.45,
+          "recognizedLoss": 0.2969,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.3629,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_RCF_2023",
+          "quarter": "2027Q2",
+          "txId": "AMZN_RCF_2023",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 15,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 15,
+          "lgd": 0.45,
+          "recognizedLoss": 6.75,
+          "collateralRecovery": null,
+          "expectedRecovery": 8.25,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_RCF_2026",
+          "quarter": "2027Q2",
+          "txId": "AMZN_RCF_2026",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 5,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 5,
+          "lgd": 0.45,
+          "recognizedLoss": 2.25,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.75,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q2-AMZN_TERM_2026",
+          "quarter": "2027Q2",
+          "txId": "AMZN_TERM_2026",
+          "borrower": "AMZN",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 17.5,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 17.5,
+          "lgd": 0.45,
+          "recognizedLoss": 7.875,
+          "collateralRecovery": null,
+          "expectedRecovery": 9.625,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q3-DLR_GLOBAL_RCF",
+          "quarter": "2027Q3",
+          "txId": "DLR_GLOBAL_RCF",
+          "borrower": "DLR",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 4.3692,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 4.3692,
+          "lgd": 0.45,
+          "recognizedLoss": 1.9661,
+          "collateralRecovery": null,
+          "expectedRecovery": 2.4031,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2027Q4-TX06A",
+          "quarter": "2027Q4",
+          "txId": "TX06A",
+          "borrower": "OPENAI",
+          "lender": "JPM",
+          "type": "Direct Loan",
+          "fundedEAD": 0.3733,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.3733,
+          "lgd": 0.45,
+          "recognizedLoss": 0.168,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.2053,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "DEF-2027Q4-TX06B",
+          "quarter": "2027Q4",
+          "txId": "TX06B",
+          "borrower": "OPENAI",
+          "lender": "PRIVATE_CREDIT_OCEAN",
+          "type": "Direct Loan",
+          "fundedEAD": 2.5512,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 2.5512,
+          "lgd": 0.45,
+          "recognizedLoss": 1.148,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.4032,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown; commitment expired"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q1-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 0,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q1",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6666,
+          "totalEAD": 11.6666,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.7499,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q1"
+        },
+        {
+          "defaultEventId": "DEF-2028Q1-ORCL_RCF_2026",
+          "quarter": "2028Q1",
+          "txId": "ORCL_RCF_2026",
+          "borrower": "ORCL",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 10,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 10,
+          "lgd": 0.45,
+          "recognizedLoss": 4.5,
+          "collateralRecovery": null,
+          "expectedRecovery": 5.5,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_CONVERTIBLE_2029",
+          "quarter": "2028Q2",
+          "txId": "CORZ_CONVERTIBLE_2029",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.46,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.46,
+          "lgd": 0.45,
+          "recognizedLoss": 0.207,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.253,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_CONVERTIBLE_2031",
+          "quarter": "2028Q2",
+          "txId": "CORZ_CONVERTIBLE_2031",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Convertible Debt",
+          "fundedEAD": 0.625,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.625,
+          "lgd": 0.45,
+          "recognizedLoss": 0.2813,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.3437,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_RCF_2026",
+          "quarter": "2028Q2",
+          "txId": "CORZ_RCF_2026",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Direct Loan",
+          "fundedEAD": 0.1,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 0.1,
+          "lgd": 0.45,
+          "recognizedLoss": 0.045,
+          "collateralRecovery": null,
+          "expectedRecovery": 0.055,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "DEF-2028Q2-CORZ_SECURED_2031",
+          "quarter": "2028Q2",
+          "txId": "CORZ_SECURED_2031",
+          "borrower": "CORZ",
+          "lender": null,
+          "type": "Corporate Bond",
+          "fundedEAD": 3.3,
+          "undrawnEAD": 0,
+          "undrawnCommitment": 0,
+          "exposureCoverage": "FundedAndUndrawn",
+          "guaranteeEAD": 0,
+          "totalEAD": 3.3,
+          "lgd": 0.45,
+          "recognizedLoss": 1.485,
+          "collateralRecovery": null,
+          "expectedRecovery": 1.815,
+          "remainingExposure": 0,
+          "eadBasis": "Reported principal; availability may be unknown"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q2-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 1,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q2",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6667,
+          "totalEAD": 11.6667,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.75,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q2"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q3-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 2,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q3",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6667,
+          "totalEAD": 11.6667,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.75,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q3"
+        },
+        {
+          "defaultEventId": "GUAR-2028Q4-TX11",
+          "projectCalls": [
+            {
+              "projectIndex": 3,
+              "amount": 2.9167
+            }
+          ],
+          "quarter": "2028Q4",
+          "txId": "TX11",
+          "borrower": "OPENAI",
+          "lender": "NVDA",
+          "type": "Loan Guarantee",
+          "fundedEAD": 0,
+          "undrawnEAD": 0,
+          "guaranteeEAD": 11.6666,
+          "totalEAD": 11.6666,
+          "lgd": 0.25,
+          "recognizedLoss": 2.9167,
+          "expectedRecovery": 8.7499,
+          "remainingExposure": 0,
+          "eadBasis": "Project phase scenario",
+          "scenarioCashSettlementQuarter": "2028Q4"
+        }
+      ],
+      "contagionByQuarter": {
+        "2026Q4": [],
+        "2027Q1": [
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL10",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $1.14B with 45% residual LGD)",
+            "impactB": 0.5126
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL20",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.80B with 45% residual LGD)",
+            "impactB": 0.5269
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL21",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.49B with 45% residual LGD)",
+            "impactB": 1.1223
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL30",
+            "channel": "L1 Direct Financial: GPU-backed Financing Credit Loss (EAD $2.32B with 45% residual LGD)",
+            "impactB": 1.0454
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL50",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $2.75B with 45% residual LGD)",
+            "impactB": 1.237
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_DDTL55",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $1.55B with 45% residual LGD)",
+            "impactB": 0.6997
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "CRWV",
+            "txId": "CRWV_RCF_DISCLOSED",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $1.95B with 45% residual LGD)",
+            "impactB": 0.8793
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05A",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0803,
+            "impactB": 0.0803
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05A",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0487,
+            "permanentRevenueLoss": 0.0162,
+            "impactB": 0.0649
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05B",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.027,
+            "impactB": 0.027
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05B",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0163,
+            "permanentRevenueLoss": 0.0055,
+            "impactB": 0.0218
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05C",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0432,
+            "impactB": 0.0432
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "OPENAI",
+            "txId": "TX05C",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0262,
+            "permanentRevenueLoss": 0.0087,
+            "impactB": 0.0349
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX22",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 1.6
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX23",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0315,
+            "impactB": 0.0315
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX23",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.019,
+            "permanentRevenueLoss": 0.0064,
+            "impactB": 0.0254
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "CRWV",
+            "to": "MSFT",
+            "txId": "TX25",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 55%)",
+            "migrationCashCost": 0.0482,
+            "impactB": 0.0482
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "CRWV",
+            "to": "MSFT",
+            "txId": "TX25",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (10w switch)",
+            "deferredRevenue": 0.0292,
+            "permanentRevenueLoss": 0.0097,
+            "impactB": 0.0389
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.4075
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "CRWV",
+            "to": "NBIS",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0018,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.7058
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_FEB30",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $3.79B with 45% residual LGD)",
+            "impactB": 1.7078
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_FEB34",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $2.88B with 45% residual LGD)",
+            "impactB": 1.2937
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_JUN29",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.10B with 45% residual LGD)",
+            "impactB": 0.0473
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_JUN31",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.11B with 45% residual LGD)",
+            "impactB": 0.0492
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_MAR31",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $3.10B with 45% residual LGD)",
+            "impactB": 1.3973
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_MAR33",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $2.10B with 45% residual LGD)",
+            "impactB": 0.945
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_SEP30",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $1.82B with 45% residual LGD)",
+            "impactB": 0.8183
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_SEP32",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $1.82B with 45% residual LGD)",
+            "impactB": 0.8183
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NBIS",
+            "txId": "NBIS_TERM",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.66B with 45% residual LGD)",
+            "impactB": 0.2969
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "NBIS",
+            "to": "NVDA",
+            "txId": "TX49",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 1.6
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "APLD",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "CRWV",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0411,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 16.4479
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "NBIS",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.4075
+          }
+        ],
+        "2027Q2": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_RCF_2023",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $15.00B with 45% residual LGD)",
+            "impactB": 6.75
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $5.00B with 45% residual LGD)",
+            "impactB": 2.25
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "AMZN",
+            "to": "AMZN",
+            "txId": "AMZN_TERM_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $17.50B with 45% residual LGD)",
+            "impactB": 7.875
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04A",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.1417,
+            "impactB": 0.1417
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04A",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.1031,
+            "permanentRevenueLoss": 0.0343,
+            "impactB": 0.1374
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04B",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.3255,
+            "impactB": 0.3255
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "AMZN",
+            "to": "OPENAI",
+            "txId": "TX04B",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.2366,
+            "permanentRevenueLoss": 0.0789,
+            "impactB": 0.3155
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "AMZN",
+            "to": "ANTHROPIC",
+            "txId": "TX13",
+            "channel": "L3 Operational (Take-or-Pay): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 0.2817,
+            "impactB": 0.2817
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Take-or-Pay",
+            "from": "AMZN",
+            "to": "ANTHROPIC",
+            "txId": "TX13",
+            "channel": "L3 Operational (Take-or-Pay): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.2048,
+            "permanentRevenueLoss": 0.0682,
+            "impactB": 0.273
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "GOOGL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "META",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "AMZN",
+            "to": "ORCL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2027Q3": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "DLR",
+            "to": "DLR",
+            "txId": "DLR_GLOBAL_RCF",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $4.37B with 45% residual LGD)",
+            "impactB": 1.9661
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "DLR",
+            "to": "EQIX",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2027Q4": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "NVDA",
+            "txId": "TX24",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX01",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 9.6
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "JPM",
+            "txId": "TX06A",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.37B with 45% residual LGD)",
+            "impactB": 0.168
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "PRIVATE_CREDIT_OCEAN",
+            "txId": "TX06B",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $2.55B with 45% residual LGD)",
+            "impactB": 1.148
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "SOFTBANK",
+            "txId": "TX07",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 32
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX08",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 24
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX09",
+            "channel": "L1 Direct Financial: Non-Cash Equity Impairment",
+            "impactB": 40
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "OPENAI",
+            "to": "SPCX_XAI",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0125,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 5
+          },
+          {
+            "hop": 2,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: Crisis Hardware Cut (-40%)",
+            "impactB": 0.8444
+          }
+        ],
+        "2028Q1": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Switching/Migration Cost (Sub 30%)",
+            "migrationCashCost": 0.0441,
+            "impactB": 0.0441
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0298,
+            "permanentRevenueLoss": 0.0099,
+            "impactB": 0.0397
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.043,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 17.2019
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "IREN",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.001,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.3991
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "APLD",
+            "to": "NBIS",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0.0016,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0.6598
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "ORCL",
+            "to": "ORCL",
+            "txId": "ORCL_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $10.00B with 45% residual LGD)",
+            "impactB": 4.5
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "ORCL",
+            "to": "OPENAI",
+            "txId": "TX03",
+            "channel": "L3 Operational (Cloud Computing): Switching/Migration Cost (Sub 65%)",
+            "migrationCashCost": 1.26,
+            "impactB": 1.26
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Cloud Computing",
+            "from": "ORCL",
+            "to": "OPENAI",
+            "txId": "TX03",
+            "channel": "L3 Operational (Cloud Computing): Capacity/Service Disruption (12w switch)",
+            "deferredRevenue": 0.9159,
+            "permanentRevenueLoss": 0.3053,
+            "impactB": 1.2212
+          },
+          {
+            "hop": 1,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "INITIAL_LOSS"
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "ORCL",
+            "to": "GOOGL",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          },
+          {
+            "hop": 2,
+            "layer": "L4_SECONDARY",
+            "from": "ORCL",
+            "to": "META",
+            "txId": "L4_SPREAD",
+            "channel": "L4 Secondary Contagion: Peer Credit Spread Widening (+100 bps)",
+            "impactB": 0,
+            "spreadWideningBps": 100,
+            "floatingPrincipal": 0
+          }
+        ],
+        "2028Q2": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "APLD",
+            "to": "CRWV",
+            "txId": "TX28",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0149,
+            "permanentRevenueLoss": 0.0049,
+            "impactB": 0.0198
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_CONVERTIBLE_2029",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.46B with 45% residual LGD)",
+            "impactB": 0.207
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_CONVERTIBLE_2031",
+            "channel": "L1 Direct Financial: Convertible Debt Credit Loss (EAD $0.63B with 45% residual LGD)",
+            "impactB": 0.2813
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_RCF_2026",
+            "channel": "L1 Direct Financial: Direct Loan Credit Loss (EAD $0.10B with 45% residual LGD)",
+            "impactB": 0.045
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "CORZ",
+            "to": "CORZ",
+            "txId": "CORZ_SECURED_2031",
+            "channel": "L1 Direct Financial: Corporate Bond Credit Loss (EAD $3.30B with 45% residual LGD)",
+            "impactB": 1.485
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Switching/Migration Cost (Sub 25%)",
+            "migrationCashCost": 0.0496,
+            "impactB": 0.0496
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0478,
+            "permanentRevenueLoss": 0.016,
+            "impactB": 0.0638
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ],
+        "2028Q3": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L3_OPERATIONAL",
+            "operationalCategory": "Data Center Lease",
+            "from": "CORZ",
+            "to": "CRWV",
+            "txId": "TX66",
+            "channel": "L3 Operational (Data Center Lease): Capacity/Service Disruption (26w switch)",
+            "deferredRevenue": 0.0239,
+            "permanentRevenueLoss": 0.008,
+            "impactB": 0.0319
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ],
+        "2028Q4": [
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "MSFT",
+            "txId": "TX02",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 6,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "ORCL",
+            "txId": "TX03",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 9,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04A",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 1.0125,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "AMZN",
+            "txId": "TX04B",
+            "channel": "L2 Commercial: Cloud Computing Purchase Cut (-75%)",
+            "impactB": 2.325,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05A",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.4462,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05B",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.15,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "OPENAI",
+            "to": "CRWV",
+            "txId": "TX05C",
+            "channel": "L2 Commercial: Take-or-Pay Contract Cut (-75%)",
+            "impactB": 0.24,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "APLD",
+            "txId": "TX28",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0647,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "AMZN",
+            "to": "NVDA",
+            "txId": "TX59",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 2.4,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "ORCL",
+            "to": "NVDA",
+            "txId": "TX62",
+            "channel": "L2 Commercial: GPU / Server Purchase Cut (-75%)",
+            "impactB": 1.5833,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 0,
+            "layer": "L2_COMMERCIAL",
+            "from": "CRWV",
+            "to": "CORZ",
+            "txId": "TX66",
+            "channel": "L2 Commercial: Data Center Lease Cut (-75%)",
+            "impactB": 0.0361,
+            "exposureEvent": "ONGOING_REVENUE_LOSS"
+          },
+          {
+            "hop": 1,
+            "layer": "L1_FINANCIAL",
+            "from": "OPENAI",
+            "to": "NVDA",
+            "txId": "TX11",
+            "channel": "L1 Direct Financial: Guarantee Call (Active Exposure $11.67B x 25%)",
+            "impactB": 2.9167
+          }
+        ]
+      }
+    },
     "jointDemand0.2Capacity15": {
       "inputs": {
         "forecastQuarters": 9,

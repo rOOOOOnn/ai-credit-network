@@ -33,6 +33,13 @@ const assumptions = {
   floatingRateIncrease: { floatingRateShockBps: 350 },
   privateCreditContraction: { ocean: { cumulativeCapacity: 25, maxCapacity: 25, fundingAvailability: 25 } }
 };
+for (const recoveryDelayQuarters of [0, 4]) {
+  assumptions[`coreWeaveCollateralSaleDelay${recoveryDelayQuarters}`] = {
+    gpuCollateralHaircut: .35,
+    collateralTerms: { CRWV_DDTL20: { eligibleCollateralValue: 4, maintenanceLtv: .8,
+      liquidationHaircut: .25, recoveryDelayQuarters, recoveryDiscountRate: .2 } }
+  };
+}
 for (const demandShock of [.2, .4, .6]) {
   for (const cumulativeCapacity of [15, 50, 150]) {
     assumptions[`jointDemand${demandShock}Capacity${cumulativeCapacity}`] = {
@@ -65,6 +72,16 @@ for (const [id, assumption] of Object.entries(assumptions)) {
   cases[id] = { inputs, defaults, terminalPool: terminal.scenarioFundingPools.PRIVATE_CREDIT_OCEAN,
     selectedEntities, eventLedger, contagionByQuarter };
 }
+const collateralEvent = delay => cases[`coreWeaveCollateralSaleDelay${delay}`].eventLedger
+  .find(event => event.txId === "CRWV_DDTL20");
+const immediateSale = collateralEvent(0);
+const delayedSale = collateralEvent(4);
+assert.ok(immediateSale && delayedSale, "Both liquidation stresses must reach a facility workout");
+assert.equal(immediateSale.fundedEAD, delayedSale.fundedEAD);
+assert.equal(delayedSale.collateralRecoveryAssumption.netSaleValue, immediateSale.collateralRecovery);
+assert.ok(delayedSale.collateralRecovery < immediateSale.collateralRecovery);
+assert.ok(delayedSale.recognizedLoss > immediateSale.recognizedLoss);
+
 const file = path.join(__dirname, "../docs/V1_STRESS_RESULTS.json");
 const output = JSON.stringify({ currency: "USD billions", cases }, null, 2) + "\n";
 if (process.argv.includes("--write")) fs.writeFileSync(file, output);

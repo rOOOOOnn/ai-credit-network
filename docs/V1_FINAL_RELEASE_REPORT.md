@@ -20,7 +20,7 @@ The live SEC acquisition route returned HTTP 403. The snapshot importer has a lo
 
 Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the candidate engine.
 
-A source-calibrated replay uses same-period cash, revenue and operating cash flow published by December 6, 2026 where the catalog has a coherent set. The remaining opening fields and eligible issuers retain documented baseline inputs.
+A source-calibrated replay uses same-period cash, revenue and operating cash flow published by December 6, 2026 where the catalog has a coherent set. The remaining opening fields and issuers without a coherent set retain documented baseline inputs. All three simulator pages expose this scenario and link to each applied opening source in the 2026Q4 financial profile.
 
 Amazon covers twelve consecutive quarters for net sales, operating income, operating cash flow and gross cash CapEx, with calculated FCF on the same basis. Cash balances are available for a smaller set of periods.
 
