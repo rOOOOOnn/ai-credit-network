@@ -1687,7 +1687,8 @@
           : disclosedOpening ? disclosedOpening.principalAtQ3 : prev.debt !== null && prev.debt !== undefined ? prev.debt : (ov && ov.debt !== undefined ? Number(ov.debt) : 0));
         const auditedOpeningRevenue = useAudit4Contracts && q === QUARTER_PARTIAL ? e.audit4ForecastCalibration?.revenue : null;
         const priorQuarterRevenue = fiscalOpening?.revenue ?? auditedOpeningRevenue ?? legacyOpening?.revenue ?? prev.operationalBaselineRevenue ?? (prev.revenue !== null && prev.revenue !== undefined ? prev.revenue : (ov && ov.revenue !== undefined ? Number(ov.revenue) : Math.max(0.2, (p.opex || 0.2) * 1.6)));
-        const prevRev = Math.max(0, (prev.commercialNeutralRevenue ?? priorQuarterRevenue) - (prev.gpuUtilizationRevenueAdjustment ?? 0) +
+        const prevRev = Math.max(0, (prev.commercialNeutralRevenue ?? priorQuarterRevenue) - (prev.gpuUtilizationRevenueAdjustment ?? 0) -
+          (prev.workoutInvestment?.revenueAdjustment ?? 0) +
           (prev.contractDemandRevenueLoss ?? 0));
         const facilities = facilityByBorrower[e.id];
         const revolvers = facilities?.filter(row => row.isRevolver);
@@ -2125,8 +2126,13 @@
           ? unadjustedCapex * capexRetention + nonnegative(terminalCapexShare) * prevRev * (1 - capexRetention)
           : unadjustedCapex;
         const plannedCapex = money(nonnegative(p.capexByQuarter?.[q] ?? normalizedCapex));
+        // Dated commitments are protected. Any retained share of unclassified spend is a scenario assumption.
+        const investmentPolicy = ov?.workoutInvestment ?? options.workoutInvestment;
+        const protectedCapex = money(nonnegative(capexInput?.maintenance) + nonnegative(committedCapex));
+        const retainedShare = Math.min(1, nonnegative(investmentPolicy?.retainedUnclassifiedShareByQuarter?.[q] ??
+          investmentPolicy?.retainedUnclassifiedShare));
         const baseCapex = suspendCapitalExpansion
-          ? money(nonnegative(capexInput?.maintenance) + nonnegative(committedCapex))
+          ? money(protectedCapex + Math.max(0, plannedCapex - protectedCapex) * retainedShare)
           : plannedCapex;
         const purchase = suspendCapitalExpansion ? null : fleetConfig?.gpuPurchasesByQuarter?.[q];
         const countedPurchase = purchase && hasGpuUnitBasis(purchase) && purchase.unitCostUsd > 0;
@@ -2319,6 +2325,21 @@
         const gpuUtilizationRevenueAdjustment = referenceUtilization > 0
           ? money(projRev * gpuRevenueShare * (gpuUtilization / Math.min(1, referenceUtilization) - 1)) : 0;
         projRev = money(projRev + gpuUtilizationRevenueAdjustment);
+        let workoutInvestment;
+        if (investmentPolicy) {
+          const fraction = value => Math.min(1, nonnegative(value));
+          const openingCapacityFactor = prev.workoutInvestment?.closingCapacityFactor ?? 1;
+          const unspentShare = plannedCapex > 0 ? Math.max(0, plannedCapex - adjustedBaseCapex) / plannedCapex : 0;
+          const closingCapacityFactor = money(unspentShare > 0
+            ? openingCapacityFactor * (1 - unspentShare * fraction(investmentPolicy.capacityAttrition))
+            : plannedCapex > 0 ? openingCapacityFactor + (1 - openingCapacityFactor) * fraction(investmentPolicy.reinvestmentRecovery)
+              : openingCapacityFactor);
+          const revenueAdjustment = money(-projRev * (1 - openingCapacityFactor) *
+            fraction(investmentPolicy.capacitySensitiveRevenueShare));
+          workoutInvestment = { plannedCapex, protectedCapex, retainedShare, openingCapacityFactor,
+            closingCapacityFactor, revenueAdjustment, evidence: "Scenario assumption" };
+          projRev = money(projRev + revenueAdjustment);
+        }
 
         // Calibrated OCF
         const calib = ocfCalibById[e.id];
@@ -2407,8 +2428,10 @@
           capex,
           ...(inWorkout ? { workoutCapitalPolicy: {
             capitalExpansionSuspended: suspendCapitalExpansion,
-            suspendedBaseCapex: suspendCapitalExpansion ? money(Math.max(0, plannedCapex - baseCapex)) : 0
+            suspendedBaseCapex: suspendCapitalExpansion ? money(Math.max(0, plannedCapex - baseCapex)) : 0,
+            capacityTreatment: investmentPolicy ? "Lagged scenario sensitivity" : "Capacity held constant in archived convention"
           } } : {}),
+          ...(workoutInvestment ? { workoutInvestment } : {}),
           fcf,
           interestExp: interestPaid,
           principalRepay,
@@ -3157,10 +3180,13 @@
               }
               const collateralRow = states[defId]?.gpuMarginByFacility?.[tx.id];
               const pricedCollateral = states[tx.receiver]?.pledgedGpuValues?.[tx.id] ?? collateralRow?.eligibleCollateralValue;
-              const liquidationHaircut = Math.min(1, nonnegative(options.collateralTerms?.[tx.id]?.liquidationHaircut ??
-                tx.collateralTerms?.liquidationHaircut));
-              const collateralValue = pricedCollateral == null ? null :
-                pricedCollateral * (1 - liquidationHaircut) + (collateralRow?.postedCash ?? 0);
+              const liquidation = { ...tx.collateralTerms, ...options.collateralTerms?.[tx.id] };
+              const liquidationHaircut = Math.min(1, nonnegative(liquidation.liquidationHaircut));
+              const recoveryDelayQuarters = nonnegative(liquidation.recoveryDelayQuarters);
+              const recoveryDiscountRate = nonnegative(liquidation.recoveryDiscountRate);
+              const netSaleValue = pricedCollateral == null ? null : pricedCollateral * (1 - liquidationHaircut);
+              const collateralValue = netSaleValue == null ? null :
+                netSaleValue / (1 + recoveryDiscountRate) ** (recoveryDelayQuarters / 4) + (collateralRow?.postedCash ?? 0);
               const collateralRecovery = collateralValue == null ? null :
                 money(Math.min(eadInfo.fundedEAD, collateralValue));
               const cLoss = collateralRecovery == null ? eadInfo.creditLossAtDefault :
@@ -3184,6 +3210,10 @@
                   lgd: eadInfo.lgd,
                   recognizedLoss: cLoss,
                   collateralRecovery,
+                  ...(netSaleValue != null && recoveryDelayQuarters > 0 ? {
+                    collateralRecoveryAssumption: { netSaleValue: money(netSaleValue), recoveryDelayQuarters,
+                      annualDiscountRate: recoveryDiscountRate }
+                  } : {}),
                   expectedRecovery: Number((eadInfo.totalEAD - cLoss).toFixed(4)),
                   remainingExposure: 0,
                   eadBasis: eadInfo.eadBasis

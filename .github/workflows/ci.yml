@@ -70,6 +70,11 @@ jobs:
           node tests/audit7_1_mutations.cjs
           node tests/audit7_1_replay.cjs
 
+      - name: Verify Audit 7.2 economic controls and scenario replay
+        run: |
+          node tests/audit7_2_economic.cjs
+          node scripts/replay_audit7_2.cjs --check
+
   browser:
     strategy:
       fail-fast: false
