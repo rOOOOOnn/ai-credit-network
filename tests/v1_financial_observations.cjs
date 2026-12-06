@@ -181,8 +181,14 @@ assert.equal(vistraPpa.contractedCapacityMW,
 assert.ok(dated.customerCashDisclosures.some(row => row.supplierId === "NBIS"));
 const onFinancingDate = JSON.parse(execFileSync(process.execPath,
   [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
-assert.deepEqual(onFinancingDate.financingDisclosures.map(row => row.id),
-  ["OPENAI-2026-03-31-round", "APLD-2026-11-23-bridge"]);
+const disclosedFinancing = Object.fromEntries(onFinancingDate.financingDisclosures.map(row => [row.id, row]));
+assert.equal(disclosedFinancing["OPENAI-2026-03-31-round"].committedCapital, 122000);
+assert.equal(disclosedFinancing["APLD-2026-11-23-bridge"].commitment, 300);
+assert.equal(disclosedFinancing["ANTHROPIC-2026-11-20-ipo"], undefined);
+assert.equal(disclosedFinancing["CRUSOE-2026-09-17-series-f"].grossIssuerProceeds, null);
+assert.equal(disclosedFinancing["CRUSOE-2026-10-22-neuberger"].drawnBalance, null);
+assert.equal(disclosedFinancing["IREN-2026-06-01-hardware-3-ddtl"].relatedFacilityId, "IREN_GPU1_DDTL");
+assert.equal(disclosedFinancing["IREN-2026-06-01-hardware-3-notes"].fixedCouponPercent, 5.96);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "ANTHROPIC").metrics.revenue.observedPeriods, []);
 console.log("Coverage exports exclude observations published after the requested information date");

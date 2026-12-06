@@ -104,10 +104,12 @@ const hardwareDisclosures = entities.filter(entity => entity.audit4HardwareDiscl
 }));
 const knownEntities = new Set(entities.map(entity => entity.id));
 const seenDisclosures = new Set();
+const facilitiesById = new Map(facilities.map(facility => [facility.id, facility]));
 const finance = financingDisclosures.map(row => {
   if (seenDisclosures.has(row.id) || !knownEntities.has(row.entityId) ||
       !isDate(row.publicationDate) || !isDate(row.retrievalDate) || row.publicationDate > row.retrievalDate ||
       (row.effectiveDate != null && (!isDate(row.effectiveDate) || row.effectiveDate > row.publicationDate)) ||
+      (row.relatedFacilityId != null && facilitiesById.get(row.relatedFacilityId)?.borrowerId !== row.entityId) ||
       !row.sourceUrl.startsWith("https://") || !/^[A-D]$/.test(row.evidenceClass)) {
     throw new Error("Invalid financing disclosure: " + row.id);
   }
