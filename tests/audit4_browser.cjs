@@ -98,6 +98,10 @@ async function checkPage(browser, url) {
     assert.equal(await observed.getByRole("link").first().getAttribute("href"),
       "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast");
 
+    await page.locator('[data-network-entity="ORCL"]').dispatchEvent("click");
+    await page.locator("#tabBtnFinancials").click();
+    assert.match(await observed.innerText(), /(?:Borrowings at carrying value|借款账面余额) 125,337/);
+
     await page.locator('[data-network-entity="AMZN"]').dispatchEvent("click");
     await page.locator("#tabBtnFinancials").click();
     const historicalRpo = page.locator('[data-financial-field="rpo"]');

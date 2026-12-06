@@ -13632,11 +13632,11 @@ function renderResearchObservations(observations, openingAsOf) {
   const zh = state.lang === "zh";
   const labels = zh ? {
     revenue: "\u8425\u6536", operatingIncome: "\u8425\u4e1a\u5229\u6da6", ocf: "\u7ecf\u8425\u73b0\u91d1\u6d41",
-    capex: "\u8d44\u672c\u5f00\u652f", cash: "\u73b0\u91d1", shortTermInvestments: "\u77ed\u671f\u6295\u8d44",
+    capex: "\u8d44\u672c\u5f00\u652f", debt: "\u501f\u6b3e\u8d26\u9762\u4f59\u989d", cash: "\u73b0\u91d1", shortTermInvestments: "\u77ed\u671f\u6295\u8d44",
     fcf: "\u81ea\u7531\u73b0\u91d1\u6d41", grossProfit: "\u6bdb\u5229", interestExp: "\u5229\u606f\u8d39\u7528"
   } : {
     revenue: "Revenue", operatingIncome: "Operating income", ocf: "Operating cash flow",
-    capex: "Cash CapEx", cash: "Cash and equivalents", shortTermInvestments: "Short-term investments",
+    capex: "Cash CapEx", debt: "Borrowings at carrying value", cash: "Cash and equivalents", shortTermInvestments: "Short-term investments",
     fcf: "Free cash flow", grossProfit: "Gross profit", interestExp: "Interest expense"
   };
   const section = document.createElement("section");
