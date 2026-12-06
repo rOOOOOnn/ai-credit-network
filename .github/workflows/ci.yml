@@ -118,6 +118,34 @@ jobs:
             audit7-scenarios.json
             docs/V1_STRESS_RESULTS.json
 
+  compare-evidence:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v1-evidence-*
+          path: evidence
+      - name: Compare release coverage and stress results across platforms
+        shell: bash
+        run: |
+          node <<'JS'
+          const assert = require("node:assert/strict");
+          const { createHash } = require("node:crypto");
+          const { readFileSync } = require("node:fs");
+          const { join } = require("node:path");
+          const platforms = ["ubuntu-latest", "windows-latest", "macos-15-intel"];
+          for (const file of ["v1-coverage.json", "docs/V1_STRESS_RESULTS.json"]) {
+            const hashes = platforms.map(platform => {
+              const path = join("evidence", "v1-evidence-" + platform, file);
+              const content = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+              return createHash("sha256").update(content).digest("hex");
+            });
+            assert.equal(new Set(hashes).size, 1, file + " differs across the verification platforms");
+            console.log(file + " " + hashes[0]);
+          }
+          JS
+
   browser:
     strategy:
       fail-fast: false
