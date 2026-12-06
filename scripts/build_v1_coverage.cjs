@@ -46,21 +46,29 @@ const coverage = entities.map(entity => ({
 const facilities = [...transactions, ...entities.flatMap(entity => entity.audit4Facilities ?? [])]
   .filter(tx => DEBT_TX_TYPES.includes(tx.type))
   .map(tx => ({
-    id: tx.id, borrowerId: tx.receiver, modeledFundingNode: tx.payer, lenderDescription: tx.actualLender ?? null,
+    id: tx.id, borrowerId: tx.receiver, legalBorrowers: tx.principalSchedule?.legalBorrowers ??
+      (tx.legalBorrower ? [tx.legalBorrower] : []),
+    modeledFundingNode: tx.payer ?? null, lenderDescription: tx.actualLender ?? null,
     bilateralAllocationVerified: tx.lenderAllocationVerified === true,
     currency: tx.currency ?? null, amountUnit: tx.currency === "USD" ? "billions" : null,
     facilityType: tx.facilityKind ?? tx.type, commitment: tx.totalCommitment ?? null,
     drawnToDate: tx.amountDrawn ?? null, principalOutstanding: tx.principalOutstanding ?? null,
     principalAsOfQuarter: tx.principalAsOfQuarter ?? null, undrawnCommitment: tx.remainingCommitment ?? null,
     rateDescription: tx.interestRate ?? null, floatingRate: tx.isFloatingRate ?? null,
-    maturityDate: tx.maturityDate ?? null, amortization: tx.reportedAmortizationTerms ?? null,
+    reportedCashCoupon: tx.reportedCashCoupon ?? null, reportedEffectiveInterestRate: tx.reportedEffectiveInterestRate ?? null,
+    maturityDate: tx.maturityDate ?? null, commitmentTerminationDate: tx.commitmentTerminationDate ?? null,
+    amortization: tx.reportedAmortizationTerms ?? null, principalSchedule: tx.principalSchedule ?? null,
+    amortizationMonths: tx.reportedAmortizationMonths ?? null,
     seniority: tx.seniority ?? null, collateral: tx.collateral ?? null, guarantees: tx.guarantor ?? null,
     covenants: tx.covenants ?? null, refinancingStatus: tx.refinancingStatus ?? null,
+    reportedRefinancing: tx.reportedRefinancing ?? null,
     sourceUrl: tx.sourceUrl ?? null, sourceDocument: tx.sourceDoc ?? null,
+    announcementDate: tx.announcedDate ?? null, exposureBasis: tx.exposureBasis ?? null,
+    guaranteeTermsSourceUrl: tx.guaranteeTermsSourceUrl ?? null,
     baselineStatus: tx.status ?? null, baselineConfidence: tx.confidence ?? null,
     supersedesFacilityIds: tx.supersedesFacilityIds ?? []
   }));
-const fundingNodes = [...new Set(facilities.map(facility => facility.modeledFundingNode))].sort().map(entityId => {
+const fundingNodes = [...new Set(facilities.map(facility => facility.modeledFundingNode).filter(id => id != null))].sort().map(entityId => {
   const entity = entities.find(entry => entry.id === entityId);
   const exposures = facilities.filter(facility => facility.modeledFundingNode === entityId);
   return {

@@ -32,3 +32,5 @@ Applied Digital GAAP revenue and operating income or loss cover eight consecutiv
 Core Scientific covers ten consecutive quarters for GAAP revenue and operating income or loss from Q2 2024 through Q3 2026. The series starts after its January 2024 emergence from Chapter 11. Comparative and amended figures retain the disclosure date used.
 
 Oracle covers twelve consecutive quarter buckets for GAAP revenue and operating income. Five quarters also have explicit quarterly operating cash flow and gross cash CapEx, before financing offsets. The cash-flow series retains the September 2026 publication date for all five columns.
+
+The facility export retains the baseline's cited exposure basis, legal borrower names, disclosed coupons, maturity and commitment termination dates, and principal schedule assumptions where available. Of the 77 facility records, 50 lack an assigned funding node. Their facility records retain a null funding node, and the funding-node inventory lists only the eight identified model nodes. A named model node can still have an unverified bilateral allocation.

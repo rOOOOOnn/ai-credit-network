@@ -152,6 +152,14 @@ const dated = JSON.parse(execFileSync(process.execPath, [coverageScript, "--as-o
 assert.equal(dated.normalizedCatalogAsOf, "2024-01-30");
 assert.ok(dated.observations.every(row => row.publicationDate <= dated.normalizedCatalogAsOf));
 assert.deepEqual(dated.financingDisclosures, []);
+assert.ok(dated.fundingNodes.every(row => entityIds.has(row.entityId)));
+const unallocated = dated.facilities.find(row => row.id === "CRWV_DDTL20");
+assert.equal(unallocated.modeledFundingNode, null);
+assert.equal(unallocated.bilateralAllocationVerified, false);
+assert.ok(unallocated.exposureBasis.includes("lender allocations"));
+const nebiusTerm = dated.facilities.find(row => row.id === "NBIS_TERM");
+assert.deepEqual(nebiusTerm.legalBorrowers, ["Nebius Compute II, LLC", "Nebius Compute II Oy"]);
+assert.equal(nebiusTerm.principalSchedule.scenarioDataType, "Assumption");
 const onFinancingDate = JSON.parse(execFileSync(process.execPath,
   [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8" }));
 assert.deepEqual(onFinancingDate.financingDisclosures.map(row => row.id),
