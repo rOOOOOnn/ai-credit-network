@@ -1,0 +1,514 @@
+[
+  {
+    "source": {
+      "id": "sec-0001868275-26-000067",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000067/ceg-20260331.htm",
+      "document": "Constellation Energy Corporation Form 10-Q accession 0001868275-26-000067",
+      "evidenceClass": "A",
+      "publicationDate": "2026-05-11",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Constellation Energy Corporation consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Constellation Energy Corporation consolidated statements of cash flows, net cash flows provided by (used in) operating activities",
+        "capex": "Constellation Energy Corporation consolidated statements of cash flows, capital expenditures as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 11122,
+          "operatingIncome": 2332,
+          "cash": 800,
+          "ocf": 425,
+          "capex": 1275
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 6788,
+          "operatingIncome": 451,
+          "ocf": 107,
+          "capex": 806
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001868275-26-000104",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000104/ceg-20260630.htm",
+      "document": "Constellation Energy Corporation Form 10-Q accession 0001868275-26-000104",
+      "evidenceClass": "A",
+      "publicationDate": "2026-08-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Constellation Energy Corporation consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Constellation Energy Corporation consolidated statements of cash flows, net cash flows provided by (used in) operating activities",
+        "capex": "Constellation Energy Corporation consolidated statements of cash flows, capital expenditures as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 1553000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000067",
+              "publicationDate": "2026-05-11",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "value": 425000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 2521000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000067",
+              "publicationDate": "2026-05-11",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "value": 1275000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 7504,
+          "operatingIncome": 580,
+          "cash": 697,
+          "ocf": 1128.0,
+          "capex": 1246.0
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1584000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000067",
+              "publicationDate": "2026-05-11",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "value": 107000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1573000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000067",
+              "publicationDate": "2026-05-11",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "value": 806000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 6101,
+          "operatingIncome": 951,
+          "ocf": 1477.0,
+          "capex": 767.0
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001868275-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
+      "document": "Constellation Energy Corporation Form 10-Q accession 0001868275-26-000119",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Constellation Energy Corporation consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Constellation Energy Corporation consolidated statements of cash flows, net cash flows provided by (used in) operating activities",
+        "capex": "Constellation Energy Corporation consolidated statements of cash flows, capital expenditures as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000119",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "value": 4979000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 1553000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000119",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "value": 3461000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 2521000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 9550,
+          "operatingIncome": 2492,
+          "cash": 603,
+          "ocf": 3426.0,
+          "capex": 940.0
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000119",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 3432000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1584000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000119",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 1963000000
+            },
+            "prior": {
+              "accession": "0001868275-26-000104",
+              "publicationDate": "2026-08-06",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1573000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 6570,
+          "operatingIncome": 1086,
+          "ocf": 1848.0,
+          "capex": 390.0
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001868275-25-000092",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000092/ceg-20250930.htm",
+      "document": "Constellation Energy Corporation Form 10-Q accession 0001868275-25-000092",
+      "evidenceClass": "A",
+      "publicationDate": "2025-11-07",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Constellation Energy Corporation consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Constellation Energy Corporation consolidated statements of cash flows, net cash flows provided by (used in) operating activities",
+        "capex": "Constellation Energy Corporation consolidated statements of cash flows, capital expenditures as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 6570,
+          "operatingIncome": 1086,
+          "cash": 3959
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 6550,
+          "operatingIncome": 1467
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001868275-26-000032",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/ceg-20251231.htm",
+      "document": "Constellation Energy Corporation Form 10-K accession 0001868275-26-000032",
+      "evidenceClass": "A",
+      "publicationDate": "2026-02-24",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Constellation Energy Corporation consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Constellation Energy Corporation consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Constellation Energy Corporation consolidated statements of cash flows, net cash flows provided by (used in) operating activities",
+        "capex": "Constellation Energy Corporation consolidated statements of cash flows, capital expenditures as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000032",
+              "publicationDate": "2026-02-24",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "value": 4237000000
+            },
+            "prior": {
+              "accession": "0001868275-25-000092",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 3432000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000032",
+              "publicationDate": "2026-02-24",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "value": 2949000000
+            },
+            "prior": {
+              "accession": "0001868275-25-000092",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 1963000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "cash": 3641,
+          "ocf": 805.0,
+          "capex": 986.0
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000032",
+              "publicationDate": "2026-02-24",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "value": -2464000000
+            },
+            "prior": {
+              "accession": "0001868275-25-000092",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "value": -1448000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001868275-26-000032",
+              "publicationDate": "2026-02-24",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "value": 2565000000
+            },
+            "prior": {
+              "accession": "0001868275-25-000092",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "value": 1836000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "cash": 3022,
+          "ocf": -1016.0,
+          "capex": 729.0
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "ceg-2025q4-results",
+      "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-reports-fourth-quarter-and-full-year-2025-results/",
+      "document": "Constellation Reports Fourth Quarter and Full Year 2025 Results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-24",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, operating revenues",
+        "operatingIncome": "Consolidated statements of operations, operating income (loss)"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 6074,
+          "operatingIncome": 598
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 5382,
+          "operatingIncome": 972
+        }
+      }
+    ]
+  }
+]

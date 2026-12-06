@@ -1,0 +1,479 @@
+[
+  {
+    "source": {
+      "id": "sec-0001692819-26-000014",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000014/vistra-20260331.htm",
+      "document": "Vistra Corp. Form 10-Q accession 0001692819-26-000014",
+      "evidenceClass": "A",
+      "publicationDate": "2026-05-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Vistra Corp. consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Vistra Corp. consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Vistra Corp. consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Vistra Corp. consolidated statements of cash flows, cash provided by operating activities",
+        "capex": "Vistra Corp. consolidated statements of cash flows, capital expenditures including nuclear fuel purchases and LTSA prepayments as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 5640,
+          "operatingIncome": 1499,
+          "cash": 634,
+          "ocf": 1199,
+          "capex": 883
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 3933,
+          "operatingIncome": -120,
+          "ocf": 599,
+          "capex": 768
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001692819-26-000019",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000019/vistra-20260630.htm",
+      "document": "Vistra Corp. Form 10-Q accession 0001692819-26-000019",
+      "evidenceClass": "A",
+      "publicationDate": "2026-08-10",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Vistra Corp. consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Vistra Corp. consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Vistra Corp. consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Vistra Corp. consolidated statements of cash flows, cash provided by operating activities",
+        "capex": "Vistra Corp. consolidated statements of cash flows, capital expenditures including nuclear fuel purchases and LTSA prepayments as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 2222000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000014",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "value": 1199000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 1572000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000014",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-03-31",
+              "value": 883000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 4017,
+          "operatingIncome": 553,
+          "cash": 435,
+          "ocf": 1023.0,
+          "capex": 689.0
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1171000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000014",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "value": 599000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1458000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000014",
+              "publicationDate": "2026-05-08",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-03-31",
+              "value": 768000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 4250,
+          "operatingIncome": 515,
+          "ocf": 572.0,
+          "capex": 690.0
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001692819-26-000025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm",
+      "document": "Vistra Corp. Form 10-Q accession 0001692819-26-000025",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-09",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Vistra Corp. consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Vistra Corp. consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Vistra Corp. consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Vistra Corp. consolidated statements of cash flows, cash provided by operating activities",
+        "capex": "Vistra Corp. consolidated statements of cash flows, capital expenditures including nuclear fuel purchases and LTSA prepayments as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000025",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "value": 4330000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 2222000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000025",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "value": 2319000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-06-30",
+              "value": 1572000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 6347,
+          "operatingIncome": 1706,
+          "cash": 2743,
+          "ocf": 2108.0,
+          "capex": 747.0
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000025",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 2638000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1171000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000025",
+              "publicationDate": "2026-11-09",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 1916000000
+            },
+            "prior": {
+              "accession": "0001692819-26-000019",
+              "publicationDate": "2026-08-10",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-06-30",
+              "value": 1458000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 4971,
+          "operatingIncome": 1037,
+          "ocf": 1467.0,
+          "capex": 458.0
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001692819-25-000094",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281925000094/vistra-20250930.htm",
+      "document": "Vistra Corp. Form 10-Q accession 0001692819-25-000094",
+      "evidenceClass": "A",
+      "publicationDate": "2025-11-07",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Vistra Corp. consolidated statements of operations and comprehensive income, operating revenues",
+        "operatingIncome": "Vistra Corp. consolidated statements of operations and comprehensive income, operating income (loss)",
+        "cash": "Vistra Corp. consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Vistra Corp. consolidated statements of cash flows, cash provided by operating activities",
+        "capex": "Vistra Corp. consolidated statements of cash flows, capital expenditures including nuclear fuel purchases and LTSA prepayments as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 4971,
+          "operatingIncome": 1037,
+          "cash": 602
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 6288,
+          "operatingIncome": 2588
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "sec-0001692819-26-000006",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
+      "document": "Vistra Corp. Form 10-K accession 0001692819-26-000006",
+      "evidenceClass": "A",
+      "publicationDate": "2026-02-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated statements of operations, annual operating revenues less the nine-month amount in Form 10-Q accession 0001692819-25-000094",
+        "operatingIncome": "Consolidated statements of operations, annual operating income less the nine-month amount in Form 10-Q accession 0001692819-25-000094",
+        "cash": "Vistra Corp. consolidated balance sheets, cash and cash equivalents",
+        "ocf": "Vistra Corp. consolidated statements of cash flows, cash provided by operating activities",
+        "capex": "Vistra Corp. consolidated statements of cash flows, capital expenditures including nuclear fuel purchases and LTSA prepayments as a positive outflow",
+        "fcf": "Quarterly operating cash flow less cash capital expenditures"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000006",
+              "publicationDate": "2026-02-27",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "value": 4070000000
+            },
+            "prior": {
+              "accession": "0001692819-25-000094",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 2638000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000006",
+              "publicationDate": "2026-02-27",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "value": 2752000000
+            },
+            "prior": {
+              "accession": "0001692819-25-000094",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "value": 1916000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 4584,
+          "operatingIncome": 474,
+          "cash": 785,
+          "ocf": 1432.0,
+          "capex": 836.0
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "calculations": {
+          "ocf": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000006",
+              "publicationDate": "2026-02-27",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "value": 4563000000
+            },
+            "prior": {
+              "accession": "0001692819-25-000094",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "value": 3210000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          },
+          "capex": {
+            "method": "difference-of-year-to-date",
+            "current": {
+              "accession": "0001692819-26-000006",
+              "publicationDate": "2026-02-27",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-12-31",
+              "value": 2078000000
+            },
+            "prior": {
+              "accession": "0001692819-25-000094",
+              "publicationDate": "2025-11-07",
+              "periodStart": "2024-01-01",
+              "periodEnd": "2024-09-30",
+              "value": 1648000000
+            },
+            "currency": "USD",
+            "unit": "dollars"
+          }
+        },
+        "values": {
+          "revenue": 4037,
+          "operatingIncome": 599,
+          "cash": 1188,
+          "ocf": 1353.0,
+          "capex": 430.0
+        }
+      }
+    ]
+  }
+]
