@@ -55,22 +55,26 @@ jobs:
         run: node tests/audit5_remediation.cjs
 
       - name: Verify Audit 6 behavior and mutation detection
+        shell: bash
         run: |
           node tests/audit6_remediation.cjs
           node tests/audit6_mutations.cjs
 
       - name: Verify Audit 7 behavior and mutation detection
+        shell: bash
         run: |
           node tests/audit7_remediation.cjs
           node tests/audit7_mutations.cjs
 
       - name: Verify Audit 7.1 independent reference, mutations and scenario evidence
+        shell: bash
         run: |
           node tests/audit7_1_independent.cjs
           node tests/audit7_1_mutations.cjs
           node tests/audit7_1_replay.cjs
 
       - name: Verify Audit 7.2 economic controls and scenario replay
+        shell: bash
         run: |
           node tests/audit7_2_economic.cjs
           node scripts/replay_audit7_2.cjs --check
@@ -88,7 +92,8 @@ jobs:
         run: node tests/v1_financial_observations.cjs
 
       - name: Validate the full source catalog and coverage
-        run: node scripts/build_v1_coverage.cjs > v1-coverage.json
+        shell: bash
+        run: node scripts/build_v1_coverage.cjs --as-of 2026-12-06 > v1-coverage.json
 
       - name: Independently verify capacity disruptions
         run: node tests/v1_capacity_disruption.cjs
@@ -98,6 +103,20 @@ jobs:
 
       - name: Replay V1 stress scenarios
         run: node scripts/replay_v1_stress.cjs
+
+      - name: Archive coverage and replay evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-evidence-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            v1-coverage.json
+            contract-scenarios.txt
+            round5-scenarios.json
+            audit5-scenarios.json
+            audit6-scenarios.json
+            audit7-scenarios.json
+            docs/V1_STRESS_RESULTS.json
 
   browser:
     strategy:

@@ -16,7 +16,7 @@ The main open acceptance items are company histories, facility and asset provena
 
 The working source catalog has 508 normalized observations from eleven issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
-The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
+The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
 Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the candidate engine.
 
