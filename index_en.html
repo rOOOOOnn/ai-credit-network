@@ -404,6 +404,20 @@ body { height: 100dvh; width: 100%; }
       if (!row.sourceId || !row.sourceDocument || !/^[A-E]$/.test(row.evidenceClass) ||
           !["high", "medium", "low"].includes(row.extractionConfidence) ||
           !/^https:\/\//.test(row.sourceUrl ?? "")) fail("invalid source reference");
+      if (row.calculation != null) {
+        const { method, current, prior, currency, unit } = row.calculation;
+        const validInput = input => input && [input.periodStart, input.periodEnd, input.publicationDate].every(isDate) &&
+          input.periodStart <= input.periodEnd && input.periodEnd <= input.publicationDate &&
+          /^\d{10}-\d{2}-\d{6}$/.test(input.accession) && Number.isFinite(input.value);
+        if (method !== "difference-of-year-to-date" || !["ocf", "capex"].includes(row.metricId) ||
+            currency !== row.currency || unit !== "dollars" || !validInput(current) || !validInput(prior) ||
+            current.periodStart !== prior.periodStart || current.periodEnd !== row.periodEnd ||
+            Date.parse(row.periodStart) - Date.parse(prior.periodEnd) !== 86400000 ||
+            current.publicationDate !== row.publicationDate || prior.publicationDate > current.publicationDate ||
+            row.sourceId !== "sec-" + current.accession || row.value !== (current.value - prior.value) / 1e6) {
+          fail("invalid year-to-date calculation evidence");
+        }
+      }
       const key = JSON.stringify([row.entityId, row.metricId, row.periodEnd, row.publicationDate]);
       if (seen.has(key)) fail("duplicate observation");
       seen.add(key);

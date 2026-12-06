@@ -117,6 +117,12 @@ const fromSecondQuarter = importCompanyFacts(ytd, msft, "2025-08-30", "2025-06-3
   .flatMap(observations.normalize);
 assert.ok(fromSecondQuarter.every(row => row.periodEnd >= "2025-06-30"));
 assert.deepEqual(observations.atDate(fromSecondQuarter, "MSFT", "2025-07-30").ocf, discrete);
+assert.throws(() => observations.validate([{ ...discrete, value: 21 }], entityIds, cutoff),
+  /year-to-date calculation evidence/);
+const laterPriorInput = { ...discrete.calculation.prior, publicationDate: "2025-08-15" };
+assert.throws(() => observations.validate([{ ...discrete,
+  calculation: { ...discrete.calculation, prior: laterPriorInput }
+}], entityIds, cutoff), /year-to-date calculation evidence/);
 console.log("Quarterly SEC cash-flow derivation carries both observations and excludes later revisions");
 
 const fs = require("node:fs");
