@@ -160,6 +160,15 @@ assert.ok(unallocated.exposureBasis.includes("lender allocations"));
 const nebiusTerm = dated.facilities.find(row => row.id === "NBIS_TERM");
 assert.deepEqual(nebiusTerm.legalBorrowers, ["Nebius Compute II, LLC", "Nebius Compute II Oy"]);
 assert.equal(nebiusTerm.principalSchedule.scenarioDataType, "Assumption");
+const awsMinimum = dated.relationships.find(row => row.id === "TX13");
+assert.equal(awsMinimum.contractTerms.posting, "reference_only");
+assert.equal(awsMinimum.contractTerms.minimumPayment, 110);
+assert.deepEqual(awsMinimum.contractTerms.paymentSchedule, []);
+const vistraPpa = dated.relationships.find(row => row.id === "TX69");
+assert.equal(vistraPpa.minimumPayment, null);
+assert.equal(vistraPpa.contractedCapacityMW,
+  vistraPpa.contractTerms.operatingCapacityMW + vistraPpa.contractTerms.uprateCapacityMW);
+assert.ok(dated.customerCashDisclosures.some(row => row.supplierId === "NBIS"));
 const onFinancingDate = JSON.parse(execFileSync(process.execPath,
   [coverageScript, "--as-of", "2026-11-23"], { encoding: "utf8" }));
 assert.deepEqual(onFinancingDate.financingDisclosures.map(row => row.id),

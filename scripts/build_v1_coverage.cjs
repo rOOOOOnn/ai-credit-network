@@ -87,7 +87,15 @@ const relationships = transactions.filter(tx => OPERATIONAL_TX_TYPES.includes(tx
   contractedCapacityMW: tx.type === "Power Purchase Agreement" && tx.contractTerms?.legalStatus === "executed"
     ? tx.capacityMW ?? null : null,
   sourceUrl: tx.contractTerms?.sourceUrl ?? tx.sourceUrl ?? null,
-  evidenceStatus: tx.contractTerms?.evidenceStatus ?? null
+  evidenceStatus: tx.contractTerms?.evidenceStatus ?? null,
+  contractTerms: tx.contractTerms ?? null,
+  modeledSubstitution: {
+    availability: tx.substitutionAvailability ?? null, switchingTimeWeeks: tx.switchingTimeWeeks ?? null,
+    replacementCostPremium: tx.replacementCostPremium ?? null
+  }
+}));
+const customerCashDisclosures = entities.filter(entity => entity.audit4CustomerCashEvidence).map(entity => ({
+  supplierId: entity.id, disclosures: entity.audit4CustomerCashEvidence
 }));
 const hardwareDisclosures = entities.filter(entity => entity.audit4HardwareDisclosure).map(entity => ({
   entityId: entity.id, accountingAndFleetDisclosures: entity.audit4HardwareDisclosure,
@@ -114,11 +122,11 @@ const output = {
     pointInTime: ["sources", "observations", "financingDisclosures", "coverage.metrics.observedPeriods",
       "coverage.metrics.scenarioPeriods", "coverage.metrics.evidenceClasses", "coverage.metrics.missingTargetPeriods"],
     repositoryBaseline: ["facilities", "fundingNodes", "relationships", "hardwareDisclosures",
-      "coverage.baselineSnapshotCounts", "coverage.metrics.baselineEstimatedPeriods"]
+      "customerCashDisclosures", "coverage.baselineSnapshotCounts", "coverage.metrics.baselineEstimatedPeriods"]
   },
   sources: raw.filter(record => record.source.publicationDate <= asOf).map(record => record.source),
   observations: availableRows,
-  coverage, facilities, fundingNodes, relationships, hardwareDisclosures,
+  coverage, facilities, fundingNodes, relationships, customerCashDisclosures, hardwareDisclosures,
   financingDisclosures: finance.filter(row => row.publicationDate <= asOf)
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");
