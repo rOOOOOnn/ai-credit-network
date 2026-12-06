@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const path = require("node:path");
 const { normalize, validate, definitions, isDate } = require("../engine/financial_observations");
 const entities = require("../data/entities.json");
 
@@ -103,13 +104,49 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
   return { records, conflicts: [...conflicts].sort() };
 }
 
+function importBatch(directory, selectedEntities, retrievalDate, firstPeriodEnd) {
+  const records = [];
+  const conflicts = [];
+  const missing = [];
+  for (const entity of [...selectedEntities].sort((a, b) => a.id.localeCompare(b.id))) {
+    const filename = entity.cik ? path.join(directory, "CIK" + entity.cik.padStart(10, "0") + ".json") : null;
+    if (!filename || !fs.existsSync(filename)) {
+      missing.push(entity.id);
+      continue;
+    }
+    const data = JSON.parse(fs.readFileSync(filename, "utf8"));
+    const result = importCompanyFacts(data, entity, retrievalDate, firstPeriodEnd);
+    records.push(...result.records);
+    conflicts.push(...result.conflicts.map(observation => ({ entityId: entity.id, observation })));
+  }
+  if (!records.length) throw new Error("No eligible SEC observations found for: " + selectedEntities.map(entity => entity.id).join(", "));
+  return { records, conflicts, missing };
+}
+
 if (require.main === module) {
-  const [entityId, file, retrievalDate, firstPeriodEnd] = process.argv.slice(2);
-  const entity = entities.find(entry => entry.id === entityId);
-  if (!entity || !file) throw new Error("Usage: node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END");
-  const result = importCompanyFacts(JSON.parse(fs.readFileSync(file, "utf8")), entity, retrievalDate, firstPeriodEnd);
-  if (result.conflicts.length) process.stderr.write(JSON.stringify({ conflictingObservations: result.conflicts }) + "\n");
+  const [entityId, file, retrievalDate, firstPeriodEnd, ...selectedIds] = process.argv.slice(2);
+  const byId = new Map(entities.map(entity => [entity.id, entity]));
+  const usage = "Usage: node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END"
+    + " or --batch directory RETRIEVAL_DATE FIRST_PERIOD_END ENTITY_ID [ENTITY_ID...]";
+  if (!file || !firstPeriodEnd) throw new Error(usage);
+  let result;
+  if (entityId === "--batch") {
+    const selectedEntities = [...new Set(selectedIds)].map(id => {
+      const entity = byId.get(id);
+      if (!entity?.cik) throw new Error("Unknown issuer or missing CIK: " + id);
+      return entity;
+    });
+    if (!selectedEntities.length) throw new Error(usage);
+    result = importBatch(file, selectedEntities, retrievalDate, firstPeriodEnd);
+  } else {
+    const entity = byId.get(entityId);
+    if (!entity) throw new Error(usage);
+    result = importCompanyFacts(JSON.parse(fs.readFileSync(file, "utf8")), entity, retrievalDate, firstPeriodEnd);
+  }
+  if (result.conflicts.length || result.missing?.length) {
+    process.stderr.write(JSON.stringify({ missingIssuers: result.missing ?? [], conflictingObservations: result.conflicts }) + "\n");
+  }
   process.stdout.write(JSON.stringify(result.records, null, 2) + "\n");
 }
 
-module.exports = { importCompanyFacts };
+module.exports = { importCompanyFacts, importBatch };

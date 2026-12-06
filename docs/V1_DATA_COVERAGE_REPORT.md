@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Coverage for the normalized Microsoft seed includes two fiscal quarters and six source facts per quarter, plus one derived FCF per quarter. The complete catalog contains 94 observations across nine issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Coverage for the normalized Microsoft seed includes two fiscal quarters and six source facts per quarter, plus one derived FCF per quarter. The complete catalog contains 110 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 | Priority | Data gap | Conclusions affected |
 |---|---|---|
@@ -11,4 +11,4 @@ The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network e
 | 5 | Customer concentration, enforceable contracts and energized capacity | Commercial and operational contagion |
 | 6 | Realized exposure and default panels | Calibration and systemic probabilities |
 
-OpenAI and Anthropic lack a complete source-backed quarterly statement series. Undisclosed private bilateral credit allocations and contractual terms remain gaps. Public issuer histories also remain incomplete. Availability of these data is separate from the work needed to ingest and verify them.
+The Anthropic prospectus supplies seven quarters of operating statements and the September 2026 cash and investments balance. OpenAI lacks a verified quarterly statement series. Anthropic quarterly cash-flow coverage remains incomplete. Undisclosed private bilateral credit allocations and contractual terms remain gaps. Public issuer histories also remain incomplete. Availability of these data is separate from the work needed to ingest and verify them.

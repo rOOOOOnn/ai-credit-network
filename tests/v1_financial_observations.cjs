@@ -114,3 +114,20 @@ assert.equal(discrete.periodStart, "2025-04-01");
 assert.equal(discrete.calculation.prior.publicationDate, "2025-04-30");
 assert.equal(discrete.calculation.current.value - discrete.calculation.prior.value, discrete.value * 1e6);
 console.log("Quarterly SEC cash-flow derivation carries both observations and excludes later revisions");
+
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { importBatch } = require("../scripts/import_sec_companyfacts.cjs");
+const directory = fs.mkdtempSync(path.join(os.tmpdir(), "v1-companyfacts-"));
+try {
+  fs.writeFileSync(path.join(directory, "CIK0000789019.json"), JSON.stringify(companyFacts));
+  const batch = importBatch(directory, [{ id: "MISSING", cik: "1" }, msft], "2025-08-30", "2025-01-01");
+  assert.deepEqual(batch.missing, ["MISSING"]);
+  assert.equal(batch.conflicts.length, 1);
+  assert.equal(batch.conflicts[0].entityId, "MSFT");
+  assert.deepEqual(batch.records, imported.records);
+} finally {
+  fs.rmSync(directory, { recursive: true, force: true });
+}
+console.log("Batch SEC import retains per-issuer failures and reproducible observations");

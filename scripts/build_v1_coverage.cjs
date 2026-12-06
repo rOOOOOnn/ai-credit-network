@@ -2,10 +2,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const entities = require("../data/entities.json");
 const transactions = require("../data/transactions.json");
+const financingDisclosures = require("../data/financing_disclosures.json");
 const researchDirectory = path.join(__dirname, "../data/research");
 const raw = fs.readdirSync(researchDirectory).filter(file => file.endsWith(".json")).sort()
   .flatMap(file => JSON.parse(fs.readFileSync(path.join(researchDirectory, file), "utf8")));
-const { normalize, validate, definitions } = require("../engine/financial_observations");
+const { normalize, validate, definitions, isDate } = require("../engine/financial_observations");
 const { DEBT_TX_TYPES, OPERATIONAL_TX_TYPES, QUARTERS_HIST } = require("../engine/contagion_engine");
 
 const rows = raw.flatMap(normalize);
@@ -75,8 +76,22 @@ const hardwareDisclosures = entities.filter(entity => entity.audit4HardwareDiscl
   perModelDeployedUnits: null, perModelAcquisitionCost: null, site: null,
   facilityId: null, utilization: null, energizedCapacityMW: null
 }));
+const knownEntities = new Set(entities.map(entity => entity.id));
+const seenDisclosures = new Set();
+const finance = financingDisclosures.map(row => {
+  if (seenDisclosures.has(row.id) || !knownEntities.has(row.entityId) ||
+      !isDate(row.publicationDate) || !isDate(row.retrievalDate) || row.publicationDate > row.retrievalDate ||
+      (row.effectiveDate != null && (!isDate(row.effectiveDate) || row.effectiveDate > row.publicationDate)) ||
+      !row.sourceUrl.startsWith("https://") || !/^[A-D]$/.test(row.evidenceClass)) {
+    throw new Error("Invalid financing disclosure: " + row.id);
+  }
+  seenDisclosures.add(row.id);
+  if (row.kind !== "equity_issuance") return row;
+  const grossIssuerProceeds = (row.sharesIssuedByCompany + row.concurrentPrivatePlacementShares) * row.pricePerShareUsd / 1e6;
+  return { ...row, grossIssuerProceeds };
+});
 const output = {
   targetQuarters: target, sources: raw.map(record => record.source), observations: rows,
-  coverage, facilities, fundingNodes, relationships, hardwareDisclosures
+  coverage, facilities, fundingNodes, relationships, hardwareDisclosures, financingDisclosures: finance
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");

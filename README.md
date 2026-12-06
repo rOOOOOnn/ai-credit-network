@@ -10,7 +10,7 @@ Open [the default page](index.html), [English](index_en.html), or [简体中文]
 
 Use Node.js 20 or later. Generate the source, coverage and facility inventory with `node scripts/build_v1_coverage.cjs`. After editing the reviewed data in `data/research/`, run `node tests/v1_financial_observations.cjs` and rebuild the three pages with `python3 scripts/sync_frontend_and_docs.py --html-only`. Run `node scripts/replay_v1_stress.cjs` and `node scripts/replay_audit7_2.cjs --check` for deterministic stress replays.
 
-To stage a public issuer's SEC Company Facts snapshot, run `node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END > candidate.json`. Review the filing accessions, metric definitions and reported conflicts before placing the catalog in `data/research/`. The loader accepts one source record or an array of source records per file.
+To stage a public issuer's SEC Company Facts snapshot, run `node scripts/import_sec_companyfacts.cjs ENTITY_ID companyfacts.json RETRIEVAL_DATE FIRST_PERIOD_END > candidate.json`. Review the filing accessions, metric definitions and reported conflicts before placing the catalog in `data/research/`. The loader accepts one source record or an array of source records per file. For multiple issuers, use `node scripts/import_sec_companyfacts.cjs --batch SNAPSHOT_DIR RETRIEVAL_DATE FIRST_PERIOD_END MSFT AMZN GOOGL META CRWV NBIS APLD CORZ NVDA`. The directory uses the SEC filename format `CIK0000789019.json`.
 
 The [release status](docs/V1_FINAL_RELEASE_REPORT.md) links to the financial and network methodologies, data limitations, validation evidence and scenario results.
 
