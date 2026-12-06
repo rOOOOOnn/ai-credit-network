@@ -14,7 +14,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 432 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 448 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
 
@@ -33,3 +33,5 @@ NVIDIA covers twelve consecutive calendar-quarter buckets for revenue, GAAP oper
 CoreWeave quarterly revenue, operating income, reported operating cash flow and cash CapEx cover Q4 2024 through Q3 2026. Cash CapEx includes capitalized internal-use software as disclosed. The 2026Q3 operating cash flow includes reported working-capital effects.
 
 Nebius has nine consecutive quarters of reported revenue, operating income or loss, and total operating cash flow from Q3 2024 through Q3 2026. Older quarters use comparative disclosures and retain the filing dates and the reported consolidation scopes. The operating cash flow includes discontinued operations where reported.
+
+Applied Digital GAAP revenue and operating income or loss cover eight consecutive calendar-quarter buckets through Q3 2026. The records retain off-cycle fiscal close dates and the source’s reporting scope. Quarterly operating cash flow is included for both August comparative periods. Reported equipment and other asset purchases were not split into a standalone cash CapEx value.

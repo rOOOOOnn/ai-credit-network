@@ -1,0 +1,122 @@
+[
+  {
+    "source": {
+      "id": "apld-fy26q2-results",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/142/applied-digital-reports-fiscal-second-quarter-2026-results",
+      "document": "Applied Digital FY26Q2 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-01-07",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY25 Q2",
+        "periodStart": "2024-09-01",
+        "periodEnd": "2024-11-30",
+        "values": {
+          "revenue": 36.163,
+          "operatingIncome": -12.805
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "FY26 Q2",
+        "periodStart": "2025-09-01",
+        "periodEnd": "2025-11-30",
+        "values": {
+          "revenue": 126.589,
+          "operatingIncome": -30.957
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "apld-fy26q3-results",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/148/applied-digital-reports-fiscal-third-quarter-2026-results",
+      "document": "Applied Digital FY26Q3 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "FY25 Q3",
+        "periodStart": "2024-12-01",
+        "periodEnd": "2025-02-28",
+        "values": {
+          "revenue": 52.921,
+          "operatingIncome": -18.943
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2025-12-01",
+        "periodEnd": "2026-02-28",
+        "values": {
+          "revenue": 126.637,
+          "operatingIncome": -85.667
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "apld-fy26q4-results",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000044/apldq426earningsreleaseasf.htm",
+      "document": "Applied Digital FY26Q4 earnings release",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-27",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Condensed Consolidated Statements of Operations, GAAP total revenue",
+        "operatingIncome": "Condensed Consolidated Statements of Operations, Operating income (loss)",
+        "ocf": "Condensed Consolidated Statements of Cash Flows, reported quarterly cash flow provided by (used in) operating activities"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "FY25 Q4",
+        "periodStart": "2025-03-01",
+        "periodEnd": "2025-05-31",
+        "values": {
+          "revenue": 51.076,
+          "operatingIncome": -44.101
+        }
+      },
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-03-01",
+        "periodEnd": "2026-05-31",
+        "values": {
+          "revenue": 258.748,
+          "operatingIncome": -124.82
+        }
+      }
+    ]
+  }
+]

@@ -223,3 +223,13 @@ for (const quarter of engine.QUARTERS_HIST.slice(-9)) {
   }
 }
 assert.equal(observations.atDate(nebiusPanel, "NBIS", "2026-08-12").ocf.value, 2246.1);
+
+const appliedDigitalPanel = [...require("../data/research/applied-digital-history.json"),
+  require("../data/research/apld-fy27-q1.json")].flatMap(observations.normalize);
+observations.validate(appliedDigitalPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-8)) {
+  const latest = observations.atDate(appliedDigitalPanel.filter(row => row.quarter === quarter), "APLD", cutoff);
+  assert.ok(latest.revenue, `Applied Digital ${quarter}: missing GAAP revenue`);
+  assert.ok(latest.operatingIncome, `Applied Digital ${quarter}: missing GAAP operating income`);
+}
+assert.equal(observations.openingAtDate(appliedDigitalPanel, "APLD", "2026Q3", cutoff).ocf.value, 63.921);
