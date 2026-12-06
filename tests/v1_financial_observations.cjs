@@ -282,9 +282,12 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
   const latest = observations.atDate(oraclePanel.filter(row => row.quarter === quarter), "ORCL", cutoff);
   assert.ok(latest.revenue, `Oracle ${quarter}: missing GAAP revenue`);
   assert.ok(latest.operatingIncome, `Oracle ${quarter}: missing GAAP operating income`);
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value, `Oracle ${quarter}: cash-flow reconciliation`);
 }
-assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-09").ocf, undefined);
+assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-09").ocf.value, 14620);
 assert.equal(observations.atDate(oraclePanel, "ORCL", "2026-09-10").fcf.value, -5396);
+assert.equal(observations.openingAtDate(oraclePanel, "ORCL", "2026Q3", "2026-09-09"), null);
+assert.equal(observations.openingAtDate(oraclePanel, "ORCL", "2026Q3", "2026-09-10").cash.value, 36369);
 
 const amdPanel = require("../data/research/amd-history.json").flatMap(observations.normalize);
 observations.validate(amdPanel, entityIds, cutoff);

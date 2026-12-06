@@ -17,7 +17,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 | Acceptance item | Evidence | Remaining work or boundary |
 | --- | --- | --- |
 | Historical material findings and preserved fixes | [Finding-by-finding register](V1_HISTORICAL_FINDINGS.md) and archived and current regression replays | Some original findings remain partially verified. The register identifies missing lender allocations, settlement details and other evidence by finding. |
-| Financial reconciliation and invariants | [Independent calculations](V1_INDEPENDENT_VALIDATION_REPORT.md), 757 default-event rows and quarterly funding-pool reconciliations across 24 scenarios | The full network has yet to be independently reconciled against a complete historical input panel. |
+| Financial reconciliation and invariants | [Independent calculations](V1_INDEPENDENT_VALIDATION_REPORT.md), 756 default-event rows and quarterly funding-pool reconciliations across 24 scenarios | The full network has yet to be independently reconciled against a complete historical input panel. |
 | Sources, assumptions and private-company missingness | [Source and evidence rules](V1_DATA_PROVENANCE_REPORT.md) and [entity coverage](V1_DATA_COVERAGE_REPORT.md) | Several public company histories are partial. Private financial statements, facility allocations, covenant terms and GPU collateral inventories remain incomplete. |
 | Point-in-time integrity | [Observation and importer regression](../tests/v1_financial_observations.cjs) checks publication dates and earlier filing inputs for derived quarters | The normalized catalog and financing disclosures honor dated queries. Legacy facility, relationship and asset inventories remain repository snapshots. |
 | Operational data pipeline and normalized model inputs | [Snapshot importer](../scripts/import_sec_companyfacts.cjs), [coverage export](../scripts/build_v1_coverage.cjs) and the source-calibrated browser and replay scenarios | Live SEC batch acquisition is blocked in the current environment. The explicit calibration covers eligible cash, revenue and operating cash flow. |
@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 1,399 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 1,445 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -56,7 +56,7 @@ Constellation Energy and Vistra each have nine consecutive quarters of operating
 
 IREN has nine consecutive quarters of revenue, operating income or loss, operating cash flow, cash capital expenditures and calculated free cash flow through Q3 2026. Capital spending includes separately disclosed cash payments for computer hardware. The September 2026 filing presents its financial statements in whole USD millions.
 
-Oracle covers twelve consecutive quarter buckets for GAAP revenue and operating income. Five quarters also have explicit quarterly operating cash flow and gross cash CapEx, before financing offsets. The cash-flow series retains the September 2026 publication date for all five columns.
+Oracle covers twelve consecutive quarters for GAAP revenue and operating income and thirteen for operating cash flow, gross cash capital expenditures and calculated free cash flow through Q3 2026. The earlier cash-flow releases retain their publication dates and the two reported fiscal-year-to-date values used for each derived quarter. Gross capital spending precedes financing offsets.
 
 AMD covers twelve consecutive quarters for GAAP revenue, gross profit, operating income, operating cash flow and cash CapEx, with calculated free cash flow. The source references identify periods that use operating cash flow from continuing operations. Comparative columns retain the dates of the releases used. Cash and short-term investments are included for September 2026.
 
