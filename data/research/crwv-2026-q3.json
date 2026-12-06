@@ -5,7 +5,14 @@
     "document": "CoreWeave Reports Strong Third Quarter 2026 Results",
     "evidenceClass": "C",
     "publicationDate": "2026-11-10",
-    "retrievalDate": "2026-12-06"
+    "retrievalDate": "2026-12-06",
+    "tableReferences": {
+      "revenue": "Consolidated Statements of Operations, quarterly revenue",
+      "operatingIncome": "GAAP quarterly financial highlights, Operating income (loss)",
+      "ocf": "Consolidated Statements of Cash Flows, Three Months Ended, Net cash from operating activities",
+      "capex": "Consolidated Statements of Cash Flows, cash purchases of property and equipment including capitalized internal-use software",
+      "cash": "Consolidated Balance Sheets, Cash and cash equivalents"
+    }
   },
   "entityId": "CRWV",
   "currency": "USD",
@@ -20,7 +27,9 @@
         "revenue": 3661,
         "operatingIncome": 207,
         "cash": 4122,
-        "shortTermInvestments": 62
+        "shortTermInvestments": 62,
+        "ocf": 1975,
+        "capex": 9441
       }
     },
     {
@@ -30,7 +39,9 @@
       "periodEnd": "2025-09-30",
       "values": {
         "revenue": 1365,
-        "operatingIncome": 52
+        "operatingIncome": 52,
+        "ocf": 1689,
+        "capex": 3279
       }
     }
   ]

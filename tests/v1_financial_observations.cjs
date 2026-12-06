@@ -199,3 +199,16 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
   }
 }
 assert.equal(nvidiaPanel.find(row => row.quarter === "2026Q3").periodEnd, "2026-07-26");
+
+const coreWeavePanel = [require("../data/research/coreweave.json"),
+  ...require("../data/research/coreweave-history.json"),
+  require("../data/research/crwv-2026-q3.json")].flatMap(observations.normalize);
+observations.validate(coreWeavePanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-8)) {
+  const latest = observations.atDate(coreWeavePanel.filter(row => row.quarter === quarter), "CRWV", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf", "capex", "fcf"]) {
+    assert.ok(latest[metric], `CoreWeave ${quarter}: ${metric} missing`);
+  }
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
+}
+assert.equal(observations.openingAtDate(coreWeavePanel, "CRWV", "2026Q3", cutoff).ocf.value, 1975);
