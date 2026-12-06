@@ -106745,5 +106745,11 @@
         "precedingTestedDemandShock": 0.1
       }
     ]
+  },
+  "reconciliation": {
+    "toleranceUsdBillions": 0.0003,
+    "entityQuarterRows": 6480,
+    "facilityQuarterRows": 12912,
+    "lenderFacilityQuarterRows": 12912
   }
 }

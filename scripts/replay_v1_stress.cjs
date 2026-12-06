@@ -49,6 +49,44 @@ for (const demandShock of [.2, .4, .6]) {
   }
 }
 
+const reconciliation = {
+  toleranceUsdBillions: .0003,
+  entityQuarterRows: 0,
+  facilityQuarterRows: 0,
+  lenderFacilityQuarterRows: 0
+};
+function checkClose(label, reported, recomputed) {
+  assert.ok(Number.isFinite(reported) && Math.abs(reported - recomputed) <= reconciliation.toleranceUsdBillions,
+    `${label}: reported ${reported}, independently recomputed ${recomputed}`);
+}
+function reconcileQuarter(label, quarter) {
+  for (const [entityId, row] of Object.entries(quarter.entities)) {
+    if (row.insufficientData || !Number.isFinite(row.cashOnHand)) continue;
+    const entity = `${label}/${entityId}`;
+    checkClose(`${entity} cash position`, row.cash, row.cashOnHand - row.unfundedCashDeficit);
+    checkClose(`${entity} free cash flow`, row.fcf, row.ocf - row.capex);
+    checkClose(`${entity} available liquidity`, row.availableLiquidity,
+      Math.max(0, row.cash + row.undrawnCommittedFacilities));
+    checkClose(`${entity} net funding requirement`, row.netFundingRequirement,
+      Math.max(0, row.grossCashShortfall - row.undrawnCommittedFacilities));
+    reconciliation.entityQuarterRows++;
+  }
+  for (const row of Object.values(quarter.financingLedger)) {
+    if (!Number.isFinite(row.beginningOutstanding) || !Number.isFinite(row.endingOutstanding)) continue;
+    const facility = `${label}/${row.txId}`;
+    checkClose(`${facility} closing principal`, row.endingOutstanding,
+      row.beginningOutstanding + row.newDrawdown - row.principalRepayment - row.nonCashConversion);
+    reconciliation.facilityQuarterRows++;
+  }
+  for (const [txId, row] of Object.entries(quarter.lenderLedger)) {
+    const lender = `${label}/${txId}`;
+    checkClose(`${lender} net loan asset`, row.netLoanAsset, row.closingGrossExposure - row.closingAllowance);
+    checkClose(`${lender} closing interest receivable`, row.closingInterestReceivable,
+      row.openingInterestReceivable + row.accruedUnpaidInterest - row.interestArrearsReceived);
+    reconciliation.lenderFacilityQuarterRows++;
+  }
+}
+
 const cases = {};
 for (const [id, assumption] of Object.entries(assumptions)) {
   const inputs = { forecastQuarters: 9, ...assumption };
@@ -72,6 +110,7 @@ for (const [id, assumption] of Object.entries(assumptions)) {
     .filter(quarter => result.timeline[quarter].financingLedger)
     .map(quarter => [quarter, result.timeline[quarter].contagionLog]));
   const horizons = Object.keys(contagionByQuarter);
+  for (const quarter of horizons) reconcileQuarter(`${id}/${quarter}`, result.timeline[quarter]);
   const terminal = result.timeline[horizons.at(-1)];
   const selectedEntities = ["AMZN", "CRWV", "NBIS", "CORZ", "META", "MSFT"].map(entityId => {
     const quarters = horizons.map(quarter => {
@@ -152,7 +191,7 @@ const reverseStress = {
 };
 
 const file = path.join(__dirname, "../docs/V1_STRESS_RESULTS.json");
-const output = JSON.stringify({ currency: "USD billions", cases, reverseStress }, null, 2) + "\n";
+const output = JSON.stringify({ currency: "USD billions", cases, reverseStress, reconciliation }, null, 2) + "\n";
 if (process.argv.includes("--write")) fs.writeFileSync(file, output);
 else {
   assert.equal(output, fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n"));
