@@ -14,7 +14,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 180 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 200 normalized observations from ten issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
 
