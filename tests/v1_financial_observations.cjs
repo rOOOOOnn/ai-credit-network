@@ -212,3 +212,14 @@ for (const quarter of engine.QUARTERS_HIST.slice(-8)) {
   assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
 }
 assert.equal(observations.openingAtDate(coreWeavePanel, "CRWV", "2026Q3", cutoff).ocf.value, 1975);
+
+const nebiusPanel = [...require("../data/research/nebius-history.json"),
+  require("../data/research/nbis-2026-q3.json")].flatMap(observations.normalize);
+observations.validate(nebiusPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-9)) {
+  const latest = observations.atDate(nebiusPanel.filter(row => row.quarter === quarter), "NBIS", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf"]) {
+    assert.ok(latest[metric], `Nebius ${quarter}: ${metric} missing`);
+  }
+}
+assert.equal(observations.atDate(nebiusPanel, "NBIS", "2026-08-12").ocf.value, 2246.1);
