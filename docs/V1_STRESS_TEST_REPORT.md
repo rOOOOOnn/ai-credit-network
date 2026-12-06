@@ -11,3 +11,14 @@ The baseline produced eight modeled borrower defaults. With a 300 bp rate shock,
 The source-calibrated opening run uses seven issuers with same-quarter cash, revenue and operating cash flow published by the research date. Its inputs and each applied source row are retained in the scenario export.
 
 The V1 liquidation comparison stresses the CoreWeave DDTL 2.0 facility with a scenario collateral value of $4 billion, a 35% repricing and a 25% sale haircut. An immediate sale yields $1.950 billion of modeled collateral recovery. A four-quarter delay at a 20% annual discount rate reduces present-value collateral recovery to $1.625 billion and raises recognized loss from $0.3807 billion to $0.5269 billion on unchanged funded exposure. The underlying collateral value and liquidation terms are scenario assumptions. The lender allocation for this facility is unavailable.
+
+The scenario export summarizes total modeled credit loss recognized in default events, defaults by quarter, active contagion layers and the minimum funding pool capacity available for new issuance during the modeled horizon. Loss covers recorded events, including exposures with unknown lender allocation. Pool capacity is an assumption-dependent measure of new issuance headroom.
+
+| Case | Modeled defaults | Recognized credit loss ($bn) | Minimum pool issuance capacity ($bn) |
+| --- | ---: | ---: | ---: |
+| Baseline | 8 | 52.4705 | 246.8728 |
+| 20% demand shock, $15bn starting pool capacity | 10 | 55.1366 | 11.9103 |
+| 40% demand shock, $15bn starting pool capacity | 11 | 55.2645 | 11.9103 |
+| 60% demand shock, $15bn starting pool capacity | 11 | 57.4458 | 11.9103 |
+
+At 60% demand loss, recognized losses rose by $4.9753 billion over the baseline and peak same-quarter defaults rose from two to three. The $15 billion and $150 billion starting pool cases recorded the same loss at that demand shock, with minimum capacity for new issuance of $11.9103 billion and $146.9103 billion respectively. The baseline itself activates all four contagion layers, so layer breadth alone cannot identify the most severe cases.

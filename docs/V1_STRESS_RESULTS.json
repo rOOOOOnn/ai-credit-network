@@ -5,6 +5,28 @@
       "inputs": {
         "forecastQuarters": 9
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -14520,6 +14542,28 @@
           }
         ]
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -17533,6 +17577,28 @@
           }
         }
       },
+      "comparison": {
+        "defaultCount": 7,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 35.2872,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "APLD",
@@ -19928,6 +19994,28 @@
             "CRWV": 0.5
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -22560,6 +22648,28 @@
             "refiSuccess": 0
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -25203,6 +25313,28 @@
             }
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -27862,6 +27994,28 @@
             }
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -30532,6 +30686,28 @@
             "CORZ": 1
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 10,
+        "defaultsByQuarter": {
+          "2026Q4": 1,
+          "2027Q1": 3,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 3,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.1366,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -33572,6 +33748,28 @@
           "fundingAvailability": 0
         }
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -36208,6 +36406,28 @@
           "originationCapitalBudget": 10
         }
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 8.2818
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -38842,6 +39062,28 @@
         "forecastQuarters": 9,
         "gpuCollateralHaircut": 0.45
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -41475,6 +41717,28 @@
       "inputs": {
         "forecastQuarters": 9,
         "floatingRateShockBps": 350
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 246.9165
       },
       "defaults": [
         {
@@ -44124,6 +44388,28 @@
           "fundingAvailability": 25
         }
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 52.4705,
+        "minimumPoolCapacityForNewIssuance": 21.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -46767,6 +47053,28 @@
           }
         }
       },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 51.593,
+        "minimumPoolCapacityForNewIssuance": 246.8728
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -49409,6 +49717,28 @@
             "recoveryDiscountRate": 0.2
           }
         }
+      },
+      "comparison": {
+        "defaultCount": 8,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 2,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 1,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 51.7392,
+        "minimumPoolCapacityForNewIssuance": 246.8728
       },
       "defaults": [
         {
@@ -52067,6 +52397,28 @@
           "maxCapacity": 15,
           "refiSuccessRate": 25
         }
+      },
+      "comparison": {
+        "defaultCount": 10,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 4,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.1366,
+        "minimumPoolCapacityForNewIssuance": 11.9103
       },
       "defaults": [
         {
@@ -55017,6 +55369,28 @@
           "refiSuccessRate": 25
         }
       },
+      "comparison": {
+        "defaultCount": 10,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 4,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.1366,
+        "minimumPoolCapacityForNewIssuance": 46.9103
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -57966,6 +58340,28 @@
           "refiSuccessRate": 25
         }
       },
+      "comparison": {
+        "defaultCount": 10,
+        "defaultsByQuarter": {
+          "2026Q4": 0,
+          "2027Q1": 4,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 2,
+          "2028Q2": 1,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.1366,
+        "minimumPoolCapacityForNewIssuance": 146.9103
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -60914,6 +61310,28 @@
           "maxCapacity": 15,
           "refiSuccessRate": 25
         }
+      },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 1,
+          "2027Q1": 3,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 3,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.2645,
+        "minimumPoolCapacityForNewIssuance": 11.9103
       },
       "defaults": [
         {
@@ -64148,6 +64566,28 @@
           "refiSuccessRate": 25
         }
       },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 1,
+          "2027Q1": 3,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 3,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.2645,
+        "minimumPoolCapacityForNewIssuance": 46.9103
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -67381,6 +67821,28 @@
           "refiSuccessRate": 25
         }
       },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 1,
+          "2027Q1": 3,
+          "2027Q2": 1,
+          "2027Q3": 1,
+          "2027Q4": 2,
+          "2028Q1": 3,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 55.2645,
+        "minimumPoolCapacityForNewIssuance": 146.9103
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -70613,6 +71075,28 @@
           "maxCapacity": 15,
           "refiSuccessRate": 25
         }
+      },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 3,
+          "2027Q1": 3,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 3,
+          "2028Q1": 1,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 57.4458,
+        "minimumPoolCapacityForNewIssuance": 11.9103
       },
       "defaults": [
         {
@@ -73989,6 +74473,28 @@
           "refiSuccessRate": 25
         }
       },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 3,
+          "2027Q1": 3,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 3,
+          "2028Q1": 1,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 57.4458,
+        "minimumPoolCapacityForNewIssuance": 46.9103
+      },
       "defaults": [
         {
           "entityId": "AMZN",
@@ -77363,6 +77869,28 @@
           "maxCapacity": 150,
           "refiSuccessRate": 25
         }
+      },
+      "comparison": {
+        "defaultCount": 11,
+        "defaultsByQuarter": {
+          "2026Q4": 3,
+          "2027Q1": 3,
+          "2027Q2": 0,
+          "2027Q3": 1,
+          "2027Q4": 3,
+          "2028Q1": 1,
+          "2028Q2": 0,
+          "2028Q3": 0,
+          "2028Q4": 0
+        },
+        "activeLayers": [
+          "L1_FINANCIAL",
+          "L2_COMMERCIAL",
+          "L3_OPERATIONAL",
+          "L4_SECONDARY"
+        ],
+        "recognizedCreditLoss": 57.4458,
+        "minimumPoolCapacityForNewIssuance": 146.9103
       },
       "defaults": [
         {

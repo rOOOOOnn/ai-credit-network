@@ -69,7 +69,16 @@ for (const [id, assumption] of Object.entries(assumptions)) {
     });
     return { entityId, quarters };
   });
-  cases[id] = { inputs, defaults, terminalPool: terminal.scenarioFundingPools.PRIVATE_CREDIT_OCEAN,
+  const defaultsByQuarter = Object.fromEntries(horizons.map(quarter =>
+    [quarter, defaults.filter(row => row.quarter === quarter).length]));
+  const activeLayers = [...new Set(Object.values(contagionByQuarter).flat().map(event => event.layer))].sort();
+  const recognizedCreditLoss = Number(eventLedger.reduce((sum, event) => sum + event.recognizedLoss, 0).toFixed(4));
+  assert.ok(Number.isFinite(recognizedCreditLoss), `${id} has a credit event with a missing loss value`);
+  const poolIssuanceByQuarter = horizons.map(quarter =>
+    result.timeline[quarter].scenarioFundingPools.PRIVATE_CREDIT_OCEAN.availableForNewIssuance);
+  const comparison = { defaultCount: defaults.length, defaultsByQuarter, activeLayers, recognizedCreditLoss,
+    minimumPoolCapacityForNewIssuance: Math.min(...poolIssuanceByQuarter) };
+  cases[id] = { inputs, comparison, defaults, terminalPool: terminal.scenarioFundingPools.PRIVATE_CREDIT_OCEAN,
     selectedEntities, eventLedger, contagionByQuarter };
 }
 const collateralEvent = delay => cases[`coreWeaveCollateralSaleDelay${delay}`].eventLedger
