@@ -27,14 +27,14 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
     const standalone = new Set();
     for (const fact of facts) {
       const { start, end, val, accn, filed, form } = fact;
-      if (!isDate(end) || !isDate(filed) || end < firstPeriodEnd || filed > retrievalDate ||
+      if (!isDate(end) || !isDate(filed) || filed > retrievalDate ||
           !forms.has(form) || !/^\d{10}-\d{2}-\d{6}$/.test(accn ?? "") || !Number.isFinite(val)) continue;
       const days = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
       if (frequency === "instant" && start != null || frequency === "quarterly" && !isDate(start)) continue;
       if (frequency === "quarterly" && ["ocf", "capex"].includes(metricId) && days >= 77 && days <= 380) {
         cumulative.push({ start, end, val, accn, filed, form, tag });
       }
-      if (frequency === "quarterly" && (days < 77 || days > 105)) continue;
+      if (end < firstPeriodEnd || frequency === "quarterly" && (days < 77 || days > 105)) continue;
       standalone.add(end + "|" + filed);
       const key = JSON.stringify([metricId, end, filed]);
       const prior = grouped.get(key);
@@ -46,7 +46,7 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
     }
     for (const current of cumulative) {
       const duration = (Date.parse(current.end) - Date.parse(current.start)) / 86400000 + 1;
-      if (duration <= 105 || standalone.has(current.end + "|" + current.filed)) continue;
+      if (current.end < firstPeriodEnd || duration <= 105 || standalone.has(current.end + "|" + current.filed)) continue;
       const candidates = cumulative.filter(prior => {
         const quarterDays = (Date.parse(current.end) - Date.parse(prior.end)) / 86400000;
         return prior.start === current.start && prior.filed <= current.filed && quarterDays >= 77 && quarterDays <= 105;
