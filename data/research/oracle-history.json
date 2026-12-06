@@ -333,7 +333,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -348,7 +350,9 @@
         "values": {
           "cash": 10616,
           "ocf": 7427,
-          "capex": 2303
+          "capex": 2303,
+          "debt": 84515,
+          "shortTermInvestments": 295
         }
       },
       {
@@ -375,7 +379,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -390,7 +396,9 @@
         "values": {
           "cash": 10941,
           "ocf": 1304.0,
-          "capex": 3970.0
+          "capex": 3970.0,
+          "debt": 88624,
+          "shortTermInvestments": 370
         },
         "calculations": {
           "ocf": {
@@ -497,7 +505,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -512,7 +522,9 @@
         "values": {
           "cash": 17406,
           "ocf": 5933.0,
-          "capex": 5862.0
+          "capex": 5862.0,
+          "debt": 96276,
+          "shortTermInvestments": 417
         },
         "calculations": {
           "ocf": {
@@ -619,7 +631,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -634,7 +648,9 @@
         "values": {
           "cash": 10786,
           "ocf": 6157.0,
-          "capex": 9080.0
+          "capex": 9080.0,
+          "debt": 92568,
+          "shortTermInvestments": 417
         },
         "calculations": {
           "ocf": {
@@ -685,7 +701,9 @@
         "values": {
           "cash": 10454,
           "ocf": 6081.0,
-          "capex": 2798.0
+          "capex": 2798.0,
+          "debt": 86869,
+          "shortTermInvestments": 207
         },
         "calculations": {
           "ocf": {
@@ -742,7 +760,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -757,7 +777,9 @@
         "values": {
           "cash": 10445,
           "ocf": 8140,
-          "capex": 8502
+          "capex": 8502,
+          "debt": 91315,
+          "shortTermInvestments": 560
         }
       }
     ]
@@ -774,7 +796,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -789,7 +813,9 @@
         "values": {
           "cash": 19241,
           "ocf": 2066.0,
-          "capex": 12033.0
+          "capex": 12033.0,
+          "debt": 108075,
+          "shortTermInvestments": 525
         },
         "calculations": {
           "ocf": {
@@ -846,7 +872,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -861,7 +889,9 @@
         "values": {
           "cash": 38455,
           "ocf": 7151.0,
-          "capex": 18635.0
+          "capex": 18635.0,
+          "debt": 134605,
+          "shortTermInvestments": 677
         },
         "calculations": {
           "ocf": {
@@ -918,7 +948,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -933,7 +965,9 @@
         "values": {
           "cash": 31289,
           "ocf": 14620.0,
-          "capex": 16493.0
+          "capex": 16493.0,
+          "debt": 129541,
+          "shortTermInvestments": 605
         },
         "calculations": {
           "ocf": {
@@ -990,7 +1024,9 @@
         "ocf": "Consolidated statements of cash flows, net cash provided by operating activities",
         "capex": "Consolidated statements of cash flows, gross cash capital expenditures as a positive outflow",
         "cash": "Consolidated balance sheets, cash and cash equivalents",
-        "fcf": "Quarterly operating cash flow less gross cash capital expenditures"
+        "fcf": "Quarterly operating cash flow less gross cash capital expenditures",
+        "debt": "Consolidated balance sheets, current notes payable and other borrowings plus noncurrent notes payable and other borrowings",
+        "shortTermInvestments": "Consolidated balance sheets, marketable securities in current assets"
       }
     },
     "entityId": "ORCL",
@@ -1003,7 +1039,9 @@
         "periodStart": "2026-06-01",
         "periodEnd": "2026-08-31",
         "values": {
-          "cash": 36369
+          "cash": 36369,
+          "debt": 125337,
+          "shortTermInvestments": 708
         }
       }
     ]

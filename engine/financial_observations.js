@@ -10,6 +10,7 @@
     ocf: ["quarterly", "Cash flow statements", "Net cash from operations"],
     capex: ["quarterly", "Cash flow statements", "Cash purchases of property and equipment, including bundled asset purchases where disclosed (positive cash spending)"],
     cash: ["instant", "Balance sheets", "Cash and cash equivalents"],
+    debt: ["instant", "Balance sheets", "Current and noncurrent borrowings, on the disclosed carrying-value basis"],
     shortTermInvestments: ["instant", "Balance sheets", "Short-term investments"],
     fcf: ["quarterly", "Cash flow statements", "Net cash from operations less cash additions to property and equipment"]
   };

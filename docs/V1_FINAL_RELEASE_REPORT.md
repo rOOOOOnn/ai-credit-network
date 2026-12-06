@@ -28,7 +28,7 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 ## Data and model status
 
-The working source catalog has 1,445 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 1,465 normalized observations from twenty-three issuers. The generated inventory includes 77 facility records, eight modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
 The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. The [source-calibration candidate run](https://github.com/rOOOOOnn/ai-credit-network/actions/runs/47622311077) passed all six Ubuntu, Windows and macOS verification and browser jobs at commit `20addcf5ebdec5e2d00cb7cbb8af256d39c1255d`. Check the [release-branch run history](https://github.com/rOOOOOnn/ai-credit-network/actions/workflows/ci.yml?branch=release%2Fai-credit-network-v1.0) for each subsequent exact commit. Successful verification jobs archive coverage at the December 6, 2026 release evidence cutoff and the reproducible scenario outputs.
 
@@ -56,7 +56,7 @@ Constellation Energy and Vistra each have nine consecutive quarters of operating
 
 IREN has nine consecutive quarters of revenue, operating income or loss, operating cash flow, cash capital expenditures and calculated free cash flow through Q3 2026. Capital spending includes separately disclosed cash payments for computer hardware. The September 2026 filing presents its financial statements in whole USD millions.
 
-Oracle covers twelve consecutive quarters for GAAP revenue and operating income and thirteen for operating cash flow, gross cash capital expenditures and calculated free cash flow through Q3 2026. The earlier cash-flow releases retain their publication dates and the two reported fiscal-year-to-date values used for each derived quarter. Gross capital spending precedes financing offsets.
+Oracle covers twelve consecutive quarters for GAAP revenue and operating income and thirteen for operating cash flow, gross cash capital expenditures and calculated free cash flow through Q3 2026. The earlier cash-flow releases retain their publication dates and the two reported fiscal-year-to-date values used for each derived quarter. Gross capital spending precedes financing offsets. Oracle also has ten quarters of current marketable securities and combined current and noncurrent borrowings at their disclosed carrying values.
 
 AMD covers twelve consecutive quarters for GAAP revenue, gross profit, operating income, operating cash flow and cash CapEx, with calculated free cash flow. The source references identify periods that use operating cash flow from continuing operations. Comparative columns retain the dates of the releases used. Cash and short-term investments are included for September 2026.
 

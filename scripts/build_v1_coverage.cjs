@@ -19,7 +19,7 @@ if (option != null && (option !== "--as-of" || !isDate(cutoff) || cutoff > today
 const asOf = cutoff ?? today;
 const availableRows = rows.filter(row => row.publicationDate <= asOf);
 const periods = observations => [...new Set(observations.map(row => row.quarter))].sort();
-const metrics = [...Object.keys(definitions), "ebitda", "depreciation", "debt", "liquidity", "debtMaturity"];
+const metrics = [...Object.keys(definitions), "ebitda", "depreciation", "liquidity", "debtMaturity"];
 const target = QUARTERS_HIST.slice(-12);
 const coverage = entities.map(entity => ({
   entityId: entity.id,
