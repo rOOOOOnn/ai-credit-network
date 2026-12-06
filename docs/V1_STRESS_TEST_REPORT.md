@@ -8,7 +8,7 @@ The archived [Audit 7.2 cases](audit7_2_scenario_results.json) retain the 31 eco
 
 The baseline produced eight modeled borrower defaults. With a 300 bp rate shock, 35% GPU repricing and 25% refinancing success, the nine joint cases produced ten defaults at 20% demand loss and eleven at 40% and 60%. All four contagion layers appeared at those tested points. Changing the modeled pool size affected funding capacity even when the default count stayed constant. These grid results provide an observed comparison within the simulation. The grid does not identify an exact systemic tipping point.
 
-The source-calibrated opening run uses thirteen issuers with same-quarter cash, revenue and operating cash flow published by the research date. Its inputs and each applied source row are retained in the scenario export.
+The source-calibrated opening run uses fourteen issuers with same-quarter cash, revenue and operating cash flow published by the research date. Its inputs and each applied source row are retained in the scenario export.
 
 The V1 liquidation comparison stresses the CoreWeave DDTL 2.0 facility with a scenario collateral value of $4 billion, a 35% repricing and a 25% sale haircut. An immediate sale yields $1.950 billion of modeled collateral recovery. A four-quarter delay at a 20% annual discount rate reduces present-value collateral recovery to $1.625 billion and raises recognized loss from $0.3807 billion to $0.5269 billion on unchanged funded exposure. The underlying collateral value and liquidation terms are scenario assumptions. The lender allocation for this facility is unavailable.
 
