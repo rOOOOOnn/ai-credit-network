@@ -9,3 +9,5 @@ The new capacity fixture starts from USD 20 billion in quarterly revenue and app
 The retained fixtures cover individual accounting mechanisms. Independent end-to-end validation of the full network on a complete normalized financial panel remains outstanding.
 
 The integrated fixture starts with a borrower whose USD 2 billion CapEx exhausts opening cash. It independently reconciles the lender's USD 4 billion impairment and USD 32 billion ending NAV, the supplier's USD 2 billion revenue loss, the customer's switching cost and deferred service recovery, and the leveraged peer's 100 bp spread shock on floating principal. Reversing the order of the fixture entities and transactions preserves the event ledger. Run `node tests/v1_integrated_contagion.cjs`.
+
+The V1 replay independently sums each default event's funded, undrawn and guarantee exposure and reconciles recognized loss plus expected recovery to total exposure. It also checks event ID uniqueness within each case. These checks ran against 757 event rows across 24 cases. They verify ledger consistency under the modeled inputs. Run `node scripts/replay_v1_stress.cjs`.

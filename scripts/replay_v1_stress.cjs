@@ -56,6 +56,18 @@ for (const [id, assumption] of Object.entries(assumptions)) {
   const defaults = Object.entries(result.scenarioSummary)
     .filter(([, row]) => row.defaultQuarter).map(([entityId, row]) => ({ entityId, quarter: row.defaultQuarter }));
   const eventLedger = result.creditEvents;
+  const eventIds = new Set();
+  for (const event of eventLedger) {
+    const label = `${id}: ${event.defaultEventId}`;
+    // Each published figure is rounded separately to four decimals in USD billions.
+    const tolerance = .0002;
+    assert.ok(!eventIds.has(event.defaultEventId), `${label} appears twice`);
+    eventIds.add(event.defaultEventId);
+    assert.ok(Math.abs(event.fundedEAD + event.undrawnEAD + event.guaranteeEAD - event.totalEAD) <= tolerance,
+      `${label} exposure components do not reconcile`);
+    assert.ok(Math.abs(event.recognizedLoss + event.expectedRecovery - event.totalEAD) <= tolerance,
+      `${label} loss and expected recovery do not reconcile`);
+  }
   const contagionByQuarter = Object.fromEntries(result.allQuarters
     .filter(quarter => result.timeline[quarter].financingLedger)
     .map(quarter => [quarter, result.timeline[quarter].contagionLog]));
