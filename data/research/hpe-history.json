@@ -1,6 +1,94 @@
 [
   {
     "source": {
+      "id": "hpe-fy24q4-historical-presentation",
+      "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2024/hpe-q4-24-earnings-presentation.pdf",
+      "document": "HPE FY24Q4 earnings presentation and supplemental historical reconciliations",
+      "evidenceClass": "C",
+      "publicationDate": "2024-12-05",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated quarterly historical results, net revenue",
+        "grossProfit": "Supplemental reconciliation of GAAP to non-GAAP gross profit, GAAP gross profit",
+        "operatingIncome": "Supplemental reconciliation of GAAP to non-GAAP operating profit, GAAP earnings from operations",
+        "ocf": "Historical reconciliation of operating cash flow to free cash flow, operating cash flow",
+        "capex": "Historical reconciliation of operating cash flow to free cash flow, investment in property, plant and equipment and software assets",
+        "fcf": "Quarterly operating cash flow less cash investments in property, plant and equipment and software assets before dispositions and currency effects"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "FY23 Q4",
+        "periodStart": "2023-08-01",
+        "periodEnd": "2023-10-31",
+        "values": {
+          "revenue": 7351,
+          "grossProfit": 2559,
+          "operatingIncome": 507,
+          "ocf": 2843,
+          "capex": 675
+        }
+      },
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "FY24 Q1",
+        "periodStart": "2023-11-01",
+        "periodEnd": "2024-01-31",
+        "values": {
+          "revenue": 6755,
+          "grossProfit": 2457,
+          "operatingIncome": 525,
+          "ocf": 64,
+          "capex": 656
+        }
+      },
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "FY24 Q2",
+        "periodStart": "2024-02-01",
+        "periodEnd": "2024-04-30",
+        "values": {
+          "revenue": 7204,
+          "grossProfit": 2376,
+          "operatingIncome": 425,
+          "ocf": 1093,
+          "capex": 560
+        }
+      },
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "FY24 Q3",
+        "periodStart": "2024-05-01",
+        "periodEnd": "2024-07-31",
+        "values": {
+          "revenue": 7710,
+          "grossProfit": 2439,
+          "operatingIncome": 547,
+          "ocf": 1154,
+          "capex": 543
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "FY24 Q4",
+        "periodStart": "2024-08-01",
+        "periodEnd": "2024-10-31",
+        "values": {
+          "revenue": 8458,
+          "grossProfit": 2606,
+          "operatingIncome": 693,
+          "ocf": 2030,
+          "capex": 608
+        }
+      }
+    ]
+  },
+  {
+    "source": {
       "id": "hpe-fy26q1-results",
       "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q1-2026/q1-2026-quarterly-results.pdf",
       "document": "Hewlett Packard Enterprise FY26Q1 quarterly results tables",
