@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 826 observations across sixteen issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 863 observations across sixteen issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 Run `node scripts/build_v1_coverage.cjs --as-of YYYY-MM-DD` for a dated export. The cutoff applies to source publications, normalized financial observations, financing disclosures and their coverage entries. The facility, funding node, relationship and hardware inventories and the baseline estimate counts describe the repository snapshot. The export lists each section's date basis in `inventoryBasis`.
 
@@ -48,3 +48,5 @@ Digital Realty covers twelve consecutive quarters for consolidated operating rev
 Digital Realty operating cash flow and cash improvements to real estate cover twelve consecutive quarters. Derived quarters retain both SEC filing inputs, including the annual and nine-month inputs for fourth-quarter calculations. Calculated FCF deducts improvements to real estate and excludes separately reported acquisitions.
 
 Equinix covers twelve consecutive quarters of consolidated GAAP revenue, gross profit and operating income. Comparative columns retain the publication dates of the cited earnings releases.
+
+Equinix now also covers twelve consecutive quarters for operating cash flow and purchases of other property, plant and equipment. This cash CapEx basis excludes separately reported real estate purchases. Calculated FCF uses that same basis and derived quarters retain the underlying filing inputs.
