@@ -65,6 +65,10 @@ function reconcileQuarter(label, quarter) {
     const entity = `${label}/${entityId}`;
     checkClose(`${entity} cash position`, row.cash, row.cashOnHand - row.unfundedCashDeficit);
     checkClose(`${entity} free cash flow`, row.fcf, row.ocf - row.capex);
+    const cashInflows = row.newDebt + row.equityInflow + row.rcfDraw + row.openingInvestmentSale + row.disposalProceeds;
+    const separateCashUses = row.principalRepay + row.leasePrincipal + row.gpuMarginCall +
+      (row.projectGuaranteeCashPaid ?? 0) + (row.unallocatedGuaranteeCashPaid ?? 0);
+    checkClose(`${entity} cash roll-forward`, row.cash, row.begCash + row.fcf + cashInflows - separateCashUses);
     checkClose(`${entity} available liquidity`, row.availableLiquidity,
       Math.max(0, row.cash + row.undrawnCommittedFacilities));
     checkClose(`${entity} net funding requirement`, row.netFundingRequirement,
