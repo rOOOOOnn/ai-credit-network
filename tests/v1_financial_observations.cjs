@@ -177,3 +177,14 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
   }
   assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
 }
+
+const metaPanel = [...require("../data/research/meta.json"),
+  require("../data/research/meta-2026-q3.json")].flatMap(observations.normalize);
+observations.validate(metaPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const latest = observations.atDate(metaPanel.filter(row => row.quarter === quarter), "META", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf", "capex", "fcf"]) {
+    assert.ok(latest[metric], `Meta ${quarter}: ${metric} missing`);
+  }
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
+}

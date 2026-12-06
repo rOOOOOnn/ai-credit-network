@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 280 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 334 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 | Priority | Data gap | Conclusions affected |
 |---|---|---|
@@ -16,3 +16,5 @@ The Anthropic prospectus supplies seven quarters of operating statements and the
 Amazon covers twelve consecutive quarters for net sales, operating income, operating cash flow and gross cash CapEx, with calculated FCF on the same basis. Cash balances are available for a smaller set of periods.
 
 Alphabet now covers twelve quarters for revenue, operating income, operating cash flow, cash CapEx and calculated FCF. Some older quarters are sourced from comparative columns and carry the date of the disclosure used.
+
+Meta now covers twelve quarters for revenue, operating income, operating cash flow, cash purchases of property and equipment and calculated FCF. The calculated metric uses cash capex and therefore excludes principal payments on finance leases, which Meta includes in its separately defined non-GAAP FCF.
