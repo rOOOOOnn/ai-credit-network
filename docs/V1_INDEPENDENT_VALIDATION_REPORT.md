@@ -7,3 +7,5 @@ The V1 source regression hand-checks Microsoft FY25 Q4 cash CapEx and operating 
 The new capacity fixture starts from USD 20 billion in quarterly revenue and applies a 25% outage. Revenue falls to USD 15 billion and operating cash flow falls to USD 7.5 billion at a 50% cash margin. The next quarter recovers the previous revenue base while the cash shortfall remains. Run `node tests/v1_capacity_disruption.cjs`.
 
 The retained fixtures cover individual accounting mechanisms. Independent end-to-end validation of the full network on a complete normalized financial panel remains outstanding.
+
+The integrated fixture starts with a borrower whose USD 2 billion CapEx exhausts opening cash. It independently reconciles the lender's USD 4 billion impairment and USD 32 billion ending NAV, the supplier's USD 2 billion revenue loss, the customer's switching cost and deferred service recovery, and the leveraged peer's 100 bp spread shock on floating principal. Reversing the order of the fixture entities and transactions preserves the event ledger. Run `node tests/v1_integrated_contagion.cjs`.

@@ -93,6 +93,9 @@ jobs:
       - name: Independently verify capacity disruptions
         run: node tests/v1_capacity_disruption.cjs
 
+      - name: Reconcile an integrated four-layer contagion fixture
+        run: node tests/v1_integrated_contagion.cjs
+
       - name: Replay V1 stress scenarios
         run: node scripts/replay_v1_stress.cjs
 

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "id": "nbis-2026-q3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+    "document": "Nebius Reports Third Quarter 2026 Financial Results",
+    "evidenceClass": "C",
+    "publicationDate": "2026-11-12",
+    "retrievalDate": "2026-12-06"
+  },
+  "entityId": "NBIS",
+  "currency": "USD",
+  "unit": "millions",
+  "periods": [
+    {
+      "quarter": "2026Q3",
+      "fiscalPeriod": "Q3 2026",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-30",
+      "values": {
+        "revenue": 980.8,
+        "cash": 7425.6,
+        "ocf": -273
+      }
+    },
+    {
+      "quarter": "2025Q3",
+      "fiscalPeriod": "Q3 2025",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2025-09-30",
+      "values": {
+        "revenue": 146.1,
+        "cash": 4794.8,
+        "ocf": -80.6
+      }
+    }
+  ]
+}

@@ -14,9 +14,9 @@ This is an incomplete release candidate based on verified Audit 7.2 commit `12fe
 
 The main open acceptance items are company histories, facility and asset provenance, broad source-driven forecast calibration, scenario breadth and cross-platform CI evidence.
 
-The working source catalog has 53 normalized observations from six issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
+The working source catalog has 94 normalized observations from nine issuers. The generated inventory includes 77 facility records, nine modeled funding nodes, 33 commercial or operational relationships and nine hardware disclosures inherited from the baseline. Inventory totals include records with unverified terms and superseded facilities. The renderer distinguishes published observations from forecast facility balances.
 
-The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Windows and macOS verification is configured in GitHub Actions and remains pending for the candidate.
+The live SEC acquisition route returned HTTP 403. The snapshot importer has a local fixture. Candidate commits are verified through GitHub Actions on Ubuntu, Windows and macOS. The run history records the result for each exact commit.
 
 Audit 4 report tables are replayed at their original commit by `tests/audit4_report.cjs`. The legacy standalone cohort assertion expects a refresh that later workout rules can suspend, so the archived check remains pinned to the original engine. The V1 temporary outage fixture runs on the candidate engine.
 

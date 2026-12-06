@@ -99,3 +99,18 @@ const mismatched = current.map(row => row.metricId === "ocf" ? { ...row, periodS
 assert.equal(observations.openingAtDate(mismatched, "MSFT", "2026Q3", "2026-12-06"), null);
 assert.throws(() => engine.runSimulation([msft], [], { ...openingInput, researchOpeningAsOf: "2027-01-01" }), /opening window/);
 console.log("Published coherent observations feed the forecast opening without forward disclosure leakage");
+
+const ytd = { cik: 789019, facts: { "us-gaap": {
+  NetCashProvidedByUsedInOperatingActivities: { units: { USD: [
+    { ...rawFact, start: "2025-01-01", end: "2025-03-31", accn: "0000789019-25-000003", filed: "2025-04-30", val: 12e6 },
+    { ...rawFact, start: "2025-01-01", val: 32e6 },
+    { ...rawFact, start: "2025-01-01", end: "2025-03-31", accn: "0000789019-25-000004", filed: "2025-08-15", val: 13e6 }
+  ] } }
+} } };
+const ytdRows = importCompanyFacts(ytd, msft, "2025-08-30", "2025-01-01").records.flatMap(observations.normalize);
+const discrete = observations.atDate(ytdRows, "MSFT", "2025-07-30").ocf;
+assert.equal(discrete.value, 20);
+assert.equal(discrete.periodStart, "2025-04-01");
+assert.equal(discrete.calculation.prior.publicationDate, "2025-04-30");
+assert.equal(discrete.calculation.current.value - discrete.calculation.prior.value, discrete.value * 1e6);
+console.log("Quarterly SEC cash-flow derivation carries both observations and excludes later revisions");

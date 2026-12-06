@@ -21,7 +21,7 @@
   }
 
   function normalize({ source, entityId, currency, unit, periods }) {
-    return periods.flatMap(({ quarter, fiscalPeriod, periodStart, periodEnd, values }) => {
+    return periods.flatMap(({ quarter, fiscalPeriod, periodStart, periodEnd, values, calculations }) => {
       const metrics = { ...values };
       if (Number.isFinite(values.ocf) && Number.isFinite(values.capex)) {
         metrics.fcf = Math.round((values.ocf - values.capex) * 1e6) / 1e6;
@@ -36,7 +36,8 @@
           publicationDate: source.publicationDate, retrievalDate: source.retrievalDate,
           sourceId: source.id, sourceUrl: source.url, sourceDocument: source.document,
           tableReference, evidenceClass: source.evidenceClass, extractionConfidence: "high",
-          consolidation: "consolidated", definition, derivedFrom: metricId === "fcf" ? ["ocf", "capex"] : []
+          consolidation: "consolidated", definition,
+          ...(calculations?.[metricId] ? { calculation: calculations[metricId] } : {}), derivedFrom: metricId === "fcf" ? ["ocf", "capex"] : []
         };
       });
     });
@@ -77,8 +78,9 @@
     if (!isDate(cutoff)) throw new Error("Invalid observation date");
     const latest = {};
     for (const row of rows) {
-      if (row.entityId !== entityId || !/^[A-D]$/.test(row.evidenceClass) ||
-          row.publicationDate > cutoff || row.periodEnd > cutoff) continue;
+      if (row.entityId !== entityId || !Object.hasOwn(definitions, row.metricId) ||
+          !/^[A-D]$/.test(row.evidenceClass) || !isDate(row.publicationDate) || !isDate(row.periodEnd) ||
+          row.periodEnd > row.publicationDate || row.publicationDate > cutoff) continue;
       const prior = latest[row.metricId];
       if (!prior || row.periodEnd > prior.periodEnd ||
           (row.periodEnd === prior.periodEnd && row.publicationDate > prior.publicationDate)) latest[row.metricId] = row;
@@ -87,12 +89,14 @@
   }
 
   function openingAtDate(rows, entityId, quarter, cutoff) {
-    const eligible = rows.filter(row => row.quarter === quarter && /^[AC]$/.test(row.evidenceClass));
+    const eligible = rows.filter(row => row.quarter === quarter && /^[AC]$/.test(row.evidenceClass) &&
+      row.currency === "USD" && row.unit === "millions" && row.consolidation === "consolidated" &&
+      Number.isFinite(row.value));
     const dates = [...new Set(eligible.filter(row => row.entityId === entityId).map(row => row.periodEnd))].sort().reverse();
     for (const periodEnd of dates) {
       const snapshot = atDate(eligible.filter(row => row.periodEnd === periodEnd), entityId, cutoff);
       const { cash, revenue, ocf } = snapshot;
-      if (!cash || !revenue || !ocf || revenue.periodStart !== ocf.periodStart ||
+      if (!cash || !revenue || !ocf || !isDate(revenue.periodStart) || revenue.periodStart !== ocf.periodStart ||
           cash.value < 0 || revenue.value <= 0) continue;
       return { cash, revenue, ocf };
     }

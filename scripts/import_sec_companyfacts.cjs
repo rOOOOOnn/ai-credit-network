@@ -22,12 +22,19 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
   for (const [metricId, tag] of Object.entries(concepts)) {
     const frequency = definitions[metricId][0];
     const facts = document.facts?.["us-gaap"]?.[tag]?.units?.USD ?? [];
+    const cumulative = [];
+    const standalone = new Set();
     for (const fact of facts) {
       const { start, end, val, accn, filed, form } = fact;
       if (!isDate(end) || !isDate(filed) || end < firstPeriodEnd || filed > retrievalDate ||
           !forms.has(form) || !/^\d{10}-\d{2}-\d{6}$/.test(accn ?? "") || !Number.isFinite(val)) continue;
       const days = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
-      if (frequency === "instant" ? start != null : !isDate(start) || days < 77 || days > 105) continue;
+      if (frequency === "instant" && start != null || frequency === "quarterly" && !isDate(start)) continue;
+      if (frequency === "quarterly" && ["ocf", "capex"].includes(metricId) && days >= 77 && days <= 380) {
+        cumulative.push({ start, end, val, accn, filed, form, tag });
+      }
+      if (frequency === "quarterly" && (days < 77 || days > 105)) continue;
+      standalone.add(end + "|" + filed);
       const key = JSON.stringify([metricId, end, filed]);
       const prior = grouped.get(key);
       if (prior && (prior.value !== val || prior.start !== start)) {
@@ -36,12 +43,35 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
         grouped.set(key, { metricId, start, end, value: val, accn, filed, form, tag });
       }
     }
+    for (const current of cumulative) {
+      const duration = (Date.parse(current.end) - Date.parse(current.start)) / 86400000 + 1;
+      if (duration <= 105 || standalone.has(current.end + "|" + current.filed)) continue;
+      const candidates = cumulative.filter(prior => {
+        const quarterDays = (Date.parse(current.end) - Date.parse(prior.end)) / 86400000;
+        return prior.start === current.start && prior.filed <= current.filed && quarterDays >= 77 && quarterDays <= 105;
+      }).sort((a, b) => b.filed.localeCompare(a.filed) || a.accn.localeCompare(b.accn));
+      const prior = candidates[0];
+      if (!prior || candidates.some(row => row.filed === prior.filed && (row.val !== prior.val || row.end !== prior.end))) continue;
+      const start = new Date(Date.parse(prior.end) + 86400000).toISOString().slice(0, 10);
+      const key = JSON.stringify([metricId, current.end, current.filed]);
+      const value = current.val - prior.val;
+      const existing = grouped.get(key);
+      if (existing && (existing.value !== value || existing.start !== start)) {
+        conflicts.add(key);
+      } else if (!existing || current.accn < existing.accn) {
+        grouped.set(key, { ...current, metricId, start, value,
+          calculation: { method: "difference-of-year-to-date",
+            current: { accession: current.accn, periodStart: current.start, periodEnd: current.end, publicationDate: current.filed, value: current.val },
+            prior: { accession: prior.accn, periodStart: prior.start, periodEnd: prior.end, publicationDate: prior.filed, value: prior.val },
+            currency: "USD", unit: "dollars" } });
+      }
+    }
   }
 
   const byAccession = new Map();
   for (const [key, fact] of grouped) {
     if (conflicts.has(key)) continue;
-    const { metricId, start, end, value, accn, filed, form, tag } = fact;
+    const { metricId, start, end, value, accn, filed, form, tag, calculation } = fact;
     const accession = accn.replaceAll("-", "");
     if (!byAccession.has(accn)) {
       byAccession.set(accn, {
@@ -66,6 +96,7 @@ function importCompanyFacts(document, entity, retrievalDate, firstPeriodEnd) {
       record.periods.push(period);
     }
     period.values[metricId] = value / 1e6;
+    if (calculation) (period.calculations ??= {})[metricId] = calculation;
   }
   const records = [...byAccession.values()].sort((a, b) => a.source.id.localeCompare(b.source.id));
   validate(records.flatMap(normalize), new Set([entity.id]), retrievalDate);
