@@ -86,8 +86,18 @@ for (const [id, assumption] of Object.entries(assumptions)) {
   const activeLayers = [...new Set(Object.values(contagionByQuarter).flat().map(event => event.layer))].sort();
   const recognizedCreditLoss = Number(eventLedger.reduce((sum, event) => sum + event.recognizedLoss, 0).toFixed(4));
   assert.ok(Number.isFinite(recognizedCreditLoss), `${id} has a credit event with a missing loss value`);
-  const poolIssuanceByQuarter = horizons.map(quarter =>
-    result.timeline[quarter].scenarioFundingPools.PRIVATE_CREDIT_OCEAN.availableForNewIssuance);
+  const poolIssuanceByQuarter = horizons.map(quarter => {
+    const pool = result.timeline[quarter].scenarioFundingPools.PRIVATE_CREDIT_OCEAN;
+    const label = `${id} ${quarter}`;
+    const nav = pool.remainingScenarioCapacity + pool.trackedFundedLoanAssets + pool.unattributedPoolAssets;
+    assert.ok(Math.abs(nav - pool.modeledNav) <= .0002, `${label} pool NAV does not reconcile`);
+    const unrestrictedCapacity = pool.remainingScenarioCapacity - pool.reservedUndrawn;
+    const issuanceHeadroom = Math.max(0, Math.min(unrestrictedCapacity,
+      pool.originationCapitalHeadroom ?? Infinity));
+    assert.ok(Math.abs(issuanceHeadroom - pool.availableForNewIssuance) <= .0002,
+      `${label} pool issuance headroom does not reconcile`);
+    return pool.availableForNewIssuance;
+  });
   const comparison = { defaultCount: defaults.length, defaultsByQuarter, activeLayers, recognizedCreditLoss,
     minimumPoolCapacityForNewIssuance: Math.min(...poolIssuanceByQuarter) };
   cases[id] = { inputs, comparison, defaults, terminalPool: terminal.scenarioFundingPools.PRIVATE_CREDIT_OCEAN,
