@@ -11,8 +11,8 @@
         "revenue": "Condensed consolidated statements of operations, net revenue",
         "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
         "operatingIncome": "Condensed consolidated statements of operations, operating income",
-        "ocf": "Quarterly financial highlights, cash from operations",
-        "capex": "Quarterly financial highlights, cash capital expenditures",
+        "ocf": "Free cash flow reconciliation, net cash provided by operating activities",
+        "capex": "Free cash flow reconciliation, purchases of property, plant and equipment",
         "fcf": "Quarterly cash from operations less cash capital expenditures"
       }
     },
@@ -28,7 +28,9 @@
         "values": {
           "revenue": 14054,
           "grossProfit": 9002,
-          "operatingIncome": 4627
+          "operatingIncome": 4627,
+          "ocf": 5604,
+          "capex": 122
         }
       },
       {
@@ -58,8 +60,8 @@
         "revenue": "Condensed consolidated statements of operations, net revenue",
         "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
         "operatingIncome": "Condensed consolidated statements of operations, operating income",
-        "ocf": "Quarterly financial highlights, cash from operations",
-        "capex": "Quarterly financial highlights, cash capital expenditures",
+        "ocf": "Free cash flow reconciliation, net cash provided by operating activities",
+        "capex": "Free cash flow reconciliation, purchases of property, plant and equipment",
         "fcf": "Quarterly cash from operations less cash capital expenditures"
       }
     },
@@ -75,7 +77,9 @@
         "values": {
           "revenue": 14916,
           "grossProfit": 10145,
-          "operatingIncome": 6260
+          "operatingIncome": 6260,
+          "ocf": 6113,
+          "capex": 100
         }
       },
       {
@@ -104,7 +108,10 @@
       "tableReferences": {
         "revenue": "Condensed consolidated statements of operations, net revenue",
         "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Condensed consolidated statements of operations, operating income"
+        "operatingIncome": "Condensed consolidated statements of operations, operating income",
+        "ocf": "Free cash flow reconciliation, net cash provided by operating activities",
+        "capex": "Free cash flow reconciliation, purchases of property, plant and equipment",
+        "fcf": "Quarterly cash from operations less cash capital expenditures"
       }
     },
     "entityId": "AVGO",
@@ -119,7 +126,9 @@
         "values": {
           "revenue": 15004,
           "grossProfit": 10197,
-          "operatingIncome": 5829
+          "operatingIncome": 5829,
+          "ocf": 6555,
+          "capex": 144
         }
       },
       {
@@ -130,7 +139,9 @@
         "values": {
           "revenue": 22187,
           "grossProfit": 15415,
-          "operatingIncome": 10788
+          "operatingIncome": 10788,
+          "ocf": 10493,
+          "capex": 231
         }
       }
     ]
@@ -146,7 +157,11 @@
       "tableReferences": {
         "revenue": "Condensed consolidated statements of operations, net revenue",
         "grossProfit": "Condensed consolidated statements of operations, gross margin in dollars",
-        "operatingIncome": "Condensed consolidated statements of operations, operating income"
+        "operatingIncome": "Condensed consolidated statements of operations, operating income",
+        "ocf": "Free cash flow reconciliation, net cash provided by operating activities",
+        "capex": "Free cash flow reconciliation, purchases of property, plant and equipment",
+        "fcf": "Quarterly cash from operations less cash capital expenditures",
+        "cash": "Condensed consolidated balance sheets, cash and cash equivalents"
       }
     },
     "entityId": "AVGO",
@@ -161,7 +176,9 @@
         "values": {
           "revenue": 15952,
           "grossProfit": 10703,
-          "operatingIncome": 5887
+          "operatingIncome": 5887,
+          "ocf": 7166,
+          "capex": 142
         }
       },
       {
@@ -172,7 +189,10 @@
         "values": {
           "revenue": 29591,
           "grossProfit": 20456,
-          "operatingIncome": 15955
+          "operatingIncome": 15955,
+          "ocf": 14197,
+          "capex": 532,
+          "cash": 23975
         }
       }
     ]
