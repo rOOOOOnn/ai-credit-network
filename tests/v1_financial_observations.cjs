@@ -166,3 +166,14 @@ for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
   }
   assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
 }
+
+const alphabetPanel = [...require("../data/research/alphabet.json"),
+  require("../data/research/googl-2026-q3.json")].flatMap(observations.normalize);
+observations.validate(alphabetPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-12)) {
+  const latest = observations.atDate(alphabetPanel.filter(row => row.quarter === quarter), "GOOGL", cutoff);
+  for (const metric of ["revenue", "operatingIncome", "ocf", "capex", "fcf"]) {
+    assert.ok(latest[metric], `Alphabet ${quarter}: ${metric} missing`);
+  }
+  assert.equal(latest.fcf.value, latest.ocf.value - latest.capex.value);
+}

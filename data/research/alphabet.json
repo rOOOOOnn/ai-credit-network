@@ -1,17 +1,281 @@
-{
-  "source": {
-    "id": "googl-2025-q2",
-    "url": "https://abc.xyz/assets/cc/27/3ada14014efbadd7a58472f1f3f4/2025q2-alphabet-earnings-release.pdf#page=5",
-    "document": "Alphabet Announces Second Quarter 2025 Results",
-    "evidenceClass": "C",
-    "publicationDate": "2025-07-23",
-    "retrievalDate": "2026-12-06",
-    "tableReferences": {"revenue":"Consolidated Statements of Income, Revenues"}
+[
+  {
+    "source": {
+      "id": "googl-25000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-02-04",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2023Q4",
+        "fiscalPeriod": "2023Q4",
+        "periodStart": "2023-10-01",
+        "periodEnd": "2023-12-31",
+        "values": {
+          "revenue": 86310,
+          "operatingIncome": 23697,
+          "ocf": 18915,
+          "capex": 11019
+        }
+      },
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 96469,
+          "operatingIncome": 30972,
+          "ocf": 39113,
+          "capex": 14276
+        }
+      }
+    ]
   },
-  "entityId": "GOOGL",
-  "currency": "USD",
-  "unit": "millions",
-  "periods": [
-    {"quarter":"2025Q2","fiscalPeriod":"Q2 2025","periodStart":"2025-04-01","periodEnd":"2025-06-30","values":{"revenue":96428}}
-  ]
-}
+  {
+    "source": {
+      "id": "googl-25000040",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-04-24",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q1",
+        "fiscalPeriod": "2024Q1",
+        "periodStart": "2024-01-01",
+        "periodEnd": "2024-03-31",
+        "values": {
+          "revenue": 80539,
+          "operatingIncome": 25472,
+          "ocf": 28848,
+          "capex": 12012
+        }
+      },
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 90234,
+          "operatingIncome": 30606,
+          "ocf": 36150,
+          "capex": 17197
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "googl-25000056",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-07-23",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 84742,
+          "operatingIncome": 27425,
+          "ocf": 26640,
+          "capex": 13186
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 96428,
+          "operatingIncome": 31271,
+          "ocf": 27747,
+          "capex": 22446
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "googl-25000087",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/googexhibit991q32025.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-10-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 88268,
+          "operatingIncome": 28521,
+          "ocf": 30698,
+          "capex": 13061
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 102346,
+          "operatingIncome": 31228,
+          "ocf": 48414,
+          "capex": 23953
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "googl-26000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-02-04",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 113828,
+          "operatingIncome": 35934,
+          "ocf": 52402,
+          "capex": 27851
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "googl-26000043",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-04-29",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 109896,
+          "operatingIncome": 39696,
+          "ocf": 45790,
+          "capex": 35674
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "googl-26000066",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm",
+      "document": "Alphabet quarterly results, Form 8-K Exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-22",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Income, Revenues",
+        "operatingIncome": "Consolidated Statements of Income, Income from operations",
+        "ocf": "Consolidated Statements of Cash Flows, Quarter Ended",
+        "capex": "Consolidated Statements of Cash Flows, Purchases of property and equipment"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 119796,
+          "operatingIncome": 40770,
+          "ocf": 39069,
+          "capex": 44924
+        }
+      }
+    ]
+  }
+]
