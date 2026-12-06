@@ -114,6 +114,10 @@ async function checkPage(browser, url) {
       /(?:Reported Interest Expense|财报利息费用).*\$0\.09B/s);
     await page.locator("#stepFwdBtn").click();
     await page.locator("#stepFwdBtn").click();
+    const unallocated = page.locator("#contagionFeed .contagion-item:not([data-focus])").first();
+    assert.match(await unallocated.innerText(), /→ (?:Unknown|未知)/);
+    await unallocated.click();
+    assert.equal(await unallocated.getAttribute("data-focus"), null);
     await page.locator('.wl-row[data-entity="DLR"]').click();
     await page.locator("#tabBtnFinancials").click();
     const maturities = page.locator("[data-facility-maturities]");

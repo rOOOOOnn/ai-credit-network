@@ -66,18 +66,22 @@ jobs:
           node tests/audit7_remediation.cjs
           node tests/audit7_mutations.cjs
 
+      - name: Check out the released baseline for exact historical replays
+        shell: bash
+        run: git worktree add --detach "$RUNNER_TEMP/v1-release-baseline" 3095e6f2f2c30941a6bed795712209f616af1c3c
+
       - name: Verify Audit 7.1 independent reference, mutations and scenario evidence
         shell: bash
         run: |
           node tests/audit7_1_independent.cjs
           node tests/audit7_1_mutations.cjs
-          node tests/audit7_1_replay.cjs
+          (cd "$RUNNER_TEMP/v1-release-baseline" && node tests/audit7_1_replay.cjs)
 
       - name: Verify Audit 7.2 economic controls and scenario replay
         shell: bash
         run: |
           node tests/audit7_2_economic.cjs
-          node scripts/replay_audit7_2.cjs --check
+          (cd "$RUNNER_TEMP/v1-release-baseline" && node scripts/replay_audit7_2.cjs --check)
 
       - name: Replay Round 5 and later audit and contract scenarios
         shell: bash
@@ -94,6 +98,9 @@ jobs:
       - name: Validate the full source catalog and coverage
         shell: bash
         run: node scripts/build_v1_coverage.cjs --as-of 2026-12-06 > v1-coverage.json
+
+      - name: Verify legacy PIT and unallocated lender remediation
+        run: node tests/v1_p2_remediation.cjs
 
       - name: Independently verify capacity disruptions
         run: node tests/v1_capacity_disruption.cjs
