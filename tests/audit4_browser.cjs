@@ -44,6 +44,15 @@ async function checkPage(browser, url) {
     assert.match(await quarter.textContent(), /^2033Q4/);
     await page.locator("#jumpActualBtn").click();
     const presets = page.locator("#scenarioSelect");
+    await presets.selectOption("source_calibrated");
+    assert.match(await quarter.textContent(), /^2026Q4/);
+    await page.locator('[data-network-entity="MSFT"]').dispatchEvent("click");
+    await page.locator("#tabBtnFinancials").click();
+    const opening = page.locator("[data-research-opening]");
+    assert.match(await opening.innerText(), /2026-12-06/);
+    assert.equal(await opening.getByRole("link").count(), 3);
+    await presets.selectOption("baseline");
+    assert.equal(await opening.count(), 0);
     await presets.selectOption("funding_freeze");
     assert.match(await quarter.textContent(), /^2027Q4/);
     assert.match(await page.locator("#presetSummary").textContent(), /OpenAI.*Anthropic/);

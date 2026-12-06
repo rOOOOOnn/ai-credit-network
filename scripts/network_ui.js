@@ -5,6 +5,12 @@
       en: "Baseline assumptions: 100% modeled funding availability, 85% refinancing success, 7.5% borrowing rate.",
       zh: "\u57fa\u51c6\u5047\u8bbe\uff1a\u878d\u8d44\u53ef\u7528\u6027 100%\uff0c\u518d\u878d\u8d44\u6210\u529f\u7387 85%\uff0c\u501f\u6b3e\u5229\u7387 7.5%\u3002"
     },
+    source_calibrated: {
+      quarter: "2026Q4",
+      researchOpeningAsOf: "2026-12-06",
+      en: "Uses disclosed cash, revenue and operating cash flow to calibrate eligible 2026Q4 model openings.",
+      zh: "\u4f7f\u7528\u5df2\u62ab\u9732\u7684\u73b0\u91d1\u3001\u8425\u6536\u548c\u7ecf\u8425\u73b0\u91d1\u6d41\u6821\u51c6\u7b26\u5408\u6761\u4ef6\u7684 2026Q4 \u6a21\u578b\u671f\u521d\u503c\u3002"
+    },
     highest_risk: {
       quarter: "2027Q2", forceHighest: true,
       en: "Forces the highest-ranked company at 2026Q3 into simulated default to show network transmission.",
@@ -62,6 +68,7 @@
     state.overrides = structuredClone(preset.overrides ?? {});
     state.gpuCollateralHaircut = preset.haircut ?? 0;
     state.round5Path = preset.round5Path ?? "base";
+    state.researchOpeningAsOf = preset.researchOpeningAsOf;
     state.forcedDefaults.clear();
     if (preset.forceHighest) {
       const top = getFragilityRanking("2026Q3")[0];
@@ -98,7 +105,7 @@
     observer.observe(container);
   }
 
-function renderResearchObservations(observations) {
+function renderResearchObservations(observations, openingAsOf) {
   const table = document.getElementById("financialsTable");
   const rows = Object.values(observations ?? {});
   if (!rows.length) return;
@@ -113,10 +120,14 @@ function renderResearchObservations(observations) {
     fcf: "Free cash flow", grossProfit: "Gross profit", interestExp: "Interest expense"
   };
   const section = document.createElement("section");
-  section.dataset.researchObservations = "";
+  if (openingAsOf) section.dataset.researchOpening = "";
+  else section.dataset.researchObservations = "";
   section.className = "py-2 text-xs text-slate-200";
   const heading = document.createElement("h3");
   heading.textContent = zh ? "\u622a\u81f3\u6240\u9009\u65f6\u70b9\u5df2\u62ab\u9732\u7684\u8d22\u52a1\u6570\u636e" : "Financial disclosures available by this quarter";
+  if (openingAsOf) {
+    heading.textContent = zh ? `\u6a21\u578b\u671f\u521d\u6821\u51c6\u6765\u6e90\uff08\u622a\u81f3 ${openingAsOf}）` : `Model opening calibration sources (as of ${openingAsOf})`;
+  }
   section.append(heading);
   for (const row of rows) {
     const line = document.createElement("p");

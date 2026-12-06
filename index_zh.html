@@ -12362,6 +12362,7 @@ const I18N = {
     scenSel.innerHTML = t.scenarioOptions.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
     const freeze = new Option(state.lang === "zh" ? "\u60c5\u666f\uff1a\u65b0\u589e\u878d\u8d44\u51bb\u7ed3" : "Scenario: Funding freeze", "funding_freeze");
     scenSel.add(freeze);
+    scenSel.add(new Option(state.lang === "zh" ? "\u60c5\u666f\uff1a\u62ab\u9732\u6570\u636e\u6821\u51c6" : "Scenario: Source-calibrated opening", "source_calibrated"));
     scenSel.add(new Option(state.lang === "zh" ? "\u7b2c\u4e94\u8f6e\uff1a\u4e0b\u884c" : "Round 5: Downside", "round5_downside"));
     scenSel.add(new Option(state.lang === "zh" ? "\u7b2c\u4e94\u8f6e\uff1a\u4e25\u91cd\u538b\u529b" : "Round 5: Severe stress", "round5_severe"));
     scenSel.value = curScen;
@@ -12457,6 +12458,7 @@ const I18N = {
   function recompute() {
     state.simResult = Engine.runSimulation(state.entities, state.transactions, {
       researchObservations: RESEARCH_OBSERVATIONS,
+      researchOpeningAsOf: state.researchOpeningAsOf,
       ocean: state.ocean,
       overrides: state.overrides,
       forecastThrough: Math.max(2033, ...Object.values(state.overrides).map(override => {
@@ -13570,6 +13572,7 @@ const I18N = {
     }).join("");
 
     renderResearchObservations(st.researchObservations);
+    if (st.researchOpening) renderResearchObservations(st.researchOpening.inputs, st.researchOpening.asOf);
     renderFacilityMaturities(state.simResult.timeline[state.currentQuarter].financingLedger, entity.id);
 
     document.getElementById("txCountBadge").textContent = t.txCount(visibleTxs.length);
@@ -13661,6 +13664,12 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
       en: "Baseline assumptions: 100% modeled funding availability, 85% refinancing success, 7.5% borrowing rate.",
       zh: "\u57fa\u51c6\u5047\u8bbe\uff1a\u878d\u8d44\u53ef\u7528\u6027 100%\uff0c\u518d\u878d\u8d44\u6210\u529f\u7387 85%\uff0c\u501f\u6b3e\u5229\u7387 7.5%\u3002"
     },
+    source_calibrated: {
+      quarter: "2026Q4",
+      researchOpeningAsOf: "2026-12-06",
+      en: "Uses disclosed cash, revenue and operating cash flow to calibrate eligible 2026Q4 model openings.",
+      zh: "\u4f7f\u7528\u5df2\u62ab\u9732\u7684\u73b0\u91d1\u3001\u8425\u6536\u548c\u7ecf\u8425\u73b0\u91d1\u6d41\u6821\u51c6\u7b26\u5408\u6761\u4ef6\u7684 2026Q4 \u6a21\u578b\u671f\u521d\u503c\u3002"
+    },
     highest_risk: {
       quarter: "2027Q2", forceHighest: true,
       en: "Forces the highest-ranked company at 2026Q3 into simulated default to show network transmission.",
@@ -13718,6 +13727,7 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
     state.overrides = structuredClone(preset.overrides ?? {});
     state.gpuCollateralHaircut = preset.haircut ?? 0;
     state.round5Path = preset.round5Path ?? "base";
+    state.researchOpeningAsOf = preset.researchOpeningAsOf;
     state.forcedDefaults.clear();
     if (preset.forceHighest) {
       const top = getFragilityRanking("2026Q3")[0];
@@ -13754,7 +13764,7 @@ const baselineCredit = { fundingAvailability: 100, interestRate: 7.5, refiSucces
     observer.observe(container);
   }
 
-function renderResearchObservations(observations) {
+function renderResearchObservations(observations, openingAsOf) {
   const table = document.getElementById("financialsTable");
   const rows = Object.values(observations ?? {});
   if (!rows.length) return;
@@ -13769,10 +13779,14 @@ function renderResearchObservations(observations) {
     fcf: "Free cash flow", grossProfit: "Gross profit", interestExp: "Interest expense"
   };
   const section = document.createElement("section");
-  section.dataset.researchObservations = "";
+  if (openingAsOf) section.dataset.researchOpening = "";
+  else section.dataset.researchObservations = "";
   section.className = "py-2 text-xs text-slate-200";
   const heading = document.createElement("h3");
   heading.textContent = zh ? "\u622a\u81f3\u6240\u9009\u65f6\u70b9\u5df2\u62ab\u9732\u7684\u8d22\u52a1\u6570\u636e" : "Financial disclosures available by this quarter";
+  if (openingAsOf) {
+    heading.textContent = zh ? `\u6a21\u578b\u671f\u521d\u6821\u51c6\u6765\u6e90\uff08\u622a\u81f3 ${openingAsOf}）` : `Model opening calibration sources (as of ${openingAsOf})`;
+  }
   section.append(heading);
   for (const row of rows) {
     const line = document.createElement("p");
@@ -14057,7 +14071,9 @@ function renderFacilityMaturities(ledger, entityId) {
         simulationOptions: {
           audit4Contracts: true, round5: round5Options(), includeFirstGpuRefresh: true, forecastThrough: Number(quarters.at(-1).quarter.slice(0, 4)),
           ocean: state.ocean, overrides: state.overrides, forcedDefaults: [...state.forcedDefaults],
-          gpuCollateralHaircut: state.gpuCollateralHaircut
+          gpuCollateralHaircut: state.gpuCollateralHaircut,
+          researchOpeningAsOf: state.researchOpeningAsOf,
+          ...(state.researchOpeningAsOf ? { researchObservations: RESEARCH_OBSERVATIONS } : {})
         },
         entities: state.entities, transactions: state.transactions,
         quarters, creditEvents: state.simResult.creditEvents,
