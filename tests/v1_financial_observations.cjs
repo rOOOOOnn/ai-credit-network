@@ -189,6 +189,9 @@ assert.equal(disclosedFinancing["CRUSOE-2026-09-17-series-f"].grossIssuerProceed
 assert.equal(disclosedFinancing["CRUSOE-2026-10-22-neuberger"].drawnBalance, null);
 assert.equal(disclosedFinancing["IREN-2026-06-01-hardware-3-ddtl"].relatedFacilityId, "IREN_GPU1_DDTL");
 assert.equal(disclosedFinancing["IREN-2026-06-01-hardware-3-notes"].fixedCouponPercent, 5.96);
+assert.equal(disclosedFinancing["LAMBDA-2026-05-07-facility"].previousCommitment, 275);
+assert.equal(disclosedFinancing["LAMBDA-2026-10-01-facility"].commitment, 1008);
+assert.equal(disclosedFinancing["LAMBDA-2026-10-01-facility"].drawnBalance, null);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "MSFT").metrics.revenue.observedPeriods, ["2023Q4"]);
 assert.deepEqual(dated.coverage.find(row => row.entityId === "ANTHROPIC").metrics.revenue.observedPeriods, []);
 console.log("Coverage exports exclude observations published after the requested information date");
