@@ -5,7 +5,11 @@
     "document": "Core Scientific Announces Third Quarter 2026 Results",
     "evidenceClass": "C",
     "publicationDate": "2026-11-05",
-    "retrievalDate": "2026-12-06"
+    "retrievalDate": "2026-12-06",
+    "tableReferences": {
+      "revenue": "Consolidated Statements of Operations, Total revenue",
+      "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+    }
   },
   "entityId": "CORZ",
   "currency": "USD",
@@ -18,7 +22,8 @@
       "periodEnd": "2026-09-30",
       "values": {
         "revenue": 232.866,
-        "cash": 803.941
+        "cash": 803.941,
+        "operatingIncome": 72.35
       }
     },
     {
@@ -27,7 +32,8 @@
       "periodStart": "2026-04-01",
       "periodEnd": "2026-06-30",
       "values": {
-        "revenue": 164.201
+        "revenue": 164.201,
+        "operatingIncome": -78.468
       }
     },
     {
@@ -36,7 +42,8 @@
       "periodStart": "2025-07-01",
       "periodEnd": "2025-09-30",
       "values": {
-        "revenue": 81.103
+        "revenue": 81.103,
+        "operatingIncome": -54.792
       }
     }
   ]

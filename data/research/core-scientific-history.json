@@ -1,0 +1,187 @@
+[
+  {
+    "source": {
+      "id": "corz-2025q2-results",
+      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-039283/q22025corescientificinc-ea.htm",
+      "document": "Core Scientific quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2025-08-08",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total revenue",
+        "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q2",
+        "fiscalPeriod": "2024Q2",
+        "periodStart": "2024-04-01",
+        "periodEnd": "2024-06-30",
+        "values": {
+          "revenue": 141.102,
+          "operatingIncome": 6.579
+        }
+      },
+      {
+        "quarter": "2025Q2",
+        "fiscalPeriod": "2025Q2",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2025-06-30",
+        "values": {
+          "revenue": 78.628,
+          "operatingIncome": -26.284
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "corz-2025q3a-results",
+      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-013301/core-20250930.htm",
+      "document": "Core Scientific amended quarterly report",
+      "evidenceClass": "A",
+      "publicationDate": "2026-03-02",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total revenue",
+        "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q3",
+        "fiscalPeriod": "2024Q3",
+        "periodStart": "2024-07-01",
+        "periodEnd": "2024-09-30",
+        "values": {
+          "revenue": 95.354,
+          "operatingIncome": -41.219
+        }
+      },
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "2025Q3",
+        "periodStart": "2025-07-01",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "revenue": 81.103,
+          "operatingIncome": -54.792
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "corz-2025q4-results",
+      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-013214/q42025corescientificinc-ea.htm",
+      "document": "Core Scientific quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-03-02",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total revenue",
+        "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "2024Q4",
+        "periodStart": "2024-10-01",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "revenue": 94.925,
+          "operatingIncome": -65.391
+        }
+      },
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "2025Q4",
+        "periodStart": "2025-10-01",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "revenue": 79.763,
+          "operatingIncome": -117.475
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "corz-2026q1-results",
+      "url": "https://investors.corescientific.com/news-events/press-releases/detail/136/core-scientific-announces-first-quarter-fiscal-year-2026-results",
+      "document": "Core Scientific quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-05-06",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total revenue",
+        "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "2025Q1",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "revenue": 79.525,
+          "operatingIncome": -47.038
+        }
+      },
+      {
+        "quarter": "2026Q1",
+        "fiscalPeriod": "2026Q1",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "values": {
+          "revenue": 115.244,
+          "operatingIncome": -310.422
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "corz-2026q2-results",
+      "url": "https://investors.corescientific.com/news-events/press-releases/detail/139/core-scientific-announces-second-quarter-2026-results",
+      "document": "Core Scientific quarterly financial results",
+      "evidenceClass": "C",
+      "publicationDate": "2026-07-28",
+      "retrievalDate": "2026-12-06",
+      "tableReferences": {
+        "revenue": "Consolidated Statements of Operations, Total revenue",
+        "operatingIncome": "Consolidated Statements of Operations, GAAP operating income or loss"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q2",
+        "fiscalPeriod": "2026Q2",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "values": {
+          "revenue": 164.201,
+          "operatingIncome": -78.468
+        }
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # V1 data coverage
 
-The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 448 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
+The [coverage generator](../scripts/build_v1_coverage.cjs) reports all network entities and target metrics, including explicit missing quarters and baseline estimate periods. Microsoft covers twelve consecutive quarters for revenue, operating income, operating cash flow, cash CapEx, cash and calculated free cash flow, with original earnings release dates retained. The complete catalog contains 469 observations across ten issuers, including cash-flow and balance-sheet disclosures for Microsoft and Meta and fiscal-period coverage for Applied Digital. The earlier [historical entity matrix](entity_data_coverage_matrix.md) describes baseline input coverage on its original definitions.
 
 | Priority | Data gap | Conclusions affected |
 |---|---|---|
@@ -26,3 +26,5 @@ CoreWeave quarterly revenue, operating income, reported operating cash flow and 
 Nebius has nine consecutive quarters of reported revenue, operating income or loss, and total operating cash flow from Q3 2024 through Q3 2026. Older quarters use comparative disclosures and retain the filing dates and the reported consolidation scopes. The operating cash flow includes discontinued operations where reported.
 
 Applied Digital GAAP revenue and operating income or loss cover eight consecutive calendar-quarter buckets through Q3 2026. The records retain off-cycle fiscal close dates and the source’s reporting scope. Quarterly operating cash flow is included for both August comparative periods. Reported equipment and other asset purchases were not split into a standalone cash CapEx value.
+
+Core Scientific covers ten consecutive quarters for GAAP revenue and operating income or loss from Q2 2024 through Q3 2026. The series starts after its January 2024 emergence from Chapter 11. Comparative and amended figures retain the disclosure date used.

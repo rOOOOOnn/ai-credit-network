@@ -233,3 +233,13 @@ for (const quarter of engine.QUARTERS_HIST.slice(-8)) {
   assert.ok(latest.operatingIncome, `Applied Digital ${quarter}: missing GAAP operating income`);
 }
 assert.equal(observations.openingAtDate(appliedDigitalPanel, "APLD", "2026Q3", cutoff).ocf.value, 63.921);
+
+const coreScientificPanel = [...require("../data/research/core-scientific-history.json"),
+  require("../data/research/corz-2026-q3.json")].flatMap(observations.normalize);
+observations.validate(coreScientificPanel, entityIds, cutoff);
+for (const quarter of engine.QUARTERS_HIST.slice(-10)) {
+  const latest = observations.atDate(coreScientificPanel.filter(row => row.quarter === quarter), "CORZ", cutoff);
+  assert.ok(latest.revenue, `Core Scientific ${quarter}: missing revenue`);
+  assert.ok(latest.operatingIncome, `Core Scientific ${quarter}: missing operating income`);
+}
+assert.equal(observations.atDate(coreScientificPanel, "CORZ", "2026-11-05").operatingIncome.value, 72.35);
