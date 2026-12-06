@@ -3275,7 +3275,7 @@
                   evaluateDistress(lenderId);
                 }
                 contagionLog.push({
-                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId ?? defId, txId: tx.id,
+                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId ?? null, txId: tx.id,
                   channel: `L1 Direct Financial: ${tx.type} Credit Loss (EAD $${eadInfo.totalEAD.toFixed(2)}B with ${Math.round(eadInfo.lgd * 100)}% residual LGD)`,
                   impactB: cLoss
                 });
@@ -3781,6 +3781,7 @@
   function rankContractRisk(entities, timeline, quarters, summary, overrides) {
     const ratio = (numerator, denominator) => Number.isFinite(numerator) && denominator > 0
       ? money(numerator / denominator) : null;
+    const entityIds = new Set(entities.map(entity => entity.id));
     const rows = entities.map(entity => {
       const id = entity.id;
       const series = quarters.map(q => timeline[q].entities[id]);
@@ -3828,8 +3829,8 @@
       } : null;
       const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
       const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;
-      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id));
-      const outgoing = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.from === id));
+      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id && event.from !== id && entityIds.has(event.from)));
+      const outgoing = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.from === id && event.to !== id && entityIds.has(event.to)));
       const refinancingDue = money(series.slice(0, 4).reduce((sum, state) =>
         sum + (state.auditedRefinancingPrincipalDue ?? 0), 0));
       const marginCalls = series.filter(state => state.gpuCollateralValue != null || state.gpuMarginCall > 0)
@@ -3848,10 +3849,10 @@
             (concentration && Object.keys(concentration).length ? Math.max(...Object.values(concentration)) : null),
           refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
           assetImpairmentRisk: usable && marginCalls.length ? ratio(Math.max(...marginCalls), first.availableLiquidity) : null,
-          networkContagionRisk: usable ? new Set(incoming.map(event => event.from).filter(Boolean)).size : null
+          networkContagionRisk: usable ? new Set(incoming.map(event => event.from)).size : null
         },
         systemicFootprint: {
-          affectedCounterparties: new Set(outgoing.map(event => event.to).filter(Boolean)).size
+          affectedCounterparties: new Set(outgoing.map(event => event.to)).size
         },
         liquidityRankQuarters: Math.min(4, series.length),
         peakFundingGap, capex, capexRigidityRange, totalCapex: usable ? first.capex : null, mandatory4q,

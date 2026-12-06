@@ -3738,7 +3738,7 @@ const RESEARCH_OBSERVATIONS = [{"source": {"id": "googl-25000010", "url": "https
                   evaluateDistress(lenderId);
                 }
                 contagionLog.push({
-                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId ?? defId, txId: tx.id,
+                  hop, layer: "L1_FINANCIAL", from: defId, to: lenderId ?? null, txId: tx.id,
                   channel: `L1 Direct Financial: ${tx.type} Credit Loss (EAD $${eadInfo.totalEAD.toFixed(2)}B with ${Math.round(eadInfo.lgd * 100)}% residual LGD)`,
                   impactB: cLoss
                 });
@@ -4244,6 +4244,7 @@ const RESEARCH_OBSERVATIONS = [{"source": {"id": "googl-25000010", "url": "https
   function rankContractRisk(entities, timeline, quarters, summary, overrides) {
     const ratio = (numerator, denominator) => Number.isFinite(numerator) && denominator > 0
       ? money(numerator / denominator) : null;
+    const entityIds = new Set(entities.map(entity => entity.id));
     const rows = entities.map(entity => {
       const id = entity.id;
       const series = quarters.map(q => timeline[q].entities[id]);
@@ -4291,8 +4292,8 @@ const RESEARCH_OBSERVATIONS = [{"source": {"id": "googl-25000010", "url": "https
       } : null;
       const peakFundingGap = usable ? money(Math.max(...series.map(row => row.fundingGap ?? 0))) : null;
       const concentration = entity.audit4ContractAndDebtEvidence?.quarterRevenueConcentration;
-      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id));
-      const outgoing = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.from === id));
+      const incoming = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.to === id && event.from !== id && entityIds.has(event.from)));
+      const outgoing = quarters.flatMap(q => timeline[q].contagionLog.filter(event => event.from === id && event.to !== id && entityIds.has(event.to)));
       const refinancingDue = money(series.slice(0, 4).reduce((sum, state) =>
         sum + (state.auditedRefinancingPrincipalDue ?? 0), 0));
       const marginCalls = series.filter(state => state.gpuCollateralValue != null || state.gpuMarginCall > 0)
@@ -4311,10 +4312,10 @@ const RESEARCH_OBSERVATIONS = [{"source": {"id": "googl-25000010", "url": "https
             (concentration && Object.keys(concentration).length ? Math.max(...Object.values(concentration)) : null),
           refinancingDependency: usable && refinancingDue > 0 ? ratio(refinancingDue, first.availableLiquidity) : null,
           assetImpairmentRisk: usable && marginCalls.length ? ratio(Math.max(...marginCalls), first.availableLiquidity) : null,
-          networkContagionRisk: usable ? new Set(incoming.map(event => event.from).filter(Boolean)).size : null
+          networkContagionRisk: usable ? new Set(incoming.map(event => event.from)).size : null
         },
         systemicFootprint: {
-          affectedCounterparties: new Set(outgoing.map(event => event.to).filter(Boolean)).size
+          affectedCounterparties: new Set(outgoing.map(event => event.to)).size
         },
         liquidityRankQuarters: Math.min(4, series.length),
         peakFundingGap, capex, capexRigidityRange, totalCapex: usable ? first.capex : null, mandatory4q,
@@ -6405,7 +6406,7 @@ const INITIAL_ENTITIES = [
         "fiscalPeriod": "2026Q2",
         "calendarPeriod": "2026Q2",
         "periodStart": "2026-04-01",
-        "periodEnd": "2026-06-30",
+        "periodEnd": "2026-05-03",
         "restrictedCash": null,
         "shortTermDebt": null,
         "longTermDebt": 65.14,
@@ -6629,7 +6630,7 @@ const INITIAL_ENTITIES = [
         "fiscalPeriod": "2026Q2",
         "calendarPeriod": "2026Q2",
         "periodStart": "2026-04-01",
-        "periodEnd": "2026-06-30",
+        "periodEnd": "2026-05-28",
         "restrictedCash": null,
         "shortTermDebt": null,
         "longTermDebt": 5.72,
@@ -6746,7 +6747,7 @@ const INITIAL_ENTITIES = [
         "fiscalPeriod": "2026Q2",
         "calendarPeriod": "2026Q2",
         "periodStart": "2026-04-01",
-        "periodEnd": "2026-06-30",
+        "periodEnd": "2026-05-01",
         "restrictedCash": null,
         "shortTermDebt": null,
         "longTermDebt": 34.47,
@@ -12839,15 +12840,15 @@ const I18N = {
       feed.innerHTML = `<div class="text-slate-500">${t.noContagion}</div>`;
     } else {
       feed.innerHTML = logs.map(l => `
-        <div data-focus="${l.to}" class="contagion-item cursor-pointer bg-[#151A23] hover:bg-[#1B2230] border border-[#2A2025] rounded px-2.5 py-1.5">
+        <div ${l.to == null ? "" : `data-focus="${l.to}"`} class="contagion-item ${l.to == null ? "" : "cursor-pointer"} bg-[#151A23] hover:bg-[#1B2230] border border-[#2A2025] rounded px-2.5 py-1.5">
           <div class="flex justify-between text-[10px]">
-            <span class="mono text-slate-400">${t.hopPrefix}${l.hop}${t.hopSuffix} · ${l.from ?? t.unknown} → ${l.to === 'PRIVATE_CREDIT_OCEAN' ? t.oceanName : l.to}</span>
+            <span class="mono text-slate-400">${t.hopPrefix}${l.hop}${t.hopSuffix} · ${l.from ?? t.unknown} → ${l.to === 'PRIVATE_CREDIT_OCEAN' ? t.oceanName : (l.to ?? t.unknown)}</span>
             <span class="mono text-[#D9535F]">-${fmtB(l.impactB)}</span>
           </div>
           <div class="text-[10px] text-slate-500 truncate mt-0.5">${l.channel}</div>
         </div>
       `).join("");
-      feed.querySelectorAll(".contagion-item").forEach(el => el.addEventListener("click", () => { state.selectedNodeId = el.getAttribute("data-focus"); renderAll(); }));
+      feed.querySelectorAll(".contagion-item[data-focus]").forEach(el => el.addEventListener("click", () => { state.selectedNodeId = el.getAttribute("data-focus"); renderAll(); }));
     }
   }
 
