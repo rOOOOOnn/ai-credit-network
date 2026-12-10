@@ -1,0 +1,705 @@
+[
+  {
+    "source": {
+      "id": "balance-sheet-nvda-2026-10-25-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm",
+      "document": "NVDA issuer financial disclosure for 2026-10-25",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-17",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q4",
+        "fiscalPeriod": "FY27 Q3",
+        "periodStart": "2026-07-27",
+        "periodEnd": "2026-10-25",
+        "values": {
+          "debt": 32371
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-nvda-2026-10-25-shortTermInvestments",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+      "document": "NVDA issuer financial disclosure for 2026-10-25",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-17",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Marketable debt securities as identified in the release evidence, excluding other investments"
+      }
+    },
+    "entityId": "NVDA",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q4",
+        "fiscalPeriod": "FY27 Q3",
+        "periodStart": "2026-07-27",
+        "periodEnd": "2026-10-25",
+        "values": {
+          "shortTermInvestments": 24423
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-msft-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "document": "MSFT issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-28",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 35481
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-googl-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "document": "GOOGL issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-29",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value",
+        "shortTermInvestments": "Current marketable securities including disclosed restricted amounts; gross balance is not deployable liquidity"
+      }
+    },
+    "entityId": "GOOGL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 126118,
+          "shortTermInvestments": 208764
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-amzn-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "document": "AMZN issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-30",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value",
+        "shortTermInvestments": "Consolidated balance sheet, current investments or marketable securities"
+      }
+    },
+    "entityId": "AMZN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 180332,
+          "shortTermInvestments": 58443
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-meta-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "document": "META issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-22",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value",
+        "shortTermInvestments": "Consolidated balance sheet, current investments or marketable securities"
+      }
+    },
+    "entityId": "META",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 83669,
+          "shortTermInvestments": 71227
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-crwv-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "document": "CRWV issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-12",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "CRWV",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 46873
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-avgo-2026-08-02-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "document": "AVGO issuer financial disclosure for 2026-08-02",
+      "evidenceClass": "A",
+      "publicationDate": "2026-09-10",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "AVGO",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-05-04",
+        "periodEnd": "2026-08-02",
+        "values": {
+          "debt": 59419
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-amd-2026-09-26-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+      "document": "AMD issuer financial disclosure for 2026-09-26",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-04",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "AMD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-06-28",
+        "periodEnd": "2026-09-26",
+        "values": {
+          "debt": 7079
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-mu-2026-09-03-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "document": "MU issuer financial disclosure for 2026-09-03",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-09",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "MU",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q4",
+        "periodStart": "2026-05-29",
+        "periodEnd": "2026-09-03",
+        "values": {
+          "debt": 5179
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-dell-2026-07-31-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
+      "document": "DELL issuer financial disclosure for 2026-07-31",
+      "evidenceClass": "A",
+      "publicationDate": "2026-09-08",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "DELL",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q2",
+        "periodStart": "2026-05-02",
+        "periodEnd": "2026-07-31",
+        "values": {
+          "debt": 34466
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-smci-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+      "document": "SMCI issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-06",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "SMCI",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY27 Q1",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 8646.017
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-hpe-2026-07-31-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm",
+      "document": "HPE issuer financial disclosure for 2026-07-31",
+      "evidenceClass": "A",
+      "publicationDate": "2026-09-03",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "HPE",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY26 Q3",
+        "periodStart": "2026-05-01",
+        "periodEnd": "2026-07-31",
+        "values": {
+          "debt": 20244
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-dlr-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm",
+      "document": "DLR issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-30",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Debt note, reported borrowings net of discounts and deferred issuance costs"
+      }
+    },
+    "entityId": "DLR",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 19494.615
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-eqix-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm",
+      "document": "EQIX issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-28",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "EQIX",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 22647
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-nbis-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+      "document": "NBIS issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "C",
+      "publicationDate": "2026-11-12",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "NBIS",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 14190.8
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-apld-2026-08-31-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+      "document": "APLD issuer financial disclosure for 2026-08-31",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-07",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "APLD",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY2027Q1",
+        "periodStart": "2026-06-01",
+        "periodEnd": "2026-08-31",
+        "values": {
+          "debt": 6376.592
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-iren-2026-09-30-debt",
+      "url": "https://irisenergy.gcs-web.com/node/12706/xbrl-viewer",
+      "document": "IREN issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-05",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "IREN",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "FY2027Q1",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 9897
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-vertiv-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm",
+      "document": "VERTIV issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-10-28",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "VERTIV",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "Q3 2026",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 2928.5
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-ceg-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
+      "document": "CEG issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-09",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "CEG",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "Q3 2026",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 23387
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-vst-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm",
+      "document": "VST issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-06",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "VST",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "2026Q3",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 21146
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "balance-sheet-corz-2026-09-30-debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+      "document": "CORZ issuer financial disclosure for 2026-09-30",
+      "evidenceClass": "A",
+      "publicationDate": "2026-11-05",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "debt": "Consolidated balance sheet and debt note, current and noncurrent borrowings at carrying value"
+      }
+    },
+    "entityId": "CORZ",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2026Q3",
+        "fiscalPeriod": "Q3 2026",
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "values": {
+          "debt": 4302.175
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2024-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-01-29",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (71555 USD millions) less cash and cash equivalents (17482 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "Q2 FY25",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "shortTermInvestments": 54073
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025061032/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-04-30",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (79618 USD millions) less cash and cash equivalents (28828 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "Q3 FY25",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "shortTermInvestments": 50790
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-10-29",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (102012 USD millions) less cash and cash equivalents (28849 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "Q1 FY26",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "shortTermInvestments": 73163
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-01-28",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (89462 USD millions) less cash and cash equivalents (24296 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "Q2 FY26",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "shortTermInvestments": 65166
+        }
+      }
+    ]
+  }
+]
