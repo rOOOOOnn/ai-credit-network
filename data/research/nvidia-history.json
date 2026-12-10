@@ -251,7 +251,9 @@
       "tableReferences": {
         "revenue": "GAAP quarterly financial results, Revenue",
         "operatingIncome": "GAAP quarterly financial results, Operating income",
-        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities"
+        "ocf": "Cash flow statements or GAAP-to-non-GAAP reconciliation, quarterly net cash provided by operating activities",
+        "capex": "Quarterly cash purchases of property, equipment and intangible assets before asset-financing principal",
+        "fcf": "Operating cash flow less gross asset purchases, before asset-financing principal"
       }
     },
     "entityId": "NVDA",
@@ -266,7 +268,8 @@
         "values": {
           "revenue": 96221,
           "operatingIncome": 63734,
-          "ocf": 24077
+          "ocf": 24077,
+          "capex": 2677
         }
       }
     ]

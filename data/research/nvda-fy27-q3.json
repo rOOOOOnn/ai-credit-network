@@ -5,7 +5,11 @@
     "document": "NVIDIA FY27 Q3 Supplemental Financial Information",
     "evidenceClass": "C",
     "publicationDate": "2026-11-17",
-    "retrievalDate": "2026-12-06"
+    "retrievalDate": "2026-12-06",
+    "tableReferences": {
+      "capex": "Quarterly cash purchases of property, equipment and intangible assets before asset-financing principal",
+      "fcf": "Operating cash flow less gross asset purchases, before asset-financing principal"
+    }
   },
   "entityId": "NVDA",
   "currency": "USD",
@@ -20,7 +24,8 @@
         "revenue": 115844,
         "cash": 29089,
         "ocf": 48253,
-        "operatingIncome": 77520
+        "operatingIncome": 77520,
+        "capex": 4422
       }
     },
     {
