@@ -597,5 +597,109 @@
         }
       }
     ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2024-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-01-29",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (71555 USD millions) less cash and cash equivalents (17482 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2024Q4",
+        "fiscalPeriod": "Q2 FY25",
+        "periodEnd": "2024-12-31",
+        "values": {
+          "shortTermInvestments": 54073
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025061032/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-04-30",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (79618 USD millions) less cash and cash equivalents (28828 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q1",
+        "fiscalPeriod": "Q3 FY25",
+        "periodEnd": "2025-03-31",
+        "values": {
+          "shortTermInvestments": 50790
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2025-10-29",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (102012 USD millions) less cash and cash equivalents (28849 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q3",
+        "fiscalPeriod": "Q1 FY26",
+        "periodEnd": "2025-09-30",
+        "values": {
+          "shortTermInvestments": 73163
+        }
+      }
+    ]
+  },
+  {
+    "source": {
+      "id": "msft-current-investments-2025-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm",
+      "document": "Microsoft quarterly earnings release, Form 8-K exhibit 99.1",
+      "evidenceClass": "C",
+      "publicationDate": "2026-01-28",
+      "retrievalDate": "2026-12-10",
+      "tableReferences": {
+        "shortTermInvestments": "Consolidated balance sheet: cash, cash equivalents and short-term investments (89462 USD millions) less cash and cash equivalents (24296 USD millions)"
+      }
+    },
+    "entityId": "MSFT",
+    "currency": "USD",
+    "unit": "millions",
+    "periods": [
+      {
+        "quarter": "2025Q4",
+        "fiscalPeriod": "Q2 FY26",
+        "periodEnd": "2025-12-31",
+        "values": {
+          "shortTermInvestments": 65166
+        }
+      }
+    ]
   }
 ]

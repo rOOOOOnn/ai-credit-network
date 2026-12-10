@@ -157,10 +157,23 @@ for (const row of finance) {
 }
 contractDisclosures.push(...underlyingContracts.values());
 contractDisclosures.sort((left, right) => left.publicationDate.localeCompare(right.publicationDate) || left.id.localeCompare(right.id));
+const debtMaturityDisclosures = entities.flatMap(entity =>
+  Object.values(entity.financials ?? {}).flatMap(snapshot => {
+    const { debtMaturity, debtMaturityBasis, debtMaturitySourceUrl, periodEnd, disclosedDate } = snapshot;
+    if (!debtMaturityBasis || !debtMaturitySourceUrl?.startsWith("https://") ||
+        !isDate(periodEnd) || !isDate(disclosedDate) || periodEnd > disclosedDate ||
+        disclosedDate > asOf) return [];
+    const amounts = Object.values(debtMaturity ?? {});
+    if (!amounts.length || amounts.some(amount => !Number.isFinite(amount) || amount < 0)) {
+      throw new Error("Invalid disclosed debt maturity schedule: " + entity.id);
+    }
+    return [{ entityId: entity.id, periodEnd, publicationDate: disclosedDate, currency: "USD", unit: "billions",
+      basis: debtMaturityBasis, sourceUrl: debtMaturitySourceUrl, principalByPeriod: debtMaturity }];
+  }));
 const output = {
   normalizedCatalogAsOf: asOf, targetQuarters: target,
   inventoryBasis: {
-    pointInTime: ["sources", "observations", "financingDisclosures", "contractDisclosures", "coverage.metrics.observedPeriods",
+    pointInTime: ["sources", "observations", "financingDisclosures", "contractDisclosures", "debtMaturityDisclosures", "coverage.metrics.observedPeriods",
       "coverage.metrics.scenarioPeriods", "coverage.metrics.evidenceClasses", "coverage.metrics.missingTargetPeriods"],
     repositoryBaseline: ["facilities", "fundingNodes", "relationships", "hardwareDisclosures",
       "customerCashDisclosures", "coverage.baselineSnapshotCounts", "coverage.metrics.baselineEstimatedPeriods"]
@@ -168,7 +181,7 @@ const output = {
   sources: raw.filter(record => record.source.publicationDate <= asOf).map(record => record.source),
   observations: availableRows,
   coverage, facilities, fundingNodes, relationships, customerCashDisclosures, hardwareDisclosures,
-  contractDisclosures,
+  contractDisclosures, debtMaturityDisclosures,
   financingDisclosures: finance.filter(row => row.publicationDate <= asOf)
 };
 process.stdout.write(JSON.stringify(output, null, 2) + "\n");
